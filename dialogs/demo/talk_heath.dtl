@@ -1,0 +1,12 @@
+join Heath (excited) center
+Heath (excited): Yo! Heath Burns, the hottest guy in school! Literally.
+[signal arg="intro Heath"]
+Frankie: Frankie. Um... your head is smoking.
+Heath (dumb): Seriously?! Again? It's my nerves. When I get nervous, I kinda... you know.
+Heath (scared): Just don't tell anyone I'm scared, okay?
+leave Heath
+[end_timeline]
+label again
+join Heath (chill) center
+Heath (chill): Everything's fine. I'm cool. Totally cool. Nothing's on fire.
+leave Heath

@@ -1,0 +1,4 @@
+Frankie: The drain valve is behind an iron grate. The bars are ten centimeters apart... and there's a pink thread.
+set {ch1.krata} = true
+set {kule.ch1_nitka} = true
+[signal arg="toast New Truth Bullet: Pink Thread on the Grate"]

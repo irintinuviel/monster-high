@@ -1,0 +1,25 @@
+[signal arg="title Chapter 1|Family First"]
+[signal arg="room creepateria"]
+join Monstromi (neutral) center
+Monstromi (neutral): Humans won't feed you what monsters need. If you're so eager to go back to them, Mother is locking the pantry.
+leave Monstromi
+join Deuce (serious) center
+Deuce (serious): Six bottles of iron juice. That's all that's left for Draculaura. I'm counting them, okay?
+leave Deuce
+The next morning...
+[signal arg="room pool"]
+join Clawdeen (angry) center
+[voice path="res://audio/voice/CLD/CLD_V03_angry.ogg"]
+Clawdeen (angry): The pool is empty! What the...
+leave Clawdeen
+set {ch1.zbrodnia} = true
+join Draculaura (scared) center
+[voice path="res://audio/voice/DRA/DRA_V03_scared.ogg"]
+Draculaura (scared): Blood... so much blood...
+leave Draculaura
+join Monstromi (amused) center
+Monstromi (amused): Shhh, our little mermaid is only sleeping.
+leave Monstromi
+set {kule.ch1_raport} = true
+[signal arg="toast New Truth Bullet: Mother's Report #1"]
+[signal arg="explore pool ch1_03_narada ch1.kaluza,ch1.krata,ch1.butelki,ch1.lodowka"]

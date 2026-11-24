@@ -1,0 +1,15 @@
+[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+[signal arg="title Prologue|Welcome to Your New Home!"]
+[background arg="res://art/scenes/1_school.jpg" fade="1.0"]
+Frankie: Monster High. My first day at a real school...
+Frankie: Easy, Frankie. All you have to do is walk through those doors.
+I step over the threshold. Suddenly the world starts spinning and everything goes dark...
+[background arg="" fade="1.0"]
+[signal arg="room entrance"]
+When I open my eyes, I'm standing in the Monster High entrance hall. And I'm not alone.
+Frankie: So many monsters at once... They all look just as lost as I am.
+Frankie: The doors are locked, and so are the windows. Maybe one of them knows what's going on.
+Frankie: Hm? There's something in my pocket... An iCoffin? I've never seen this one before.
+set {items.icoffin} = true
+[signal arg="toast New item: iCoffin (Tab). Aim at a student and click to talk to them"]
+[signal arg="free"]

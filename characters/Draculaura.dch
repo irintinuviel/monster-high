@@ -1,0 +1,101 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.949, 0.541, 0.718, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Draculaura",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 579),
+"portraits": {
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DRA/DRA_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"idol_wink": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DRA/DRA_01_idol_wink.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"happy": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DRA/DRA_02_happy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"scared": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DRA/DRA_03_scared.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"innocent": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DRA/DRA_05_innocent.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"nervous": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DRA/DRA_06_nervous.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"crying": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DRA/DRA_07_crying.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"breakdown": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DRA/DRA_08_breakdown.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"terrified": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DRA/DRA_terrified.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 1.529
+}

@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
+[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
+[ext_resource type="Texture2D" path="res://art/rooms/aula.png" id="bg"]
+
+[node name="aula" type="Node2D"]
+script = ExtResource("room")
+room_id = "aula"
+display_name = "Auditorium"
+assemble_on_enter = false
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.697674, 0.697674)
+texture = ExtResource("bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="DoorLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Hallway"
+target_room = "corridor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorLeft"]
+polygon = PackedVector2Array(60, 1085, 60, 600, 100, 520, 160, 475, 220, 520, 265, 600, 265, 1080)
+
+[node name="DoorRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Hallway"
+target_room = "corridor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorRight"]
+polygon = PackedVector2Array(2615, 1080, 2615, 600, 2660, 520, 2720, 475, 2780, 520, 2820, 600, 2820, 1085)
+
+[node name="BackstageLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Backstage"
+target_room = "backstage"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BackstageLeft"]
+polygon = PackedVector2Array(770, 880, 770, 730, 795, 680, 830, 655, 865, 680, 890, 730, 890, 880)
+
+[node name="BackstageRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Backstage"
+target_room = "backstage"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BackstageRight"]
+polygon = PackedVector2Array(1985, 880, 1985, 730, 2010, 680, 2045, 655, 2080, 680, 2105, 730, 2105, 880)
+
+[node name="Stage" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Stage"
+timeline = "cutscene_monstromi"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Stage"]
+polygon = PackedVector2Array(1150, 500, 1730, 500, 1730, 880, 1150, 880)

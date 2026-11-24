@@ -1,0 +1,12 @@
+join Lagoona (kind) center
+Lagoona (kind): G'day! Lagoona Blue. This is your first time here, yeah?
+[signal arg="intro Lagoona"]
+Frankie: Yes. I'm Frankie. You don't know how you got here either?
+Lagoona (nervous): No idea. And I'm getting a bit dry, but there's no water anywhere...
+Lagoona (apologetic): Sorry, I don't mean to whinge. It'll be all right, won't it?
+leave Lagoona
+[end_timeline]
+label again
+join Lagoona (neutral) center
+Lagoona (neutral): If you spot the pool, let me know, okay?
+leave Lagoona

@@ -1,0 +1,12 @@
+join Spectra (excited) center
+Spectra (excited): Ooh, a new face! Spectra Vondergeist, author of Ghostly Gossip. Got any news for me?
+[signal arg="intro Spectra"]
+Frankie: Frankie. I think the only news is that we're all stuck here.
+Spectra (gossip): Exactly! Hottest story of the season. I tried to float through the wall, but something bounces me back.
+Spectra (curious): Interesting... I'm writing that down. Anything you say may be published!
+leave Spectra
+[end_timeline]
+label again
+join Spectra (playful) center
+Spectra (playful): If you hear anything, come straight to me, okay?
+leave Spectra

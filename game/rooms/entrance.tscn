@@ -1,0 +1,220 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
+[ext_resource type="Script" path="res://game/rooms/npc.gd" id="npc"]
+[ext_resource type="Script" path="res://game/rooms/cast.gd" id="cast"]
+[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
+[ext_resource type="Texture2D" path="res://art/rooms/entrance.png" id="bg"]
+[ext_resource type="AudioStream" path="res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg" id="music"]
+[ext_resource type="Texture2D" path="res://art/sprites/ROC/ROC_00_neutral.png" id="s0"]
+[ext_resource type="Texture2D" path="res://art/sprites/GHO/GHO_00_neutral.png" id="s1"]
+[ext_resource type="Texture2D" path="res://art/sprites/TOR/TOR_00_neutral.png" id="s2"]
+[ext_resource type="Texture2D" path="res://art/sprites/SPE/SPE_00_neutral.png" id="s3"]
+[ext_resource type="Texture2D" path="res://art/sprites/HOL/HOL_00_neutral.png" id="s4"]
+[ext_resource type="Texture2D" path="res://art/sprites/LAG/LAG_00_neutral.png" id="s5"]
+[ext_resource type="Texture2D" path="res://art/sprites/OPE/OPE_00_neutral.png" id="s6"]
+[ext_resource type="Texture2D" path="res://art/sprites/JAC/JAC_00_neutral.png" id="s7"]
+[ext_resource type="Texture2D" path="res://art/sprites/HEA/HEA_00_neutral.png" id="s8"]
+[ext_resource type="Texture2D" path="res://art/sprites/SCA/SCA_00_neutral.png" id="s9"]
+[ext_resource type="Texture2D" path="res://art/sprites/CWD/CWD_00_neutral.png" id="s10"]
+[ext_resource type="Texture2D" path="res://art/sprites/CLD/CLD_00_neutral.png" id="s11"]
+[ext_resource type="Texture2D" path="res://art/sprites/CLE/CLE_00_neutral.png" id="s12"]
+[ext_resource type="Texture2D" path="res://art/sprites/DEU/DEU_00_neutral.png" id="s13"]
+[ext_resource type="Texture2D" path="res://art/sprites/DRA/DRA_00_neutral.png" id="s14"]
+[ext_resource type="Texture2D" path="res://art/sprites/ABB/ABB_00_neutral.png" id="s15"]
+
+[node name="entrance" type="Node2D"]
+script = ExtResource("room")
+room_id = "entrance"
+display_name = "Entrance Hall"
+assemble_on_enter = false
+music = ExtResource("music")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.697674, 0.697674)
+texture = ExtResource("bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Characters" type="Node2D" parent="."]
+script = ExtResource("cast")
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="DoorLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Hallway"
+target_room = "corridor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorLeft"]
+polygon = PackedVector2Array(165, 1150, 165, 600, 225, 470, 310, 390, 395, 470, 455, 600, 455, 1080)
+
+[node name="DoorRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Hallway"
+target_room = "corridor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorRight"]
+polygon = PackedVector2Array(2610, 1080, 2610, 560, 2645, 460, 2695, 400, 2745, 460, 2780, 560, 2780, 1135)
+
+[node name="Rochelle" type="Sprite2D" parent="Characters"]
+position = Vector2(889, 1042)
+scale = Vector2(0.3313, 0.3313)
+texture = ExtResource("s0")
+centered = false
+offset = Vector2(-387.5, -1369)
+script = ExtResource("npc")
+label = "Rochelle"
+timeline = "talk_rochelle"
+
+[node name="Ghoulia" type="Sprite2D" parent="Characters"]
+position = Vector2(1127, 1042)
+scale = Vector2(0.3905, 0.3905)
+texture = ExtResource("s1")
+centered = false
+offset = Vector2(-380.0, -1370)
+script = ExtResource("npc")
+label = "Ghoulia"
+timeline = "talk_ghoulia"
+
+[node name="Toralei" type="Sprite2D" parent="Characters"]
+position = Vector2(1842, 1042)
+scale = Vector2(0.3820, 0.3820)
+texture = ExtResource("s2")
+centered = false
+offset = Vector2(-373.5, -1369)
+script = ExtResource("npc")
+label = "Toralei"
+timeline = "talk_toralei"
+
+[node name="Spectra" type="Sprite2D" parent="Characters"]
+position = Vector2(2065, 1042)
+scale = Vector2(0.3585, 0.3585)
+texture = ExtResource("s3")
+centered = false
+offset = Vector2(-357.5, -1511)
+script = ExtResource("npc")
+label = "Spectra"
+timeline = "talk_spectra"
+
+[node name="Holt" type="Sprite2D" parent="Characters"]
+position = Vector2(2288, 1042)
+scale = Vector2(0.4141, 0.4141)
+texture = ExtResource("s4")
+centered = false
+offset = Vector2(-371.1, -1364)
+script = ExtResource("npc")
+label = "Holt"
+timeline = "talk_holt"
+
+[node name="Lagoona" type="Sprite2D" parent="Characters"]
+position = Vector2(346, 1280)
+scale = Vector2(0.5095, 0.5095)
+texture = ExtResource("s5")
+centered = false
+offset = Vector2(-429.5, -1376)
+script = ExtResource("npc")
+label = "Lagoona"
+timeline = "talk_lagoona"
+
+[node name="Operetta" type="Sprite2D" parent="Characters"]
+position = Vector2(726, 1280)
+scale = Vector2(0.5299, 0.5299)
+texture = ExtResource("s6")
+centered = false
+offset = Vector2(-385.0, -1362)
+script = ExtResource("npc")
+label = "Operetta"
+timeline = "talk_operetta"
+
+[node name="Jackson" type="Sprite2D" parent="Characters"]
+position = Vector2(1366, 1280)
+scale = Vector2(0.5312, 0.5312)
+texture = ExtResource("s7")
+centered = false
+offset = Vector2(-431.0, -1367)
+script = ExtResource("npc")
+label = "Jackson"
+timeline = "talk_jackson"
+
+[node name="Heath" type="Sprite2D" parent="Characters"]
+position = Vector2(1946, 1280)
+scale = Vector2(0.5227, 0.5227)
+texture = ExtResource("s8")
+centered = false
+offset = Vector2(-391.0, -1372)
+script = ExtResource("npc")
+label = "Heath"
+timeline = "talk_heath"
+
+[node name="Scarah" type="Sprite2D" parent="Characters"]
+position = Vector2(2467, 1280)
+scale = Vector2(0.5091, 0.5091)
+texture = ExtResource("s9")
+centered = false
+offset = Vector2(-366.0, -1376)
+script = ExtResource("npc")
+label = "Scarah"
+timeline = "talk_scarah"
+
+[node name="Clawd" type="Sprite2D" parent="Characters"]
+position = Vector2(153, 1604)
+scale = Vector2(0.7157, 0.7157)
+texture = ExtResource("s10")
+centered = false
+offset = Vector2(-426.4, -1347)
+script = ExtResource("npc")
+label = "Clawd"
+timeline = "talk_clawd"
+
+[node name="Clawdeen" type="Sprite2D" parent="Characters"]
+position = Vector2(517, 1604)
+scale = Vector2(0.5308, 0.5308)
+texture = ExtResource("s11")
+centered = false
+offset = Vector2(-264.0, -1655)
+script = ExtResource("npc")
+label = "Clawdeen"
+timeline = "talk_clawdeen"
+
+[node name="Cleo" type="Sprite2D" parent="Characters"]
+position = Vector2(964, 1604)
+scale = Vector2(0.6949, 0.6949)
+texture = ExtResource("s12")
+centered = false
+offset = Vector2(-437.1, -1350)
+script = ExtResource("npc")
+label = "Cleo"
+timeline = "talk_cleo"
+
+[node name="Deuce" type="Sprite2D" parent="Characters"]
+position = Vector2(1663, 1604)
+scale = Vector2(0.7011, 0.7011)
+texture = ExtResource("s13")
+centered = false
+offset = Vector2(-433.7, -1338)
+script = ExtResource("npc")
+label = "Deuce"
+timeline = "talk_deuce"
+
+[node name="Draculaura" type="Sprite2D" parent="Characters"]
+position = Vector2(2169, 1604)
+scale = Vector2(0.6175, 0.6175)
+texture = ExtResource("s14")
+centered = false
+offset = Vector2(-403.9, -1369)
+script = ExtResource("npc")
+label = "Draculaura"
+timeline = "talk_draculaura"
+
+[node name="Abbey" type="Sprite2D" parent="Characters"]
+position = Vector2(2727, 1604)
+scale = Vector2(0.6823, 0.6823)
+texture = ExtResource("s15")
+centered = false
+offset = Vector2(-442.0, -1373)
+script = ExtResource("npc")
+label = "Abbey"
+timeline = "talk_abbey"

@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
+[ext_resource type="Script" path="res://game/rooms/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
+[ext_resource type="Texture2D" path="res://art/rooms/trial_hall.png" id="bg"]
+
+[node name="trial_hall" type="Node2D"]
+script = ExtResource("room")
+room_id = "trial_hall"
+display_name = "Playroom"
+assemble_on_enter = false
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Hotspots" type="Node2D" parent="."]

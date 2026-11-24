@@ -1,0 +1,4 @@
+Frankie: A red puddle under post number 4. But Lagoona's blood is green...
+set {ch1.kaluza} = true
+set {kule.ch1_sok} = true
+[signal arg="toast New Truth Bullet: Red Puddle"]

@@ -1,0 +1,12 @@
+join Clawdeen (grin) center
+Clawdeen (grin): Well, well, fresh blood. Clawdeen Wolf, future fashion icon.
+[signal arg="intro Clawdeen"]
+Frankie: Frankie Stein. I love your jacket.
+Clawdeen (sassy): I know. What I don't love is that nobody can open those doors.
+Clawdeen (suspicious): Somebody locked us in here. And I swear I'm gonna sniff them out.
+leave Clawdeen
+[end_timeline]
+label again
+join Clawdeen (arms_crossed) center
+Clawdeen (arms_crossed): Still here, ghoulfriend. Not going anywhere... literally.
+leave Clawdeen

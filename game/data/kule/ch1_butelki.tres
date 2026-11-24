@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EvidenceItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/data/evidence_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch1_butelki"
+title = "Juice Bottles"
+description = "Two empty bottles of iron juice in the trash can by the pool. Only four of the six are left in the kitchen. Draculaura is the only one who drinks it."
+chapter = 1
+order = 3

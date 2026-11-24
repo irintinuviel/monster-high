@@ -1,0 +1,92 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.357, 0.753, 0.871, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Lagoona",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 601),
+"portraits": {
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/LAG/LAG_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"kind": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/LAG/LAG_01_kind.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"apologetic": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/LAG/LAG_02_apologetic.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"nervous": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/LAG/LAG_03_nervous.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"scolding": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/LAG/LAG_04_scolding.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"crying": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/LAG/LAG_05_crying.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"apology": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/LAG/LAG_06_apology.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"desperate": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/LAG/LAG_07_desperate.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 1.555
+}

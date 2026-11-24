@@ -1,0 +1,12 @@
+join Abbey (neutral) center
+Abbey (neutral): You are new? I am Abbey Bominable. From Himalayas.
+[signal arg="intro Abbey"]
+Frankie: Frankie Stein. Nice to meet you... I think. Do you know where we are?
+Abbey (side_glance): At school. But something is wrong. Windows are cold, even for me.
+Abbey (encourage): Stay close. Ice does not crack when there is much of it.
+leave Abbey
+[end_timeline]
+label again
+join Abbey (slight_smile) center
+Abbey (slight_smile): I am still here. Abbey does not panic.
+leave Abbey

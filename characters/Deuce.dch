@@ -1,0 +1,92 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.298, 0.686, 0.416, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Deuce",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 585),
+"portraits": {
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DEU/DEU_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"neck_rub": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DEU/DEU_01_neck_rub.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"feeding": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DEU/DEU_02_feeding.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"cool": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DEU/DEU_03_cool.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"defensive": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DEU/DEU_04_defensive.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"serious": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DEU/DEU_05_serious.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"sad": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DEU/DEU_06_sad.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"angry": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DEU/DEU_07_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 1.532
+}

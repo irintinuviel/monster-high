@@ -1,0 +1,13 @@
+# Teksty z końcami linii LF (tak zapisuje Godot), obrazy i dźwięki jako binaria
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.glb binary

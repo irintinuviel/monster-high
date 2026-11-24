@@ -1,0 +1,39 @@
+# Godot 4: cache importu i dane edytora (odtwarzane automatycznie przy otwarciu projektu)
+.godot/
+.import/
+
+# Pliki .import (obok obrazów/dźwięków) SĄ w repo: trzymają ustawienia importu, np. mipmapy.
+
+# Eksport gry
+/build/
+/export/
+*.pck
+*.exe
+*.dmg
+*.apk
+*.aab
+*.x86_64
+*.zip
+
+# Ustawienia eksportu mogą zawierać hasła/klucze podpisu
+export_credentials.cfg
+
+# Tymczasowe sceny testowe i pliki robocze
+/_test/
+*.tmp
+*.bak
+*.orig
+*~
+
+# Mono/C# (gdyby kiedyś był używany)
+.mono/
+data_*/
+mono_crash.*.json
+
+# System i edytory
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

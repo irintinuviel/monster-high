@@ -1,0 +1,119 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.851, 0.325, 0.310, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Operetta",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 583),
+"portraits": {
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"horns": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_01_horns.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"guitar": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_02_guitar.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"jump": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_03_jump.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"peace": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_04_peace.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"scared": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_05_scared.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"thinking": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_06_thinking.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"smile": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_07_smile.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"determined": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_08_determined.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"hair": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_09_hair.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"amused": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_10_amused.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 1.529
+}

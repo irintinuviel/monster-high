@@ -1,0 +1,12 @@
+join Clawd (thumbs_up) center
+Clawd (thumbs_up): Hey! Clawd Wolf, captain of the casketball team. You must be new.
+[signal arg="intro Clawd"]
+Frankie: I'm Frankie. You don't remember how you got here either?
+Clawd (worried): Honestly? Last thing I remember is practice. And then... this hall.
+Clawd (flex): Relax, if anything happens, I've got it covered!
+leave Clawd
+[end_timeline]
+label again
+join Clawd (serious) center
+Clawd (serious): I'm keeping an eye out. The doors won't budge, I checked twice.
+leave Clawd

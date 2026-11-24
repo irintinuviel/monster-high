@@ -1,0 +1,33 @@
+join Monstromi (happy) center
+Monstromi (happy): The investigation is over! Time for a Family Meeting, my little ones!
+leave Monstromi
+[signal arg="room trial_hall"]
+join Frankie (determined) center
+Frankie (determined): Let's begin.
+leave Frankie
+label rozprawa
+join Cleo (haughty) center
+Cleo (haughty): It's obvious. Someone beat her up. Her blood is everywhere.
+- Red Puddle | [if {kule.ch1_sok} == true]
+	leave Cleo
+	join Frankie (objection) center
+	[voice path="res://audio/voice/FRA/FRA_V02_objection.ogg"]
+	Frankie (objection): No, that's wrong! Lagoona's blood is green, and this puddle is red!
+	jump koniec
+- Pink Thread | [if {kule.ch1_nitka} == true]
+	leave Cleo
+	join Frankie (troubled) center
+	Frankie (troubled): No... that doesn't fit.
+	leave Frankie
+	jump rozprawa
+- Mother's Report
+	leave Cleo
+	join Frankie (troubled) center
+	Frankie (troubled): The report says nothing about blood... Let me try again.
+	leave Frankie
+	jump rozprawa
+label koniec
+Frankie (determined): Someone staged a bloody crime scene. The rest of the trial goes here.
+leave --All--
+[signal arg="toast End of the sample chapter"]
+[signal arg="menu"]

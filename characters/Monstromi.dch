@@ -1,0 +1,65 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.890, 0.776, 0.941, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Monstromi",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 5),
+"portraits": {
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/MON/MON_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"amused": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/MON/MON_01_amused.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"cheer": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/MON/MON_02_cheer.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"happy": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/MON/MON_03_happy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"scary": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/MON/MON_04_scary.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 0.973
+}

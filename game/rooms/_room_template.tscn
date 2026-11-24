@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
+[ext_resource type="Script" path="res://game/rooms/prop.gd" id="prop"]
+[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
+[ext_resource type="Texture2D" path="res://art/rooms/_room_template.png" id="bg"]
+
+[node name="_room_template" type="Node2D"]
+script = ExtResource("room")
+room_id = "_room_template"
+display_name = "Room Name"
+assemble_on_enter = true
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="Wyjscie" type="Area2D" parent="Hotspots"]
+position = Vector2(80, 540)
+script = ExtResource("hot")
+label = "Exit"
+target_room = "entrance"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Wyjscie"]
+polygon = PackedVector2Array(-60.0, -300.0, 60.0, -300.0, 60.0, 300.0, -60.0, 300.0)

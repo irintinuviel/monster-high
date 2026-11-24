@@ -1,0 +1,13 @@
+join Ghoulia (neutral) center
+Ghoulia (neutral): Uuurgh... Mmmrrh.
+[signal arg="intro Ghoulia"]
+Frankie: Um... sorry, I don't speak Zombie.
+Ghoulia (explaining): Uurgh mrr hrrrgh. Uuh.
+Looks like she's explaining something. Her game console is flashing "NO SIGNAL".
+Ghoulia (thinking): Mrrh...
+leave Ghoulia
+[end_timeline]
+label again
+join Ghoulia (gaming) center
+Ghoulia (gaming): Uuuh. (She doesn't look up from her console.)
+leave Ghoulia

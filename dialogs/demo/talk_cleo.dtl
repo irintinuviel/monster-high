@@ -1,0 +1,12 @@
+join Cleo (haughty) center
+Cleo (haughty): Of course you already know me. Cleo de Nile. The queen of this school.
+[signal arg="intro Cleo"]
+Frankie: I'm Frankie. I actually just started here.
+Cleo (lecturing): It shows. Rule number one: don't get in my way. Rule number two: see rule number one.
+Cleo (annoyed): Now excuse me, my father will hear about this scandal. Locking ME in? Me?!
+leave Cleo
+[end_timeline]
+label again
+join Cleo (side_glance) center
+Cleo (side_glance): You're still here? Please, keep your distance from my aura.
+leave Cleo

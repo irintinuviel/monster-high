@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
+[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
+[ext_resource type="Texture2D" path="res://art/rooms/casketball_court.png" id="bg"]
+
+[node name="casketball_court" type="Node2D"]
+script = ExtResource("room")
+room_id = "casketball_court"
+display_name = "Casketball Court"
+assemble_on_enter = false
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.697674, 0.697674)
+texture = ExtResource("bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="DoorHallway" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Hallway"
+target_room = "corridor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorHallway"]
+polygon = PackedVector2Array(220, 830, 220, 560, 250, 500, 310, 470, 370, 500, 400, 560, 400, 830)

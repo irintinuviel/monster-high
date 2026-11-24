@@ -1,0 +1,12 @@
+join Operetta (horns) center
+Operetta (horns): Well, howdy. Operetta, queen of the underground stage. And who are you?
+[signal arg="intro Operetta"]
+Frankie: Frankie Stein. It's my first day of school.
+Operetta (amused): Sugar, this is one first day you won't forget.
+Operetta (thinking): Those cameras on the walls... somebody's watching us. And I don't like it one bit.
+leave Operetta
+[end_timeline]
+label again
+join Operetta (smile) center
+Operetta (smile): Don't you worry, sugar. I've got my eye on those cameras.
+leave Operetta

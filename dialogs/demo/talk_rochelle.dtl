@@ -1,0 +1,12 @@
+join Rochelle (salute) center
+Rochelle (salute): Bonjour! Rochelle Goyle. Gargoyles protect their friends, and you look like a friend.
+[signal arg="intro Rochelle"]
+Frankie: Frankie. Thank you, that's sweet.
+Rochelle (rule): According to the school rules, article fourteen, the hall doors may not be locked during class hours.
+Rochelle (disappointed): And yet they are. This is most against the rules.
+leave Rochelle
+[end_timeline]
+label again
+join Rochelle (bow) center
+Rochelle (bow): I am keeping order. It is my duty.
+leave Rochelle

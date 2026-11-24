@@ -1,0 +1,137 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.710, 0.514, 0.353, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Clawdeen",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 606),
+"portraits": {
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"grin": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_01_grin.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"arms_crossed": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_02_arms_crossed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"angry": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_03_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"pointing": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_04_pointing.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"confused": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_05_confused.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"hungry": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_06_hungry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"serious": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_07_serious.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"crying_angry": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_08_crying_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"blush": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_09_blush.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"sassy": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_10_sassy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"stunned": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_11_stunned.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"suspicious": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLD/CLD_12_suspicious.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 1.551
+}

@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
+[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
+[ext_resource type="Texture2D" path="res://art/rooms/creepateria.png" id="bg"]
+
+[node name="creepateria" type="Node2D"]
+script = ExtResource("room")
+room_id = "creepateria"
+display_name = "Creepateria"
+assemble_on_enter = false
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.697674, 0.697674)
+texture = ExtResource("bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="DoorHallway" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Hallway"
+target_room = "corridor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorHallway"]
+polygon = PackedVector2Array(1450, 745, 1450, 470, 1490, 420, 1550, 385, 1610, 420, 1650, 470, 1650, 745)
+
+[node name="VendingMachine" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Vending Machine"
+timeline = "ch1_kitchen_fridge"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/VendingMachine"]
+polygon = PackedVector2Array(615, 545, 760, 545, 760, 770, 615, 770)
+
+[node name="DoorKitchen" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Kitchen"
+target_room = "kitchen"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorKitchen"]
+polygon = PackedVector2Array(295, 800, 295, 520, 320, 440, 360, 405, 400, 440, 425, 520, 425, 800)

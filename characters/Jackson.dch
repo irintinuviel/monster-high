@@ -1,0 +1,101 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.780, 0.780, 0.627, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Jackson",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 584),
+"portraits": {
+"idle": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/JAC/JAC_00_idle.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/JAC/JAC_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"self_deprecating": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/JAC/JAC_01_self_deprecating.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"nervous": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/JAC/JAC_02_nervous.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"shy": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/JAC/JAC_03_shy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"scared": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/JAC/JAC_05_scared.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"confused": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/JAC/JAC_06_confused.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"music": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/JAC/JAC_07_music.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"accusing": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/JAC/JAC_08_accusing.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 1.530
+}

@@ -1,0 +1,92 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.910, 0.757, 0.353, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Cleo",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 579),
+"portraits": {
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLE/CLE_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"elegant_smile": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLE/CLE_01_elegant_smile.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"laugh": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLE/CLE_02_laugh.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"haughty": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLE/CLE_03_haughty.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"lecturing": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLE/CLE_04_lecturing.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"side_glance": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLE/CLE_05_side_glance.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"outburst": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLE/CLE_06_outburst.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"annoyed": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CLE/CLE_07_annoyed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 1.529
+}

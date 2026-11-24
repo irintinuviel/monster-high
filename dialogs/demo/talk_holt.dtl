@@ -1,0 +1,11 @@
+join Holt (manic) center
+Holt (manic): YO! Holt Hyde is in the house! Who ordered a party in the hall?!
+Frankie: Nobody, I think... I'm Frankie. Do you know why we're here?
+Holt (finger_guns): No clue, babe, but the vibe is dark. I dig it.
+Holt (laugh): Once I find some speakers, I'm turning this into the best night ever!
+leave Holt
+[end_timeline]
+label again
+join Holt (dj) center
+Holt (dj): Still looking for speakers. Help me out and you're on the VIP list!
+leave Holt

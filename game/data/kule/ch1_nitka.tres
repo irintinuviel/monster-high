@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EvidenceItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/data/evidence_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch1_nitka"
+title = "Pink Thread on the Grate"
+description = "The valve niche is behind an iron grate with bars 10 cm apart. A pink thread is caught on one of the bars."
+chapter = 1
+order = 2

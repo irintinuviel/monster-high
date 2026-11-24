@@ -1,0 +1,128 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(1.000, 0.353, 0.212, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Heath",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 648),
+"portraits": {
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"flirt": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_01_flirt.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"excited": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_02_excited.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"scared": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_03_scared.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"crying": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_04_crying.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"angry": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_05_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"thinking": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_06_thinking.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"flirt_2": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_07_flirt.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"chill": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_08_chill.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"fright": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_09_fright.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"hesitant": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_10_hesitant.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"dumb": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/HEA/HEA_11_dumb.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 1.598
+}

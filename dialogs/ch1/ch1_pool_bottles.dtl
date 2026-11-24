@@ -1,0 +1,7 @@
+Frankie: There are two empty bottles of beet juice in the trash can.
+set {ch1.butelki} = true
+if {ch1.lodowka} == true:
+	set {kule.ch1_butelki} = true
+	[signal arg="toast New Truth Bullet: Juice Bottles"]
+else:
+	Frankie: I wonder how many bottles are left in the kitchen.

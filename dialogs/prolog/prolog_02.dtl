@@ -1,0 +1,6 @@
+join Monstromi (scary) center
+[voice path="res://audio/voice/HOP/HOP_V03_shh.ogg"]
+Monstromi (amused): Shhh... There are humans out there, sweetie. Mother knows best.
+leave Monstromi
+[signal arg="toast End of the sample prologue"]
+jump ch1_01/

@@ -1,0 +1,110 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.788, 0.890, 0.961, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Abbey",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 579),
+"portraits": {
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/ABB/ABB_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"slight_smile": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/ABB/ABB_01_slight_smile.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"chin": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/ABB/ABB_02_chin.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"presenting": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/ABB/ABB_03_presenting.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"side_glance": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/ABB/ABB_04_side_glance.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"embarassed": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/ABB/ABB_05_embarassed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"embarassed_blush": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/ABB/ABB_05_embarassed_blush.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"surprised": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/ABB/ABB_06_surprised.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"encourage": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/ABB/ABB_07_encourage.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"facepalm": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/ABB/ABB_08_facepalm.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 1.529
+}

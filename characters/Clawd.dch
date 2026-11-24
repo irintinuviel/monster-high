@@ -1,0 +1,110 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+"_translation_id": "",
+"color": Color(0.541, 0.392, 0.251, 1),
+"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+"default_portrait": "neutral",
+"description": "",
+"display_name": "Clawd",
+"mirror": false,
+"nicknames": [""],
+"offset": Vector2(0, 612),
+"portraits": {
+"neutral": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CWD/CWD_00_neutral.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"flex": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CWD/CWD_01_flex.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"shout": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CWD/CWD_02_shout.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"thumbs_up": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CWD/CWD_03_thumbs_up.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"point": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CWD/CWD_04_point.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"serious": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CWD/CWD_05_serious.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"worried": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CWD/CWD_06_worried.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"defiant": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CWD/CWD_07_defiant.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"fight": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CWD/CWD_08_fight.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"sad": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/CWD/CWD_09_sad.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+"scale": 1.563
+}

@@ -1,0 +1,12 @@
+join Toralei (smirk) center
+Toralei (smirk): Look what the cat dragged in. A new stitched-up toy.
+[signal arg="intro Toralei"]
+Frankie: My name is Frankie. And you are?
+Toralei (arms_crossed): Toralei. Remember it, you'll need it. And don't think I like you.
+Toralei (scheming): But if someone locked us in here... I bet one of us knows more than they're saying.
+leave Toralei
+[end_timeline]
+label again
+join Toralei (smirk) center
+Toralei (smirk): Meow. You again? You're boring me.
+leave Toralei
