@@ -9,7 +9,7 @@ script = ExtResource("room")
 room_id = "locker_room"
 display_name = "Locker Room"
 assemble_on_enter = false
-exit_room = "corridor"
+exit_room = "pool"
 
 [node name="Background" type="Sprite2D" parent="."]
 texture_filter = 4
