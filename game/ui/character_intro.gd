@@ -11,8 +11,8 @@ extends CanvasLayer
 ## Tło = wzór postaci z paska bocznego, z którego wygenerowano duży, ostry obraz
 ## bez powtarzających się krawędzi: art/ui/intro/bg_<Postać>.png.
 
-const NAME_FONT := preload("res://art/ui/fonts/Graduate-Regular.ttf")
-const TITLE_FONT := preload("res://game/ui/dialog/font_name.tres")
+const NAME_FONT := Fonts.NAME
+const TITLE_FONT := Fonts.GOTHIC
 const DIR := "res://art/ui/intro/"
 const HOLD := 3.5
 ## Tła bg_<Postać>.png mają 4x rozdzielczość wzoru; 2.6 / 4 = ta sama wielkość wzoru
@@ -143,7 +143,7 @@ func play(character_id: String) -> void:
 	var title := Label.new()
 	title.text = data[1]
 	title.add_theme_font_override("font", TITLE_FONT)
-	title.add_theme_font_size_override("font_size", 58)
+	title.add_theme_font_size_override("font_size", 74)
 	title.add_theme_color_override("font_color", Color.WHITE)
 	title.add_theme_color_override("font_outline_color", Color("#120a12"))
 	title.add_theme_constant_override("outline_size", 12)

@@ -1,12 +1,13 @@
-join Rochelle (salute) center
 Rochelle (salute): Bonjour! Rochelle Goyle. Gargoyles protect their friends, and you look like a friend.
 [signal arg="intro Rochelle"]
 Frankie: Frankie. Thank you, that's sweet.
 Rochelle (rule): According to the school rules, article fourteen, the hall doors may not be locked during class hours.
-Rochelle (disappointed): And yet they are. This is most against the rules.
-leave Rochelle
+update Rochelle (disappointed) [animation="Shake X" length="0.4"]
+Rochelle (disappointed): {angry}And yet they are! And the windows are boarded! This is most against the rules.
+Rochelle (worried): Although... the boards were fitted very well. Like the walls of a keep before a **siege**.
+set {ch0.poznana_Rochelle} = true
+leave --All--
 [end_timeline]
 label again
-join Rochelle (bow) center
-Rochelle (bow): I am keeping order. It is my duty.
-leave Rochelle
+Rochelle (point): I am writing a formal complaint. In triplicate.
+leave --All--

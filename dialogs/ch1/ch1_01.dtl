@@ -22,4 +22,4 @@ Monstromi (amused): Shhh, our little mermaid is only sleeping.
 leave Monstromi
 set {kule.ch1_raport} = true
 [signal arg="toast New Truth Bullet: Mother's Report #1"]
-[signal arg="explore pool ch1_03_narada ch1.kaluza,ch1.krata,ch1.butelki,ch1.lodowka"]
+[signal arg="explore pool ch1_03_narada ch1.kaluza,ch1.butelki,ch1.lodowka"]

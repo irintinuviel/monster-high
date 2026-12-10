@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Monster High: Mother Knows Best"
+config/name="Monster High"
 run/main_scene="res://game/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
@@ -26,6 +26,9 @@ Hud="*res://game/ui/hud.gd"
 Pad="*res://game/autoload/gamepad.gd"
 Router="*res://game/autoload/router.gd"
 Flow="*res://game/autoload/flow.gd"
+Sfx="*res://game/autoload/sfx.gd"
+Settings="*res://game/autoload/settings.gd"
+SaveGame="*res://game/autoload/save_game.gd"
 
 [dialogic]
 
@@ -55,14 +58,34 @@ directories/dtl_directory={
 "ch1_kitchen_fridge": "res://dialogs/ch1/ch1_kitchen_fridge.dtl",
 "ch1_pool_body": "res://dialogs/ch1/ch1_pool_body.dtl",
 "ch1_pool_bottles": "res://dialogs/ch1/ch1_pool_bottles.dtl",
-"ch1_pool_grate": "res://dialogs/ch1/ch1_pool_grate.dtl",
 "ch1_pool_puddle": "res://dialogs/ch1/ch1_pool_puddle.dtl",
+"cutscene_monitor": "res://dialogs/demo/cutscene_monitor.dtl",
 "cutscene_monstromi": "res://dialogs/demo/cutscene_monstromi.dtl",
 "door_locked": "res://dialogs/prolog/door_locked.dtl",
+"entrance_camera": "res://dialogs/entrance/entrance_camera.dtl",
 "entrance_gate": "res://dialogs/prolog/entrance_gate.dtl",
 "entrance_gate_again": "res://dialogs/prolog/entrance_gate_again.dtl",
+"entrance_monitor": "res://dialogs/entrance/entrance_monitor.dtl",
+"entrance_statue": "res://dialogs/entrance/entrance_statue.dtl",
+"frankie_room_armchair": "res://dialogs/frankie_room/frankie_room_armchair.dtl",
+"frankie_room_bed": "res://dialogs/frankie_room/frankie_room_bed.dtl",
+"frankie_room_bin": "res://dialogs/frankie_room/frankie_room_bin.dtl",
+"frankie_room_camera": "res://dialogs/frankie_room/frankie_room_camera.dtl",
+"frankie_room_chair": "res://dialogs/frankie_room/frankie_room_chair.dtl",
+"frankie_room_desk": "res://dialogs/frankie_room/frankie_room_desk.dtl",
+"frankie_room_monitor": "res://dialogs/frankie_room/frankie_room_monitor.dtl",
+"frankie_room_shower": "res://dialogs/frankie_room/frankie_room_shower.dtl",
+"frankie_room_table": "res://dialogs/frankie_room/frankie_room_table.dtl",
 "prolog_01": "res://dialogs/prolog/prolog_01.dtl",
 "prolog_02": "res://dialogs/prolog/prolog_02.dtl",
+"prolog_03": "res://dialogs/prolog/prolog_03.dtl",
+"prolog_04": "res://dialogs/prolog/prolog_04.dtl",
+"prolog_05": "res://dialogs/prolog/prolog_05.dtl",
+"prolog_door_locked": "res://dialogs/prolog/prolog_door_locked.dtl",
+"prolog_kitchen": "res://dialogs/prolog/prolog_kitchen.dtl",
+"prolog_kitchen_again": "res://dialogs/prolog/prolog_kitchen_again.dtl",
+"prolog_pool": "res://dialogs/prolog/prolog_pool.dtl",
+"prolog_pool_again": "res://dialogs/prolog/prolog_pool_again.dtl",
 "talk_abbey": "res://dialogs/demo/talk_abbey.dtl",
 "talk_clawd": "res://dialogs/demo/talk_clawd.dtl",
 "talk_clawdeen": "res://dialogs/demo/talk_clawdeen.dtl",
@@ -78,25 +101,62 @@ directories/dtl_directory={
 "talk_rochelle": "res://dialogs/demo/talk_rochelle.dtl",
 "talk_scarah": "res://dialogs/demo/talk_scarah.dtl",
 "talk_spectra": "res://dialogs/demo/talk_spectra.dtl",
-"talk_toralei": "res://dialogs/demo/talk_toralei.dtl"
+"talk_toralei": "res://dialogs/demo/talk_toralei.dtl",
+"trial_demo": "res://dialogs/trial/trial_demo.dtl",
+"trial_intro": "res://dialogs/trial/trial_intro.dtl"
 }
 variables={
 "ch0": {
-"brama": false
+"basen": false,
+"brama": false,
+"kuchnia": false,
+"ogloszenie": false,
+"okna": false,
+"poznana_Abbey": false,
+"poznana_Clawd": false,
+"poznana_Clawdeen": false,
+"poznana_Cleo": false,
+"poznana_Deuce": false,
+"poznana_Draculaura": false,
+"poznana_Ghoulia": false,
+"poznana_Heath": false,
+"poznana_Jackson": false,
+"poznana_Lagoona": false,
+"poznana_Operetta": false,
+"poznana_Rochelle": false,
+"poznana_Scarah": false,
+"poznana_Toralei": false,
+"szpulka": false
 },
 "ch1": {
 "butelki": false,
 "kaluza": false,
-"krata": false,
 "lodowka": false,
 "zbrodnia": false
+},
+"friendship": {
+"Abbey": 0,
+"Clawd": 0,
+"Clawdeen": 0,
+"Cleo": 0,
+"Deuce": 0,
+"Draculaura": 0,
+"Frankie": 0,
+"Ghoulia": 0,
+"Heath": 0,
+"Jackson": 0,
+"Lagoona": 0,
+"Operetta": 0,
+"Rochelle": 0,
+"Scarah": 0,
+"Spectra": 0,
+"Toralei": 0
 },
 "items": {
 "icoffin": false
 },
 "kule": {
 "ch1_butelki": false,
-"ch1_nitka": false,
 "ch1_raport": false,
 "ch1_sok": false
 }

@@ -20,13 +20,6 @@ centered = false
 
 [node name="Hotspots" type="Node2D" parent="."]
 
-[node name="DoorHallway" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Hallway"
-target_room = "corridor"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorHallway"]
-polygon = PackedVector2Array(1340, 720, 1340, 625, 1355, 595, 1372, 582, 1390, 595, 1405, 625, 1405, 720)
 
 [node name="WalkwayLockerRoom" type="Area2D" parent="Hotspots"]
 script = ExtResource("hot")
@@ -35,3 +28,13 @@ target_room = "locker_room"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/WalkwayLockerRoom"]
 polygon = PackedVector2Array(1698, 705, 1698, 635, 1712, 605, 1745, 588, 1778, 605, 1792, 635, 1792, 705)
+
+[node name="PrologPool" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Pool"
+timeline = "prolog_pool"
+timeline_repeat = "prolog_pool_again"
+show_if = "!ch1.zbrodnia"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/PrologPool"]
+polygon = PackedVector2Array(647, 842, 1439, 728, 2123, 755, 1583, 993)

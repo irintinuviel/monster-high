@@ -4,6 +4,8 @@ extends Node3D
 ## gruba drewniana rama z zaokrąglonym profilem i łukiem, drewniana czaszka na łuku,
 ## zielony witraż z pajęczyną nad poprzeczką, płycinowe skrzydło z gałką.
 ## `double = true` daje drzwi dwuskrzydłowe (wejście, katakumby).
+## `style = "passage"`: otwarte kamienne przejście do innego korytarza (bez skrzydeł).
+## `face`: ścieżka obrazka twarzy na tabliczce nad drzwiami (pokoje w akademiku).
 ##
 ## Animacja otwierania działa dla każdego modelu drzwi: model dodaje swoje skrzydła
 ## do `_hinges` (węzeł zawiasu + kąt otwarcia), a open() / close() / rattle()
@@ -32,6 +34,9 @@ func build(d: Dictionary, label_font: Font) -> void:
 	data = d
 	if d.get("style", "") == "grand":
 		_build_grand(d, label_font)
+		return
+	if d.get("style", "") == "passage":
+		_build_passage(d, label_font)
 		return
 	double = d.get("double", false)
 	width = d.get("width", 2.3 if double else 1.5)
@@ -174,6 +179,130 @@ func build(d: Dictionary, label_font: Font) -> void:
 	plate.outline_size = 18
 	plate.position = Vector3(0, arch_top + 0.42, 0.25)
 	add_child(plate)
+	if d.has("face"):
+		_face_plate(d.face, Vector3(0, arch_top + 1.05, 0.22))
+
+
+## Okrągła tabliczka ze skulette ucznia (drzwi w akademiku, art/ui/skulettes/).
+## Koło ikony zajmuje 70 % obrazka, uszy i skrzydła mogą wystawać poza nie.
+func _face_plate(path: String, pos: Vector3) -> void:
+	var tex: Texture2D = load(path)
+	if tex == null:
+		return
+	const ICON := 0.78                                 # bok obrazka (m)
+	var frame := StandardMaterial3D.new()
+	frame.albedo_color = Color(0.95, 0.35, 0.7)
+	frame.emission_enabled = true
+	frame.emission = Color(0.6, 0.15, 0.45)
+	frame.emission_energy_multiplier = 0.4
+	var ring := MeshInstance3D.new()                    # różowy rant wokół koła
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = ICON * 0.35 + 0.035
+	cyl.bottom_radius = cyl.top_radius
+	cyl.height = 0.04
+	cyl.radial_segments = 48
+	ring.mesh = cyl
+	ring.material_override = frame
+	ring.rotation.x = PI / 2
+	ring.position = pos - Vector3(0, 0, 0.03)
+	add_child(ring)
+	var face := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(ICON, ICON)
+	face.mesh = q
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = tex
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	m.alpha_scissor_threshold = 0.5
+	m.emission_enabled = true
+	m.emission_texture = tex
+	m.emission_energy_multiplier = 0.35
+	face.material_override = m
+	face.position = pos
+	add_child(face)
+
+
+## Otwarte przejście do kolejnego korytarza: kamienny ostrołuk, w środku mrok.
+func _build_passage(d: Dictionary, label_font: Font) -> void:
+	width = d.get("width", 2.6)
+	var hs := 3.0                                    # wysokość do początku łuku
+	var r := width / 2.0
+	arch_top = hs + r * 1.25
+	var stone := StandardMaterial3D.new()
+	stone.albedo_texture = TEX_STONE
+	stone.albedo_color = Color(1.5, 1.3, 2.2)
+	stone.uv1_triplanar = true
+	stone.uv1_scale = Vector3.ONE * 0.6
+	stone.roughness = 0.75
+	_glow_mats = [stone]
+	# mrok przejścia (ostrołuk)
+	var dark := MeshInstance3D.new()
+	var shape := _pointed(width, hs, r * 1.25)
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	var verts := PackedVector3Array()
+	var idx := Geometry2D.triangulate_polygon(shape)
+	for k in idx:
+		verts.append(Vector3(shape[k].x, shape[k].y, 0.09))
+	arr[Mesh.ARRAY_VERTEX] = verts
+	var am := ArrayMesh.new()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	dark.mesh = am
+	var dm := StandardMaterial3D.new()
+	dm.albedo_color = Color(0.03, 0.01, 0.06)
+	dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	dark.material_override = dm
+	add_child(dark)
+	# słupy i łuk z kamiennych bloków
+	for sx in [-1.0, 1.0]:
+		_box(self, Vector3(0.4, hs, 0.5), Vector3(sx * (r + 0.2), hs / 2.0, 0.2), stone)
+	var steps := 10
+	for side in [-1.0, 1.0]:
+		for k in steps:
+			var t0 := float(k) / steps
+			var t1 := float(k + 1) / steps
+			var p0 := _arc_point(side, t0, width, hs, r * 1.25)
+			var p1 := _arc_point(side, t1, width, hs, r * 1.25)
+			var seg := MeshInstance3D.new()
+			var bm := BoxMesh.new()
+			bm.size = Vector3(p0.distance_to(p1) + 0.06, 0.4, 0.5)
+			seg.mesh = bm
+			seg.material_override = stone
+			var mid := (p0 + p1) / 2.0
+			var centre := Vector2(-side * (r * 1.25 - width / 2.0), hs)
+			mid += (mid - centre).normalized() * 0.2      # blok leży na zewnątrz otworu
+			seg.position = Vector3(mid.x, mid.y, 0.2)
+			seg.rotation.z = (p1 - p0).angle()
+			add_child(seg)
+	# bryła do celowania
+	var body := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(width, arch_top, 0.3)
+	cs.shape = box
+	body.add_child(cs)
+	body.position = Vector3(0, arch_top / 2.0, 0.15)
+	body.set_meta("door3d", self)
+	add_child(body)
+	var plate := Label3D.new()
+	plate.text = d.get("label", "")
+	plate.font = label_font
+	plate.font_size = 110
+	plate.pixel_size = 0.0035
+	plate.modulate = Color(0.85, 0.95, 1.0)
+	plate.outline_modulate = Color(0.08, 0.02, 0.08)
+	plate.outline_size = 18
+	plate.position = Vector3(0, arch_top + 0.45, 0.3)
+	add_child(plate)
+
+
+## Punkt na ostrołuku (side -1 lewa, +1 prawa połowa; t 0 = dół, 1 = szczyt).
+func _arc_point(side: float, t: float, w: float, hs: float, r: float) -> Vector2:
+	var c := r - w / 2.0                     # środek okręgu przesunięty na drugą stronę
+	var a_max := acos(c / r)
+	var a := lerpf(0.0, a_max, t)
+	return Vector2(side * (-c + cos(a) * r), hs + sin(a) * r)
 
 
 ## Wielkie drzwi do holu (jak na tle holu): ostrołuk, dwa skrzydła z desek,
@@ -435,6 +564,8 @@ func set_glow(on: bool) -> void:
 
 ## Otwórz wszystkie skrzydła (rozpędzenie i wyhamowanie, lekkie odbicie na końcu).
 func open(time := 0.75) -> void:
+	if _hinges.is_empty():
+		return
 	var tw := create_tween().set_parallel()
 	for h in _hinges:
 		tw.tween_property(h.node, "rotation:y", h.angle, time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -442,6 +573,8 @@ func open(time := 0.75) -> void:
 
 
 func close(time := 0.5) -> void:
+	if _hinges.is_empty():
+		return
 	var tw := create_tween().set_parallel()
 	for h in _hinges:
 		tw.tween_property(h.node, "rotation:y", 0.0, time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
@@ -450,6 +583,8 @@ func close(time := 0.5) -> void:
 
 ## Zamknięte drzwi: szarpnięcie za klamkę, skrzydło lekko drga.
 func rattle() -> void:
+	if _hinges.is_empty():
+		return
 	var tw := create_tween()
 	for k in 4:
 		var amp := deg_to_rad(2.5) * (1.0 - k * 0.2)

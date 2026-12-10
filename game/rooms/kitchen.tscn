@@ -20,3 +20,13 @@ centered = false
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Hotspots" type="Node2D" parent="."]
+
+[node name="PrologPantry" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Fridge"
+timeline = "prolog_kitchen"
+timeline_repeat = "prolog_kitchen_again"
+show_if = "!ch1.zbrodnia"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/PrologPantry"]
+polygon = PackedVector2Array(1448, 617, 1706, 617, 1706, 872, 1448, 872)

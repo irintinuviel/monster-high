@@ -1,12 +1,14 @@
-join Lagoona (kind) center
-Lagoona (kind): G'day! Lagoona Blue. This is your first time here, yeah?
+Lagoona (kind): G'day! Lagoona Blue. First time here, yeah?
 [signal arg="intro Lagoona"]
 Frankie: Yes. I'm Frankie. You don't know how you got here either?
-Lagoona (nervous): No idea. And I'm getting a bit dry, but there's no water anywhere...
-Lagoona (apologetic): Sorry, I don't mean to whinge. It'll be all right, won't it?
-leave Lagoona
+Lagoona (nervous): Not a clue. And I'm drying out a bit. Fish out of water... literally.
+Lagoona (apologetic): The brochure had a **pool**. Once we can get out of this hall, that's where I'm going.
+Lagoona (kind): I've got some little froggy mates who'd love it too. Don't laugh!
+Abbey (encourage): She will not dry. I will make ice. Ice melts. Melting is water.
+Lagoona (kind): See? Abbey's got my back.
+set {ch0.poznana_Lagoona} = true
+leave --All--
 [end_timeline]
 label again
-join Lagoona (neutral) center
-Lagoona (neutral): If you spot the pool, let me know, okay?
-leave Lagoona
+Lagoona (nervous): Still no water anywhere. If you find a tap, you're my hero.
+leave --All--

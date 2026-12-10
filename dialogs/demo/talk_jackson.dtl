@@ -1,12 +1,14 @@
-join Jackson (nervous) center
 Jackson (nervous): Oh, h-hi. Jackson Jekyll. Sorry, I'm a little... nervous.
 [signal arg="intro Jackson"]
 Frankie: Frankie. Everyone's nervous. It's not your fault.
-Jackson (self_deprecating): Some of it probably is. It always is.
-Jackson (shy): Just... if it gets really loud in here, you might want to step back, okay?
-leave Jackson
+Jackson (self_deprecating): Some of it probably is. It usually is.
+Jackson (shy): Just... if you ever hear really **loud music** around me, step back, okay?
+Frankie (thinking): {question}Loud music?
+update Jackson (scared) [animation="Shake X" length="0.4"]
+Jackson (scared): {nervous}I-it's a long story. Forget I said anything.
+set {ch0.poznana_Jackson} = true
+leave --All--
 [end_timeline]
 label again
-join Jackson (idle) center
-Jackson (idle): I'm okay. Just no music. Please.
-leave Jackson
+Jackson (confused): Has anyone seen my headphones? I had them a second ago... I think.
+leave --All--

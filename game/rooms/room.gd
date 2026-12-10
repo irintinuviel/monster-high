@@ -24,7 +24,9 @@ extends Node2D
 @export var music: AudioStream
 ## Oś czasu odtwarzana przy pierwszym wejściu do pokoju (tylko w swobodnym zwiedzaniu).
 @export var first_visit_timeline := ""
-## Wyjście bez drzwi: Esc / B pyta "Leave the room?" i przenosi do tego pokoju (pusty = brak).
+## Esc / B pyta "Leave the room?" i przenosi do tego pokoju. Pusty = drzwi, którymi się
+## przyszło (jeśli pokój ma do niego drzwi), w przeciwnym razie pierwsze drzwi pokoju.
+## Pokój bez żadnych drzwi i bez exit_room nie ma wyjścia przez Esc.
 @export var exit_room := ""
 @export_group("Przewijanie")
 ## Gdzie ustawić widok przy wejściu (środek ekranu, w pikselach tła). (-1, -1) = środek tła.
@@ -47,12 +49,25 @@ func _ready() -> void:
 		Hud.play_music(music)
 	Dialogic.VAR.variable_changed.connect(_on_variable_changed)
 	_setup_camera()
+	if exit_room == "":
+		exit_room = _default_exit()
 	_refresh_all(false)
 	if assemble_on_enter:
 		_assemble()
 	if first_visit_timeline != "" and not _visited.has(room_id) and Flow.mode == Flow.Mode.FREE:
 		_visited[room_id] = true
 		Flow.play.call_deferred(first_visit_timeline)
+
+
+func _default_exit() -> String:
+	var targets: Array[String] = []
+	for node in find_children("*", "", true, false):
+		var t = node.get("target_room")
+		if t is String and t != "" and t != room_id:
+			targets.append(t)
+	if targets.has(Router.previous_room_id):
+		return Router.previous_room_id
+	return targets[0] if not targets.is_empty() else ""
 
 
 func _on_variable_changed(_info: Dictionary) -> void:
@@ -136,7 +151,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# wyjście z pokoju bez drzwi (Esc / B)
+	# wyjście z pokoju (Esc / B)
 	if exit_room != "" and event.is_action_pressed("ui_cancel") and Flow.can_interact():
 		get_viewport().set_input_as_handled()
 		Hud.hide_tooltip()

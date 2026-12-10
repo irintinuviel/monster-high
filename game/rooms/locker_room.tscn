@@ -9,7 +9,6 @@ script = ExtResource("room")
 room_id = "locker_room"
 display_name = "Locker Room"
 assemble_on_enter = false
-exit_room = "pool"
 
 [node name="Background" type="Sprite2D" parent="."]
 texture_filter = 4
@@ -20,3 +19,27 @@ centered = false
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Hotspots" type="Node2D" parent="."]
+
+[node name="DoorCourt" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Casketball Court"
+target_room = "casketball_court"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorCourt"]
+polygon = PackedVector2Array(0, 1300, 0, 420, 40, 360, 110, 330, 175, 380, 215, 470, 215, 1240)
+
+[node name="DoorPool" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Pool"
+target_room = "pool"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorPool"]
+polygon = PackedVector2Array(2880, 1520, 2880, 400, 2840, 330, 2770, 300, 2700, 360, 2650, 450, 2640, 1420)
+
+[node name="DoorHallway" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Hallway"
+target_room = "hall_north"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorHallway"]
+polygon = PackedVector2Array(700, 1607, 760, 1500, 2120, 1500, 2180, 1607)

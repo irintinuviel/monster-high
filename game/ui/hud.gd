@@ -23,6 +23,7 @@ const BAR_DIR := "res://art/ui/bars/"
 ## tytuł z nazwy pliku: bez numeru ścieżki, myślniki zamienione na spacje.
 const SONG_TITLES := {
 	# "1-09.-Homicide.ogg": "Homicide",
+	"1-08.-Class-Trial-Dawn-Edition-Vol3.mp3": "Class Trial (Dawn Edition Vol.3)",
 }
 const SONG_SCROLL_SPEED := 70.0  # px/s
 
@@ -51,12 +52,19 @@ var _confirm_label: Label
 var _confirm_yes: Button
 signal _confirm_answer(yes: bool)
 var _buttons: HBoxContainer
+var _hotkeys_on := false     # skróty Tab / M / E działają tylko w swobodnym zwiedzaniu
+var _corner: Control         # różowy róg z głośnikiem i tytułem piosenki (zawsze widoczny w grze)
 var _tooltip: Label
 var _toast: Label
 var _card: Control
 var _card_title: Label
 var _card_sub: Label
 var _fade: ColorRect
+var _flash: ColorRect
+var _shake_t := 0.0
+var _shake_total := 1.0
+var _shake_amp := 0.0
+var _shake_applied := {}       # obiekt -> przesunięcie dodane w tej klatce
 var _map: Control
 var _evidence: Control
 var _evidence_list: ItemList
@@ -65,6 +73,7 @@ var _music: AudioStreamPlayer
 var _evidence_items: Array[EvidenceItem] = []
 var _icoffin: CanvasLayer
 var _icoffin_button: Button
+var _time_state := ["day", ""]
 
 
 func _ready() -> void:
@@ -81,11 +90,11 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("open_icoffin") and _buttons.visible and not overlay_open():
+	if event.is_action_pressed("open_icoffin") and _hotkeys_on and ICOFFIN.unlocked() and not overlay_open():
 		toggle_icoffin()
-	elif event.is_action_pressed("open_map") and _buttons.visible:
+	elif event.is_action_pressed("open_map") and _hotkeys_on:
 		toggle_map()
-	elif event.is_action_pressed("open_evidence") and _buttons.visible:
+	elif event.is_action_pressed("open_evidence") and _hotkeys_on:
 		toggle_evidence()
 	elif event.is_action_pressed("ui_cancel") and is_confirm_open():
 		get_viewport().set_input_as_handled()
@@ -95,7 +104,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_evidence.hide()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_shake_step(delta)
 	# przycisk iCoffin pojawia się dopiero po odblokowaniu w fabule
 	if _icoffin_button:
 		_icoffin_button.visible = ICOFFIN.unlocked()
@@ -117,9 +127,43 @@ func set_chapter(number: String) -> void:
 
 ## Pora dnia: "day", "evening", "night" albo własny napis (np. set_time("night", "TRIAL")).
 func set_time(kind: String, custom_text := "") -> void:
+	_time_state = [kind, custom_text]
 	var info: Array = TIMES.get(kind, TIMES["day"])
 	_time_icon.texture = load(info[0])
 	_time_label.text = custom_text if custom_text != "" else info[1]
+
+
+func get_chapter() -> String:
+	return _chapter_num.text
+
+
+func get_time_text() -> String:
+	return _time_label.text
+
+
+## [rodzaj, własny napis] - do zapisu gry
+func get_time_state() -> Array:
+	return _time_state.duplicate()
+
+
+func current_music() -> AudioStream:
+	return _music.stream if _music.playing else null
+
+
+## Okna menu (Options, Save/Load, Backlog) - zapisują się tu same, gdy są otwarte.
+func menu_open() -> bool:
+	return not get_tree().get_nodes_in_group("menu_window").is_empty()
+
+
+## Zamyka wszystkie okna nakładki (przy wczytywaniu gry i powrocie do menu).
+func close_all() -> void:
+	_map.hide()
+	_evidence.hide()
+	if _icoffin:
+		_icoffin.close()
+	for w in get_tree().get_nodes_in_group("menu_window"):
+		w.queue_free()
+	hide_tooltip()
 
 
 func set_room_name(text: String) -> void:
@@ -134,7 +178,8 @@ func set_free_roam(on: bool) -> void:
 		if _icoffin:
 			_icoffin.close()
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-	_buttons.visible = on
+	_hotkeys_on = on
+	_buttons.visible = false         # bez napisów iCoffin / Map / Truth Bullets na górze ekranu
 	_room_label.visible = false      # nazwa pokoju nie jest pokazywana na ekranie
 	if not on:
 		hide_tooltip()
@@ -149,7 +194,8 @@ func mouse_over_ui() -> bool:
 
 
 func overlay_open() -> bool:
-	return _map.visible or _evidence.visible or is_confirm_open() or (_icoffin != null and _icoffin.is_open())
+	return _map.visible or _evidence.visible or is_confirm_open() or menu_open() \
+			or (_icoffin != null and _icoffin.is_open())
 
 
 func is_confirm_open() -> bool:
@@ -181,7 +227,11 @@ func _build_confirm() -> void:
 	_confirm.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_confirm.mouse_filter = Control.MOUSE_FILTER_STOP
 	_confirm.hide()
-	add_child(_confirm)
+	# własna warstwa: pytanie musi być nad iCoffinem i oknami menu
+	var confirm_layer := CanvasLayer.new()
+	confirm_layer.layer = 90
+	add_child(confirm_layer)
+	confirm_layer.add_child(_confirm)
 	var dim := ColorRect.new()
 	dim.color = Color(0.05, 0.02, 0.08, 0.55)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -202,8 +252,8 @@ func _build_confirm() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 34)
 	panel.add_child(box)
-	_confirm_label = _label(box, 44, Color.WHITE)
-	_confirm_label.add_theme_font_override("font", NAME_FONT)
+	_confirm_label = _label(box, 46, Color.WHITE)
+	_confirm_label.add_theme_font_override("font", Fonts.MARKER)
 	_confirm_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -219,7 +269,7 @@ func _confirm_button(parent: Control, text: String, yes: bool) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(200, 70)
-	b.add_theme_font_override("font", NAME_FONT)
+	b.add_theme_font_override("font", Fonts.NAME)
 	b.add_theme_font_size_override("font_size", 34)
 	for st in ["normal", "hover", "focus", "pressed"]:
 		var s := StyleBoxFlat.new()
@@ -253,6 +303,7 @@ func hide_tooltip() -> void:
 
 
 func toast(text: String) -> void:
+	Sfx.play("toast")
 	_toast.text = text
 	_toast.modulate.a = 0.0
 	_toast.show()
@@ -266,6 +317,7 @@ func toast(text: String) -> void:
 func chapter_card(title: String, subtitle := "") -> void:
 	_card_title.text = title
 	_card_sub.text = subtitle
+	Sfx.play("chapter_card")
 	_card.modulate.a = 0.0
 	_card.show()
 	var paused_before: bool = Dialogic.paused
@@ -277,6 +329,69 @@ func chapter_card(title: String, subtitle := "") -> void:
 	await tw.finished
 	_card.hide()
 	Dialogic.paused = paused_before
+
+
+## Wstrząs całego ekranu: kamera pokoju (2D albo 3D) i warstwy z dialogiem.
+func screen_shake(strength := 1.0, time := 0.45) -> void:
+	Sfx.play("screen_shake")
+	_shake_amp = 18.0 * strength
+	_shake_total = maxf(time, 0.05)
+	_shake_t = _shake_total
+
+
+## Krótki błysk w kolorze, który od razu gaśnie.
+func screen_flash(color := Color.WHITE, time := 0.5) -> void:
+	Sfx.play("screen_flash")
+	_flash.color = color
+	_flash.modulate.a = 1.0
+	_flash.show()
+	var tw := create_tween()
+	tw.tween_property(_flash, "modulate:a", 0.0, time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tw.tween_callback(_flash.hide)
+
+
+func _shake_step(delta: float) -> void:
+	if _shake_t <= 0.0 and _shake_applied.is_empty():
+		return
+	_shake_t = maxf(_shake_t - delta, 0.0)
+	# zdejmij poprzednie przesunięcie
+	for obj in _shake_applied:
+		if is_instance_valid(obj):
+			_shake_set(obj, _shake_get(obj) - _shake_applied[obj])
+	_shake_applied.clear()
+	if _shake_t <= 0.0:
+		return
+	var k := _shake_t / _shake_total
+	var off := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake_amp * k
+	var targets: Array = []
+	var vp := get_viewport()
+	if vp.get_camera_2d():
+		targets.append(vp.get_camera_2d())
+	if vp.get_camera_3d():
+		targets.append(vp.get_camera_3d())
+	for layer in get_tree().root.find_children("*", "CanvasLayer", true, false):
+		if layer.layer < 90 and layer.visible:
+			targets.append(layer)
+	for obj in targets:
+		var d: Vector2 = off * (0.004 if obj is Camera3D else 1.0)
+		if obj is Camera2D:
+			d = -d
+		_shake_set(obj, _shake_get(obj) + d)
+		_shake_applied[obj] = d
+
+
+func _shake_get(obj: Object) -> Vector2:
+	if obj is Camera3D:
+		return Vector2(obj.h_offset, obj.v_offset)
+	return obj.offset
+
+
+func _shake_set(obj: Object, v: Vector2) -> void:
+	if obj is Camera3D:
+		obj.h_offset = v.x
+		obj.v_offset = v.y
+	else:
+		obj.offset = v
 
 
 func fade_out(time := 0.35) -> void:
@@ -315,6 +430,7 @@ func toggle_icoffin() -> void:
 func toggle_map() -> void:
 	_evidence.hide()
 	_map.visible = not _map.visible
+	Sfx.play("map_open" if _map.visible else "ui_back")
 	if _map.visible:
 		_map.call("refresh")
 
@@ -322,6 +438,7 @@ func toggle_map() -> void:
 func toggle_evidence() -> void:
 	_map.hide()
 	_evidence.visible = not _evidence.visible
+	Sfx.play("evidence_open" if _evidence.visible else "ui_back")
 	if _evidence.visible:
 		_refresh_evidence()
 
@@ -337,7 +454,8 @@ func _build() -> void:
 	_build_frame(root)
 
 	_room_label = _label(root, 30, Color("#ff9fcf"))
-	_room_label.add_theme_font_override("font", NAME_FONT)
+	_room_label.add_theme_font_override("font", Fonts.HEADER)
+	_room_label.add_theme_font_size_override("font_size", 38)
 	_room_label.add_theme_color_override("font_outline_color", Color("#120a12"))
 	_room_label.add_theme_constant_override("outline_size", 10)
 	_room_label.position = Vector2(1400, 168)
@@ -351,11 +469,13 @@ func _build() -> void:
 	_button(_buttons, "Truth Bullets [E]", toggle_evidence)
 
 	_tooltip = _label(root, 26, Color.WHITE)
+	_tooltip.add_theme_font_override("font", Fonts.BOLD)
 	_tooltip.add_theme_color_override("font_outline_color", Color("#2b2f47"))
 	_tooltip.add_theme_constant_override("outline_size", 10)
 	_tooltip.hide()
 
-	_toast = _label(root, 28, Color.WHITE)
+	_toast = _label(root, 34, Color.WHITE)
+	_toast.add_theme_font_override("font", Fonts.MARKER)
 	_toast.position = Vector2(360, 110)
 	_toast.size = Vector2(1200, 60)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -380,8 +500,10 @@ func _build() -> void:
 	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	box.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_card.add_child(box)
-	_card_title = _label(box, 80, Color("#e9ddff"))
-	_card_sub = _label(box, 40, Color("#b9a9e0"))
+	_card_title = _label(box, 104, Color("#ff2e8b"))
+	_card_title.add_theme_font_override("font", Fonts.DISPLAY)
+	_card_sub = _label(box, 46, Color("#e9ddff"))
+	_card_sub.add_theme_font_override("font", Fonts.FASHION)
 	_card_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_card_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_card.hide()
@@ -397,6 +519,11 @@ func _build() -> void:
 	_fade.modulate.a = 0.0
 	_fade.hide()
 	fade_layer.add_child(_fade)
+	_flash = ColorRect.new()
+	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_flash.hide()
+	fade_layer.add_child(_flash)
 
 	_music = AudioStreamPlayer.new()
 	_music.bus = &"Music"  # osobny kanał muzyki (default_bus_layout.tres)
@@ -420,14 +547,18 @@ func _build_frame(root: Control) -> void:
 	_image(_bar, "res://art/ui/bar_overlay.png", Vector2(0, 0))
 	_bubble = _image(_bar, "res://art/ui/bubble_icon.png", Vector2(0, 920))
 	# Różowy róg (270 px) nachodzący na suwak, w nim głośnik-trumna i tytuł piosenki.
-	_image(_bar, "res://art/ui/bar_corner.png", Vector2(0, 0))
+	# Róg jest osobno od paska, więc widać go także przy chodzeniu po szkole.
+	_corner = Control.new()
+	_corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_frame.add_child(_corner)
+	_image(_corner, "res://art/ui/bar_corner.png", Vector2(0, 0))
 	# Głośnik-trumna na środku rogu, pod nim biała wstęga z przewijanym tytułem.
-	var speaker := _image(_bar, "res://art/ui/coffin_speaker.png", Vector2.ZERO)
+	var speaker := _image(_corner, "res://art/ui/coffin_speaker.png", Vector2.ZERO)
 	speaker.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	speaker.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	speaker.size = Vector2(96, 128)
 	speaker.position = Vector2(108, 66) - speaker.size / 2
-	var ribbon := _image(_bar, "res://art/ui/song_ribbon.png", Vector2(-4, 90))
+	var ribbon := _image(_corner, "res://art/ui/song_ribbon.png", Vector2(-4, 90))
 	ribbon.size = ribbon.texture.get_size()
 	ribbon.pivot_offset = ribbon.size / 2
 	ribbon.rotation = deg_to_rad(-7)
@@ -435,7 +566,8 @@ func _build_frame(root: Control) -> void:
 	_song_clip = _image(ribbon, "res://art/ui/song_ribbon_mask.png", Vector2(37, 20))
 	_song_clip.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
 	_song_label = _label(_song_clip, 22, Color("#120a12"))
-	_song_label.add_theme_font_override("font", NAME_FONT)  # Creepster, jak imiona postaci
+	_song_label.add_theme_font_override("font", Fonts.HEADER)
+	_song_label.add_theme_font_size_override("font_size", 26)
 	_song_label.add_theme_constant_override("outline_size", 0)
 	_set_bar_pattern("default", false)
 	_bar.hide()
@@ -552,13 +684,16 @@ func _build_evidence(root: Control) -> Control:
 	_evidence_list = ItemList.new()
 	_evidence_list.custom_minimum_size = Vector2(520, 760)
 	_evidence_list.add_theme_font_size_override("font_size", 28)
+	_evidence_list.add_theme_font_override("font", Fonts.BOLD)
 	_evidence_list.item_selected.connect(func(i): _evidence_desc.text = _evidence_items[i].description)
 	hb.add_child(_evidence_list)
 	var vb := VBoxContainer.new()
 	hb.add_child(vb)
-	var title := _label(vb, 40, Color("#e9ddff"))
+	var title := _label(vb, 64, Color("#ff2e8b"))
+	title.add_theme_font_override("font", Fonts.HEADER)
 	title.text = "Truth Bullets"
 	_evidence_desc = _label(vb, 28, Color.WHITE)
+	_evidence_desc.add_theme_font_override("font", Fonts.TYPE)
 	_evidence_desc.custom_minimum_size = Vector2(800, 600)
 	_evidence_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_button(vb, "Close [Esc]", toggle_evidence)
@@ -586,6 +721,8 @@ func _button(parent: Control, text: String, callback: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.add_theme_font_size_override("font_size", 26)
+	b.add_theme_font_override("font", Fonts.BOLD)
+	b.pressed.connect(func(): Sfx.play("ui_click", 0.0, 0.04))
 	b.pressed.connect(callback)
 	parent.add_child(b)
 	return b

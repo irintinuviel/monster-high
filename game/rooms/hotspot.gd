@@ -55,6 +55,7 @@ func activate() -> void:
 		t = timeline_repeat
 	GameState.examined[key] = true
 	if t != "":
+		Sfx.play("examine")
 		Flow.play(t)
 
 

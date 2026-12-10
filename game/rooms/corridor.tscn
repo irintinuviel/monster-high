@@ -1,8 +1,0 @@
-[gd_scene load_steps=3 format=3]
-
-[ext_resource type="Script" path="res://game/rooms/corridor.gd" id="1"]
-[ext_resource type="AudioStream" path="res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg" id="2"]
-
-[node name="corridor" type="Node3D"]
-script = ExtResource("1")
-music = ExtResource("2")

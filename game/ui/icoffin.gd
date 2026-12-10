@@ -36,13 +36,11 @@ const APPS := [
 ]
 const COLS := 3
 
-## Karty uczniów: uzupełnij według fabuły (puste = "???").
-const REPORT := {
-	"Frankie": {"likes": "", "dislikes": "", "notes": "That's me! First day at Monster High."},
-}
+## Karta ucznia: dane w game/data/report_cards.gd, poziom przyjaźni w zmiennej friendship.<Imię>.
+const REPORT_CARD := preload("res://game/ui/report_card.gd")
 
 const RULES := [
-	"Students must stay inside Monster High at all times. The outside world is not safe. Mother knows best.",
+	"Students must stay inside Monster High at all times. The outside world is not safe.",
 	"Night time lasts from 10 p.m. to 7 a.m. Some areas are off-limits at night, so wandering the halls is... discouraged.",
 	"Do not damage the security cameras or the monitors. Mother is always watching.",
 	"Violence against Mother is strictly forbidden.",
@@ -63,6 +61,7 @@ var _items: Array[Control] = []          # wybieralne elementy bieżącego ekran
 var _scroll: ScrollContainer
 var _students: Array = []                # [id, pełne imię, tytuł]
 var _card_student := ""
+var _report: Control
 var _open := false
 var _anim: Tween
 
@@ -86,6 +85,10 @@ func is_open() -> bool:
 	return _open
 
 
+func is_report_open() -> bool:
+	return _open and _state == "card"
+
+
 static func unlocked() -> bool:
 	return GameState.is_true("items.icoffin")
 
@@ -98,8 +101,10 @@ func toggle() -> void:
 
 
 func open() -> void:
+	SaveGame.capture_scene()             # kadr gry bez telefonu - miniatura zapisu
 	_open = true
 	visible = true
+	Sfx.play("icoffin_open")
 	Hud.hide_tooltip()
 	_show_home()
 	if _anim:
@@ -115,6 +120,9 @@ func close() -> void:
 	if not _open:
 		return
 	_open = false
+	Sfx.play("ui_back")
+	if _report:
+		_report.visible = false
 	if _anim:
 		_anim.kill()
 	_anim = create_tween().set_parallel()
@@ -167,7 +175,7 @@ func _build() -> void:
 	_screen.add_child(status)
 	_rect(_screen, Vector2(0, STATUS_H), Vector2(SCREEN.size.x, HEADER_H), HEADER)
 	_rect(_screen, Vector2(90, STATUS_H + HEADER_H - 12), Vector2(SCREEN.size.x - 180, 2), Color(1, 1, 1, 0.8))
-	_header = _label("", 34, Color.WHITE)
+	_header = _label("", 44, Color.WHITE, Fonts.HEADER)
 	_header.add_theme_color_override("font_shadow_color", Color(0.25, 0.12, 0.3, 0.8))
 	_header.add_theme_constant_override("shadow_offset_y", 2)
 	_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -329,47 +337,14 @@ func _show_cards() -> void:
 
 
 func _show_card(student: Array) -> void:
+	# pełnoekranowa karta ucznia nad iCoffinem (game/ui/report_card.gd)
 	_state = "card"
 	_card_student = student[0]
-	_header.text = "Report Card"
-	_clear_body()
-	var v := VBoxContainer.new()
-	v.position = Vector2(70, 20)
-	v.size = Vector2(_body.size.x - 140, 0)
-	v.add_theme_constant_override("separation", 8)
-	_body.add_child(v)
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", 14)
-	v.add_child(top)
-	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", _style(Color(0.12, 0.1, 0.14), PINK, 4, 2))
-	top.add_child(frame)
-	var face := TextureRect.new()
-	face.texture = load(FACES + "%s.png" % student[0])
-	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	face.custom_minimum_size = Vector2(140, 140)
-	frame.add_child(face)
-	var names := VBoxContainer.new()
-	names.alignment = BoxContainer.ALIGNMENT_CENTER
-	top.add_child(names)
-	for part in String(student[1]).split(" "):
-		names.add_child(_label(part.to_upper(), 26, PINK, CARD_FONT))
-	var title := _label(student[2], 22, INK)
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.custom_minimum_size.x = _body.size.x - 140
-	v.add_child(title)
-	var line := ColorRect.new()
-	line.color = Color("#b886c4")
-	line.custom_minimum_size = Vector2(_body.size.x - 140, 2)
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(line)
-	var info: Dictionary = REPORT.get(student[0], {})
-	for field in [["Likes", "likes"], ["Dislikes", "dislikes"], ["Notes", "notes"]]:
-		var val: String = info.get(field[1], "")
-		var l := _label("%s: %s" % [field[0], val if val != "" else "???"], 20)
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.custom_minimum_size.x = _body.size.x - 140
-		v.add_child(l)
+	if _report == null:
+		_report = REPORT_CARD.new()
+		add_child(_report)
+	_report.visible = true
+	_report.open(_students, _students.find(student))
 
 
 func _show_text_list(title: String, lines: Array, numbered: bool) -> void:
@@ -394,7 +369,7 @@ func _show_text_list(title: String, lines: Array, numbered: bool) -> void:
 		p.add_theme_stylebox_override("panel", st)
 		p.custom_minimum_size.x = _scroll.size.x
 		v.add_child(p)
-		var l := _label(("%d. " % (i + 1) if numbered else "") + lines[i], 19)
+		var l := _label(("%d. " % (i + 1) if numbered else "") + lines[i], 21, INK, Fonts.TYPE)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = _scroll.size.x - 20
 		p.add_child(l)
@@ -405,46 +380,58 @@ func _show_system() -> void:
 	_header.text = "System"
 	_clear_body()
 	var v := VBoxContainer.new()
-	v.position = Vector2(80, 30)
-	v.add_theme_constant_override("separation", 14)
+	v.position = Vector2(70, 40)
+	v.size = Vector2(_body.size.x - 140, 0)
+	v.add_theme_constant_override("separation", 18)
 	_body.add_child(v)
-	for spec in [["Music", "Music"], ["Sound", "Master"]]:
-		v.add_child(_label(spec[0], 24))
-		var s := HSlider.new()
-		s.min_value = 0.0
-		s.max_value = 1.0
-		s.step = 0.05
-		s.custom_minimum_size = Vector2(_body.size.x - 160, 24)
-		var bus := AudioServer.get_bus_index(spec[1])
-		s.value = db_to_linear(AudioServer.get_bus_volume_db(bus)) if bus >= 0 else 1.0
-		s.value_changed.connect(func(val: float): AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(val, 0.0001))))
-		v.add_child(s)
-		_items.append(s)
-	var fs := CheckButton.new()
-	fs.text = "Fullscreen"
-	fs.add_theme_font_override("font", _bold)
-	fs.add_theme_font_size_override("font_size", 24)
-	for c in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
-		fs.add_theme_color_override(c, INK)
-	fs.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-	fs.toggled.connect(func(on: bool):
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED))
-	v.add_child(fs)
-	_items.append(fs)
-	var title := Button.new()
-	title.text = "Return to Title"
-	title.add_theme_font_override("font", _bold)
-	title.add_theme_font_size_override("font_size", 22)
-	title.add_theme_stylebox_override("normal", _style(HEADER, HEADER, 0, 10))
-	for st in ["hover", "focus", "pressed"]:
-		title.add_theme_stylebox_override(st, _style(PINK, PINK, 0, 10))
-	title.pressed.connect(func():
-		close()
-		Flow.mode = Flow.Mode.MENU
-		Router.go_to_menu())
-	v.add_child(title)
-	_items.append(title)
-	_items[0].grab_focus()
+	var can_save := SaveGame.can_save()
+	for spec in [["Save Game", _open_save.bind("save"), not can_save],
+			["Load Game", _open_save.bind("load"), not SaveGame.any_save()],
+			["Backlog", _open_backlog, false],
+			["Return to Title", _return_to_title, false]]:
+		var b := Button.new()
+		b.text = spec[0]
+		b.disabled = spec[2]
+		b.custom_minimum_size = Vector2(0, 66)
+		b.add_theme_font_override("font", Fonts.HEADER)
+		b.add_theme_font_size_override("font_size", 38)
+		b.add_theme_stylebox_override("normal", _style(HEADER, HEADER, 0, 12))
+		b.add_theme_stylebox_override("disabled", _style(Color(HEADER, 0.35), Color(HEADER, 0.35), 0, 12))
+		for st in ["hover", "focus", "pressed"]:
+			b.add_theme_stylebox_override(st, _style(PINK, PINK, 0, 12))
+		for c in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+			b.add_theme_color_override(c, Color.WHITE)
+		b.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.5))
+		b.pressed.connect(spec[1])
+		var idx := _items.size()
+		b.mouse_entered.connect(func(): if not b.disabled: _select(idx))
+		v.add_child(b)
+		_items.append(b)
+	var first := 0
+	while first < _items.size() - 1 and (_items[first] as Button).disabled:
+		first += 1
+	_select(first)
+
+
+func _open_save(mode: String) -> void:
+	var w: MenuWindow = load("res://game/ui/menus/save_menu.gd").new()
+	w.mode = mode
+	get_tree().root.add_child(w)
+	w.closed.connect(func(): if _open and _state == "system": _show_system())
+
+
+func _open_backlog() -> void:
+	get_tree().root.add_child(load("res://game/ui/menus/backlog.gd").new())
+
+
+func _return_to_title() -> void:
+	if not await Hud.confirm("Return to the title screen?\nUnsaved progress will be lost."):
+		_items[_sel].grab_focus()
+		return
+	close()
+	Flow.mode = Flow.Mode.MENU
+	Dialogic.end_timeline()
+	Router.go_to_menu()
 
 
 # ---------- wybór i sterowanie ----------
@@ -475,6 +462,7 @@ func _select(i: int) -> void:
 
 
 func _activate() -> void:
+	Sfx.play("ui_click", 0.0, 0.04)
 	match _state:
 		"home":
 			match APPS[_sel][0]:
@@ -498,22 +486,19 @@ func _activate() -> void:
 			_show_card(_students[_sel])
 		"system":
 			var item := _items[_sel]
-			if item is BaseButton:
-				if item is CheckButton:
-					item.button_pressed = not item.button_pressed
-				else:
-					item.pressed.emit()
+			if item is BaseButton and not item.disabled:
+				item.pressed.emit()
 
 
 func _back() -> void:
+	if _state != "home":
+		Sfx.play("ui_back")
 	match _state:
 		"home":
 			close()
 		"card":
-			var idx := 0
-			for i in _students.size():
-				if _students[i][0] == _card_student:
-					idx = i
+			var idx: int = _report.index
+			_report.visible = false
 			_show_cards()
 			_select(idx)
 		_:
@@ -526,18 +511,27 @@ func _back() -> void:
 
 
 func _move(dir: String) -> void:
+	if _state in ["home", "cards", "system"]:
+		Sfx.play("ui_move", -4.0, 0.05)
 	match _state:
 		"home":
 			var d := {"up": -COLS, "down": COLS, "left": -1, "right": 1}[dir] as int
 			_select(posmod(_sel + d, _items.size()))
-		"cards", "system":
+		"cards":
 			if dir == "up":
 				_select(_sel - 1)
 			elif dir == "down":
 				_select(_sel + 1)
-			elif _state == "system" and _items[_sel] is HSlider:
-				_items[_sel].value += 0.05 if dir == "right" else -0.05
-		"rules", "presents", "card":
+		"system":
+			if dir in ["up", "down"]:
+				var i := _sel
+				var step := -1 if dir == "up" else 1
+				while i + step >= 0 and i + step < _items.size():      # nieaktywne przyciski pomijamy
+					i += step
+					if not (_items[i] as Button).disabled:
+						_select(i)
+						break
+		"rules", "presents":
 			if _scroll:
 				_scroll.scroll_vertical += 50 if dir == "down" else -50
 
@@ -554,14 +548,16 @@ func _on_dim_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not _open:
+	if not _open or Hud.menu_open() or Hud.is_confirm_open():
 		return
 	var handled := true
-	if event.is_action_pressed("open_icoffin"):
+	if _state == "card" and _report.handle_input(event):
+		pass
+	elif event.is_action_pressed("open_icoffin"):
 		close()
 	elif event.is_action_pressed("ui_cancel") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT):
 		_back()
-	elif event.is_action_pressed("ui_accept") and _state != "system":
+	elif event.is_action_pressed("ui_accept") and _state != "system" and _state != "card":
 		_activate()
 	elif event is InputEventKey and event.pressed:
 		var k: int = event.physical_keycode

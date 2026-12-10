@@ -1,12 +1,13 @@
-join Deuce (cool) center
 Deuce (cool): Hey. Deuce Gorgon. Don't look behind my shades, okay? For your own good.
 [signal arg="intro Deuce"]
-Frankie: Frankie. Don't worry, I won't. You don't know what's going on either?
-Deuce (neck_rub): Not really. I walked into school and woke up here, like everyone else.
-Deuce (serious): But if anyone wants to hurt somebody, they'll have to get through me first.
-leave Deuce
+Frankie: Frankie. I promise. But why?
+Deuce (neck_rub): Mom's a gorgon. One look without these and you're a **statue** for a few hours.
+update Deuce (defensive) [animation="Bounce" length="0.35"]
+Deuce (defensive): {nervous}Not forever! It wears off. Usually.
+Deuce (serious): Anyway. If anyone here wants to hurt somebody, they'll have to get through me first.
+set {ch0.poznana_Deuce} = true
+leave --All--
 [end_timeline]
 label again
-join Deuce (neutral) center
-Deuce (neutral): Hang in there, Frankie. We'll figure something out.
-leave Deuce
+Deuce (cool): Cleo's pretending she doesn't know me. That means she's scared.
+leave --All--

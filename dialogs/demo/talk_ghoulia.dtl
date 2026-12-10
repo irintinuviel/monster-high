@@ -1,13 +1,12 @@
-join Ghoulia (neutral) center
-Ghoulia (neutral): Uuurgh... Mmmrrh.
+Ghoulia (neutral): Oh. Hi. Ghoulia Yelps. Sorry if I'm slow, zombies take a while to boot up.
 [signal arg="intro Ghoulia"]
-Frankie: Um... sorry, I don't speak Zombie.
-Ghoulia (explaining): Uurgh mrr hrrrgh. Uuh.
-Looks like she's explaining something. Her game console is flashing "NO SIGNAL".
-Ghoulia (thinking): Mrrh...
-leave Ghoulia
+Frankie: Frankie Stein. Do you know anything about this place?
+Ghoulia (explaining): Look. My console says **NO SIGNAL**. No Wi-Fi, no network, nothing.
+Ghoulia (thinking): And every window is boarded. Someone wanted this school completely **cut off**.
+{realize}No signal at all... We really are alone in here.
+set {ch0.poznana_Ghoulia} = true
+leave --All--
 [end_timeline]
 label again
-join Ghoulia (gaming) center
-Ghoulia (gaming): Uuuh. (She doesn't look up from her console.)
-leave Ghoulia
+Ghoulia (gaming): I'm playing offline. Statistically, it's the calmest place in this building.
+leave --All--

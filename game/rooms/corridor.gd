@@ -9,13 +9,18 @@ extends Node3D
 ## klik = interakcja z drzwiami, na które celuje środek ekranu, Esc = uwolnij kursor.
 ##
 ## Drzwi: {"label": nazwa na tabliczce, "side": "left"/"right"/"back"/"end",
-##         "z": pozycja wzdłuż korytarza (m, ujemna = w głąb), "target": room_id}.
+##         "z": pozycja wzdłuż korytarza (m, ujemna = w głąb), "target": room_id,
+##         opcjonalnie "style": "passage" (otwarte przejście do innego korytarza),
+##         "face": obrazek twarzy na tabliczce}.
+## Strony liczą się patrząc od drzwi "back" w stronę "end" - tak jak na mapie pikselowej
+## (game/ui/map_data.gd), kierunek marszu opisuje komentarz w scenie korytarza.
+## Gracz pojawia się przed drzwiami pokoju, z którego przyszedł (Router.previous_room_id).
 ## Jeśli pokój `target` istnieje (game/rooms/<id>.tscn), drzwi do niego prowadzą,
 ## w przeciwnym razie są zamknięte i odpala się oś czasu `locked_timeline`.
 
 const RETICLE := preload("res://art/ui/crosshair.png")
 const RETICLE_LOCK := preload("res://art/ui/crosshair_lock.png")
-const NAME_FONT := preload("res://game/ui/dialog/font_name.tres")
+const NAME_FONT := Fonts.GOTHIC
 const TEX_FLOOR := preload("res://art/corridor/floor_tiles.png")
 const TEX_WALL := preload("res://art/corridor/stone_blocks.png")
 const TEX_WAINSCOT := preload("res://art/corridor/wainscot.png")
@@ -27,6 +32,9 @@ const PAINTINGS := [
 ]
 const TEX_WOOD := preload("res://art/corridor/door_wood.png")
 const TEX_CEIL := preload("res://art/corridor/ceiling.png")
+const TEX_RUNNER := preload("res://art/corridor/rug_runner.png")
+const TEX_WALL_GREY := preload("res://art/corridor/stone_blocks_grey.png")
+const TEX_CEIL_GREY := preload("res://art/corridor/ceiling_grey.png")
 
 @export var room_id := "corridor"
 @export var display_name := "Main Hallway"
@@ -64,6 +72,14 @@ const TEX_CEIL := preload("res://art/corridor/ceiling.png")
 	{"type": "trophies", "side": "right", "z": -27.5},
 ]
 
+@export_group("Wygląd")
+## własna tekstura podłogi (np. dywan w akademiku); puste = płytki
+@export var floor_texture: Texture2D
+## szafki-trumny między kolumnami
+@export var lockers := true
+## wystrój akademika: szary kamień, ciepłe światło i chodnik przez środek
+@export var cozy := false
+
 @export_group("Gracz")
 @export var walk_speed := 4.0
 @export var run_speed := 7.0
@@ -81,9 +97,11 @@ var _aimed: Node3D
 var _released := false   # gracz uwolnił kursor klawiszem Esc
 var _busy := false
 var _bob := 0.0
+var _skip_motion := 0
 
 
 func _ready() -> void:
+	_snap_to_bays()
 	Hud.set_room_name(display_name)
 	if music:
 		Hud.play_music(music)
@@ -94,6 +112,8 @@ func _ready() -> void:
 	_build_doors()
 	_build_decorations()
 	_build_lockers()
+	if cozy:
+		_build_cozy()
 	_build_player()
 	_build_ui()
 
@@ -115,6 +135,9 @@ func _process(delta: float) -> void:
 	var mode := Input.MOUSE_MODE_CAPTURED if want else Input.MOUSE_MODE_VISIBLE
 	if Input.mouse_mode != mode:
 		Input.mouse_mode = mode
+		_skip_motion = 3          # pierwsze ruchy po przechwyceniu kursora to skok, nie ruch gracza
+	elif _skip_motion > 0:
+		_skip_motion -= 1
 	_reticle.visible = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or _busy
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and _can_move():
 		var look := Pad.right_stick()              # prawa gałka pada: rozglądanie się
@@ -126,6 +149,8 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if _skip_motion > 0:
+			return
 		_player.rotate_y(-event.relative.x * mouse_sensitivity)
 		_head.rotation.x = clampf(_head.rotation.x - event.relative.y * mouse_sensitivity, -1.3, 1.3)
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -216,6 +241,7 @@ func _shoot(door: Door3D) -> void:
 		await walk.finished
 		Router.go_to(target)
 	else:
+		Sfx.play("door_locked")
 		await door.rattle()
 		_busy = false
 		if locked_timeline != "":
@@ -259,11 +285,11 @@ func _build_environment() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.08, 0.05, 0.12)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.55, 0.45, 0.8)
-	env.ambient_light_energy = 0.55
+	env.ambient_light_color = Color(0.62, 0.56, 0.6) if cozy else Color(0.55, 0.45, 0.8)
+	env.ambient_light_energy = 0.6 if cozy else 0.55
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.25, 0.16, 0.38)
-	env.fog_density = 0.025
+	env.fog_light_color = Color(0.26, 0.19, 0.22) if cozy else Color(0.25, 0.16, 0.38)
+	env.fog_density = 0.018 if cozy else 0.025
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	var we := WorldEnvironment.new()
 	we.environment = env
@@ -281,9 +307,9 @@ func _build_environment() -> void:
 ## kilkoma lampami, więc długie ściany w jednym kawałku traciłyby światło.
 func _build_shell() -> void:
 	var w := width
-	var floor_mat := _mat(TEX_FLOOR, Color.WHITE, 0.5, 0.18)
-	var wall := _mat(TEX_WALL, Color(1.0, 0.97, 1.05), 0.33)
-	var vault := _mat(TEX_WALL, Color(0.6, 0.55, 0.7), 0.33)
+	var floor_mat := _mat(floor_texture if floor_texture else TEX_FLOOR, Color.WHITE, 0.5, 0.95 if floor_texture else 0.18)
+	var wall := _mat(TEX_WALL_GREY if cozy else TEX_WALL, Color(0.95, 0.95, 0.97) if cozy else Color(1.0, 0.97, 1.05), 0.33)
+	var vault := _mat(TEX_WALL_GREY if cozy else TEX_WALL, Color(0.6, 0.6, 0.62) if cozy else Color(0.6, 0.55, 0.7), 0.33)
 	# sklepienie: bryła, której spód ma kształt ostrołuku (żebra wystają z niego)
 	var arch := _arch_ring(w + 0.02, wall_height, height, 0.01)
 	var vault_poly := PackedVector2Array()
@@ -312,8 +338,8 @@ func _build_shell() -> void:
 ## nietoperze na kolumnach i świeczniki.
 func _build_pillars_and_lights() -> void:
 	var stone := StandardMaterial3D.new()
-	stone.albedo_texture = TEX_CEIL
-	stone.albedo_color = Color(1.7, 1.45, 2.5)
+	stone.albedo_texture = TEX_CEIL_GREY if cozy else TEX_CEIL
+	stone.albedo_color = Color(1.35, 1.35, 1.38) if cozy else Color(1.7, 1.45, 2.5)
 	stone.uv1_triplanar = true
 	stone.uv1_scale = Vector3.ONE * 0.6
 	stone.roughness = 0.7
@@ -371,7 +397,7 @@ func _build_pillars_and_lights() -> void:
 		else:
 			var up := OmniLight3D.new()
 			up.position = Vector3(0, wall_height + 1.2, z)
-			up.light_color = Color(0.55, 0.4, 1.0)
+			up.light_color = Color(1.0, 0.72, 0.5) if cozy else Color(0.55, 0.4, 1.0)
 			up.light_energy = 1.2
 			up.omni_range = 7.5
 			add_child(up)
@@ -405,6 +431,41 @@ func _arch_ring(span: float, y0: float, y_top: float, thick: float, steps := 16)
 	return pts
 
 
+## Drzwi boczne i dekoracje stają na środku przęsła między kolumnami (z = -k * pillar_every),
+## żeby kolumna nigdy ich nie zasłaniała. Gdy przęsło po tej stronie jest już zajęte,
+## rzecz przechodzi do najbliższego wolnego (kolejność od wejścia).
+func _snap_to_bays() -> void:
+	var max_k := int(floor((length - 1.5) / pillar_every))
+	var new_doors: Array[Dictionary] = []
+	for d in doors:
+		new_doors.append(d.duplicate())
+	var new_decos: Array[Dictionary] = []
+	for d in decorations:
+		new_decos.append(d.duplicate())
+	var items: Array = []
+	for d in new_doors + new_decos:
+		if d.get("side", "") in ["left", "right"]:
+			items.append(d)
+	items.sort_custom(func(a, b): return float(a.get("z", 0.0)) > float(b.get("z", 0.0)))
+	var taken := {}
+	for d in items:
+		var want := clampi(roundi(-float(d.get("z", 0.0)) / pillar_every), 1, max_k)
+		var best := -1
+		for off in max_k + 1:
+			for k in [want + off, want - off]:
+				if best < 0 and k >= 1 and k <= max_k and not taken.has("%s%d" % [d.side, k]):
+					best = k
+			if best >= 0:
+				break
+		if best < 0:
+			push_warning("%s: za mało miejsca na %s" % [room_id, d.get("label", d.get("type", "?"))])
+			continue
+		taken["%s%d" % [d.side, best]] = true
+		d["z"] = -best * pillar_every
+	doors = new_doors
+	decorations = new_decos
+
+
 func _door_transform(d: Dictionary) -> Transform3D:
 	var side: String = d.get("side", "left")
 	var z: float = d.get("z", 0.0)
@@ -424,9 +485,11 @@ func _build_doors() -> void:
 		var dd: Dictionary = d.duplicate()
 		match dd.get("side", ""):
 			"back":
-				dd["style"] = "grand"       # wielkie drzwi do holu, jak na tle holu
+				if not dd.has("style") and dd.get("target", "") == "entrance":
+					dd["style"] = "grand"   # wielkie drzwi do holu, jak na tle holu
 			"end":
-				dd["double"] = true
+				if not dd.has("style") and not dd.has("double"):
+					dd["double"] = true
 		var door := Door3D.new()
 		door.transform = _door_transform(dd)
 		add_child(door)
@@ -437,7 +500,8 @@ func _door_near(z: float, side: float) -> bool:
 	for d in doors:
 		var s: String = d.get("side", "")
 		if (s == "left" and side < 0) or (s == "right" and side > 0):
-			if absf(float(d.get("z", 0.0)) - z) < 1.7:
+			var dw: float = d.get("width", 2.6 if d.get("style", "") == "passage" else (2.3 if d.get("double", false) else 1.5))
+			if absf(float(d.get("z", 0.0)) - z) < dw / 2.0 + 1.2:
 				return true
 	for d in decorations:                     # dekoracje też zajmują miejsce przy ścianie
 		var s: String = d.get("side", "")
@@ -461,6 +525,8 @@ func _build_decorations() -> void:
 ## Szafki-trumny (LockerMesh) ciasno między kolumnami, frontem do środka,
 ## lekko odchylone do tyłu i oparte o ścianę.
 func _build_lockers() -> void:
+	if not lockers:
+		return
 	var colors := [Color(0.96, 0.6, 0.95), Color(0.58, 0.49, 0.93), Color(0.82, 0.56, 0.97)]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
@@ -533,6 +599,23 @@ func _build_wainscot_and_paintings() -> void:
 		idx += 1
 
 
+# ---------- przytulny wystrój (akademik) ----------
+
+func _build_cozy() -> void:
+	# chodnik przez środek
+	var runner := MeshInstance3D.new()
+	var rq := PlaneMesh.new()
+	rq.size = Vector2(2.4, length - 1.0)
+	runner.mesh = rq
+	var rm := StandardMaterial3D.new()
+	rm.albedo_texture = TEX_RUNNER
+	rm.uv1_scale = Vector3(1, (length - 1.0) / 2.4 / 2.0, 1)
+	rm.roughness = 0.95
+	runner.material_override = rm
+	runner.position = Vector3(0, 0.008, -length / 2.0)
+	add_child(runner)
+
+
 func _painting(tex: Texture2D, size: Vector2, side: float, z: float) -> void:
 	var root := Node3D.new()
 	root.position = Vector3(side * (width / 2 - 0.02), 3.5, z)
@@ -579,6 +662,18 @@ func _painting(tex: Texture2D, size: Vector2, side: float, z: float) -> void:
 			root.add_child(orn)
 
 
+# ---------- zapis gry: gdzie stoi gracz ----------
+
+func get_save_state() -> Dictionary:
+	return {"pos": _player.global_position, "yaw": _player.rotation.y, "pitch": _head.rotation.x}
+
+
+func apply_save_state(d: Dictionary) -> void:
+	_player.global_position = d.get("pos", _player.global_position)
+	_player.rotation.y = d.get("yaw", _player.rotation.y)
+	_head.rotation.x = d.get("pitch", 0.0)
+
+
 func _build_player() -> void:
 	_player = CharacterBody3D.new()
 	var cs := CollisionShape3D.new()
@@ -590,6 +685,7 @@ func _build_player() -> void:
 	_player.add_child(cs)
 	_player.position = Vector3(0, 0, -1.8)
 	add_child(_player)
+	_place_at_previous_door()
 	_head = Node3D.new()
 	_head.position.y = eye_height
 	_player.add_child(_head)
@@ -597,6 +693,24 @@ func _build_player() -> void:
 	_cam.fov = 70
 	_head.add_child(_cam)
 	_cam.make_current()
+
+
+## Gracz staje przed drzwiami pokoju, z którego wyszedł, twarzą w głąb korytarza.
+func _place_at_previous_door() -> void:
+	var prev := Router.previous_room_id
+	if prev == "":
+		return
+	for d in doors:
+		if d.get("target", "") != prev:
+			continue
+		var xf := _door_transform(d)
+		var pos := xf.origin + xf.basis.z * 1.8
+		pos.x = clampf(pos.x, -width / 2 + 1.0, width / 2 - 1.0)
+		pos.z = clampf(pos.z, -length + 1.2, -1.2)
+		pos.y = 0.0
+		_player.position = pos
+		_player.rotation.y = 0.0 if pos.z > -length / 2.0 else PI
+		return
 
 
 func _build_ui() -> void:

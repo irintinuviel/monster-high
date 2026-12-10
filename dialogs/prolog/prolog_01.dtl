@@ -1,15 +1,53 @@
 [signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
 [signal arg="title Prologue|Welcome to Your New Home!"]
-[background arg="res://art/scenes/1_school.jpg" fade="1.0"]
-Frankie: Monster High. My first day at a real school...
-Frankie: Easy, Frankie. All you have to do is walk through those doors.
-I step over the threshold. Suddenly the world starts spinning and everything goes dark...
-[background arg="" fade="1.0"]
+[background arg="res://art/scenes/1_school.png" fade="1.0"]
+Monster High. A school built by monsters, for monsters.
+Behind those iron gates, nobody has to hide their fangs, their fur... or their stitches.
+Every year, new students walk through its doors for the very first time.
+And this year, one of them is me.
+[background arg="res://art/scenes/black.png" fade="0.6"]
+join Frankie (neutral) center
+Frankie (neutral): Oh! Hi! I'm Frankie Stein.
+[signal arg="intro Frankie"]
+Frankie (idea): My dad built me in his lab. Bolts, stitches, a little lightning... and here I am!
+Frankie (determined): Today's my first day at Monster High. My first day at any school, actually.
+Frankie (troubled): Okay. Deep breath. Bolts tight, stitches straight, smile on.
+Frankie (idea): Dad says a school is just a big family you haven't met yet.
+Frankie (thinking): Funny... I've only ever seen it in the brochure, but it feels so **familiar**.
+Frankie (determined): Easy, Frankie. All you have to do is walk through those doors.
+leave Frankie
+[background arg="res://art/scenes/1_school.png" fade="0.6"]
+I put my hand on the door handle.
+And that's {p 0.4}the last thing I remember.
+[signal arg="music stop"]
+[signal arg="sfx blackout"]
+[signal arg="flash white 0.8"]
+[background arg="" fade="1.5"]
 [signal arg="room entrance"]
-When I open my eyes, I'm standing in the Monster High entrance hall. And I'm not alone.
-Frankie: So many monsters at once... They all look just as lost as I am.
-Frankie: The doors are locked, and so are the windows. Maybe one of them knows what's going on.
-Frankie: Hm? There's something in my pocket... An iCoffin? I've never seen this one before.
+[wait time="1.0"]
+...
+Cold. Something cold against my cheek.
+Ugh... my head. Did I blow a fuse?
+{shock}Wait. {p 0.3}Is this... the entrance hall?
+[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+I'm lying on the floor of the Monster High entrance hall. I don't remember coming inside. I don't remember falling.
+And it's so dark. Why is it dark in the middle of the day?
+[signal arg="sfx wood_knock"]
+I go to the nearest window. There's no glass to look through. Only **thick wooden boards**, nailed over every frame.
+The nail heads are all on this side.
+{question}Somebody hammered them in **from inside the school**...?
+To keep us in? {p 0.3}Or to keep something out?
+set {ch0.okna} = true
+[signal arg="sfx wind"]
+A cold draft brushes the back of my neck. On the notice board, a page flips over by itself.
+{nervous}...There's no window open. Where did that come from?
+And I'm not alone.
+So many monsters at once... They all look just as lost as I am.
+Hm? There's something in my pocket...
+{surprise}An **iCoffin**? This isn't mine.
+But my name is already on the lock screen.
 set {items.icoffin} = true
-[signal arg="toast New item: iCoffin (Tab). Aim at a student and click to talk to them"]
-[signal arg="free"]
+[signal arg="toast New item: iCoffin (Tab)"]
+Okay. First rule of a new school: introduce yourself.
+[signal arg="toast Aim at a student and click to talk to them"]
+[signal arg="explore entrance prolog_02 ch0.poznana_Abbey,ch0.poznana_Clawd,ch0.poznana_Clawdeen,ch0.poznana_Cleo,ch0.poznana_Deuce,ch0.poznana_Draculaura,ch0.poznana_Ghoulia,ch0.poznana_Heath,ch0.poznana_Jackson,ch0.poznana_Lagoona,ch0.poznana_Operetta,ch0.poznana_Rochelle,ch0.poznana_Scarah,ch0.poznana_Toralei"]

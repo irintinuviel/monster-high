@@ -1,12 +1,13 @@
-join Clawd (thumbs_up) center
 Clawd (thumbs_up): Hey! Clawd Wolf, captain of the casketball team. You must be new.
 [signal arg="intro Clawd"]
-Frankie: I'm Frankie. You don't remember how you got here either?
-Clawd (worried): Honestly? Last thing I remember is practice. And then... this hall.
-Clawd (flex): Relax, if anything happens, I've got it covered!
-leave Clawd
+Frankie: Frankie. Wolf... are you related to Clawdeen?
+Clawd (neutral): Big brother. She'll tell you I'm the annoying one. Don't listen.
+Clawd (worried): Last thing I remember is practice. Then this hall. I lost a whole day, maybe more.
+update Clawd (flex) [animation="Bounce" length="0.35"]
+Clawd (flex): Relax. If somebody's playing games with us, they picked the wrong **pack**.
+set {ch0.poznana_Clawd} = true
+leave --All--
 [end_timeline]
 label again
-join Clawd (serious) center
-Clawd (serious): I'm keeping an eye out. The doors won't budge, I checked twice.
-leave Clawd
+Clawd (serious): Stick with the group, Frankie. Wolves don't leave anyone behind.
+leave --All--

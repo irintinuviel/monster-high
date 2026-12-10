@@ -1,31 +1,640 @@
 extends Control
-## Mapa szkoły z zakładkami pięter. Każde piętro to węzeł Floor* z obrazkiem
-## i przyciskami MapButton. Pokoje bez gotowej sceny są nieaktywne.
+## Mapa szkoły (plan pięter w stylu pixel-art, fioletowy).
+##
+## Obrazy pięter i dane pokoi generuje _backup_placeholdery/bake_map.py z Twoich
+## map art/maps/floor_*.png -> art/maps/game/<piętro>.png, <piętro>_ids.png
+## i game/ui/map_data.gd. Po zmianie układu pokoi uruchom skrypt jeszcze raz.
+##
+## Kliknięcie pokoju = przejście (Router.go_to). Pokój bez sceny jest szary.
+## Przybliżanie: kółko myszy (wokół kursora), przesuwanie: przeciąganie myszą (dowolny
+## przycisk). Pad: RT / LT = przybliż / oddal (wokół celownika), prawa gałka = przesuwanie.
+## Schody przełączają piętro, tak samo zakładki, strzałki / krzyżak w lewo-prawo.
+##
+## W czasie wolnym (Flow.Mode.FREE) na planie widać skulette uczniów w pokojach, w których
+## stoją: dzieci węzła "Characters" w scenach pokoi (z ich warunkiem show_if), a Frankie
+## tam, gdzie jest gracz. Ikony: art/ui/skulettes/<Imię>.png.
 
-@onready var _floors: Array[Control] = [$Floor1, $Floor2, $FloorB]
+const DATA := preload("res://game/ui/map_data.gd")
+const SHADER := preload("res://game/ui/map_floor.gdshader")
+const LABEL_FONT := preload("res://art/ui/fonts/Graduate-Regular.ttf")
+const SUB_FONT := preload("res://art/ui/fonts/Nunito.ttf")
+const TITLE_FONT := preload("res://art/ui/fonts/Creepster-Regular.ttf")
+
+const INK := Color("#2e1242")
+const PINK := Color("#ff2e8b")
+const PALE := Color("#ece0f7")
+const LILAC := Color("#b98fe0")
+const TAB_NAMES := {"1f": "1F", "2f": "2F", "3f": "3F", "b": "B"}
+const MAP_AREA := Rect2(40, 120, 1350, 940)
+const ICON_DIR := "res://art/ui/skulettes/"
+const ROOM_DIR := "res://game/rooms/"
+const PLAYER := "Frankie"
+const ICON_MAX := 40.0          # największa ikona na planie (px)
+const ZOOM_MAX := 4.0
+const ZOOM_STEP := 1.18         # jeden ząbek kółka
+const DRAG_START := 8.0         # px ruchu, po którym klik staje się przeciąganiem
+
+## room_id -> [{"name", "show_if"}] - kto stoi w którym pokoju (ze scen, raz na grę)
+static var _cast := {}
+var _here := {}                 # room_id -> imiona widoczne teraz
+var _icons := {}                # imię -> tekstura
+
+var _floor := 0
+var _views: Array = []          # per piętro: {"tex": TextureRect, "img": Image, "mat": ShaderMaterial, "rooms": {index: room}}
+var _tabs: Array[Button] = []
+var _hover := -1
+var _hover_ok := false
+
+var _floor_big: Label
+var _floor_name: Label
+var _room_name: Label
+var _room_info: Label
+
+var _clip: Control              # obszar planu (przycina przybliżony plan)
+var _zoom := 1.0
+var _pan := Vector2.ZERO        # przesunięcie środka planu względem środka obszaru
+var _drag_button := 0           # przycisk trzymany nad planem (0 = brak)
+var _drag_from := Vector2.ZERO
+var _dragging := false
+var _press_idx := -1
 
 
 func _ready() -> void:
-	$Tabs/Parter.pressed.connect(show_floor.bind(0))
-	$Tabs/Pietro2.pressed.connect(show_floor.bind(1))
-	$Tabs/Katakumby.pressed.connect(show_floor.bind(2))
-	$Close.pressed.connect(Hud.toggle_map)
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var dim := ColorRect.new()
+	dim.color = Color(0.07, 0.025, 0.11, 1.0)
+	add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_build_header()
+	_clip = Control.new()
+	_clip.position = MAP_AREA.position
+	_clip.size = MAP_AREA.size
+	_clip.clip_contents = true
+	_clip.mouse_filter = Control.MOUSE_FILTER_STOP
+	_clip.gui_input.connect(_on_clip_input)
+	add_child(_clip)
+	for i in DATA.FLOORS.size():
+		_views.append(_build_floor(DATA.FLOORS[i]))
+	_build_panel()
 	show_floor(0)
 
 
+# ---------- budowa ----------
+
+func _build_header() -> void:
+	var title := Label.new()
+	title.text = "School Map"
+	title.position = Vector2(44, 22)
+	title.add_theme_font_override("font", Fonts.GOTHIC)
+	title.add_theme_font_size_override("font_size", 66)
+	title.add_theme_color_override("font_color", PINK)
+	title.add_theme_color_override("font_outline_color", Color("#1d0a2a"))
+	title.add_theme_constant_override("outline_size", 10)
+	add_child(title)
+	var row := HBoxContainer.new()
+	row.position = Vector2(420, 34)
+	row.add_theme_constant_override("separation", 10)
+	add_child(row)
+	for i in DATA.FLOORS.size():
+		var f: Dictionary = DATA.FLOORS[i]
+		var b := _make_button("%s  %s" % [TAB_NAMES.get(f.key, f.key), f.title])
+		b.pressed.connect(show_floor.bind(i))
+		row.add_child(b)
+		_tabs.append(b)
+	var close := _make_button("Close [Esc]")
+	close.position = Vector2(1660, 34)
+	close.pressed.connect(Hud.toggle_map)
+	add_child(close)
+
+
+func _make_button(text: String) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_override("font", LABEL_FONT)
+	b.add_theme_font_size_override("font_size", 22)
+	for state in ["normal", "hover", "pressed", "disabled"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = {"normal": Color("#2a1440"), "hover": Color("#4a2468"), "pressed": PINK, "disabled": PINK}[state]
+		sb.border_color = LILAC if state != "pressed" and state != "disabled" else Color.WHITE
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(4)
+		sb.content_margin_left = 16
+		sb.content_margin_right = 16
+		sb.content_margin_top = 8
+		sb.content_margin_bottom = 8
+		b.add_theme_stylebox_override(state, sb)
+	b.add_theme_color_override("font_color", PALE)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_disabled_color", Color.WHITE)
+	return b
+
+
+func _build_floor(f: Dictionary) -> Dictionary:
+	var tex: Texture2D = load("res://art/maps/game/%s.png" % f.key)
+	var ids: Texture2D = load("res://art/maps/game/%s_ids.png" % f.key)
+	var view := TextureRect.new()
+	view.texture = tex
+	view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	view.size = tex.get_size()
+	view.position = ((MAP_AREA.size - tex.get_size()) / 2).round()
+	view.mouse_filter = Control.MOUSE_FILTER_STOP
+	var mat := ShaderMaterial.new()
+	mat.shader = SHADER
+	mat.set_shader_parameter("ids", ids)
+	view.material = mat
+	_clip.add_child(view)
+	var rooms := {}
+	for r in f.rooms:
+		rooms[int(r.index)] = r
+	var boxes := _room_boxes(ids.get_image(), tex.get_width() / float(ids.get_width()))
+	var labels := Control.new()
+	labels.set_anchors_preset(Control.PRESET_FULL_RECT)
+	labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	labels.draw.connect(_draw_labels.bind(labels, f, tex.get_size(), tex.get_width() / float(ids.get_width()), boxes))
+	view.add_child(labels)
+	var v := {"tex": view, "img": ids.get_image(), "mat": mat, "rooms": rooms, "labels": labels}
+	view.gui_input.connect(_on_floor_input.bind(v))
+	view.mouse_exited.connect(_set_hover.bind(v, -1))
+	return v
+
+
+func _build_panel() -> void:
+	var x := 1430.0
+	_floor_big = _panel_label(Vector2(x, 130), TITLE_FONT, 150, PINK)
+	_floor_name = _panel_label(Vector2(x + 6, 300), Fonts.GOTHIC, 46, PALE)
+	var line := ColorRect.new()
+	line.color = LILAC
+	line.position = Vector2(x + 6, 362)
+	line.size = Vector2(430, 3)
+	add_child(line)
+	_room_name = _panel_label(Vector2(x + 6, 390), Fonts.HEADER, 44, Color.WHITE)
+	_room_name.size.x = 440
+	_room_name.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_room_info = _panel_label(Vector2(x + 6, 480), SUB_FONT, 24, LILAC)
+	_room_info.size.x = 440
+	_room_info.autowrap_mode = TextServer.AUTOWRAP_WORD
+	var help := _panel_label(Vector2(x + 6, 900), Fonts.HAND, 24, Color(LILAC, 0.85))
+	help.position.y = 820
+	help.text = "Click a room to go there.\nStairs, tabs or Left / Right
+change the floor.\nMouse wheel: zoom, drag: move.\nPad: RT / LT zoom, right stick moves.\nPink room: you are here."
+
+
+func _panel_label(pos: Vector2, font: Font, size: int, color: Color) -> Label:
+	var l := Label.new()
+	l.position = pos
+	l.add_theme_font_override("font", font)
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(l)
+	return l
+
+
+# ---------- napisy na planie ----------
+
+func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes: Dictionary) -> void:
+	# px = piksele ekranu na komórkę planu
+	var base := int(clampf(px * 6.0, 16, 26))
+	for r in f.rooms:
+		if r.pos == null or r.label == "":
+			continue
+		var pos: Vector2 = r.pos
+		if String(r.id).begins_with("@"):
+			# schody: napis obok, na ciemnym tle
+			var t := "to " + String(r.label)
+			var w := LABEL_FONT.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, base).x
+			var left := pos.x < img_size.x / 2
+			var at := Vector2(pos.x - w - 6 if left else pos.x + 6, pos.y + base * 0.35)
+			c.draw_string_outline(LABEL_FONT, at, t, HORIZONTAL_ALIGNMENT_LEFT, -1, base, 6, Color("#1d0a2a"))
+			c.draw_string(LABEL_FONT, at, t, HORIZONTAL_ALIGNMENT_LEFT, -1, base, PALE)
+			continue
+		var max_w := float(r.w) - 8.0
+		var size := base
+		var lines := _fit(String(r.label), max_w, size)
+		while lines.is_empty() and size > 10:
+			size -= 1
+			lines = _fit(String(r.label), max_w, size)
+		if lines.is_empty():
+			lines = [String(r.label)]
+		var sub := String(r.sub)
+		var sub_size := maxi(size - 4, 13)
+		var h := lines.size() * size * 1.1 + (sub_size * 1.3 if sub != "" else 0.0)
+		var y := pos.y - h / 2 + size * 0.85
+		for ln in lines:
+			c.draw_string(LABEL_FONT, Vector2(pos.x - max_w / 2, y), ln, HORIZONTAL_ALIGNMENT_CENTER, max_w, size, INK)
+			y += size * 1.1
+		if sub != "":
+			c.draw_string(SUB_FONT, Vector2(pos.x - max_w / 2, y + 2), sub, HORIZONTAL_ALIGNMENT_CENTER, max_w, sub_size, Color(INK, 0.75))
+	# uczniowie w pokojach
+	for r in f.rooms:
+		if r.pos == null or not _here.has(String(r.id)) or not boxes.has(int(r.index)):
+			continue
+		var names: Array = _here[String(r.id)].filter(func(n): return _icon(n) != null)
+		_draw_icons(c, names, boxes[int(r.index)], r.pos.y + base * 0.9)
+
+
+## Ikony w dolnej części pokoju (pod napisem), w rzędach; za mało miejsca = mniejsze ikony.
+func _draw_icons(c: Control, names: Array, box: Rect2, top: float) -> void:
+	var area := Rect2(box.position.x + 4, maxf(top, box.position.y + 4), box.size.x - 8, 0)
+	area.size.y = box.end.y - 4 - area.position.y
+	if area.size.y < 14:                      # niski pokój: ikony na całej wysokości
+		area = box.grow(-4)
+	var n := names.size()
+	var s := ICON_MAX
+	while s > 12:
+		var cols := floori(area.size.x / (s * 0.82))
+		if cols > 0 and ceili(n / float(cols)) * s * 0.82 <= area.size.y + s * 0.18:
+			break
+		s -= 1.0
+	var step := s * 0.82                       # ikony lekko na siebie zachodzą
+	var cols := maxi(floori(area.size.x / step), 1)
+	var rows := ceili(n / float(cols))
+	for i in n:
+		var row := i / cols
+		var in_row := mini(cols, n - row * cols)
+		var x := area.get_center().x - (in_row - 1) * step / 2.0 + (i % cols) * step
+		var y := area.position.y + s / 2.0 + row * step
+		if rows * step < area.size.y:          # pionowo na środku wolnego miejsca
+			y += (area.size.y - rows * step) / 2.0
+		var tex := _icon(names[i])
+		if tex:
+			c.draw_texture_rect(tex, Rect2(x - s / 2.0, y - s / 2.0, s, s), false)
+
+
+func _icon(name: String) -> Texture2D:
+	if not _icons.has(name):
+		var path := ICON_DIR + name + ".png"
+		_icons[name] = load(path) if ResourceLoader.exists(path) else null
+	return _icons[name]
+
+
+## Prostokąt (piksele planu na ekranie) każdej części planu.
+func _room_boxes(img: Image, px: float) -> Dictionary:
+	var lo := {}
+	var hi := {}
+	for y in img.get_height():
+		for x in img.get_width():
+			var idx := int(round(img.get_pixel(x, y).r * 255.0))
+			if idx == 0:
+				continue
+			if not lo.has(idx):
+				lo[idx] = Vector2i(x, y)
+				hi[idx] = Vector2i(x, y)
+			else:
+				lo[idx] = lo[idx].min(Vector2i(x, y))
+				hi[idx] = hi[idx].max(Vector2i(x, y))
+	var out := {}
+	for idx in lo:
+		out[idx] = Rect2(Vector2(lo[idx]) * px, Vector2(hi[idx] - lo[idx] + Vector2i.ONE) * px)
+	return out
+
+
+## Kto stoi w którym pokoju: postacie (Characters/*) ze wszystkich scen pokoi.
+## Sceny tekstowe (.tscn) czytamy jako tekst - wczytanie sceny ciągnęłoby za sobą
+## wielkie obrazki tła i mapa otwierałaby się kilka sekund.
+static func _scan_cast() -> void:
+	var dir := DirAccess.open(ROOM_DIR)
+	if dir == null:
+		return
+	for f in dir.get_files():
+		var remapped := f.ends_with(".remap")
+		f = f.trim_suffix(".remap")
+		if not f.ends_with(".tscn") or f.begins_with("_"):
+			continue
+		var list := _cast_from_text(ROOM_DIR + f) if not remapped else _cast_from_scene(ROOM_DIR + f)
+		if not list.is_empty():
+			_cast[f.get_basename()] = list
+
+
+static func _cast_from_text(path: String) -> Array:
+	var text := FileAccess.get_file_as_string(path)
+	if not text.begins_with("[gd_scene"):
+		return _cast_from_scene(path)              # scena binarna (np. po eksporcie)
+	var list := []
+	var info := {}
+	for line in text.split("
+"):
+		if line.begins_with("["):
+			if not info.is_empty():
+				list.append(info)
+			info = {}
+			if line.begins_with("[node ") and line.contains('parent="Characters"'):
+				info = {"name": _attr(line, "name"), "show_if": ""}
+		elif not info.is_empty():
+			if line.begins_with("label = "):
+				var v := _attr(line, "label")
+				if v != "":
+					info.name = v
+			elif line.begins_with("show_if = "):
+				info.show_if = _attr(line, "show_if")
+	if not info.is_empty():
+		list.append(info)
+	return list
+
+
+## wartość w cudzysłowie po `klucz=` albo `klucz = `
+static func _attr(line: String, key: String) -> String:
+	var re := RegEx.create_from_string(key + r'\s*=\s*"((?:[^"\\]|\\.)*)"')
+	var m := re.search(line)
+	return m.get_string(1).c_unescape() if m else ""
+
+
+static func _cast_from_scene(path: String) -> Array:
+	var scene := load(path) as PackedScene
+	if scene == null:
+		return []
+	var st := scene.get_state()
+	var list := []
+	for i in st.get_node_count():
+		if String(st.get_node_path(i, true)) != "./Characters":
+			continue
+		var info := {"name": String(st.get_node_name(i)), "show_if": ""}
+		for k in st.get_node_property_count(i):
+			match st.get_node_property_name(i, k):
+				&"label":
+					if String(st.get_node_property_value(i, k)) != "":
+						info.name = String(st.get_node_property_value(i, k))
+				&"show_if":
+					info.show_if = String(st.get_node_property_value(i, k))
+		list.append(info)
+	return list
+
+
+func _update_here() -> void:
+	_here.clear()
+	if Flow.mode != Flow.Mode.FREE:
+		return
+	if _cast.is_empty():
+		_scan_cast()
+	for room in _cast:
+		var id := _map_id(room)
+		var names: Array = _here.get(id, [])
+		for info in _cast[room]:
+			if GameState.check(info.show_if):
+				names.append(info.name)
+		if not names.is_empty():
+			_here[id] = names
+	if Router.current_room_id != "":
+		var id := _map_id(Router.current_room_id)
+		var mine: Array = _here.get(id, [])
+		mine.push_front(PLAYER)
+		_here[id] = mine
+
+
+## Pokój na planie: pokoje uczniów leżą w akademiku.
+static func _map_id(room_id: String) -> String:
+	return "dorms" if room_id.begins_with("dorm_") else room_id
+
+
+## Dzieli napis na 1-2 linie mieszczące się w szerokości; [] gdy się nie da.
+func _fit(text: String, max_w: float, size: int) -> Array:
+	if LABEL_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x <= max_w:
+		return [text]
+	var words := text.split(" ")
+	var best: Array = []
+	var best_w := INF
+	for i in range(1, words.size()):
+		var a := " ".join(words.slice(0, i))
+		var b := " ".join(words.slice(i))
+		var w := maxf(LABEL_FONT.get_string_size(a, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x,
+				LABEL_FONT.get_string_size(b, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x)
+		if w <= max_w and w < best_w:
+			best = [a, b]
+			best_w = w
+	return best
+
+
+# ---------- obsługa ----------
+
 func refresh() -> void:
-	for f in _floors:
-		for b in f.get_children():
-			if b is MapButton:
-				b.refresh()
-	# Otwórz mapę na piętrze, na którym jest gracz.
-	for i in _floors.size():
-		for b in _floors[i].get_children():
-			if b is MapButton and b.room_id == Router.current_room_id:
-				show_floor(i)
-				return
+	_update_here()
+	for v in _views:
+		v.labels.queue_redraw()
+	var here := -1
+	for i in _views.size():
+		var cur := _indices_of(_views[i], _map_id(Router.current_room_id))
+		if not cur.is_empty() and here < 0:
+			here = i
+		cur.append_array([-1, -1])
+		_views[i].mat.set_shader_parameter("current", cur[0])
+		_views[i].mat.set_shader_parameter("current2", cur[1])
+	show_floor(here if here >= 0 else _floor)
 
 
 func show_floor(index: int) -> void:
-	for i in _floors.size():
-		_floors[i].visible = i == index
+	_floor = wrapi(index, 0, _views.size())
+	_zoom = 1.0
+	_pan = Vector2.ZERO
+	for i in _views.size():
+		_views[i].tex.visible = i == _floor
+		_tabs[i].disabled = i == _floor
+	var f: Dictionary = DATA.FLOORS[_floor]
+	_floor_big.text = TAB_NAMES.get(f.key, f.key)
+	_floor_name.text = f.title
+	_set_hover(_views[_floor], -1)
+	_apply_zoom()
+
+
+# ---------- przybliżanie i przesuwanie ----------
+
+func _apply_zoom() -> void:
+	var view: TextureRect = _views[_floor].tex
+	var content := view.size * _zoom
+	var lim := ((content - _clip.size) / 2.0).max(Vector2.ZERO)
+	_pan = _pan.clamp(-lim, lim)
+	view.scale = Vector2.ONE * _zoom
+	view.position = ((_clip.size - content) / 2.0 + _pan).round()
+
+
+## Przybliż o factor, tak żeby punkt pod `at` (współrzędne obszaru planu) został w miejscu.
+func _zoom_at(at: Vector2, factor: float) -> void:
+	var view: TextureRect = _views[_floor].tex
+	var p := (at - view.position) / _zoom
+	_zoom = clampf(_zoom * factor, 1.0, ZOOM_MAX)
+	_pan = at - p * _zoom - (_clip.size - view.size * _zoom) / 2.0
+	_apply_zoom()
+	_set_hover(_views[_floor], _room_at(_views[_floor], (at - view.position) / _zoom))
+
+
+## Wspólna obsługa kółka i przeciągania; pos = współrzędne obszaru planu.
+## Zwraca true, gdy zdarzenie zostało zużyte.
+func _nav_input(event: InputEvent, pos: Vector2) -> bool:
+	if event is InputEventMouseButton:
+		if event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			var f: float = event.factor if event.factor > 0.0 else 1.0
+			_zoom_at(pos, pow(ZOOM_STEP, f if event.button_index == MOUSE_BUTTON_WHEEL_UP else -f))
+			return true
+		if event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
+			if event.pressed and _drag_button == 0:
+				_drag_button = event.button_index
+				_drag_from = event.global_position
+				_dragging = event.button_index != MOUSE_BUTTON_LEFT
+			elif not event.pressed and event.button_index == _drag_button:
+				_drag_button = 0
+				if _dragging:
+					_dragging = false
+					return true
+	return false
+
+
+func _input(event: InputEvent) -> void:
+	# przeciąganie śledzimy globalnie, żeby działało też poza planem
+	if not visible or _drag_button == 0 or not event is InputEventMouseMotion:
+		return
+	if not _dragging and event.global_position.distance_to(_drag_from) > DRAG_START:
+		_dragging = true
+		_press_idx = -1
+	if _dragging:
+		_pan += event.relative
+		_apply_zoom()
+
+
+func _on_clip_input(event: InputEvent) -> void:
+	if _nav_input(event, event.position):
+		accept_event()
+
+
+func _process(delta: float) -> void:
+	if not visible or not get_window().has_focus():
+		return
+	var lt := 0.0
+	var rt := 0.0
+	for d in Input.get_connected_joypads():
+		lt = maxf(lt, Input.get_joy_axis(d, JOY_AXIS_TRIGGER_LEFT))
+		rt = maxf(rt, Input.get_joy_axis(d, JOY_AXIS_TRIGGER_RIGHT))
+	var r := Pad.right_stick()
+	var z := (rt if rt > 0.15 else 0.0) - (lt if lt > 0.15 else 0.0)
+	if absf(z) > 0.05:
+		var at := _clip.get_local_mouse_position()
+		if not Rect2(Vector2.ZERO, _clip.size).has_point(at):
+			at = _clip.size / 2.0
+		_zoom_at(at, exp(z * 2.2 * delta))
+	if r != Vector2.ZERO:
+		_pan -= r * 1100.0 * delta
+		_apply_zoom()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event.is_action_pressed("ui_left"):
+		show_floor(_floor - 1)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_right"):
+		show_floor(_floor + 1)
+		get_viewport().set_input_as_handled()
+
+
+func _room_at(v: Dictionary, pos: Vector2) -> int:
+	var img: Image = v.img
+	var cell := Vector2i((pos / v.tex.size * Vector2(img.get_size())).floor())
+	if cell.x < 0 or cell.y < 0 or cell.x >= img.get_width() or cell.y >= img.get_height():
+		return -1
+	var idx := int(round(img.get_pixel(cell.x, cell.y).r * 255.0))
+	if not v.rooms.has(idx) or String(v.rooms[idx].id) == "":
+		return -1
+	return idx
+
+
+func _on_floor_input(event: InputEvent, v: Dictionary) -> void:
+	var view: TextureRect = v.tex
+	if _nav_input(event, view.position + event.position * _zoom):
+		accept_event()
+		return
+	if event is InputEventMouseMotion:
+		if not _dragging:
+			_set_hover(v, _room_at(v, event.position))
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		# klik działa przy puszczeniu przycisku, o ile plan nie był przeciągany
+		if event.pressed:
+			_press_idx = _room_at(v, event.position)
+			return
+		var idx := _room_at(v, event.position)
+		if idx < 0 or idx != _press_idx:
+			return
+		_press_idx = -1
+		accept_event()
+		var id := String(v.rooms[idx].id)
+		if id.begins_with("@"):
+			show_floor(int(id.substr(1)))
+		elif id == Router.current_room_id:
+			Hud.toggle_map()
+		elif Router.room_exists(id):
+			Hud.toggle_map()
+			Router.go_to(id)
+
+
+func _set_hover(v: Dictionary, idx: int) -> void:
+	_hover = idx
+	var r: Dictionary = v.rooms.get(idx, {})
+	var id := String(r.get("id", ""))
+	_hover_ok = idx >= 0 and (id.begins_with("@") or Router.room_exists(id))
+	var same := _indices_of(v, id) if idx >= 0 else []
+	same.erase(idx)
+	v.mat.set_shader_parameter("hovered", idx)
+	v.mat.set_shader_parameter("hovered2", same[0] if not same.is_empty() else -1)
+	v.mat.set_shader_parameter("hover_ok", _hover_ok)
+	v.tex.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _hover_ok else Control.CURSOR_ARROW
+	if idx < 0:
+		_room_name.text = ""
+		_room_info.text = ""
+		var cur := _current_name()
+		if cur != "":
+			_room_name.text = cur
+			_room_info.text = "You are here."
+			var who: Array = _here.get(_map_id(Router.current_room_id), []).filter(func(n): return n != PLAYER)
+			if not who.is_empty():
+				_room_info.text += "\n\nHere: " + ", ".join(who) + "."
+		return
+	var name := String(r.label)
+	if id.begins_with("@"):
+		var target: Dictionary = DATA.FLOORS[int(id.substr(1))]
+		_room_name.text = "Stairs"
+		_room_info.text = "Go to %s - %s." % [TAB_NAMES.get(target.key, ""), target.title]
+		return
+	_room_name.text = _title(name)
+	if String(r.sub) != "":
+		_room_name.text += "\n(" + String(r.sub) + ")"
+	if id == _map_id(Router.current_room_id):
+		_room_info.text = "You are here."
+	elif _hover_ok:
+		_room_info.text = "Click to go there."
+	else:
+		_room_info.text = "You can't go there right now."
+	var who: Array = _here.get(id, []).filter(func(n): return n != PLAYER)
+	if not who.is_empty():
+		_room_info.text += "\n\nHere: " + ", ".join(who) + "."
+
+
+## Wszystkie części planu należące do pokoju id (np. pokoje i korytarz akademika).
+func _indices_of(v: Dictionary, id: String) -> Array:
+	var out := []
+	if id == "":
+		return out
+	for idx in v.rooms:
+		if String(v.rooms[idx].id) == id:
+			out.append(idx)
+	return out
+
+
+func _current_name() -> String:
+	for v in _views:
+		for idx in v.rooms:
+			var r: Dictionary = v.rooms[idx]
+			if r.id != "" and r.id == _map_id(Router.current_room_id):
+				return _title(String(r.label))
+	return ""
+
+
+func _title(s: String) -> String:
+	var w := s.split(" ")
+	for i in w.size():
+		if w[i] != "":
+			w[i] = w[i].left(1).to_upper() + w[i].substr(1)
+	return " ".join(w)
+
+
+## Dla pada: czy celownik jest nad klikalnym pokojem (zwalnia celownik).
+func pad_on_target() -> bool:
+	return visible and _hover >= 0 and _hover_ok

@@ -14,8 +14,30 @@ extends Node
 ##   menu                               powrót do menu głównego
 ##   intro <Postać>                     plansza przedstawienia postaci (np. intro Clawdeen)
 ##   cutscene <nazwa> / cutscene end    animowana scena (game/ui/cutscene.gd), zostaje pod dialogiem do "end"
+##   sfx <slot>                         efekt dźwiękowy (sloty ustawiasz w przeglądarce: F9)
+##   shake [siła] [czas]                wstrząs ekranu (np. shake 1.5 0.6), gra slot screen_shake
+##   flash [kolor] [czas]               błysk ekranu (np. flash white 0.5 / flash #ff8a20 0.3)
 ##
-## Przykład w osi czasu:  [signal arg="explore pool ch1_03 ch1.kaluza,ch1.krata"]
+## Te same polecenia działają W ŚRODKU TEKSTU, w chwili gdy tekst dojdzie do tego miejsca:
+##   Frankie: No way...[signal=sfx dlg_shock] [signal=shake] It can't be!
+## Żółte słowo z dźwiękiem:  [signal=sfx dlg_word][color=#ffd23f]pink thread[/color]
+##
+## SKRÓTY W TEKŚCIE KWESTII (działają też w edytorze Dialogic):
+##   **słowo**        żółte słowo + dźwięk dlg_word
+##   {shock} {surprise} {realize} {question} {angry} {nervous} {sad} {dread} {laugh} {impact} {jump}
+##                    dźwięk dialogowy (slot dlg_*) dokładnie w tym miejscu tekstu
+##   {shake} {shake 1.5}   wstrząs ekranu      {flash} {flash #ff8a20}  błysk
+##   {p} {p 1.5}      pauza
+##
+## INSCENIZACJA (automatyczna, jak w Danganronpie):
+##   - na ekranie jest zawsze jedna postać, na środku - ta, która mówi;
+##     wystarczy kwestia "Clawdeen (angry): ..." i gra sama ją pokaże, a poprzednią schowa,
+##   - Frankie nie pojawia się sama przy swoich kwestiach; jej myśli to zwykła narracja.
+##     Jeśli ma być widoczna (np. gdy się przedstawia), dodaj kartę Join Frankie.
+##   trial <polecenie>                  sala rozpraw: overview / focus <Postać> / pose <Postać> <mina> /
+##                                      dead <Postać> / alive <Postać> / shake (game/rooms/trial_hall.gd)
+##
+## Przykład w osi czasu:  [signal arg="explore pool ch1_03 ch1.kaluza"]
 
 enum Mode { MENU, DIALOG, FREE }
 
@@ -35,13 +57,22 @@ func _ready() -> void:
 	DialogicResourceUtil.update_directory("dtl")
 	DialogicResourceUtil.update_directory("dch")
 	Dialogic.signal_event.connect(_on_signal)
+	Dialogic.text_signal.connect(_on_signal)     # [signal=...] w środku tekstu
 	Dialogic.timeline_started.connect(_on_timeline_started)
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
+	Dialogic.Text.about_to_show_text.connect(_on_text)
+	Dialogic.event_handled.connect(_on_event_handled)
+	# skróty {shock}, **słowo** itd. - przed zmiennymi Dialogic (kolejność 30)
+	Dialogic.Text.text_modifiers.append({"method": modifier_shortcuts,
+		"type": 0, "order": 20})        # 0 = TEXT_ONLY
+	Dialogic.Text.parse_stack.clear()
 
 
 func new_game() -> void:
 	Dialogic.VAR.reset()
 	GameState.examined.clear()
+	GameState.trial_absent.clear()
+	GameState.backlog.clear()
 	explore_next = ""
 	play(START_TIMELINE)
 
@@ -54,6 +85,22 @@ func play(timeline: String, label := "") -> void:
 func can_interact() -> bool:
 	return (mode == Mode.FREE and not Hud.overlay_open()
 			and Time.get_ticks_msec() - _free_since_ms > 250)
+
+
+## Przejście w swobodne zwiedzanie (np. po wczytaniu gry).
+func enter_free() -> void:
+	mode = Mode.FREE
+	_free_since_ms = Time.get_ticks_msec()
+	Hud.set_frame_visible(true)
+	Hud.set_free_roam(true)
+
+
+func _on_text(info: Dictionary) -> void:
+	var ch = info.get("character")
+	var who := ""
+	if ch:
+		who = ch.display_name if ch.display_name != "" else String(ch.resource_path).get_file().get_basename()
+	GameState.add_backlog(who, String(info.get("text", "")))
 
 
 func _on_timeline_started() -> void:
@@ -98,10 +145,34 @@ func _on_signal(arg: Variant) -> void:
 			Hud.toast(rest)
 		"music":
 			Hud.play_music(null if rest == "stop" else load(rest))
+		"sfx":
+			if parts.size() > 1:
+				Sfx.play(parts[1])
+		"shake":
+			Hud.screen_shake(float(parts[1]) if parts.size() > 1 else 1.0,
+				float(parts[2]) if parts.size() > 2 else 0.45)
+		"flash":
+			var col := Color.WHITE
+			if parts.size() > 1:
+				col = Color.from_string(parts[1], Color.WHITE)
+			Hud.screen_flash(col, float(parts[2]) if parts.size() > 2 else 0.5)
 		"intro":
 			_show_intro(parts[1] if parts.size() > 1 else "")
 		"cutscene":
-			_cutscene(parts[1] if parts.size() > 1 else "end")
+			if parts.size() > 2 and parts[1] == "pose":
+				if is_instance_valid(_cutscene_node):
+					_cutscene_node.call("set_pose", parts[2])
+			else:
+				_cutscene(parts[1] if parts.size() > 1 else "end")
+		"trial":
+			if parts.size() > 2 and parts[1] in ["dead", "alive"]:
+				if parts[1] == "dead":
+					GameState.trial_absent[parts[2]] = true
+				else:
+					GameState.trial_absent.erase(parts[2])
+			var scene := get_tree().current_scene
+			if scene and scene.has_method("trial_command"):
+				scene.call("trial_command", parts.slice(1))
 		"menu":
 			mode = Mode.MENU
 			Dialogic.end_timeline()
@@ -113,6 +184,7 @@ func _on_signal(arg: Variant) -> void:
 func _show_intro(character_id: String) -> void:
 	# dialog stoi, dopóki plansza postaci nie zniknie
 	Dialogic.paused = true
+	Sfx.play("character_intro")
 	var card: CanvasLayer = preload("res://game/ui/character_intro.gd").new()
 	get_tree().root.add_child(card)
 	await card.play(character_id)
@@ -153,3 +225,85 @@ func _go_room(room_id: String) -> void:
 	Dialogic.paused = true
 	await Router.go_to(room_id)
 	Dialogic.paused = false
+
+
+# ---------- skróty w tekście ----------
+
+const WORD_COLOR := "#ffd23f"
+const DLG_SOUNDS := "shock|surprise|realize|question|angry|nervous|sad|dread|laugh|impact|jump"
+var _re_word := RegEx.create_from_string(r"\*\*(.+?)\*\*")
+var _re_sound := RegEx.create_from_string(r"\{(" + DLG_SOUNDS + r")\}")
+var _re_shake := RegEx.create_from_string(r"\{shake((?: [0-9.]+){0,2})\}")
+var _re_flash := RegEx.create_from_string(r"\{flash((?: \S+?){0,2})\}")
+var _re_pause := RegEx.create_from_string(r"\{p(?: ([0-9.]+))?\}")
+
+
+func modifier_shortcuts(text: String) -> String:
+	if not ("{" in text or "**" in text):
+		return text
+	text = _re_word.sub(text, "[signal=sfx dlg_word][color=" + WORD_COLOR + "]$1[/color]", true)
+	text = _re_sound.sub(text, "[signal=sfx dlg_$1]", true)
+	for m in _re_shake.search_all(text):
+		var args := m.get_string(1).strip_edges()
+		text = text.replace(m.get_string(), "[signal=shake %s]" % (args if args != "" else "1"))
+	for m in _re_flash.search_all(text):
+		var args := m.get_string(1).strip_edges()
+		text = text.replace(m.get_string(), "[signal=flash %s]" % (args if args != "" else "white 0.5"))
+	for m in _re_pause.search_all(text):
+		var t := m.get_string(1)
+		text = text.replace(m.get_string(), "[pause=%s]" % (t if t != "" else "0.6"))
+	return text
+
+
+# ---------- inscenizacja: jedna postać na ekranie ----------
+
+const PROTAGONIST := "Frankie"
+
+
+func _on_event_handled(ev: DialogicEvent) -> void:
+	if not Dialogic.has_subsystem("Portraits"):
+		return
+	# sala rozpraw ma własne postacie 3D - bez portretów Dialogic
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("trial_command"):
+		if not Dialogic.Portraits.get_joined_characters().is_empty():
+			Dialogic.Portraits.leave_all_characters("Instant Out", 0.0, false)
+		return
+	if ev is DialogicTextEvent:
+		var ch: DialogicCharacter = ev.character
+		if ch == null:
+			return
+		if _is_protagonist(ch):
+			return            # Frankie nie wchodzi sama; zostaje tylko, jeśli dodano ją kartą Join
+		if is_instance_valid(_cutscene_node) or ch.portraits.is_empty():
+			return
+		_stage_alone(ch, ev.portrait)
+	elif ev is DialogicCharacterEvent and ev.action == DialogicCharacterEvent.Actions.JOIN:
+		var ch: DialogicCharacter = ev.character
+		if ch == null:
+			return
+		_stage_alone(ch, "")      # Join (także Frankie, np. przy jej przedstawieniu) = sama na środku
+
+
+func _is_protagonist(ch: DialogicCharacter) -> bool:
+	return ch.get_identifier() == PROTAGONIST or ch.get_character_name() == PROTAGONIST
+
+
+## Zostawia na ekranie tylko tę postać, na środku.
+func _stage_alone(ch: DialogicCharacter, portrait: String) -> void:
+	for other in Dialogic.Portraits.get_joined_characters():
+		if other != ch:
+			_leave_instant(other)
+	if Dialogic.Portraits.is_character_joined(ch):
+		var pos: String = Dialogic.Portraits.portraits.get(ch.get_identifier(), {}).get("position_id", "center")
+		if pos != "center":
+			Dialogic.Portraits.move_character(ch, "center", 0.0)
+	else:
+		if portrait == "":
+			portrait = ch.default_portrait
+		Dialogic.Portraits.join_character(ch, portrait, "center", false, 0, "", "Fade In", 0.2, false)
+
+
+func _leave_instant(ch: DialogicCharacter) -> void:
+	if Dialogic.Portraits.is_character_joined(ch):
+		Dialogic.Portraits.leave_character(ch, "Instant Out", 0.0, false)

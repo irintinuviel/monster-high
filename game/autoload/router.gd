@@ -6,6 +6,8 @@ signal room_changed(room_id: String)
 const ROOM_DIR := "res://game/rooms/"
 
 var current_room_id := ""
+## pokój, z którego przyszliśmy (korytarze 3D ustawiają gracza przed jego drzwiami)
+var previous_room_id := ""
 var _busy := false
 
 
@@ -17,14 +19,17 @@ func room_exists(room_id: String) -> bool:
 	return ResourceLoader.exists(room_path(room_id))
 
 
-func go_to(room_id: String) -> void:
-	if _busy or room_id == current_room_id:
+## force: wczytaj pokój ponownie, nawet gdy już w nim jesteśmy (wczytanie gry).
+func go_to(room_id: String, force := false) -> void:
+	if _busy or (room_id == current_room_id and not force):
 		return
 	if not room_exists(room_id):
 		Hud.toast("Room \"%s\" does not exist yet (%s)" % [room_id, room_path(room_id)])
 		return
 	_busy = true
+	Sfx.play("door")
 	await Hud.fade_out()
+	previous_room_id = current_room_id
 	get_tree().change_scene_to_file(room_path(room_id))
 	# Zmiana sceny jest odroczona do końca klatki.
 	await get_tree().process_frame

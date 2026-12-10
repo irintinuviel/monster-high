@@ -1,6 +1,23 @@
-join Monstromi (scary) center
-[voice path="res://audio/voice/HOP/HOP_V03_shh.ogg"]
-Monstromi (amused): Shhh... There are humans out there, sweetie. Mother knows best.
-leave Monstromi
-[signal arg="toast End of the sample prologue"]
-jump ch1_01/
+[signal arg="music stop"]
+[signal arg="sfx announce_chime"]
+[wait time="0.6"]
+[signal arg="sfx monitor_on"]
+[signal arg="cutscene monitor"]
+Monstromi: Ding-dong! Attention, attention! Is everyone awake? Good!
+[signal arg="cutscene pose happy"]
+Monstromi: All students, please come to the **auditorium** right away for the welcome ceremony!
+[signal arg="cutscene pose cheer"]
+Monstromi: Don't dawdle, my little ones! Mother hates waiting!
+[signal arg="cutscene end"]
+[signal arg="sfx monitor_off"]
+join Cleo (outburst) center [animation="Bounce In" length="0.4"]
+Cleo (outburst): {angry}"Mother"?! Whose mother? Certainly not mine!
+Clawdeen (stunned): That voice came from every monitor in the hall at once.
+leave --All--
+[signal arg="sfx door"]
+Deuce (serious): {surprise}Hear that? The doors to the rest of the school just **unlocked**.
+leave Deuce
+set {ch0.ogloszenie} = true
+Frankie (determined): Then let's go. Whoever "Mother" is, I want answers.
+[signal arg="room aula"]
+jump prolog_03/

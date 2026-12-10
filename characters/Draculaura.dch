@@ -71,7 +71,7 @@
 },
 "crying": {
 "export_overrides": {
-"image": "\"res://art/sprites_half/DRA/DRA_07_crying.png\""
+"image": "\"res://art/sprites_half/DRA/DRA_09_crying.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -89,7 +89,16 @@
 },
 "terrified": {
 "export_overrides": {
-"image": "\"res://art/sprites_half/DRA/DRA_terrified.png\""
+"image": "\"res://art/sprites_half/DRA/DRA_04_terrified.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"faint": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/DRA/DRA_07_faint.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

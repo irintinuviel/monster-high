@@ -1,12 +1,15 @@
-join Heath (excited) center
-Heath (excited): Yo! Heath Burns, the hottest guy in school! Literally.
+Heath (excited): Yo! Heath Burns, the hottest guy in school! {p 0.3}Literally.
 [signal arg="intro Heath"]
 Frankie: Frankie. Um... your head is smoking.
-Heath (dumb): Seriously?! Again? It's my nerves. When I get nervous, I kinda... you know.
-Heath (scared): Just don't tell anyone I'm scared, okay?
-leave Heath
+update Heath (dumb) [animation="Bounce" length="0.35"]
+Heath (dumb): {surprise}Seriously?! Again? It's my nerves. When I get nervous I kinda... flare up.
+Heath (flirt): But hey, if this place has a pool, I'm totally showing off my cannonball. The ladies love it.
+Clawdeen (arms_crossed): The ladies would throw you out, Burns.
+leave Clawdeen
+Heath (scared): ...Just don't tell anyone I'm scared, okay?
+set {ch0.poznana_Heath} = true
+leave --All--
 [end_timeline]
 label again
-join Heath (chill) center
-Heath (chill): Everything's fine. I'm cool. Totally cool. Nothing's on fire.
-leave Heath
+Heath (hesitant): If I hold my breath, I don't smoke. Probably. Hmmph.
+leave --All--

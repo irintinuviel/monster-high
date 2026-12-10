@@ -4,13 +4,16 @@ extends Node
 ## Pad emuluje mysz i klawiaturę, więc wszystko, co działa myszą, działa też padem:
 ##   lewa gałka      celownik (zwalnia nad postaciami, drzwiami i przyciskami)
 ##                   w korytarzu 3D: chodzenie
-##   prawa gałka     przewijanie pokoju / rozglądanie się w korytarzu / przewijanie list
+##   prawa gałka     przewijanie pokoju / rozglądanie się w korytarzu / przewijanie list /
+##                   na mapie: przesuwanie planu
+##   LT / RT         na mapie: oddal / przybliż
 ##   A (Cross)       klik: strzał, rozmowa, dalej w dialogu, wybór
 ##   B (Circle)      Esc: wstecz / zamknij
 ##   Start/Options   Tab: iCoffin
 ##   Back/Share      M: mapa
 ##   Y (Triangle)    E: dowody
-##   krzyżak         strzałki (menu iCoffina, listy, przewijanie)
+##   krzyżak         strzałki (menu iCoffina, listy, przewijanie, zakładki karty ucznia)
+##   LB / RB         PageUp / PageDown (poprzedni / następny uczeń na karcie)
 ##   RT / L3         bieg w korytarzu
 ## Gra sama przełącza się między padem a myszą (zmienna active).
 
@@ -35,6 +38,8 @@ const KEYS := {
 	JOY_BUTTON_START: KEY_TAB,
 	JOY_BUTTON_BACK: KEY_M,
 	JOY_BUTTON_Y: KEY_E,
+	JOY_BUTTON_LEFT_SHOULDER: KEY_PAGEUP,
+	JOY_BUTTON_RIGHT_SHOULDER: KEY_PAGEDOWN,
 	JOY_BUTTON_DPAD_UP: KEY_UP,
 	JOY_BUTTON_DPAD_DOWN: KEY_DOWN,
 	JOY_BUTTON_DPAD_LEFT: KEY_LEFT,
@@ -81,7 +86,8 @@ func _on_button(ev: InputEventJoypadButton) -> void:
 	match ev.button_index:
 		JOY_BUTTON_A:
 			# w iCoffinie A zatwierdza zaznaczony kafelek (nawigacja krzyżakiem), gdzie indziej klika
-			if (Hud._icoffin != null and Hud._icoffin.is_open()) or Hud.is_confirm_open():
+			# (na pełnoekranowej karcie ucznia A znów klika)
+			if (Hud._icoffin != null and Hud._icoffin.is_open() and not Hud._icoffin.is_report_open()) 					or Hud.is_confirm_open() or Hud.menu_open():
 				_key(KEY_ENTER, ev.pressed)
 			else:
 				_click(ev.pressed)
@@ -96,7 +102,7 @@ func _click(pressed: bool) -> void:
 	m.button_index = MOUSE_BUTTON_LEFT
 	m.pressed = pressed
 	m.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
-	m.position = get_viewport().get_mouse_position()
+	m.position = _window_mouse()
 	m.global_position = m.position
 	Input.parse_input_event(m)
 
@@ -111,6 +117,13 @@ func _key(code: Key, pressed: bool) -> void:
 	Input.parse_input_event(k)
 
 
+## Pozycja kursora we współrzędnych okna. Input.parse_input_event oczekuje właśnie ich
+## (Godot sam przelicza je na piksele gry 1920x1080); pozycja z get_mouse_position() jest
+## już przeliczona, więc przy oknie innym niż 1920x1080 klik trafiałby obok celownika.
+func _window_mouse() -> Vector2:
+	return get_viewport().get_final_transform() * get_viewport().get_mouse_position()
+
+
 func _wheel(up: bool) -> void:
 	for pressed in [true, false]:
 		var m := InputEventMouseButton.new()
@@ -118,7 +131,7 @@ func _wheel(up: bool) -> void:
 		m.button_index = MOUSE_BUTTON_WHEEL_UP if up else MOUSE_BUTTON_WHEEL_DOWN
 		m.pressed = pressed
 		m.factor = 1.0
-		m.position = get_viewport().get_mouse_position()
+		m.position = _window_mouse()
 		m.global_position = m.position
 		Input.parse_input_event(m)
 
@@ -181,7 +194,8 @@ func _process(delta: float) -> void:
 	# --- prawa gałka w nakładkach (iCoffin, mapa, dowody): kółko myszy ---
 	var r := right_stick()
 	_wheel_t -= delta
-	if absf(r.y) > 0.3 and Hud.overlay_open() and _wheel_t <= 0.0:
+	var map_open: bool = Hud._map != null and Hud._map.visible      # mapa sama czyta gałkę (przesuwanie)
+	if absf(r.y) > 0.3 and Hud.overlay_open() and not map_open and _wheel_t <= 0.0:
 		_wheel(r.y < 0)
 		_wheel_t = WHEEL_INTERVAL / absf(r.y)
 
@@ -190,6 +204,8 @@ func _process(delta: float) -> void:
 func _on_target() -> bool:
 	if Hud.is_tooltip_visible():
 		return true
+	if Hud._map != null and Hud._map.call("pad_on_target"):
+		return true
 	var hovered := get_viewport().gui_get_hovered_control()
 	if hovered is BaseButton:
 		return true
@@ -197,5 +213,7 @@ func _on_target() -> bool:
 	if scene:
 		var cast := scene.get_node_or_null("Characters")
 		if cast and cast.get("_hovered") != null:
+			return true
+		if scene.get("_hover") is RefCounted:      # pokój-wycinanka
 			return true
 	return false

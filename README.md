@@ -17,7 +17,7 @@ Gra reaguje na zdarzenie **Signal** z tekstem:
 | Sygnał | Co robi |
 |---|---|
 | `room pool` | przejście do pokoju (dialog trwa dalej) |
-| `explore pool ch1_03_narada ch1.kaluza,ch1.krata` | swobodne zwiedzanie; gdy wszystkie zmienne będą `true`, sama startuje oś `ch1_03_narada` |
+| `explore pool ch1_03_narada ch1.kaluza` | swobodne zwiedzanie; gdy wszystkie zmienne będą `true`, sama startuje oś `ch1_03_narada` |
 | `free` | swobodne zwiedzanie bez celu |
 | `title Rozdział 1\|Family First` | plansza rozdziału |
 | `toast Nowa Kula Prawdy!` | krótki komunikat |

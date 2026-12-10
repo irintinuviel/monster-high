@@ -1,12 +1,13 @@
-join Cleo (haughty) center
 Cleo (haughty): Of course you already know me. Cleo de Nile. The queen of this school.
 [signal arg="intro Cleo"]
 Frankie: I'm Frankie. I actually just started here.
 Cleo (lecturing): It shows. Rule number one: don't get in my way. Rule number two: see rule number one.
-Cleo (annoyed): Now excuse me, my father will hear about this scandal. Locking ME in? Me?!
-leave Cleo
+update Cleo (outburst) [animation="Shake X" length="0.4"]
+Cleo (outburst): {angry}Locking ME in? With commoners?! {shake 0.6}My father will have someone's head for this!
+Cleo (side_glance): ...Several heads, probably. He has a collection.
+set {ch0.poznana_Cleo} = true
+leave --All--
 [end_timeline]
 label again
-join Cleo (side_glance) center
-Cleo (side_glance): You're still here? Please, keep your distance from my aura.
-leave Cleo
+Cleo (annoyed): Stop staring at me and go find a way out!
+leave --All--

@@ -7,6 +7,9 @@ extends CanvasLayer
 ##   [signal arg="cutscene end"]               scena znika
 ##
 ## Nowa scena = nowa funkcja _scene_<nazwa>() zwracająca po zakończeniu animacji.
+## Sceny: monstromi_drop (Monstromi spada na scenę auli),
+##        monitor (zbliżenie na monitor w holu, Monstromi mówi z ekranu;
+##        miny: [signal arg="cutscene pose scary"] - neutral/amused/cheer/happy/scary)
 ## Uczniowie widziani od tyłu: art/cutscenes/backs/<Imię>.png
 ## (generator _backup_placeholdery/cutscene_backs.py).
 
@@ -48,6 +51,10 @@ func _process(delta: float) -> void:
 		var node: Node2D = it[0]
 		if is_instance_valid(node):
 			node.position = it[1] + Vector2(sin(_t * 1.3 + it[2]) * it[3] * 0.4, sin(_t * 2.1 + it[2]) * it[3])
+	if _tv:                                   # Monstromi na monitorze: kołysanie, przy mówieniu podskoki
+		var talk := absf(sin(_t * 14.0)) if _talking else 0.0
+		_tv.position = _tv_base + Vector2(sin(_t * 1.1) * 4.0, sin(_t * 1.7) * 3.0 - talk * 10.0)
+		_tv.scale = Vector2(1.0 + talk * 0.015, 1.0 - talk * 0.02)
 	if _shake > 0.0:
 		_shake = maxf(_shake - delta * 2.5, 0.0)
 		_root.position = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * 26.0 * _shake
@@ -238,3 +245,140 @@ func _scene_monstromi_drop() -> void:
 	glow.tween_property(spot, "color:a", 0.17, 1.2).set_trans(Tween.TRANS_SINE)
 	glow.tween_property(spot, "color:a", 0.24, 1.2).set_trans(Tween.TRANS_SINE)
 	await _wait(0.6)
+
+
+# ---------- Monstromi na monitorze w holu ----------
+
+const MON_POSES := {
+	"neutral": "res://art/sprites_half/MON/MON_00_neutral.png",
+	"amused": "res://art/sprites_half/MON/MON_01_amused.png",
+	"cheer": "res://art/sprites_half/MON/MON_02_cheer.png",
+	"happy": "res://art/sprites_half/MON/MON_03_happy.png",
+	"scary": "res://art/sprites_half/MON/MON_04_scary.png",
+}
+## monitor w tle holu (piksele entrance.png): sam ekran i kadr zbliżenia (16:9)
+const MONITOR_SCREEN := Rect2(2452, 552, 456, 268)
+const MONITOR_VIEW := Rect2(2280, 500, 800, 450)
+
+var _tv: TextureRect                 # Monstromi na ekranie
+var _tv_fx: ShaderMaterial
+var _tv_base := Vector2.ZERO
+var _talking := false
+
+
+## Zmiana miny Monstromi na monitorze: [signal arg="cutscene pose scary"]
+func set_pose(pose: String) -> void:
+	if _tv == null or not MON_POSES.has(pose):
+		return
+	_tv.texture = _bust(MON_POSES[pose])
+	if _tv_fx:                                # krótkie zakłócenie przy zmianie obrazu
+		var tw := create_tween()
+		tw.tween_method(func(v): _tv_fx.set_shader_parameter("static_amount", v), 0.7, 0.0, 0.25)
+
+
+## Górna część postaci (popiersie) do pokazania na ekranie.
+func _bust(path: String) -> AtlasTexture:
+	var tex: Texture2D = load(path)
+	var at := AtlasTexture.new()
+	at.atlas = tex
+	var w := tex.get_width()
+	at.region = Rect2(0, 0, w, tex.get_height() * 0.6)     # głowa i tułów
+	return at
+
+
+func _scene_monitor() -> void:
+	# hol na cały ekran, potem kamera jedzie do monitora
+	var tex := AtlasTexture.new()
+	tex.atlas = load("res://art/rooms/entrance.png")
+	tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
+	var bg := TextureRect.new()
+	bg.texture = tex
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.size = Vector2(1920, 1080)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(bg)
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(black)
+	var tw := create_tween()
+	tw.tween_property(black, "color:a", 0.0, 0.4)
+	tw.tween_interval(0.3)
+	tw.tween_property(tex, "region", MONITOR_VIEW, 1.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tw.parallel().tween_property(bg, "modulate", Color(0.82, 0.78, 0.92), 1.7)
+	await tw.finished
+	black.queue_free()
+
+	# ekran monitora w zbliżeniu
+	var k := 1920.0 / MONITOR_VIEW.size.x
+	var screen := Control.new()
+	screen.position = (MONITOR_SCREEN.position - MONITOR_VIEW.position) * k
+	screen.size = MONITOR_SCREEN.size * k
+	screen.clip_contents = true
+	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(screen)
+	var glow_bg := ColorRect.new()
+	glow_bg.size = screen.size
+	glow_bg.color = Color(0.16, 0.06, 0.22)
+	screen.add_child(glow_bg)
+	_tv = TextureRect.new()
+	_tv.texture = _bust(MON_POSES.neutral)
+	_tv.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_tv.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_tv.size = screen.size * Vector2(1.0, 1.0)
+	_tv.pivot_offset = Vector2(screen.size.x / 2, screen.size.y)
+	_tv.modulate.a = 0.0
+	_tv_base = _tv.position
+	screen.add_child(_tv)
+	var fx := ColorRect.new()                 # linie, szum, winieta i odblask szyby
+	fx.size = screen.size
+	fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tv_fx = ShaderMaterial.new()
+	_tv_fx.shader = Shader.new()
+	_tv_fx.shader.code = """shader_type canvas_item;
+uniform float static_amount = 1.0;
+float rnd(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void fragment() {
+	vec2 uv = UV;
+	float n = rnd(floor(uv * vec2(320.0, 180.0)) + floor(TIME * 30.0));
+	float lines = 0.5 + 0.5 * sin(uv.y * 520.0 + TIME * 6.0);
+	float roll = smoothstep(0.0, 0.04, abs(fract(uv.y - TIME * 0.18) - 0.5));
+	float vig = smoothstep(0.85, 0.35, distance(uv, vec2(0.5)));
+	float glare = smoothstep(0.02, 0.0, abs(uv.x * 0.6 + uv.y - 0.55)) * 0.10
+		+ smoothstep(0.06, 0.0, abs(uv.x * 0.6 + uv.y - 0.72)) * 0.06;
+	vec3 col = mix(vec3(0.0), vec3(n), static_amount);
+	float a = static_amount * 0.95 + (1.0 - static_amount) * (0.10 * lines + 0.25 * (1.0 - vig) + 0.05 * (1.0 - roll));
+	col = mix(col, vec3(0.05, 0.0, 0.08), (1.0 - static_amount) * (1.0 - vig) * 0.6);
+	col += vec3(0.9, 0.85, 1.0) * glare;
+	COLOR = vec4(col, clamp(a + glare, 0.0, 1.0));
+}"""
+	fx.material = _tv_fx
+	screen.add_child(fx)
+	# ekran się włącza: błysk, szum, potem obraz
+	_flash(0.25)
+	await _wait(0.5)
+	_tv.modulate.a = 1.0
+	var on := create_tween()
+	on.tween_method(func(v): _tv_fx.set_shader_parameter("static_amount", v), 1.0, 0.0, 0.6)
+	await on.finished
+	# Monstromi "mówi", gdy w dialogu leci jego kwestia
+	if Dialogic.has_subsystem("Text"):
+		Dialogic.Text.text_started.connect(_on_text_started)
+		Dialogic.Text.text_finished.connect(_on_text_finished)
+	await _wait(0.3)
+
+
+func _on_text_started(info: Dictionary) -> void:
+	var ch = info.get("character")
+	_talking = ch != null and String(ch.resource_path).get_file().get_basename() == "Monstromi"
+
+
+func _on_text_finished(_info: Dictionary) -> void:
+	_talking = false
+
+
+func _exit_tree() -> void:
+	if Dialogic.has_subsystem("Text") and Dialogic.Text.text_started.is_connected(_on_text_started):
+		Dialogic.Text.text_started.disconnect(_on_text_started)
+		Dialogic.Text.text_finished.disconnect(_on_text_finished)

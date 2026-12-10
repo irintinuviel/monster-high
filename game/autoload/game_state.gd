@@ -13,6 +13,17 @@ const EVIDENCE_DIR := "res://game/data/kule/"
 
 ## Kliknięte już hotspoty (żeby przy kolejnym kliknięciu puścić krótszy tekst).
 var examined := {}
+## Uczniowie, których już nie ma (sala rozpraw pokazuje za nich skulette w ramce): imię -> true.
+var trial_absent := {}
+## Historia dialogów do Backlogu: [[imię, tekst], ...] (najnowsze na końcu).
+var backlog: Array = []
+const BACKLOG_MAX := 400
+
+
+func add_backlog(who: String, text: String) -> void:
+	backlog.append([who, text])
+	if backlog.size() > BACKLOG_MAX:
+		backlog = backlog.slice(backlog.size() - BACKLOG_MAX)
 
 
 func get_var(path: String) -> Variant:

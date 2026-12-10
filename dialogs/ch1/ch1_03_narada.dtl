@@ -14,12 +14,6 @@ Cleo (haughty): It's obvious. Someone beat her up. Her blood is everywhere.
 	[voice path="res://audio/voice/FRA/FRA_V02_objection.ogg"]
 	Frankie (objection): No, that's wrong! Lagoona's blood is green, and this puddle is red!
 	jump koniec
-- Pink Thread | [if {kule.ch1_nitka} == true]
-	leave Cleo
-	join Frankie (troubled) center
-	Frankie (troubled): No... that doesn't fit.
-	leave Frankie
-	jump rozprawa
 - Mother's Report
 	leave Cleo
 	join Frankie (troubled) center

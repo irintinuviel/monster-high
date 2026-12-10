@@ -1,12 +1,14 @@
-join Scarah (neutral) center
 Scarah (neutral): Hi, Frankie. No need to introduce yourself. I can hear what you're thinking.
 [signal arg="intro Scarah"]
-Frankie: You... read minds?
-Scarah (mind_read): Yes. And right now you're thinking that's a little creepy. Don't worry, I'm used to it.
-Scarah (worried): It's just strange that everyone's thoughts here are so... quiet. Like someone muffled them.
-leave Scarah
+Frankie (shocked): {surprise}You... read minds?
+Scarah (mind_read): Yes. And now you're thinking that's a little creepy. Don't worry, I'm used to it.
+Scarah (worried): It's just strange. Everyone's thoughts here are so... quiet. Like someone put a blanket over them.
+Scarah (worried): Yours are the quietest of all. {p 0.5}Like a **locked drawer**.
+Frankie (troubled): Is that... bad?
+Scarah (neutral): I don't know yet. Let's find out together.
+set {ch0.poznana_Scarah} = true
+leave --All--
 [end_timeline]
 label again
-join Scarah (hands_on_hips) center
 Scarah (hands_on_hips): No, I won't tell you what Deuce is thinking.
-leave Scarah
+leave --All--

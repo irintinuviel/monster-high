@@ -23,7 +23,15 @@ centered = false
 [node name="DoorHallway" type="Area2D" parent="Hotspots"]
 script = ExtResource("hot")
 label = "Hallway"
-target_room = "corridor"
+target_room = "hall_north"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorHallway"]
 polygon = PackedVector2Array(220, 830, 220, 560, 250, 500, 310, 470, 370, 500, 400, 560, 400, 830)
+
+[node name="DoorLockerRoom" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Locker Room"
+target_room = "locker_room"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorLockerRoom"]
+polygon = PackedVector2Array(1700, 790, 1700, 670, 1720, 635, 1750, 622, 1780, 635, 1800, 670, 1800, 790)
