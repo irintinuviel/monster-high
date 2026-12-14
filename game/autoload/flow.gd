@@ -10,7 +10,10 @@ extends Node
 ##   free                               swobodne zwiedzanie bez celu
 ##   title <tytuł>|<podtytuł>           plansza rozdziału
 ##   toast <tekst>                      krótki komunikat na ekranie
+##   present <id> [ile]                 daje prezent (lista: game/data/presents.gd) i pokazuje komunikat
 ##   music <ścieżka.ogg> / music stop   muzyka w tle
+##   room <id> <ścieżka muzyki>         przejście do pokoju z inną muzyką niż jego własna (jednorazowo)
+##   hud off / hud on                   schowaj / pokaż ramkę: pasek z głośnikiem, rozdział i pora dnia
 ##   menu                               powrót do menu głównego
 ##   intro <Postać>                     plansza przedstawienia postaci (np. intro Clawdeen)
 ##   cutscene <nazwa> / cutscene end    animowana scena (game/ui/cutscene.gd), zostaje pod dialogiem do "end"
@@ -41,6 +44,7 @@ extends Node
 
 enum Mode { MENU, DIALOG, FREE }
 
+const PRESENTS := preload("res://game/data/presents.gd")
 const START_TIMELINE := "prolog_01"
 
 var mode := Mode.MENU
@@ -62,6 +66,8 @@ func _ready() -> void:
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
 	Dialogic.Text.about_to_show_text.connect(_on_text)
 	Dialogic.event_handled.connect(_on_event_handled)
+	# głosy zawsze na szynie Voice (suwak "Voices"), także gdy karta Voice ma domyślne Master
+	Dialogic.Voice.voiceline_started.connect(func(_i): Dialogic.Voice.set_bus("Voice"))
 	# skróty {shock}, **słowo** itd. - przed zmiennymi Dialogic (kolejność 30)
 	Dialogic.Text.text_modifiers.append({"method": modifier_shortcuts,
 		"type": 0, "order": 20})        # 0 = TEXT_ONLY
@@ -72,6 +78,7 @@ func new_game() -> void:
 	Dialogic.VAR.reset()
 	GameState.examined.clear()
 	GameState.trial_absent.clear()
+	GameState.presents.clear()
 	GameState.backlog.clear()
 	explore_next = ""
 	play(START_TIMELINE)
@@ -131,7 +138,14 @@ func _on_signal(arg: Variant) -> void:
 	var rest := text.substr(parts[0].length()).strip_edges()
 	match parts[0]:
 		"room":
+			if parts.size() > 2 and parts[1] != Router.current_room_id:
+				Router.next_music = load(parts[2])
 			_go_room(parts[1])
+		"hud":
+			if rest == "off":
+				Hud.set_frame_visible(false)
+			else:
+				Hud.fade_frame_in()
 		"explore":
 			explore_next = parts[2] if parts.size() > 2 else ""
 			explore_vars = parts[3].split(",", false) if parts.size() > 3 else PackedStringArray()
@@ -143,6 +157,8 @@ func _on_signal(arg: Variant) -> void:
 			Hud.chapter_card(t[0], t[1] if t.size() > 1 else "")
 		"toast":
 			Hud.toast(rest)
+		"present":
+			_give_present(parts[1] if parts.size() > 1 else "", int(parts[2]) if parts.size() > 2 else 1)
 		"music":
 			Hud.play_music(null if rest == "stop" else load(rest))
 		"sfx":
@@ -181,13 +197,39 @@ func _on_signal(arg: Variant) -> void:
 			push_warning("Flow: unknown signal command: " + text)
 
 
+func _give_present(id: String, amount: int) -> void:
+	var present := PRESENTS.find(id)
+	if present.is_empty():
+		push_warning("Flow: no present with id \"%s\" in game/data/presents.gd" % id)
+		return
+	GameState.add_present(id, amount)
+	if amount > 0:
+		Hud.toast("New present: %s%s" % [present[1], " x%d" % amount if amount > 1 else ""])
+
+
 func _show_intro(character_id: String) -> void:
 	# dialog stoi, dopóki plansza postaci nie zniknie
 	Dialogic.paused = true
-	Sfx.play("character_intro")
+	# gitara z końcówki odcinka w wersji tej postaci (tools/intro_music.py) albo zwykła;
+	# plansza trwa dokładnie tyle co ona
+	var slot := "character_intro_" + character_id
+	if not Sfx.map.has(slot):
+		slot = "character_intro"
+	var stream: AudioStream = Sfx.stream_for(slot)
 	var card: CanvasLayer = preload("res://game/ui/character_intro.gd").new()
 	get_tree().root.add_child(card)
-	await card.play(character_id)
+	if stream:
+		card.play(character_id, stream.get_length())
+	else:
+		card.play(character_id)
+	await card.started
+	var sting := Sfx.play(slot)
+	if sting:
+		Hud.duck_music(true, 0.15)
+	await card.finished
+	if sting:
+		Sfx.fade_out(sting, stream, 0.5)   # gra jeszcze tylko wtedy, gdy planszę pominięto
+		Hud.duck_music(false, 1.0)
 	Dialogic.paused = false
 
 

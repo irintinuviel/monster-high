@@ -5,7 +5,8 @@ extends CanvasLayer
 ##
 ## Wywołanie z osi czasu Dialogic:  [signal arg="intro Clawdeen"]
 ## (Flow wstrzymuje dialog, pokazuje planszę i wznawia po jej zamknięciu.)
-## Plansza znika sama po HOLD sekundach albo po kliknięciu / Enter / Spacji.
+## Plansza znika razem z końcem swojej muzyki (bez muzyki: po DEFAULT_TIME sekundach)
+## albo po kliknięciu / Enter / Spacji.
 ##
 ## Dane postaci (pełne imię, tytuł, kolor kasety) są w INTROS poniżej.
 ## Tło = wzór postaci z paska bocznego, z którego wygenerowano duży, ostry obraz
@@ -14,7 +15,8 @@ extends CanvasLayer
 const NAME_FONT := Fonts.NAME
 const TITLE_FONT := Fonts.GOTHIC
 const DIR := "res://art/ui/intro/"
-const HOLD := 3.5
+const DEFAULT_TIME := 4.4   # cały czas planszy, gdy postać nie ma muzyki
+const FADE_OUT := 0.3
 ## Tła bg_<Postać>.png mają 4x rozdzielczość wzoru; 2.6 / 4 = ta sama wielkość wzoru
 ## co wcześniej, ale ostra (na ekranie 1440p to ~1:1). Generator:
 ## _backup_placeholdery/intro_backgrounds_hq.py
@@ -44,6 +46,7 @@ const INTROS := {
 const REEL_L := Vector2(435, 465)   # środki szpul w obrazku kasety (1263x1128)
 const REEL_R := Vector2(807, 492)
 
+signal started    # plansza gotowa, zaczyna się animacja wejścia: moment na start muzyki
 signal finished
 
 var _skip := false
@@ -54,8 +57,8 @@ var _bg: TextureRect
 var _t := 0.0
 
 
-## Pokaż planszę postaci i poczekaj, aż zniknie.
-func play(character_id: String) -> void:
+## Pokaż planszę postaci i poczekaj, aż zniknie. time = ile trwa cała plansza (długość muzyki).
+func play(character_id: String, time := DEFAULT_TIME) -> void:
 	layer = 30
 	var data: Array = INTROS.get(character_id, [character_id.to_upper(), "", Color("#ff6fb0")])
 	var root := Control.new()
@@ -78,7 +81,7 @@ func play(character_id: String) -> void:
 	var margin := _bg.size * BG_SCALE - Vector2(1920, 1080)   # ile obrazu wystaje poza ekran
 	_bg.position = Vector2.ZERO
 	var pan := create_tween()
-	pan.tween_property(_bg, "position", -margin, HOLD + 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pan.tween_property(_bg, "position", -margin, time + 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	# czarny ukośny pas z różowymi krawędziami
 	var band := Polygon2D.new()
@@ -160,6 +163,8 @@ func play(character_id: String) -> void:
 	root.add_child(flash)
 
 	# ---- animacja wejścia ----
+	started.emit()
+	var start := Time.get_ticks_msec()
 	var cas_scale := 0.8
 	_cassette.scale = Vector2.ONE * 0.4
 	_cassette.rotation = deg_to_rad(-30)
@@ -176,14 +181,12 @@ func play(character_id: String) -> void:
 	await get_tree().create_timer(0.6).timeout
 	_ready_for_skip = true
 
-	var waited := 0.0
-	while waited < HOLD and not _skip:
+	while not _skip and (Time.get_ticks_msec() - start) / 1000.0 < time - FADE_OUT:
 		await get_tree().process_frame
-		waited += get_process_delta_time()
 
 	# ---- wyjście ----
 	var out := create_tween()
-	out.tween_property(root, "modulate:a", 0.0, 0.3)
+	out.tween_property(root, "modulate:a", 0.0, FADE_OUT)
 	await out.finished
 	finished.emit()
 	queue_free()

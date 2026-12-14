@@ -1,7 +1,7 @@
 extends Control
 ## Menu główne: New Game, Continue (ostatni zapis), Load Game, Options, Quit.
 ## Jak kartka z inspiracji (card.jpg): po bokach romby z twarzami uczniów, które co chwilę
-## obracają się na inne postacie, w środku kartka w linie z logo i przyciskami,
+## obracają się na inne postacie, w środku ciemny półprzezroczysty panel z logo i przyciskami,
 ## a pod spodem tło w kratę argyle.
 ## Twarze: art/ui/menu_faces/*.png (generuje je tools/make_menu_faces.py).
 
@@ -30,21 +30,6 @@ void fragment() {
 	c.rgb = mix(c.rgb, vec3(1.0), smoothstep(0.905, 0.915, d));     // białe obszycie
 	c.rgb = mix(c.rgb, vec3(0.04, 0.0, 0.06), smoothstep(0.965, 0.975, d)); // czarny kontur
 	COLOR = vec4(c.rgb, 1.0 - smoothstep(0.992, 1.0, d));
-}
-"""
-
-const PAPER_SHADER := """
-shader_type canvas_item;
-uniform float line_gap = 46.0;
-uniform vec2 size = vec2(1000.0, 1000.0);
-void fragment() {
-	vec2 px = UV * size;
-	vec3 c = vec3(1.0, 0.985, 0.995);
-	float line = step(fract((px.y - 250.0) / line_gap), 2.0 / line_gap) * step(250.0, px.y);
-	c = mix(c, vec3(0.80, 0.80, 0.86), line);
-	float margin = step(abs(px.x - 92.0), 1.2);
-	c = mix(c, vec3(1.0, 0.55, 0.75), margin * step(200.0, px.y));
-	COLOR = vec4(c, 1.0);
 }
 """
 
@@ -147,38 +132,29 @@ func _build() -> void:
 			_tiles.append(t)
 			i += 1
 
-	# kartka w linie na środku
-	var paper_size := Vector2(1000, 1000)
-	var shadow := ColorRect.new()
-	shadow.color = Color(0, 0, 0, 0.45)
-	shadow.size = paper_size
-	shadow.position = Vector2(460 + 14, 40 + 16)
-	add_child(shadow)
-	var paper := ColorRect.new()
-	paper.size = paper_size
-	paper.position = Vector2(460, 40)
-	var pm := ShaderMaterial.new()
-	pm.shader = Shader.new()
-	pm.shader.code = PAPER_SHADER
-	pm.set_shader_parameter("size", paper_size)
-	paper.material = pm
-	add_child(paper)
-	var rim := Panel.new()                       # różowa ramka kartki
+	# ciemny półprzezroczysty panel na środku (krata prześwituje)
+	var panel_size := Vector2(1000, 1000)
+	var panel := ColorRect.new()
+	panel.color = Color(0.03, 0.0, 0.05, 0.78)
+	panel.size = panel_size
+	panel.position = Vector2(460, 40)
+	add_child(panel)
+	var rim := Panel.new()                       # różowa ramka panelu
 	var rs := StyleBoxFlat.new()
 	rs.draw_center = false
 	rs.border_color = PINK
 	rs.set_border_width_all(10)
 	rim.add_theme_stylebox_override("panel", rs)
-	rim.size = paper_size
-	paper.add_child(rim)
+	rim.size = panel_size
+	panel.add_child(rim)
 
 	# logo: MONSTER [herb] HIGH
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 10)
-	row.size = Vector2(paper_size.x, 200)
+	row.size = Vector2(panel_size.x, 200)
 	row.position = Vector2(0, 28)
-	paper.add_child(row)
+	panel.add_child(row)
 	row.add_child(_logo_word("MONSTER"))
 	var crest := TextureRect.new()
 	crest.texture = CREST
@@ -190,9 +166,9 @@ func _build() -> void:
 
 	var box := VBoxContainer.new()
 	box.size = Vector2(560, 0)
-	box.position = Vector2((paper_size.x - 560) / 2, 300)
+	box.position = Vector2((panel_size.x - 560) / 2, 300)
 	box.add_theme_constant_override("separation", 22)
-	paper.add_child(box)
+	panel.add_child(box)
 	_add(box, "New Game", _on_new_game)
 	_continue = _add(box, "Continue", _on_continue)
 	_load = _add(box, "Load Game", _open.bind("res://game/ui/menus/save_menu.gd"))
@@ -206,9 +182,9 @@ func _logo_word(text: String) -> Label:
 	l.add_theme_font_override("font", Fonts.NAME)
 	l.add_theme_font_size_override("font_size", 130)
 	l.add_theme_color_override("font_color", PINK)
-	l.add_theme_color_override("font_outline_color", Color("#1a0a1f"))
+	l.add_theme_color_override("font_outline_color", Color.WHITE)
 	l.add_theme_constant_override("outline_size", 18)
-	l.add_theme_color_override("font_shadow_color", Color(0.35, 0.78, 0.95, 0.9))
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.7))
 	l.add_theme_constant_override("shadow_offset_x", 6)
 	l.add_theme_constant_override("shadow_offset_y", 8)
 	return l
@@ -229,7 +205,7 @@ func _flip(t: TextureRect) -> void:
 func _add(box: Control, text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	_style_paper_button(b)
+	_style_menu_button(b)
 	b.pressed.connect(func(): Sfx.play("ui_click", 0.0, 0.04))
 	b.pressed.connect(cb)
 	box.add_child(b)
@@ -237,8 +213,8 @@ func _add(box: Control, text: String, cb: Callable) -> Button:
 	return b
 
 
-## Przycisk na kartce: różowy napis, po najechaniu różowy pasek z białym napisem.
-func _style_paper_button(b: Button) -> void:
+## Przycisk na panelu: jasny napis, po najechaniu różowy pasek z białym napisem.
+func _style_menu_button(b: Button) -> void:
 	b.add_theme_font_override("font", Fonts.HEADER)
 	b.add_theme_font_size_override("font_size", 62)
 	for st in ["normal", "hover", "focus", "pressed", "disabled"]:
@@ -253,10 +229,10 @@ func _style_paper_button(b: Button) -> void:
 			sb.shadow_color = Color(0.1, 0.0, 0.15, 0.85)
 			sb.shadow_offset = Vector2(6, 6)
 		b.add_theme_stylebox_override(st, sb)
-	b.add_theme_color_override("font_color", Color("#2a1030"))
+	b.add_theme_color_override("font_color", Color("#f3e9ff"))
 	for c in ["font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
 		b.add_theme_color_override(c, Color.WHITE)
-	b.add_theme_color_override("font_disabled_color", Color(0.55, 0.5, 0.6, 0.55))
+	b.add_theme_color_override("font_disabled_color", Color(0.73, 0.66, 0.88, 0.4))
 	b.mouse_entered.connect(func(): if not b.disabled: b.grab_focus())
 	b.focus_entered.connect(func(): Sfx.play("ui_move", -4.0, 0.05))
 

@@ -24,8 +24,8 @@ extends Node2D
 @export var music: AudioStream
 ## Oś czasu odtwarzana przy pierwszym wejściu do pokoju (tylko w swobodnym zwiedzaniu).
 @export var first_visit_timeline := ""
-## Esc / B pyta "Leave the room?" i przenosi do tego pokoju. Pusty = drzwi, którymi się
-## przyszło (jeśli pokój ma do niego drzwi), w przeciwnym razie pierwsze drzwi pokoju.
+## Esc / B pyta "Leave the room?" i przenosi do tego pokoju. Pusty = drzwi na korytarz
+## (hall_*); gdy pokój ich nie ma: drzwi, którymi się przyszło, albo pierwsze drzwi pokoju.
 ## Pokój bez żadnych drzwi i bez exit_room nie ma wyjścia przez Esc.
 @export var exit_room := ""
 @export_group("Przewijanie")
@@ -45,8 +45,7 @@ static var _visited := {}
 
 func _ready() -> void:
 	Hud.set_room_name(display_name)
-	if music:
-		Hud.play_music(music)
+	Router.play_room_music(music)
 	Dialogic.VAR.variable_changed.connect(_on_variable_changed)
 	_setup_camera()
 	if exit_room == "":
@@ -65,6 +64,11 @@ func _default_exit() -> String:
 		var t = node.get("target_room")
 		if t is String and t != "" and t != room_id:
 			targets.append(t)
+	# pokój z drzwiami na korytarz: Esc zawsze wychodzi na korytarz, nigdy w głąb
+	# (np. audytorium po powrocie z backstage'u)
+	var halls := targets.filter(func(t: String): return t.begins_with("hall_"))
+	if not halls.is_empty():
+		targets.assign(halls)
 	if targets.has(Router.previous_room_id):
 		return Router.previous_room_id
 	return targets[0] if not targets.is_empty() else ""

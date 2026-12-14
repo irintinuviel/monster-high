@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = "ch1_raport"
-title = "Mother's Report #1"
+title = "Monstromi's Report #1"
 description = "Lagoona Blue, time of death around 2:00 AM. Head injury from hitting a hard surface. No water in the lungs. Stamped: \"Sleeping sweetly ♥\"."
 chapter = 1
 order = 0

@@ -1,6 +1,7 @@
 [signal arg="cutscene monstromi_drop"]
 Monstromi: Ahem! Testing, testing... Is this thing on?
 Monstromi: Welcome, welcome, my dear students! What a terrifically gruesome turnout!
+[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="-5.0" bus="Voice"]
 Frankie: W-What is that thing?!
 Monstromi: I am Monstromi, your new headmaster! And I have a wonderful announcement for all of you...
 [signal arg="cutscene end"]

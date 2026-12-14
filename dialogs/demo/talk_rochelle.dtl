@@ -1,13 +1,18 @@
+[voice path="res://audio/voice/ROC/ROC_INTRODUCTION.wav" bus="Voice"]
 Rochelle (salute): Bonjour! Rochelle Goyle. Gargoyles protect their friends, and you look like a friend.
 [signal arg="intro Rochelle"]
 Frankie: Frankie. Thank you, that's sweet.
+[voice path="res://audio/voice/ROC/ROC_FORBIDDEN.wav" volume="-1.0" bus="Voice"]
 Rochelle (rule): According to the school rules, article fourteen, the hall doors may not be locked during class hours.
 update Rochelle (disappointed) [animation="Shake X" length="0.4"]
+[voice path="res://audio/voice/ROC/ROC_AGAINST_RULES.wav" volume="2.0" bus="Voice"]
 Rochelle (disappointed): {angry}And yet they are! And the windows are boarded! This is most against the rules.
+[voice path="res://audio/voice/ROC/ROC_HM.wav" volume="2.0" bus="Voice"]
 Rochelle (worried): Although... the boards were fitted very well. Like the walls of a keep before a **siege**.
 set {ch0.poznana_Rochelle} = true
 leave --All--
 [end_timeline]
 label again
+[voice path="res://audio/voice/ROC/ROC_DISASTER!.wav" volume="-2.0" bus="Voice"]
 Rochelle (point): I am writing a formal complaint. In triplicate.
 leave --All--

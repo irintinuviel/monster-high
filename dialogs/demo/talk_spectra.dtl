@@ -1,12 +1,16 @@
 join Spectra (excited) center
+[voice path="res://audio/voice/SPE/SPE_INTRODUCTION.wav" volume="1.0" bus="Voice"]
 Spectra (excited): Ooh, a new face! Spectra Vondergeist, author of Ghostly Gossip. Got any news for me?
 [signal arg="intro Spectra"]
 Frankie: Frankie. I think the only news is that we're all stuck here.
+[voice path="res://audio/voice/SPE/SPE_I_SMELL_A_SCOOP.wav" volume="-3.0" bus="Voice"]
 Spectra (gossip): Exactly! Hottest story of the season. I tried to float through the wall, but something bounces me back.
+[voice path="res://audio/voice/SPE/SPE_I_SIMPLY_HAD_TO_DOCUMENT_YOU.wav" volume="-2.0" bus="Voice"]
 Spectra (curious): Interesting... I'm writing that down. Anything you say may be published!
 leave Spectra
 [end_timeline]
 label again
 join Spectra (playful) center
+[voice path="res://audio/voice/SPE/SPE_THE_TRUTH_IS_ALWAYS_OUT_THERE.wav" volume="2.0" bus="Voice"]
 Spectra (playful): If you hear anything, come straight to me, okay?
 leave Spectra

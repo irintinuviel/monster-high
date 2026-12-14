@@ -1,4 +1,4 @@
-# Monster High: Mama wie najlepiej — szkielet gry
+# Monster High — szkielet gry
 
 Godot **4.5 lub nowszy** + Dialogic **2.0-alpha-20** (jest już w `addons/`, nic nie trzeba instalować).
 
@@ -30,7 +30,7 @@ Gra reaguje na zdarzenie **Signal** z tekstem:
 
 **Postacie**: 18 postaci jest gotowych w `characters/` z portretami zgodnymi z listą sprite'ów (`neutral`, `scared`, `objection`…). Wystarczy podmienić pliki PNG w `art/sprites/<KOD>/` na prawdziwe, z tą samą nazwą. Nowe miny dodajesz w edytorze postaci Dialogic.
 
-**Głosy**: zdarzenie **Voice** wstawione tuż przed linią tekstu (`[voice path="res://audio/voice/DRA/DRA_V03_scared.ogg"]`). Pliki trzymaj w `audio/voice/<KOD>/`.
+**Głosy**: zdarzenie **Voice** wstawione tuż przed linią tekstu (`[voice path="res://audio/voice/DRA/DRA_PANIC.wav" bus="Voice"]`). Pliki trzymaj w `audio/voice/<KOD>/`.
 
 ## Pokoje
 
@@ -61,7 +61,7 @@ art/sprites/      miny postaci (KOD_NR_nazwa.png)
 art/rooms/        tła pokojów
 art/props/        przedmioty i ciała
 art/maps/         mapy pięter
-audio/voice/      kwestie głosowe (KOD_Vnr_nazwa.ogg)
+audio/voice/      kwestie głosowe (KOD_OPIS.wav)
 game/autoload/    GameState, Router, Flow
 game/rooms/       pokoje + skrypty room/prop/hotspot
 game/ui/          HUD, mapa, menu

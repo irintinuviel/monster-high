@@ -7,17 +7,20 @@ Monstromi: Ding-dong! Attention, attention! Is everyone awake? Good!
 [signal arg="cutscene pose happy"]
 Monstromi: All students, please come to the **auditorium** right away for the welcome ceremony!
 [signal arg="cutscene pose cheer"]
-Monstromi: Don't dawdle, my little ones! Mother hates waiting!
+Monstromi: Don't dawdle, my little monsters! I hate waiting!
 [signal arg="cutscene end"]
 [signal arg="sfx monitor_off"]
 join Cleo (outburst) center [animation="Bounce In" length="0.4"]
-Cleo (outburst): {angry}"Mother"?! Whose mother? Certainly not mine!
+[voice path="res://audio/voice/CLE/CLE_OH_NO_SARCASTIC.wav" volume="2.0" bus="Voice"]
+Cleo (outburst): {angry}Excuse me?! Nobody gives orders to a de Nile!
+[voice path="res://audio/voice/CLD/CLD_SHOCK.wav" volume="1.0" bus="Voice"]
 Clawdeen (stunned): That voice came from every monitor in the hall at once.
 leave --All--
 [signal arg="sfx door"]
+[voice path="res://audio/voice/DEU/DEU_HOLDUP_ASEC.wav" bus="Voice"]
 Deuce (serious): {surprise}Hear that? The doors to the rest of the school just **unlocked**.
 leave Deuce
 set {ch0.ogloszenie} = true
-Frankie (determined): Then let's go. Whoever "Mother" is, I want answers.
+Frankie (determined): Then let's go. Whoever that was, I want answers.
 [signal arg="room aula"]
 jump prolog_03/

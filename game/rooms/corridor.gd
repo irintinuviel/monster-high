@@ -103,8 +103,7 @@ var _skip_motion := 0
 func _ready() -> void:
 	_snap_to_bays()
 	Hud.set_room_name(display_name)
-	if music:
-		Hud.play_music(music)
+	Router.play_room_music(music)
 	_build_environment()
 	_build_shell()
 	_build_pillars_and_lights()

@@ -8,13 +8,12 @@ extends CanvasLayer
 ## Sterowanie: strzałki / WASD / najechanie myszą = wybór, Enter / Spacja / klik = otwórz,
 ## Esc / prawy przycisk / fioletowy przycisk z czaszką = wstecz, Tab = zamknij.
 ##
-## Aplikacje: Presents, Regulations, System, Report Cards (lista uczniów z portretami
-## -> karta ucznia), Map, Truth Bullets (otwierają istniejące okna HUD).
+## Aplikacje: Presents (game/ui/presents.gd), Regulations (slajdy, game/ui/regulations.gd), System, Report Cards (karty uczniów,
+## game/ui/report_card.gd), Truth Bullets (game/ui/truth_bullets.gd), Map (otwiera mapę z HUD).
 ## Grafiki: art/ui/icoffin/v2/ (generator _backup_placeholdery/icoffin_v2_assets.py).
 
 const INTRO := preload("res://game/ui/character_intro.gd")
 const DIR := "res://art/ui/icoffin/v2/"
-const FACES := "res://art/ui/icoffin/faces/"
 const NUNITO := preload("res://art/ui/fonts/Nunito.ttf")
 const CARD_FONT := preload("res://art/ui/fonts/Graduate-Regular.ttf")
 const PINK := Color("#ff2084")
@@ -39,14 +38,18 @@ const COLS := 3
 ## Karta ucznia: dane w game/data/report_cards.gd, poziom przyjaźni w zmiennej friendship.<Imię>.
 const REPORT_CARD := preload("res://game/ui/report_card.gd")
 
+const TRUTH_BULLETS := preload("res://game/ui/truth_bullets.gd")
+const PRESENTS := preload("res://game/ui/presents.gd")
+const REGULATIONS := preload("res://game/ui/regulations.gd")
+## Regulamin: każda pozycja to jeden slajd (game/ui/regulations.gd).
 const RULES := [
 	"Students must stay inside Monster High at all times. The outside world is not safe.",
 	"Night time lasts from 10 p.m. to 7 a.m. Some areas are off-limits at night, so wandering the halls is... discouraged.",
-	"Do not damage the security cameras or the monitors. Mother is always watching.",
-	"Violence against Mother is strictly forbidden.",
-	"If a student takes the life of a classmate, a Family Meeting will be held after a short investigation.",
-	"If the culprit is exposed at the Family Meeting, only the culprit will be punished. If not, the culprit may leave the school and everyone else will be punished.",
-	"Mother may add new rules at any time.",
+	"Do not damage the security cameras or the monitors. Monstromi is always watching.",
+	"Violence against Headmistress Monstromi is strictly forbidden.",
+	"If a student takes the life of a classmate, a Class Trial will be held after a short investigation.",
+	"If the culprit is exposed at the Class Trial, only the culprit will be punished. If not, the culprit may leave the school and everyone else will be punished.",
+	"Monstromi may add new rules at any time.",
 ]
 
 var _device: Control
@@ -58,10 +61,11 @@ var _bold: FontVariation
 var _state := "home"
 var _sel := 0
 var _items: Array[Control] = []          # wybieralne elementy bieżącego ekranu
-var _scroll: ScrollContainer
 var _students: Array = []                # [id, pełne imię, tytuł]
-var _card_student := ""
 var _report: Control
+var _regulations: Control
+var _bullets: Control
+var _presents: Control
 var _open := false
 var _anim: Tween
 
@@ -85,8 +89,9 @@ func is_open() -> bool:
 	return _open
 
 
+## Pełnoekranowa karta, regulamin, dowody albo prezenty (na padzie A wtedy klika, zamiast zatwierdzać kafelek).
 func is_report_open() -> bool:
-	return _open and _state == "card"
+	return _open and _state in ["cards", "rules", "bullets", "presents"]
 
 
 static func unlocked() -> bool:
@@ -121,8 +126,9 @@ func close() -> void:
 		return
 	_open = false
 	Sfx.play("ui_back")
-	if _report:
-		_report.visible = false
+	for sheet in [_report, _regulations, _bullets, _presents]:
+		if sheet:
+			sheet.visible = false
 	if _anim:
 		_anim.kill()
 	_anim = create_tween().set_parallel()
@@ -222,7 +228,6 @@ func _clear_body() -> void:
 	for c in _body.get_children():
 		c.queue_free()
 	_items.clear()
-	_scroll = null
 	_sel = 0
 
 
@@ -280,99 +285,45 @@ func _show_home() -> void:
 
 
 func _show_cards() -> void:
+	# pełnoekranowe karty uczniów nad iCoffinem (game/ui/report_card.gd);
+	# otwierają się na ostatnio oglądanym uczniu
 	_state = "cards"
-	_header.text = "Report Cards"
-	_clear_body()
-	_scroll = ScrollContainer.new()
-	_scroll.position = Vector2(0, 14)
-	_scroll.size = _body.size - Vector2(0, 14)
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	_body.add_child(_scroll)
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 0)
-	list.custom_minimum_size.x = _body.size.x
-	_scroll.add_child(list)
-	for i in _students.size():
-		var row := Control.new()
-		row.custom_minimum_size = Vector2(_body.size.x, 88)
-		row.mouse_filter = Control.MOUSE_FILTER_PASS
-		row.mouse_entered.connect(_select.bind(i))
-		row.gui_input.connect(_on_item_input.bind(i))
-		var banner := TextureRect.new()             # różowy pas z serduszkami (tylko wybrany)
-		banner.texture = load(DIR + "banner.png")
-		banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		banner.position = Vector2(150, 14)
-		banner.size = Vector2(318, 56)
-		banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		banner.visible = false
-		row.add_child(banner)
-		_rect(row, Vector2(70, 84), Vector2(330, 2), Color("#b886c4"))
-		var frame := Panel.new()                    # ciemna, lekko przekrzywiona ramka portretu
-		frame.add_theme_stylebox_override("panel", _style(Color(0.12, 0.1, 0.14), Color(0.12, 0.1, 0.14), 0, 2))
-		frame.position = Vector2(70, 6)
-		frame.size = Vector2(78, 78)
-		frame.pivot_offset = frame.size / 2.0
-		frame.rotation = deg_to_rad(-3)
-		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(frame)
-		var face := TextureRect.new()
-		face.texture = load(FACES + "%s.png" % _students[i][0])
-		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		face.position = Vector2(4, 4)
-		face.size = Vector2(70, 70)
-		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		frame.add_child(face)
-		var l := _label(_students[i][1], 28)
-		l.add_theme_color_override("font_outline_color", Color(1, 1, 1, 0.6))
-		l.add_theme_constant_override("outline_size", 4)
-		l.position = Vector2(160, 20)
-		l.size = Vector2(300, 46)
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		l.clip_text = true
-		row.add_child(l)
-		list.add_child(row)
-		_items.append(row)
-	_select(0)
-
-
-func _show_card(student: Array) -> void:
-	# pełnoekranowa karta ucznia nad iCoffinem (game/ui/report_card.gd)
-	_state = "card"
-	_card_student = student[0]
 	if _report == null:
 		_report = REPORT_CARD.new()
 		add_child(_report)
 	_report.visible = true
-	_report.open(_students, _students.find(student))
+	_report.open(_students, _report.index)
 
 
-func _show_text_list(title: String, lines: Array, numbered: bool) -> void:
-	_header.text = title
-	_clear_body()
-	_scroll = ScrollContainer.new()
-	_scroll.position = Vector2(60, 16)
-	_scroll.size = Vector2(_body.size.x - 120, _body.size.y - 30)
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	_body.add_child(_scroll)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	_scroll.add_child(v)
-	for i in lines.size():
-		var p := PanelContainer.new()
-		var st := _style(Color(1, 1, 1, 0.55), Color("#b886c4"), 2, 10)
-		st.content_margin_left = 10
-		st.content_margin_right = 10
-		st.content_margin_top = 6
-		st.content_margin_bottom = 6
-		p.add_theme_stylebox_override("panel", st)
-		p.custom_minimum_size.x = _scroll.size.x
-		v.add_child(p)
-		var l := _label(("%d. " % (i + 1) if numbered else "") + lines[i], 21, INK, Fonts.TYPE)
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.custom_minimum_size.x = _scroll.size.x - 20
-		p.add_child(l)
+func _show_rules() -> void:
+	# pełnoekranowe slajdy z zasadami nad iCoffinem (game/ui/regulations.gd)
+	_state = "rules"
+	if _regulations == null:
+		_regulations = REGULATIONS.new()
+		add_child(_regulations)
+	_regulations.visible = true
+	_regulations.open(RULES)
+
+
+func _show_bullets() -> void:
+	# pełnoekranowa lista dowodów nad iCoffinem (game/ui/truth_bullets.gd)
+	_state = "bullets"
+	if _bullets == null:
+		_bullets = TRUTH_BULLETS.new()
+		add_child(_bullets)
+	_bullets.visible = true
+	Sfx.play("evidence_open")
+	_bullets.open()
+
+
+func _show_presents() -> void:
+	# pełnoekranowa lista prezentów nad iCoffinem (game/ui/presents.gd)
+	_state = "presents"
+	if _presents == null:
+		_presents = PRESENTS.new()
+		add_child(_presents)
+	_presents.visible = true
+	_presents.open()
 
 
 func _show_system() -> void:
@@ -448,15 +399,6 @@ func _select(i: int) -> void:
 				var bg: TextureRect = _items[k].get_child(0)
 				bg.texture = load(DIR + ("tile_sel.png" if on else "tile.png"))
 				_items[k].scale = Vector2.ONE * (1.06 if on else 1.0)
-		"cards":
-			for k in _items.size():
-				var on := k == _sel
-				_items[k].get_child(0).visible = on                      # różowy pas
-				var name_label: Label = _items[k].get_child(3)
-				name_label.add_theme_color_override("font_color", Color.WHITE if on else INK)
-				name_label.add_theme_constant_override("outline_size", 0 if on else 4)
-			if _scroll:
-				_scroll.ensure_control_visible.call_deferred(_items[_sel])
 		"system":
 			_items[_sel].grab_focus()
 
@@ -470,20 +412,15 @@ func _activate() -> void:
 					close()
 					Hud.toggle_map()
 				"bullets":
-					close()
-					Hud.toggle_evidence()
+					_show_bullets()
 				"presents":
-					_state = "presents"
-					_show_text_list("Presents", ["You don't have any presents yet."], false)
+					_show_presents()
 				"cards":
 					_show_cards()
 				"rules":
-					_state = "rules"
-					_show_text_list("Regulations", RULES, true)
+					_show_rules()
 				"system":
 					_show_system()
-		"cards":
-			_show_card(_students[_sel])
 		"system":
 			var item := _items[_sel]
 			if item is BaseButton and not item.disabled:
@@ -496,12 +433,10 @@ func _back() -> void:
 	match _state:
 		"home":
 			close()
-		"card":
-			var idx: int = _report.index
-			_report.visible = false
-			_show_cards()
-			_select(idx)
 		_:
+			for sheet in [_report, _regulations, _bullets, _presents]:
+				if sheet:
+					sheet.visible = false
 			var app := 0
 			for i in APPS.size():
 				if APPS[i][0] == _state:
@@ -511,17 +446,12 @@ func _back() -> void:
 
 
 func _move(dir: String) -> void:
-	if _state in ["home", "cards", "system"]:
+	if _state in ["home", "system"]:
 		Sfx.play("ui_move", -4.0, 0.05)
 	match _state:
 		"home":
 			var d := {"up": -COLS, "down": COLS, "left": -1, "right": 1}[dir] as int
 			_select(posmod(_sel + d, _items.size()))
-		"cards":
-			if dir == "up":
-				_select(_sel - 1)
-			elif dir == "down":
-				_select(_sel + 1)
 		"system":
 			if dir in ["up", "down"]:
 				var i := _sel
@@ -531,9 +461,6 @@ func _move(dir: String) -> void:
 					if not (_items[i] as Button).disabled:
 						_select(i)
 						break
-		"rules", "presents":
-			if _scroll:
-				_scroll.scroll_vertical += 50 if dir == "down" else -50
 
 
 func _on_item_input(event: InputEvent, i: int) -> void:
@@ -551,13 +478,19 @@ func _input(event: InputEvent) -> void:
 	if not _open or Hud.menu_open() or Hud.is_confirm_open():
 		return
 	var handled := true
-	if _state == "card" and _report.handle_input(event):
+	if _state == "cards" and _report.handle_input(event):
+		pass
+	elif _state == "rules" and _regulations.handle_input(event):
+		pass
+	elif _state == "bullets" and _bullets.handle_input(event):
+		pass
+	elif _state == "presents" and _presents.handle_input(event):
 		pass
 	elif event.is_action_pressed("open_icoffin"):
 		close()
 	elif event.is_action_pressed("ui_cancel") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT):
 		_back()
-	elif event.is_action_pressed("ui_accept") and _state != "system" and _state != "card":
+	elif event.is_action_pressed("ui_accept") and _state not in ["system", "cards", "rules", "bullets", "presents"]:
 		_activate()
 	elif event is InputEventKey and event.pressed:
 		var k: int = event.physical_keycode

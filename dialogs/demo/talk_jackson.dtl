@@ -1,14 +1,19 @@
+[voice path="res://audio/voice/JAC/JAC_INTRODUCTION.wav" volume="2.0" bus="Voice"]
 Jackson (nervous): Oh, h-hi. Jackson Jekyll. Sorry, I'm a little... nervous.
 [signal arg="intro Jackson"]
 Frankie: Frankie. Everyone's nervous. It's not your fault.
+[voice path="res://audio/voice/JAC/JAC_ITS_MY_FAULT.wav" volume="3.0" bus="Voice"]
 Jackson (self_deprecating): Some of it probably is. It usually is.
+[voice path="res://audio/voice/JAC/JAC_MUSIC_OHNO.wav" volume="1.0" bus="Voice"]
 Jackson (shy): Just... if you ever hear really **loud music** around me, step back, okay?
 Frankie (thinking): {question}Loud music?
 update Jackson (scared) [animation="Shake X" length="0.4"]
+[voice path="res://audio/voice/JAC/JAC_NOTHING.wav" volume="2.0" bus="Voice"]
 Jackson (scared): {nervous}I-it's a long story. Forget I said anything.
 set {ch0.poznana_Jackson} = true
 leave --All--
 [end_timeline]
 label again
+[voice path="res://audio/voice/JAC/JAC_HI_FRANKIE.wav" volume="3.0" bus="Voice"]
 Jackson (confused): Has anyone seen my headphones? I had them a second ago... I think.
 leave --All--

@@ -1,13 +1,18 @@
+[voice path="res://audio/voice/DEU/DEU_GREETING.wav" volume="1.0" bus="Voice"]
 Deuce (cool): Hey. Deuce Gorgon. Don't look behind my shades, okay? For your own good.
 [signal arg="intro Deuce"]
 Frankie: Frankie. I promise. But why?
+[voice path="res://audio/voice/DEU/DEU_WELL....wav" volume="5.0" bus="Voice"]
 Deuce (neck_rub): Mom's a gorgon. One look without these and you're a **statue** for a few hours.
 update Deuce (defensive) [animation="Bounce" length="0.35"]
+[voice path="res://audio/voice/DEU/DEU_EASY_BRO.wav" volume="-4.0" bus="Voice"]
 Deuce (defensive): {nervous}Not forever! It wears off. Usually.
+[voice path="res://audio/voice/DEU/DEU_ROCK_SOLID.wav" volume="1.0" bus="Voice"]
 Deuce (serious): Anyway. If anyone here wants to hurt somebody, they'll have to get through me first.
 set {ch0.poznana_Deuce} = true
 leave --All--
 [end_timeline]
 label again
+[voice path="res://audio/voice/DEU/DEU_OVER_HERE.wav" volume="1.0" bus="Voice"]
 Deuce (cool): Cleo's pretending she doesn't know me. That means she's scared.
 leave --All--

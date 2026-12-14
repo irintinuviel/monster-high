@@ -1,12 +1,16 @@
+[voice path="res://audio/voice/ABB/ABB_INTRODUCTION.wav" volume="2.0" bus="Voice"]
 Abbey (neutral): You are new? I am Abbey Bominable. From Himalayas.
 [signal arg="intro Abbey"]
 Frankie: Frankie Stein. Do you know where we are?
+[voice path="res://audio/voice/ABB/ABB_CONFUSED.wav" bus="Voice"]
 Abbey (side_glance): At school. But something is wrong. Boards on windows are cold. Even for me.
 Abbey (chin): And the little blue one is drying. Someone must watch her back. I will do it.
+[voice path="res://audio/voice/ABB/ABB_HAH.wav" volume="1.0" bus="Voice"]
 Abbey (encourage): Ice does not crack when there is much of it. Stay close, Frankie.
 set {ch0.poznana_Abbey} = true
 leave --All--
 [end_timeline]
 label again
+[voice path="res://audio/voice/ABB/ABB_LAUGH.wav" volume="2.0" bus="Voice"]
 Abbey (slight_smile): You are warm like small engine. This is not bad thing.
 leave --All--

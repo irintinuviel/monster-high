@@ -8,6 +8,8 @@ const ROOM_DIR := "res://game/rooms/"
 var current_room_id := ""
 ## pokój, z którego przyszliśmy (korytarze 3D ustawiają gracza przed jego drzwiami)
 var previous_room_id := ""
+## muzyka na najbliższe wejście do pokoju zamiast jego własnej (sygnał: room <id> <ścieżka muzyki>)
+var next_music: AudioStream
 var _busy := false
 
 
@@ -38,6 +40,14 @@ func go_to(room_id: String, force := false) -> void:
 	room_changed.emit(room_id)
 	await Hud.fade_in()
 	_busy = false
+
+
+## Wołane przez pokój na starcie: jego własna muzyka albo ta zamówiona w next_music.
+func play_room_music(own: AudioStream) -> void:
+	var stream := next_music if next_music else own
+	next_music = null
+	if stream:
+		Hud.play_music(stream)
 
 
 func go_to_menu() -> void:

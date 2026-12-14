@@ -84,13 +84,16 @@ func play_animation(current_animation: int, time:float) -> void:
 		Animations.BOUNCE:
 			tween = (create_tween() as Tween)
 			var distance := 4
+			# MH: ruszamy obrazkiem, nie całym węzłem. Węzeł ustawia kontener, a przerwana
+			# animacja zostawiała przesunięcie i czaszka z każdą kwestią zjeżdżała w dół.
+			texture_rect.position = indicator_offset if indicator_offset != Vector2.ZERO else -texture_size
 			tween.set_parallel(false)
 			tween.set_trans(Tween.TRANS_SINE)
 			tween.set_ease(Tween.EASE_IN_OUT)
 			tween.set_loops()
 
-			tween.tween_property(self, 'position', Vector2(0,distance), time*0.3).as_relative()
-			tween.tween_property(self, 'position', - Vector2(0,distance), time*0.3).as_relative()
+			tween.tween_property(texture_rect, 'position:y', texture_rect.position.y + distance, time*0.3)
+			tween.tween_property(texture_rect, 'position:y', texture_rect.position.y, time*0.3)
 		Animations.BLINK:
 			tween = (create_tween() as Tween)
 			tween.set_parallel(false)

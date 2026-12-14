@@ -1,12 +1,15 @@
+[voice path="res://audio/voice/GHO/GHO_INTRODUCTION.wav" volume="1.0" bus="Voice"]
 Ghoulia (neutral): Oh. Hi. Ghoulia Yelps. Sorry if I'm slow, zombies take a while to boot up.
 [signal arg="intro Ghoulia"]
 Frankie: Frankie Stein. Do you know anything about this place?
 Ghoulia (explaining): Look. My console says **NO SIGNAL**. No Wi-Fi, no network, nothing.
+[voice path="res://audio/voice/GHO/GHO_DISAPPOINTED.wav" volume="-4.0" bus="Voice"]
 Ghoulia (thinking): And every window is boarded. Someone wanted this school completely **cut off**.
 {realize}No signal at all... We really are alone in here.
 set {ch0.poznana_Ghoulia} = true
 leave --All--
 [end_timeline]
 label again
+[voice path="res://audio/voice/GHO/GHO_HAPPY.wav" volume="-4.0" bus="Voice"]
 Ghoulia (gaming): I'm playing offline. Statistically, it's the calmest place in this building.
 leave --All--

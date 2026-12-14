@@ -1,11 +1,16 @@
+[voice path="res://audio/voice/TOR/TOR_MEOW_PLAYFUL.wav" volume="4.0" bus="Voice"]
 Toralei (smirk): Look what the cat dragged in. A brand new stitched-up toy.
 [signal arg="intro Toralei"]
+[voice path="res://audio/voice/FRA/FRA_WOW_RUDE.wav" bus="Voice"]
 Frankie: My name is Frankie. And you are?
+[voice path="res://audio/voice/TOR/TOR_JUST_REMEMBER.wav" volume="2.0" bus="Voice"]
 Toralei (arms_crossed): Toralei. Remember it. You'll need it. And don't think I like you.
+[voice path="res://audio/voice/TOR/TOR_ANYWAY.wav" volume="2.0" bus="Voice"]
 Toralei (scheming): Fifteen monsters, one locked school. I bet {dread}at least one of us knows more than they're saying.
 set {ch0.poznana_Toralei} = true
 leave --All--
 [end_timeline]
 label again
+[voice path="res://audio/voice/TOR/TOR_WHATS_YOUR_DEAL.wav" volume="2.0" bus="Voice"]
 Toralei (smirk): Still sniffing around, Stein? Cute.
 leave --All--

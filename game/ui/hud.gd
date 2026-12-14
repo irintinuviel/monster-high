@@ -7,6 +7,7 @@ const MAP_SCENE := preload("res://game/ui/map.tscn")
 const TITLE_FONT := preload("res://art/ui/fonts/Creepster-Regular.ttf")
 const NAME_FONT := preload("res://game/ui/dialog/font_name.tres")
 const ICOFFIN := preload("res://game/ui/icoffin.gd")
+const TRUTH_BULLETS := preload("res://game/ui/truth_bullets.gd")
 
 ## Pory dnia: identyfikator -> [ikona, napis na tabliczce].
 const TIMES := {
@@ -25,6 +26,13 @@ const SONG_TITLES := {
 	# "1-09.-Homicide.ogg": "Homicide",
 	"1-08.-Class-Trial-Dawn-Edition-Vol3.mp3": "Class Trial (Dawn Edition Vol.3)",
 }
+## Kolor tekstu: wypowiedzi (z imieniem) i myśli Frankie (linie bez imienia).
+const SPEECH_COLOR := Color.WHITE
+const THOUGHT_COLOR := Color("#7fdcff")
+
+## Okienko dialogu: zwykłe (obok paska z suwakiem) i na całą szerokość (gdy paska nie widać).
+const BOX := preload("res://game/ui/dialog/box_panel.tres")
+const BOX_WIDE := preload("res://game/ui/dialog/box_panel_wide.tres")
 const SONG_SCROLL_SPEED := 70.0  # px/s
 
 ## Celownik zamiast kursora w swobodnym zwiedzaniu (zwykły i „namierzony” nad postacią).
@@ -37,6 +45,7 @@ var _bar_pattern: TextureRect
 var _bar_key := ""
 var _bar_shown := false
 var _textbox_on := false
+var _thinking := true     # tekst bez imienia = myśli Frankie: pasek z suwakiem jest wtedy schowany
 var _cg_on := false  # pełnoekranowa ilustracja z Dialogic (np. Frankie przed szkołą)
 var _song_clip: TextureRect
 var _song_label: Label
@@ -67,10 +76,10 @@ var _shake_amp := 0.0
 var _shake_applied := {}       # obiekt -> przesunięcie dodane w tej klatce
 var _map: Control
 var _evidence: Control
-var _evidence_list: ItemList
-var _evidence_desc: Label
 var _music: AudioStreamPlayer
-var _evidence_items: Array[EvidenceItem] = []
+var _duck_tween: Tween
+var _frame_tween: Tween
+var _bar_tween: Tween
 var _icoffin: CanvasLayer
 var _icoffin_button: Button
 var _time_state := ["day", ""]
@@ -82,14 +91,28 @@ func _ready() -> void:
 	_build()
 	_icoffin = ICOFFIN.new()
 	add_child(_icoffin)
-	Dialogic.Text.textbox_visibility_changed.connect(_on_textbox_visibility)
 	Dialogic.Text.speaker_updated.connect(_on_speaker)
-	Dialogic.timeline_ended.connect(_on_textbox_visibility.bind(false))
+	Dialogic.Text.text_started.connect(_on_text_started)
+	Dialogic.Text.about_to_show_text.connect(func(info: Dictionary): _on_speaker(info.get("character")))
 	Dialogic.Backgrounds.background_changed.connect(_on_background_changed)
 	set_free_roam(false)
 
 
+func _input(event: InputEvent) -> void:
+	# Truth Bullets otwarte klawiszem E (z iCoffina obsługuje je iCoffin)
+	if not _evidence.visible or is_confirm_open() or menu_open():
+		return
+	var right: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT
+	if right or event.is_action_pressed("ui_cancel") or event.is_action_pressed("open_evidence"):
+		toggle_evidence()
+	elif not _evidence.call("handle_input", event):
+		return
+	get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _icoffin.is_open():
+		return          # skróty M / E nie otwierają nic pod iCoffinem
 	if event.is_action_pressed("open_icoffin") and _hotkeys_on and ICOFFIN.unlocked() and not overlay_open():
 		toggle_icoffin()
 	elif event.is_action_pressed("open_map") and _hotkeys_on:
@@ -106,6 +129,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_shake_step(delta)
+	_check_textbox()
 	# przycisk iCoffin pojawia się dopiero po odblokowaniu w fabule
 	if _icoffin_button:
 		_icoffin_button.visible = ICOFFIN.unlocked()
@@ -117,7 +141,19 @@ func _process(delta: float) -> void:
 
 ## Ramka gry (lewy pasek i tabliczka rozdziału). Ukryta w menu.
 func set_frame_visible(on: bool) -> void:
+	if _frame_tween:
+		_frame_tween.kill()
+	_frame.modulate.a = 1.0
 	_frame.visible = on
+	_update_box()
+
+
+## Łagodne pojawienie się ramki (z osi czasu: [signal arg="hud on"] / [signal arg="hud off"]).
+func fade_frame_in(time := 0.6) -> void:
+	set_frame_visible(true)
+	_frame.modulate.a = 0.0
+	_frame_tween = create_tween()
+	_frame_tween.tween_property(_frame, "modulate:a", 1.0, time)
 
 
 ## Numer rozdziału na tabliczce, np. "01" albo "05".
@@ -408,6 +444,14 @@ func fade_in(time := 0.35) -> void:
 	_fade.hide()
 
 
+## Przycisz muzykę w tle (np. pod gitarą na planszy postaci) albo przywróć ją.
+func duck_music(on: bool, time := 0.3) -> void:
+	if _duck_tween:
+		_duck_tween.kill()
+	_duck_tween = create_tween()
+	_duck_tween.tween_property(_music, "volume_db", -40.0 if on else 0.0, time)
+
+
 func play_music(stream: AudioStream) -> void:
 	if stream == null:
 		_music.stop()
@@ -440,7 +484,7 @@ func toggle_evidence() -> void:
 	_evidence.visible = not _evidence.visible
 	Sfx.play("evidence_open" if _evidence.visible else "ui_back")
 	if _evidence.visible:
-		_refresh_evidence()
+		_evidence.call("open")
 
 
 # ---------- budowa interfejsu ----------
@@ -487,7 +531,8 @@ func _build() -> void:
 	root.add_child(_map)
 	_map.hide()
 
-	_evidence = _build_evidence(root)
+	_evidence = TRUTH_BULLETS.new()
+	root.add_child(_evidence)
 	_evidence.hide()
 
 	_card = ColorRect.new()
@@ -535,7 +580,7 @@ func _build_frame(root: Control) -> void:
 	_frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_frame)
-	# Pasek boczny: widoczny tylko, gdy na ekranie jest dymek dialogu.
+	# Pasek boczny: widoczny tylko, gdy ktoś mówi (nie przy myślach Frankie).
 	_bar = Control.new()
 	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(_bar)
@@ -583,8 +628,23 @@ func _build_frame(root: Control) -> void:
 	_frame.hide()
 
 
-func _on_textbox_visibility(on: bool) -> void:
+## Sprawdzamy samo okienko, a nie sygnał Dialogic: animacje (cutscene) chowają je
+## natychmiast i bez sygnału, a wtedy zostawał pasek ostatnio mówiącej postaci.
+func _check_textbox() -> void:
+	var on := false
+	for text in get_tree().get_nodes_in_group("dialogic_dialog_text"):
+		if text.is_visible_in_tree():
+			on = true
+	if on == _textbox_on:
+		return
 	_textbox_on = on
+	if not on:
+		# bez wygaszania: okienko już zniknęło
+		if _bar_tween:
+			_bar_tween.kill()
+		_bar_shown = false
+		_bar.modulate.a = 0.0
+		_bar.hide()
 	_update_bar()
 
 
@@ -596,15 +656,28 @@ func _on_background_changed(info: Dictionary) -> void:
 
 
 func _update_bar() -> void:
-	var want := _textbox_on and not _cg_on
-	if want == _bar_shown:
-		return
-	_bar_shown = want
-	_bar.show()
-	var tw := create_tween()
-	tw.tween_property(_bar, "modulate:a", 1.0 if want else 0.0, 0.2)
-	if not want:
-		tw.tween_callback(_bar.hide)
+	var want := _textbox_on and not _cg_on and not _thinking
+	if want != _bar_shown:
+		_bar_shown = want
+		_bar.show()
+		if _bar_tween:
+			_bar_tween.kill()
+		_bar_tween = create_tween()
+		_bar_tween.tween_property(_bar, "modulate:a", 1.0 if want else 0.0, 0.2)
+		if not want:
+			_bar_tween.tween_callback(_bar.hide)
+	_update_box()
+
+
+## Gdy paska nie widać, okienko dialogu zajmuje całą szerokość ekranu.
+func _update_box() -> void:
+	if not _textbox_on:
+		return          # okienko właśnie znika - nie zmieniaj go w trakcie
+	var box: StyleBox = BOX if _bar_shown and _frame.visible else BOX_WIDE
+	for text in get_tree().get_nodes_in_group("dialogic_dialog_text"):
+		var panel := text.get_parent() as PanelContainer
+		if panel and panel.get_theme_stylebox("panel") != box:
+			panel.add_theme_stylebox_override("panel", box)
 
 
 ## Tytuł aktualnej piosenki przewijany w poziomie w rogu paska.
@@ -638,10 +711,16 @@ func _song_title(stream: AudioStream) -> String:
 
 
 func _on_speaker(character: DialogicCharacter) -> void:
-	var key := "default"
-	if character:
-		key = character.resource_path.get_file().get_basename()
-	_set_bar_pattern(key, _bar.visible)
+	_thinking = character == null
+	if character:       # przy myślach zostaje stary wzór, pasek i tak właśnie znika
+		_set_bar_pattern(character.resource_path.get_file().get_basename(), _bar_shown)
+	_update_bar()
+
+
+func _on_text_started(info: Dictionary) -> void:
+	var color := SPEECH_COLOR if info.get("character") else THOUGHT_COLOR
+	for text in get_tree().get_nodes_in_group("dialogic_dialog_text"):
+		text.add_theme_color_override("default_color", color)
 
 
 func _set_bar_pattern(key: String, animated: bool) -> void:
@@ -670,42 +749,6 @@ func _title_label(parent: Control, text: String, size: int, color: Color) -> Lab
 	l.add_theme_font_override("font", TITLE_FONT)
 	l.text = text
 	return l
-
-
-func _build_evidence(root: Control) -> Control:
-	var panel := PanelContainer.new()
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-700, -400)
-	panel.custom_minimum_size = Vector2(1400, 800)
-	root.add_child(panel)
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 30)
-	panel.add_child(hb)
-	_evidence_list = ItemList.new()
-	_evidence_list.custom_minimum_size = Vector2(520, 760)
-	_evidence_list.add_theme_font_size_override("font_size", 28)
-	_evidence_list.add_theme_font_override("font", Fonts.BOLD)
-	_evidence_list.item_selected.connect(func(i): _evidence_desc.text = _evidence_items[i].description)
-	hb.add_child(_evidence_list)
-	var vb := VBoxContainer.new()
-	hb.add_child(vb)
-	var title := _label(vb, 64, Color("#ff2e8b"))
-	title.add_theme_font_override("font", Fonts.HEADER)
-	title.text = "Truth Bullets"
-	_evidence_desc = _label(vb, 28, Color.WHITE)
-	_evidence_desc.add_theme_font_override("font", Fonts.TYPE)
-	_evidence_desc.custom_minimum_size = Vector2(800, 600)
-	_evidence_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_button(vb, "Close [Esc]", toggle_evidence)
-	return panel
-
-
-func _refresh_evidence() -> void:
-	_evidence_items = GameState.collected_evidence()
-	_evidence_list.clear()
-	for item in _evidence_items:
-		_evidence_list.add_item(item.title, item.icon)
-	_evidence_desc.text = "No Truth Bullets yet." if _evidence_items.is_empty() else "Pick a Truth Bullet from the list."
 
 
 func _label(parent: Control, font_size: int, color: Color) -> Label:

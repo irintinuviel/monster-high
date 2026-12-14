@@ -1,19 +1,25 @@
+[voice path="res://audio/voice/DRA/DRA_GREET.wav" volume="2.0" bus="Voice"]
 Draculaura (happy): Hi, hi! Oh my ghoul, you're new! I'm Draculaura, but call me Lala!
 [signal arg="intro Draculaura"]
 Frankie: Frankie! Nice to meet you, Lala.
 Draculaura (nervous): You too! Sorry, I'm a little jumpy. Did you see the cameras? They have **bat wings**.
 Draculaura (innocent): Bats are supposed to be my thing. Vampires turn into bats, you know.
+[voice path="res://audio/voice/DRA/DRA_DAMN.wav" volume="-1.0" bus="Voice"]
 Draculaura (nervous): Well... {p 0.4}most vampires. I never could. Not even once. Daddy says I'm a late bloomer.
 join Clawdeen (neutral) center [animation="Slide From Right" length="0.4"]
+[voice path="res://audio/voice/CLD/CLD_REALLY_UMM_OK.wav" volume="-2.0" bus="Voice"]
 Clawdeen (neutral): Lala, we've been over this. Maybe it's like the wolf thing.
 Clawdeen (serious): Nobody chooses their first change. Something has to **push you** into it. A scare, a fight...
 join Draculaura (scared) center
 update Draculaura (scared) [animation="Shake X" length="0.4"]
+[voice path="res://audio/voice/DRA/DRA_PANIC.wav" bus="Voice"]
 Draculaura (scared): {nervous}Then I hope I stay a late bloomer forever!
+[voice path="res://audio/voice/DRA/DRA_FANGTASTIC.wav" volume="2.0" bus="Voice"]
 Draculaura (innocent): Anyway! With a new best friend, it's already less scary, right?
 set {ch0.poznana_Draculaura} = true
 leave --All--
 [end_timeline]
 label again
+[voice path="res://audio/voice/DRA/DRA_OMYGOTH.wav" bus="Voice"]
 Draculaura (happy): Daddy will be so worried. He hates it when I'm late for dinner. Even a vegetarian dinner!
 leave --All--

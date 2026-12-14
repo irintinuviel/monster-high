@@ -15,9 +15,20 @@ const EVIDENCE_DIR := "res://game/data/kule/"
 var examined := {}
 ## Uczniowie, których już nie ma (sala rozpraw pokazuje za nich skulette w ramce): imię -> true.
 var trial_absent := {}
+## Posiadane prezenty: id -> liczba sztuk (lista prezentów w game/data/presents.gd).
+var presents := {}
 ## Historia dialogów do Backlogu: [[imię, tekst], ...] (najnowsze na końcu).
 var backlog: Array = []
 const BACKLOG_MAX := 400
+
+
+func present_count(id: String) -> int:
+	return int(presents.get(id, 0))
+
+
+## Dodaje (albo przy ujemnej liczbie zabiera) prezent; liczba sztuk 0..99.
+func add_present(id: String, amount := 1) -> void:
+	presents[id] = clampi(present_count(id) + amount, 0, 99)
 
 
 func add_backlog(who: String, text: String) -> void:

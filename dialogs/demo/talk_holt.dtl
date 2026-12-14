@@ -1,11 +1,15 @@
 join Holt (manic) center
+[voice path="res://audio/voice/HOL/HOL_INTRODUCTION.wav" volume="-2.0" bus="Voice"]
 Holt (manic): YO! Holt Hyde is in the house! Who ordered a party in the hall?!
 Frankie: Nobody, I think... I'm Frankie. Do you know why we're here?
+[voice path="res://audio/voice/HOL/HOL_YEAH.wav" volume="1.0" bus="Voice"]
 Holt (finger_guns): No clue, babe, but the vibe is dark. I dig it.
+[voice path="res://audio/voice/HOL/HOL_READY_TO_PARTY.wav" volume="-1.0" bus="Voice"]
 Holt (laugh): Once I find some speakers, I'm turning this into the best night ever!
 leave Holt
 [end_timeline]
 label again
 join Holt (dj) center
+[voice path="res://audio/voice/HOL/HOL_YOU_MISS_ME.wav" volume="1.0" bus="Voice"]
 Holt (dj): Still looking for speakers. Help me out and you're on the VIP list!
 leave Holt

@@ -1,4 +1,5 @@
 [signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+[signal arg="hud off"]
 [signal arg="title Prologue|Welcome to Your New Home!"]
 [background arg="res://art/scenes/1_school.png" fade="1.0"]
 Monster High. A school built by monsters, for monsters.
@@ -9,10 +10,12 @@ And this year, one of them is me.
 join Frankie (neutral) center
 Frankie (neutral): Oh! Hi! I'm Frankie Stein.
 [signal arg="intro Frankie"]
+[voice path="res://audio/voice/FRA/FRA_EXCITED_VOLTAGE.wav" volume="-2.0" bus="Voice"]
 Frankie (idea): My dad built me in his lab. Bolts, stitches, a little lightning... and here I am!
 Frankie (determined): Today's my first day at Monster High. My first day at any school, actually.
 Frankie (troubled): Okay. Deep breath. Bolts tight, stitches straight, smile on.
 Frankie (idea): Dad says a school is just a big family you haven't met yet.
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="1.0" bus="Voice"]
 Frankie (thinking): Funny... I've only ever seen it in the brochure, but it feels so **familiar**.
 Frankie (determined): Easy, Frankie. All you have to do is walk through those doors.
 leave Frankie
@@ -23,13 +26,13 @@ And that's {p 0.4}the last thing I remember.
 [signal arg="sfx blackout"]
 [signal arg="flash white 0.8"]
 [background arg="" fade="1.5"]
-[signal arg="room entrance"]
+[signal arg="room entrance res://audio/music/1-11.-Nightmare-in-the-Locker.mp3"]
+[signal arg="hud on"]
 [wait time="1.0"]
 ...
 Cold. Something cold against my cheek.
 Ugh... my head. Did I blow a fuse?
 {shock}Wait. {p 0.3}Is this... the entrance hall?
-[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
 I'm lying on the floor of the Monster High entrance hall. I don't remember coming inside. I don't remember falling.
 And it's so dark. Why is it dark in the middle of the day?
 [signal arg="sfx wood_knock"]

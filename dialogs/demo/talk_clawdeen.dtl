@@ -1,3 +1,4 @@
+[voice path="res://audio/voice/CLD/CLD_GREET.wav" volume="2.0" bus="Voice"]
 Clawdeen (grin): Well, well. A new face. Clawdeen Wolf, future fashion icon.
 [signal arg="intro Clawdeen"]
 Frankie: Frankie Stein. I love your jacket.
@@ -5,10 +6,12 @@ Clawdeen (sassy): I know. What I don't love is that nobody can open those doors.
 Clawdeen (suspicious): I've been sniffing around since I woke up. Dust, wood, fresh paint...
 Clawdeen (serious): And {dread}no humans. Not one. Whoever locked us in didn't leave a **scent**.
 Frankie (thinking): That's... good, right?
+[voice path="res://audio/voice/CLD/CLD_SAD.wav" volume="2.0" bus="Voice"]
 Clawdeen (arms_crossed): Either really good or really, really bad. Ask me again later.
 set {ch0.poznana_Clawdeen} = true
 leave --All--
 [end_timeline]
 label again
+[voice path="res://audio/voice/CLD/CLD_OH_WELL.wav" volume="2.0" bus="Voice"]
 Clawdeen (arms_crossed): Still here, ghoulfriend. Not going anywhere... literally.
 leave --All--
