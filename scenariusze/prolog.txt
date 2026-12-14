@@ -1,0 +1,559 @@
+// UWAGA: to stary szkic. Aktualny prolog jest w grze (dialogs/prolog/,
+// dialogs/demo/talk_*.dtl) - edytuj go w Godocie: zakładka Dialogic -> Timeline.
+
+=====================================================================
+  PROLOG  –  "Welcome to Your New Home!"
+  Monster High  (scenariusz wg WZOR_SCENARIUSZA.txt)
+=====================================================================
+
+// ZAŁOŻENIA PROLOGU
+// - Frankie myśli, że to jej pierwszy dzień. Naprawdę była tu 2 lata
+//   i sama zgodziła się na grę (oraz uszyła Monstromi) – gracz NIE
+//   może tego jeszcze zrozumieć. Wskazówki są drobne:
+//     (1) deja vu: Frankie "wie", gdzie są dormitoria,
+//     (2) gwoździe w barykadach wbite OD ŚRODKA (szkoła broniła się
+//         przed kimś z zewnątrz, nie zamknął jej porywacz),
+//     (3) szpulka różowej nici chirurgicznej w pudle w pokoju Frankie –
+//         Monstromi ma szwy z identycznej różowej nici,
+//     (4) Scarah: myśli Frankie są "najcichsze ze wszystkich, jak
+//         zamknięta szuflada",
+//     (5) Operetta: kamery są jak scena przy zgaszonych światłach –
+//         "jakby była widownia" (transmisja na żywo).
+// - Monstromi ma części zapasowe (nie da się jej zabić) – pokazujemy
+//   to już tu: Heath ją podpala, a z góry spada nowa.
+// - Zasiewamy rozdział 1:
+//     Draculaura nie umie zmienić się w nietoperza, Clawdeen mówi
+//     o "pierwszej przemianie"; Lagoona szuka wody / basenu;
+//     Abbey "ma plecy" Lagoony; Heath i basen.
+// - Zasiewamy rozdział 2: Clawd chce "rozpruć" Monstromi.
+// - W PROLOGU NIE MA:
+//     Spectry (ujawnia się tuż przed zbrodnią w rozdz. 1 – tu tylko
+//       ślady: zimny powiew, kartka, która sama się przewraca),
+//     Holta (ujawnia się w rozdz. 2 przez muzykę z wieży).
+//   -> z holu trzeba zdjąć NPC Spectra i Holt (teraz tam stoją).
+// - Uczniowie w prologu (15 + Frankie): Abbey, Clawd, Clawdeen, Cleo,
+//   Deuce, Draculaura, Ghoulia, Heath, Jackson, Lagoona, Operetta,
+//   Rochelle, Scarah, Toralei.  (14 do rozmowy + Frankie)
+
+// FLAGI PROLOGU
+//   ch0.poznana_<imię>   = rozmowa w holu (14 sztuk)
+//   ch0.brama            = obejrzany namalowany "wyjazd" (już jest)
+//   ch0.okna             = barykada w oknach holu (gwoździe od środka)
+//   ch0.szpulka          = pudło w pokoju Frankie
+//   ch0.kuchnia, ch0.basen, ch0.dormitoria  = zwiedzanie po zebraniu
+
+// NOWE DŹWIĘKI (do przypisania w przeglądarce F9)
+//   dzwonek_szkolny, monitor_on, monitor_off, upadek (miękkie "plum"
+//   pluszaka), ogien (buchnięcie płomienia), gwozdzie (stuk w deski),
+//   drzwi_zatrzask, wiatr_zimny, kartka
+
+
+=====================================================================
+=== SCENA: prolog_01 | Pierwszy dzień ===
+=====================================================================
+[MUZYKA: Beautiful Days (Piano Arrange)]
+[PLANSZA: Prologue | Welcome to Your New Home!]
+[TŁO: 1_school]
+Frankie (determined): Monster High. My first day at a real school...
+Frankie (troubled): Okay. Deep breath. Bolts tight, stitches straight, smile on.
+Frankie: Dad says a school is just a big family you haven't met yet.
+Frankie (thinking): Funny... I've seen this building a hundred times in brochures, but it feels... __familiar__.
+// wskazówka (1) – bardzo lekko, gracz pomyśli, że chodzi o broszury
+Frankie (determined): Easy, Frankie. All you have to do is walk through those doors.
+I step over the threshold.
+[MUZYKA: stop]
+[EKRAN: biały błysk + szum, potem czarny | 1.5s]
+// jak "bzzzt" – Frankie to istota na prąd, niech to będzie zwarcie
+Suddenly the world starts spinning... and everything goes ~dark~...
+[TŁO: brak]
+[POKÓJ: entrance]
+[PAUZA 1s]
+[MUZYKA: Re Beautiful Morning]
+When I open my eyes, I'm lying on the cold floor of the Monster High entrance hall.
+Frankie (troubled): Ugh... my head. Did I blow a fuse?
+Frankie (shocked): Wait. How long was I out? The light outside... there's no light outside.
+The windows are covered with **thick wooden boards**. The front door won't budge.
+Frankie (thinking): And I'm not alone.
+Frankie: So many monsters at once... They all look just as lost as I am.
+Frankie (troubled): Hm? There's something in my pocket... An iCoffin?
+Frankie (thinking): It's not mine. But it already has my name on the lock screen.
+[PRZEDMIOT: icoffin]
+[KOMUNIKAT: New item: iCoffin (Tab)]
+Frankie (determined): Okay. First rule of a new school: introduce yourself.
+[KOMUNIKAT: Aim at a student and click to talk]
+[ZWIEDZANIE: entrance | cel: ch0.poznana_Abbey, ch0.poznana_Clawd, ch0.poznana_Clawdeen, ch0.poznana_Cleo, ch0.poznana_Deuce, ch0.poznana_Draculaura, ch0.poznana_Ghoulia, ch0.poznana_Heath, ch0.poznana_Jackson, ch0.poznana_Lagoona, ch0.poznana_Operetta, ch0.poznana_Rochelle, ch0.poznana_Scarah, ch0.poznana_Toralei, ch0.okna | potem: prolog_02]
+// w holu gracz może chodzić tylko po holu (inne drzwi zamknięte
+// komunikatem door_locked, jak teraz)
+
+
+---------------------------------------------------------------------
+ ROZMOWY W HOLU (prolog)
+ // każda ustawia flagę ch0.poznana_<imię>
+ // [INTRO] = plansza przedstawienia przy pierwszej rozmowie
+---------------------------------------------------------------------
+
+=== ROZMOWA: talk_clawdeen ===
+WEJŚCIE: Clawdeen (grin)
+Clawdeen (grin): Well, well. A new face. Clawdeen Wolf, future fashion icon.
+[INTRO: Clawdeen]
+Frankie: Frankie Stein. I love your jacket.
+Clawdeen (sassy): I know. What I don't love is that nobody can open those doors.
+Clawdeen (suspicious): I've been sniffing around since I woke up. Dust, wood, paint...
+Clawdeen (serious): And no humans. Not one. Whoever locked us in didn't leave a scent.
+Frankie (thinking): That's... good, right?
+Clawdeen (arms_crossed): Either good or really, really bad. Ask me again later.
+[USTAW: ch0.poznana_Clawdeen = tak]
+--- PONOWNIE ---
+Clawdeen (arms_crossed): Still here, ghoulfriend. Not going anywhere... literally.
+
+=== ROZMOWA: talk_clawd ===
+WEJŚCIE: Clawd (thumbs_up)
+Clawd (thumbs_up): Hey! Clawd Wolf, captain of the casketball team. You must be new.
+[INTRO: Clawd]
+Frankie: Frankie. Are you related to Clawdeen?
+Clawd (neutral): Big brother. She'll tell you I'm the annoying one. Don't listen.
+Clawd (worried): Last thing I remember is practice. Then... this hall. Lost a whole day, maybe more.
+Clawd (flex): Relax. If somebody's playing games with us, they picked the wrong pack.
+[USTAW: ch0.poznana_Clawd = tak]
+--- PONOWNIE ---
+Clawd (serious): Stick with the group, Frankie. Wolves don't leave anyone behind.
+
+=== ROZMOWA: talk_draculaura ===
+// zasiew rozdz. 1: nietoperz + "pierwsza przemiana"
+WEJŚCIE: Draculaura (happy)
+Draculaura (happy): Hi, hi! Oh my ghoul, you're new! I'm Draculaura, but call me Lala!
+[INTRO: Draculaura]
+Frankie: Frankie! Nice to meet you, Lala.
+Draculaura (nervous): You too! Sorry, I'm a little jumpy. Did you see the cameras? They have __bat wings__.
+Draculaura (innocent): Bats are supposed to be my thing, you know. Vampires turn into bats.
+Draculaura (nervous): Well... most vampires. I never could. Not even once. Daddy says I'm a late bloomer.
+WEJŚCIE: Clawdeen (neutral) | prawo | wsuwa się z prawej
+Clawdeen (neutral): Lala, we've been over this. Maybe it's like the wolf thing.
+Clawdeen (serious): Nobody chooses their first change. Something has to **push you** into it. A scare, a fight...
+Draculaura (scared): Then I hope I stay a late bloomer forever!
+WYJŚCIE: Clawdeen | zanika
+Draculaura (innocent): Anyway! With a new best friend, it's already less scary, right?
+[USTAW: ch0.poznana_Draculaura = tak]
+--- PONOWNIE ---
+Draculaura (happy): Daddy will be so worried... He hates when I'm late for dinner. Even if it's a vegetarian dinner!
+
+=== ROZMOWA: talk_lagoona ===
+// zasiew: woda, basen, Abbey
+WEJŚCIE: Lagoona (kind)
+Lagoona (kind): G'day! Lagoona Blue. First time here, yeah?
+[INTRO: Lagoona]
+Frankie: Yes. I'm Frankie. You don't know how you got here either?
+Lagoona (nervous): Not a clue. And I'm drying out a bit. Fish out of water, ha... literally.
+Lagoona (apologetic): Monster High had a **pool** in the brochure. Once we can move around, that's the first place I'm going.
+Lagoona (kind): I've got a few little froggy friends who'd love it too. Don't laugh!
+WEJŚCIE: Abbey (encourage) | prawo
+Abbey (encourage): She will not dry. I will make ice. Ice melts. Melting is water.
+Lagoona (kind): See? Abbey's got my back.
+WYJŚCIE: Abbey
+[USTAW: ch0.poznana_Lagoona = tak]
+--- PONOWNIE ---
+Lagoona (nervous): Still no water anywhere. If you find a tap, you're my hero.
+
+=== ROZMOWA: talk_abbey ===
+WEJŚCIE: Abbey (neutral)
+Abbey (neutral): You are new? I am Abbey Bominable. From Himalayas.
+[INTRO: Abbey]
+Frankie: Frankie Stein. Do you know where we are?
+Abbey (side_glance): At school. But something is wrong. Boards on windows are cold. Even for me.
+Abbey (chin): And the little blue one is drying. Someone must watch her back. I will do it.
+Abbey (encourage): Ice does not crack when there is much of it. Stay close, Frankie.
+[USTAW: ch0.poznana_Abbey = tak]
+--- PONOWNIE ---
+Abbey (slight_smile): You are warm like small engine. This is not bad thing.
+
+=== ROZMOWA: talk_deuce ===
+WEJŚCIE: Deuce (cool)
+Deuce (cool): Hey. Deuce Gorgon. Don't look behind my shades, okay? For your own good.
+[INTRO: Deuce]
+Frankie: Frankie. I promise. Why?
+Deuce (neck_rub): Mom's a gorgon. One look without these and you're a lawn ornament for a few hours.
+Deuce (defensive): Not forever! It wears off. Usually.
+Deuce (serious): Anyway. If anyone wants to hurt somebody here, they'll have to get through me first.
+[USTAW: ch0.poznana_Deuce = tak]
+--- PONOWNIE ---
+Deuce (cool): Cleo's pretending she doesn't know me. That means she's scared.
+
+=== ROZMOWA: talk_cleo ===
+WEJŚCIE: Cleo (haughty)
+Cleo (haughty): Of course you already know me. Cleo de Nile. The queen of this school.
+[INTRO: Cleo]
+Frankie: I'm Frankie. I actually just started here.
+Cleo (lecturing): It shows. Rule number one: don't get in my way. Rule number two: see rule number one.
+Cleo (annoyed): Locking ME in? With commoners? My father will have someone's head for this.
+Cleo (side_glance): ...Probably several heads. He has a collection.
+[USTAW: ch0.poznana_Cleo = tak]
+--- PONOWNIE ---
+Cleo (outburst): Stop staring at me and go find a way out!
+
+=== ROZMOWA: talk_ghoulia ===
+WEJŚCIE: Ghoulia (neutral)
+Ghoulia (neutral): Uuurgh... Mmmrrh.
+[INTRO: Ghoulia]
+Frankie: Um... sorry, I don't speak Zombie.
+Ghoulia (explaining): Uurgh mrr hrrrgh. Uuh.
+She turns her game console toward me. The screen says "NO SIGNAL". Then she points at the boarded windows.
+Ghoulia (thinking): Mrrrh. Hrrgh.
+Frankie (thinking): No signal at all... we're cut off from the outside.
+[USTAW: ch0.poznana_Ghoulia = tak]
+--- PONOWNIE ---
+Ghoulia (gaming): Mrrh.
+She's playing an offline game. Very, very fast.
+
+=== ROZMOWA: talk_heath ===
+WEJŚCIE: Heath (excited)
+Heath (excited): Yo! Heath Burns, the hottest guy in school! Literally.
+[INTRO: Heath]
+Frankie: Frankie. Um... your head is smoking.
+Heath (dumb): Seriously?! Again? It's my nerves. When I get nervous I kinda... flare up.
+Heath (flirt): But hey, if this place has a pool, I'm totally showing off my cannonball. The ladies love it.
+WEJŚCIE: Clawdeen (arms_crossed) | prawo
+Clawdeen (arms_crossed): The ladies would throw you out, Burns.
+WYJŚCIE: Clawdeen
+Heath (scared): ...Just don't tell anyone I'm scared, okay?
+[USTAW: ch0.poznana_Heath = tak]
+--- PONOWNIE ---
+Heath (hesitant): If I hold my breath, I don't smoke. Probably. Hmmph.
+
+=== ROZMOWA: talk_jackson ===
+// zasiew Holta: głośna muzyka
+WEJŚCIE: Jackson (nervous)
+Jackson (nervous): Oh, h-hi. Jackson Jekyll. Sorry, I'm a little... nervous.
+[INTRO: Jackson]
+Frankie: Frankie. Everyone's nervous. It's not your fault.
+Jackson (self_deprecating): Some of it probably is. It usually is.
+Jackson (shy): Just... if you ever hear really loud music around me, step back, okay?
+Frankie (thinking): Loud music?
+Jackson (scared): I-it's a long story. Forget I said anything.
+[USTAW: ch0.poznana_Jackson = tak]
+--- PONOWNIE ---
+Jackson (confused): Has anyone seen my headphones? I had them a second ago... I think.
+
+=== ROZMOWA: talk_operetta ===
+// wskazówka (5): transmisja
+WEJŚCIE: Operetta (horns)
+Operetta (horns): Well, howdy. Operetta, queen of the underground stage. And who are you?
+[INTRO: Operetta]
+Frankie: Frankie Stein. It's my first day of school.
+Operetta (amused): Sugar, this is one first day you won't forget.
+Operetta (thinking): Those cameras with the little red lights... You know what this feels like?
+Operetta (thinking): Like standin' on stage with the house lights down. You can't see 'em, but you know there's an **audience** out there.
+[USTAW: ch0.poznana_Operetta = tak]
+--- PONOWNIE ---
+Operetta (guitar): If I had my guitar, I'd play these walls a song they'd never forget.
+
+=== ROZMOWA: talk_rochelle ===
+// wskazówka (2) – razem z obiektem "okna"
+WEJŚCIE: Rochelle (salute)
+Rochelle (salute): Bonjour! Rochelle Goyle. Gargoyles protect their friends, and you look like a friend.
+[INTRO: Rochelle]
+Frankie: Frankie. Thank you, that's sweet.
+Rochelle (rule): According to the school rules, article fourteen, the hall doors may not be locked during class hours.
+Rochelle (disappointed): And yet they are. And the windows are boarded. This is most against the rules.
+Rochelle (worried): Although... the boards were fitted very well. Like the walls of a keep before a siege.
+[USTAW: ch0.poznana_Rochelle = tak]
+--- PONOWNIE ---
+Rochelle (point): I am writing a formal complaint. In triplicate.
+
+=== ROZMOWA: talk_scarah ===
+// Aktualna wersja: dialogs/demo/talk_scarah.dtl
+// Nie zdradzamy, że czyta w myślach - wychodzi to dopiero na procesie 1.
+
+=== ROZMOWA: talk_toralei ===
+WEJŚCIE: Toralei (smirk)
+Toralei (smirk): Look what the cat dragged in. A brand new stitched-up toy.
+[INTRO: Toralei]
+Frankie: My name is Frankie. And you are?
+Toralei (arms_crossed): Toralei. Remember it. You'll need it. And don't think I like you.
+Toralei (scheming): Fifteen monsters, one locked school. I bet at least one of us knows more than they're saying.
+[USTAW: ch0.poznana_Toralei = tak]
+--- PONOWNIE ---
+Toralei (smirk): Still sniffing around, Stein? Cute.
+
+
+---------------------------------------------------------------------
+ PRZEDMIOTY W HOLU
+---------------------------------------------------------------------
+
+=== PRZEDMIOT W POKOJU: entrance | okna ===
+// wskazówka (2) – kluczowa, ale bez komentarza
+[DŹWIĘK: gwozdzie]
+Frankie (thinking): Thick boards, nailed over every window.
+Frankie (thinking): The nail heads are all on this side. Somebody hammered them in **from inside the school**.
+Frankie (troubled): ...To keep us in? Or to keep something out?
+[USTAW: ch0.okna = tak]
+--- PONOWNIE ---
+Frankie: Nailed from the inside. I keep coming back to that.
+
+=== PRZEDMIOT W POKOJU: entrance | brama ===
+// już jest: entrance_gate / entrance_gate_again
+Frankie (shocked): A gate... Wait. It's painted on the wall.
+[USTAW: ch0.brama = tak]
+--- PONOWNIE ---
+Frankie: A painted gate. I still can't believe it.
+
+=== PRZEDMIOT W POKOJU: entrance | kamera ===
+Frankie (thinking): A security camera with bat wings. The red light follows me wherever I go...
+--- PONOWNIE ---
+Frankie (troubled): It's still blinking. Like it's recording.
+
+=== PRZEDMIOT W POKOJU: entrance | posag ===
+Frankie: A statue of a headless lady holding her own head. "Headmistress Bloodgood".
+Frankie (thinking): So this is who runs Monster High. I wonder where she is now...
+--- PONOWNIE ---
+Frankie: Headmistress Bloodgood. If she were here, she'd know what to do.
+
+=== PRZEDMIOT W POKOJU: entrance | tablica ===
+// ślad Spectry – ma być niepozornie
+[DŹWIĘK: wiatr_zimny]
+A cold draft brushes my neck. On the notice board, a page flips over by itself.
+Frankie (troubled): ...The windows are boarded. Where did that draft come from?
+--- PONOWNIE ---
+Frankie: Just an old notice board. Nothing's moving now.
+
+
+=====================================================================
+=== SCENA: prolog_02 | Ogłoszenie ===
+=====================================================================
+// rusza, gdy Frankie pozna wszystkich i obejrzy okna
+[MUZYKA: stop]
+[DŹWIĘK: dzwonek_szkolny]
+[DŹWIĘK: monitor_on]
+[CUTSCENKA: monitor]
+Monstromi: Ding-dong! Attention, attention! Is everyone awake? Good!
+[CUTSCENKA: poza happy]
+Monstromi: All students, please come to the __auditorium__ right away for the welcome ceremony!
+[CUTSCENKA: poza cheer]
+Monstromi: Don't dawdle, my little monsters! I hate waiting!
+[CUTSCENKA: koniec]
+[DŹWIĘK: monitor_off]
+WEJŚCIE: Clawdeen (stunned) | lewo
+WEJŚCIE: Cleo (outburst) | prawo
+Cleo (outburst): Excuse me?! Nobody gives orders to a de Nile!
+Clawdeen (suspicious): That voice came from everywhere at once. Every monitor in the hall.
+WYJŚCIE: wszyscy
+WEJŚCIE: Deuce (serious)
+Deuce (serious): The doors to the rest of the school just unlocked. I heard them click.
+WYJŚCIE: Deuce
+Frankie (determined): Then let's go. Whoever that was, I want answers.
+[DŹWIĘK: drzwi_zatrzask]
+[POKÓJ: aula]
+[DALEJ: prolog_03]
+
+
+=====================================================================
+=== SCENA: prolog_03 | Ceremonia powitalna ===
+=====================================================================
+[MUZYKA: stop]
+// aula, wszyscy uczniowie stoją przed sceną
+The auditorium is dark. Only the stage is lit, with a single empty podium in the middle.
+WEJŚCIE: Toralei (arms_crossed) | lewo
+Toralei (arms_crossed): A welcome ceremony. In a prison. How festive.
+WEJŚCIE: Heath (scared) | prawo
+Heath (scared): Guys? Maybe the "welcome" part is good news?
+WYJŚCIE: wszyscy
+[DŹWIĘK: upadek]
+[CUTSCENKA: monstromi_drop]
+[MUZYKA: 100 Mile Junk Food Dash]
+Monstromi: Ahem! Testing, testing... Is this thing on?
+Monstromi: Welcome, welcome, my dear students! What a terrifically gruesome turnout!
+Frankie (shocked): W-What is that thing?!   {efekt: podskok}
+Monstromi: "Thing"? How rude! I am **Monstromi**, your new headmistress!
+Monstromi: And from today, this school belongs to me. And so do you, my precious little monsters!
+[CUTSCENKA: koniec]
+// dalej Monstromi jako zwykły sprite na środku sceny
+WEJŚCIE: Monstromi (happy)
+Monstromi (happy): Look at you all! Fifteen... oh, give or take... beautiful faces!
+// "give or take" – Spectra jest niewidzialna
+Frankie (troubled): That's... a ragdoll. Stitched together. With pink thread.
+// wskazówka (3) – gracz połączy to później ze szpulką
+WEJŚCIE: Cleo (outburst) | lewo
+Cleo (outburst): A talking pincushion is NOT a headmistress! Where is Headmistress Bloodgood?!
+Monstromi (amused): Bloodgood? Oh, she's on a little vacation. I'm in charge now.
+WYJŚCIE: Cleo
+WEJŚCIE: Rochelle (shout) | lewo
+Rochelle (shout): Then explain the boarded windows! And the locked doors! This is against every rule!
+Monstromi (neutral): Rules! Yes! I love a girl who likes rules. We'll get to the rules.
+WYJŚCIE: Rochelle
+Monstromi (scary): But first... let's talk about the __outside__.
+[MUZYKA: Beautiful Death]
+Monstromi (scary): Out there, beyond these walls, are **humans**. Lots of them. With torches. And pitchforks. And very, very big guns.
+Monstromi (scary): They don't like monsters, you know. They think you're dangerous. Bloodthirsty. __Killers__.
+WEJŚCIE: Lagoona (nervous) | lewo
+Lagoona (nervous): That's not true! We're students! We just want to go to class!
+WYJŚCIE: Lagoona
+Monstromi (amused): Exactly what a killer would say!
+Monstromi (happy): That's why I'm keeping you here. Safe. Inside. Forever and ever.
+Monstromi (neutral): There are supplies in the kitchen, beds in the dormitories, and classrooms for all of you.
+Monstromi (happy): You'll spend the rest of your lives here. Isn't that cozy?
+WEJŚCIE: Clawdeen (angry) | lewo
+Clawdeen (angry): The REST of our LIVES?!   {głos: CLD_ANGRY}
+WYJŚCIE: Clawdeen
+Monstromi (amused): Well... there IS one way to leave this school.
+Monstromi (amused): Every student graduates someday. And to graduate from my school...
+Monstromi (scary): ...you have to **kill one of your classmates**.
+[PAUZA 2s]
+Monstromi (scary): Any victim. Any way you like. Then hide it well.
+Monstromi (neutral): After a short investigation, we'll have a **Class Trial**. Everyone will vote for who they think did it.
+Monstromi (happy): If you find the culprit, only the culprit is punished!
+Monstromi (scary): But if you vote for the wrong monster... the culprit __graduates__ and goes home. And everyone else gets punished instead!
+WEJŚCIE: Draculaura (terrified) | prawo
+Draculaura (terrified): ~K-kill?~ No. No, no, no. Nobody here is going to do that!
+WYJŚCIE: Draculaura
+Monstromi (amused): Oh, we'll see. We'll see.
+
+
+// --- Heath atakuje: Monstromi ma części zapasowe ---
+WEJŚCIE: Heath (angry) | lewo
+Heath (angry): You know what? I'm DONE with this creepy puppet show!
+Heath (angry): HEY, PINCUSHION! Catch!   {efekt: trzęsie się}
+[DŹWIĘK: ogien]
+[EKRAN: pomarańczowy błysk | 0.4s]
+// Heath rzuca kulę ognia, Monstromi płonie
+WEJŚCIE: Monstromi (scary)
+Monstromi (scary): Aaaah! Hot, hot, hot! My stuffing!
+WYJŚCIE: Monstromi | zanika
+There's nothing left of her but a pile of smoking cotton and pink thread.
+Heath (excited): HA! Did you see that?! Who's the hottest guy in school now?!
+[DŹWIĘK: upadek]
+WEJŚCIE: Monstromi (amused) | środek | z góry
+// nowa, identyczna Monstromi spada z sufitu
+Monstromi (amused): Ahem. Where was I?
+Heath (fright): W-wha...?!   {efekt: podskok}
+Monstromi (happy): Silly boy. I always have **spare parts**. Lots and lots of spare parts.
+Monstromi (scary): But that was very naughty. Violence against the headmistress is __forbidden__.
+Monstromi (scary): Next time, you won't get a warning. You'll get a **punishment**.
+WYJŚCIE: Heath
+WEJŚCIE: Clawd (defiant) | lewo
+Clawd (defiant): Then next time we'll make sure there's nothing left to sew back together.
+// zasiew rozdz. 2
+Monstromi (amused): Ooh, the big bad wolf! I'll remember you.
+WYJŚCIE: Clawd
+Monstromi (neutral): Now! Each of you found an iCoffin in your pocket. The school rules are inside.
+Monstromi (happy): Read them carefully! I may add new ones at any time.
+[KOMUNIKAT: New in iCoffin: Regulations]
+Monstromi (cheer): That's all for today! Explore your new home. Find your rooms. Make friends!
+Monstromi (scary): ...Or don't. I'm always watching. Toodle-oo!
+WYJŚCIE: Monstromi | zanika
+[MUZYKA: stop]
+[DALEJ: prolog_04]
+
+
+=====================================================================
+=== SCENA: prolog_04 | Po ceremonii ===
+=====================================================================
+[MUZYKA: Re Beautiful Morning]
+For a long time, nobody says anything.
+WEJŚCIE: Jackson (scared) | lewo
+Jackson (scared): Sh-she's joking. Right? It's some kind of... sick prank?
+WEJŚCIE: Toralei (scheming) | prawo
+Toralei (scheming): A prank with boarded windows and a fireproof teddy bear? Sure.
+WYJŚCIE: wszyscy
+WEJŚCIE: Ghoulia (thinking) | lewo
+Ghoulia (thinking): Mrrrh. Uurgh hrrm.
+WEJŚCIE: Abbey (chin) | prawo
+Abbey (chin): Ghoulia says: nobody kills. Then nobody leaves, but nobody dies. This is simple math.
+WYJŚCIE: wszyscy
+WEJŚCIE: Cleo (haughty)
+Cleo (haughty): Fine. Nobody kills anybody, we find a way out, and my father sues this entire school into dust.
+WYJŚCIE: Cleo
+WEJŚCIE: Frankie (determined)
+Frankie (determined): Then let's split up and search the school. Exits, phones, anything.
+Frankie (determined): We meet in the dormitories before night-time.
+WYJŚCIE: Frankie
+[KOMUNIKAT: The school is now open. Explore!]
+[ZWIEDZANIE: hall_west | cel: ch0.kuchnia, ch0.basen, ch0.dormitoria | potem: prolog_05]
+// gracz chodzi po szkole; 3 obowiązkowe miejsca poniżej, reszta
+// pokoi swobodnie (jeśli coś jeszcze nie ma opisu – zostaje
+// door_locked albo zwykłe hotspoty)
+
+
+=== PRZEDMIOT W POKOJU: kitchen | spizarnia ===
+Frankie (shocked): Whoa. The shelves are packed. Canned food, bottled water, flour...
+Frankie (thinking): And a whole crate of **"Monster" beetroot juice**. "Extra iron, for vampires".
+// zasiew rozdz. 1 (sok buraczany)
+Frankie (thinking): Somebody stocked this place for a long, long time. Like they were expecting a siege.
+[USTAW: ch0.kuchnia = tak]
+--- PONOWNIE ---
+Frankie: Enough food for months. Maybe years.
+
+=== PRZEDMIOT W POKOJU: pool | basen ===
+WEJŚCIE: Lagoona (kind)
+Lagoona (kind): A pool! A real pool! Frankie, look!
+Lagoona (kind): And there's a little reed corner by the drain. Perfect for my froggy mates.
+WYJŚCIE: Lagoona
+Frankie (thinking): There's a vent grate high up on the wall. To pull out the damp, I guess.
+// zasiew rozdz. 1 (wentylacja – nietoperz)
+[USTAW: ch0.basen = tak]
+--- PONOWNIE ---
+Frankie: The pool. Lagoona will practically live here.
+
+=== PRZEDMIOT W POKOJU: dorms | korytarz ===
+// wskazówka (1): deja vu
+Frankie (thinking): The dormitories. I found them without even looking at the map.
+Frankie (troubled): My feet just... knew the way. Left at the fountain, second stairs, third door.
+Frankie: Must be beginner's luck.
+Every door has a nameplate. Mine says **FRANKIE STEIN**, in neat handwriting.
+[USTAW: ch0.dormitoria = tak]
+--- PONOWNIE ---
+Frankie: My room is right here. Like it was waiting for me.
+
+
+=====================================================================
+=== SCENA: prolog_05 | Pierwsza noc ===
+=====================================================================
+[POKÓJ: dorm_frankie]
+[MUZYKA: Beautiful Days (Piano Arrange)]
+My room. A bed, a desk, a shower, and a box I still have to unpack.
+[ZWIEDZANIE: dorm_frankie | cel: ch0.szpulka | potem: prolog_06]
+
+=== PRZEDMIOT W POKOJU: dorm_frankie | pudlo ===
+// wskazówka (3) – najważniejsza w prologu, bez komentarza
+Frankie: My moving box. Clothes, bolts, spare stitches, Dad's photo...
+Frankie (thinking): And a whole **spool of pink surgical thread**. And a curved needle.
+Frankie (troubled): I don't remember packing this much thread. I don't even like pink thread.
+Frankie (neutral): ...Maybe Dad slipped it in. He worries.
+[USTAW: ch0.szpulka = tak]
+--- PONOWNIE ---
+Frankie: Pink thread. I'll leave it in the box.
+
+
+=====================================================================
+=== SCENA: prolog_06 | Dobranoc ===
+=====================================================================
+[DŹWIĘK: monitor_on]
+[CUTSCENKA: monitor]
+[CUTSCENKA: poza neutral]
+Monstromi: Ding-dong! It is now ten o'clock. Night-time has officially begun!
+[CUTSCENKA: poza happy]
+Monstromi: Lights out, my little monsters. Sweet dreams... and don't let the bedbugs bite!
+[CUTSCENKA: poza scary]
+Monstromi: I'll be watching you. All. Night. Long.
+[CUTSCENKA: koniec]
+[DŹWIĘK: monitor_off]
+[MUZYKA: stop]
+Frankie (sad): I lie down, but I can't sleep.
+Frankie (troubled): Fifteen monsters. One school. And a rule that says one of us has to...
+Frankie (determined): No. Nobody's going to do it. Not if I can help it.
+[PAUZA 1s]
+Frankie (thinking): ...Pink thread. Why do I keep thinking about pink thread?
+[EKRAN: czarny | 2s]
+[PLANSZA: Chapter 1 | Family First]
+[DALEJ: ch1_01]
+
+
+=====================================================================
+ DO ZROBIENIA PO MOJEJ STRONIE (przy zamianie na .dtl)
+=====================================================================
+// - zdjąć NPC Spectra i Holt z holu (entrance.tscn)
+// - dodać hotspoty: entrance|okna, entrance|tablica, kitchen|spizarnia,
+//   pool|basen, dorms|korytarz, dorm_frankie|pudlo
+// - przejście "biały błysk + szum" i "pomarańczowy błysk"
+// - Monstromi spadająca "z góry" jako sprite (efekt wejścia)
+// - zaktualizować prolog_01 / prolog_02 (teraz to wersja próbna)
+// - dźwięki z listy na górze – przypiszesz w F9 albo powiesz,
+//   które z biblioteki Danganronpy pasują

@@ -1,0 +1,606 @@
+extends Node3D
+## Pokój jak pop-up książka. Namalowane tło jest rzutowane z pozycji kamery na prostą
+## bryłę 3D (podłoga, ściany, sufit), a przedmioty i postacie to płaskie wycinki stojące
+## na swojej głębokości. Opis pokojów: game/data/popup_rooms.gd (klucz = room_id).
+## Działa też z F6.
+##
+## Postacie: dzieci węzła "Characters" (Sprite2D ze skryptem npc.gd), ustawiane w edytorze
+## jak w zwykłym pokoju; w grze zamieniają się w kartki.
+##
+## Kursor / lewa gałka: rozglądanie i celowanie, klik / A: interakcja, Esc / B: wyjście.
+## Wycinki i tło: _backup_placeholdery/popup_demo_cut.py, popup_entrance_cut.py.
+
+const ROOMS := preload("res://game/data/popup_rooms.gd").ROOMS
+const SHOT_TEXTURE := preload("res://art/ui/crosshair_lock.png")
+const EYE := 1.6               # wysokość oczu nad podłogą (m)
+const ORBIT_Y := 0.1
+const LOOK_DEPTH := 5.0        # wokół tej głębokości kamera krąży
+const FOLD := 0.5              # czas składania ścian (s)
+const POP := 0.3               # czas wstawania jednego przedmiotu (s)
+const CAST_STEP := 0.06         # to samo dla postaci
+const POP_STEP := 0.14         # odstęp między kolejnymi przedmiotami (s)
+
+const CARD_SHADER := """shader_type spatial;
+render_mode unshaded, cull_disabled, depth_test_disabled, depth_draw_never;
+uniform sampler2D tex : source_color, filter_linear_mipmap, repeat_disable;
+uniform float hover = 0.0;
+uniform float outline = 1.0;        // przedmioty: obrys; postacie: rozjasnienie
+uniform float flash = 0.0;
+uniform vec3 tint = vec3(1.0);      // swiatlo pokoju na postaci
+uniform float floor_shade = 0.0;
+uniform vec3 haze_color = vec3(0.0);
+uniform float haze = 0.0;
+uniform vec3 origin;       // zawias kartki
+uniform vec4 rect;         // polozenie i rozmiar wycinka w obrazie
+uniform vec2 vp;
+uniform float focal;
+varying vec3 pos;
+void vertex() {
+	pos = VERTEX + origin;
+}
+void fragment() {
+	// miejsce w obrazie liczone z pozycji, zeby ukosne kartki nie mialy zabkow
+	vec2 uv = (vec2(vp.x + pos.x / -pos.z * focal, vp.y - pos.y / -pos.z * focal) - rect.xy) / rect.zw;
+	vec4 c = texture(tex, uv);
+	float m = 0.0;
+	if (hover > 0.0 && outline > 0.0) {
+		vec2 px = 9.0 / vec2(textureSize(tex, 0));
+		for (int i = 0; i < 12; i++) {
+			float a = float(i) * 0.5236;
+			m = max(m, textureLod(tex, uv + vec2(cos(a), sin(a)) * px, 0.0).a);
+		}
+	}
+	float edge = clamp(m - c.a, 0.0, 1.0) * hover;
+	vec3 col = c.rgb * tint * (1.0 - smoothstep(0.55, 1.0, uv.y) * floor_shade);
+	col = mix(col, haze_color, haze);
+	col *= 1.0 + 0.18 * hover + 1.0 * flash;
+	ALBEDO = mix(col, vec3(1.0, 0.03, 0.26), edge);
+	ALPHA = max(c.a, edge);
+}"""
+
+## cień sylwetki na podłodze
+const SHADOW_SHADER := """shader_type spatial;
+render_mode unshaded, cull_disabled, depth_test_disabled, depth_draw_never;
+uniform sampler2D tex : source_color, filter_linear_mipmap, repeat_disable;
+uniform float opacity = 0.5;
+void fragment() {
+	float a = 0.0;
+	for (int i = -2; i <= 2; i++) {
+		for (int j = -2; j <= 2; j++) {
+			a += textureLod(tex, UV + vec2(float(i), float(j)) * 0.006, 2.0).a;
+		}
+	}
+	ALBEDO = vec3(0.004, 0.001, 0.01);
+	ALPHA = a / 25.0 * opacity * smoothstep(0.15, 1.0, UV.y);
+}"""
+
+const SHELL_SHADER := """shader_type spatial;
+render_mode unshaded, cull_disabled;
+uniform sampler2D tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform float fold = 1.0;
+uniform vec2 vp;
+uniform vec2 img;
+uniform float focal;
+uniform float eye;
+varying vec3 pos;
+void vertex() {
+	pos = VERTEX;   // punkt w zlozonym pokoju, z niego liczone jest miejsce w obrazie
+	float t = clamp(fold * 1.6 - UV.x * 0.6, 0.0, 1.0);
+	float s = t - 1.0;
+	t = 1.0 + 2.2 * s * s * s + 1.2 * s * s;
+	if (VERTEX.y > -eye + 0.002) {   // podloga lezy, reszta wysuwa sie spod niej
+		VERTEX.y = mix(-eye - 0.8, VERTEX.y, max(t, 0.0));
+	}
+}
+void fragment() {
+	vec2 p = vec2(vp.x + pos.x / -pos.z * focal, vp.y - pos.y / -pos.z * focal) / img;
+	ALBEDO = textureGrad(tex, 1.0 - abs(1.0 - abs(p)), dFdx(p), dFdy(p)).rgb;
+}"""
+
+
+class Card:
+	var root: Node3D
+	var mat: ShaderMaterial
+	var img: Image
+	var tris := PackedVector3Array()   # trójkąty kartki względem zawiasu
+	var at: Vector2                    # położenie wycinka w obrazie (px)
+	var px: Vector2
+	var label := ""
+	var kind := "floor"
+	var id := ""
+	var timeline := ""
+	var timeline_repeat := ""
+	var target := ""
+	var show_if := ""
+	var locked_if := ""          # warunek, przy którym drzwi są zamknięte (gra wtedy timeline)
+	var repeat_label := ""
+	var npc: RoomNpc                   # postać (null = przedmiot)
+	var depth := 0.0
+	var shadows: Array[Node3D] = []
+
+
+@export var room_id := ""
+@export var display_name := ""
+@export var music: AudioStream
+## dokąd prowadzi Esc / B; puste = drzwi, którymi się przyszło, albo pierwsze drzwi
+@export var exit_room := ""
+## oś czasu przy pierwszym wejściu (tylko w swobodnym zwiedzaniu)
+@export var first_visit_timeline := ""
+
+static var _visited := {}
+
+var _dir := ""
+var _pos := {}
+var _img := Vector2.ONE
+var _vp := Vector2.ZERO            # punkt zbiegu perspektywy
+var _f := 1.0                      # ogniskowa
+var _ceiling := 2.5
+var _view := 0.8
+var _orbit := 0.3
+var _walls := []
+var _items := []
+var _order: Array[Card] = []       # kolejność wstawania
+var _cam: Camera3D
+var _shell: ShaderMaterial
+var _cards: Array[Card] = []
+var _hover: Card
+var _look := Vector2.ZERO
+var _busy := false
+
+
+func _ready() -> void:
+	Hud.set_room_name(display_name)
+	Router.play_room_music(music)
+	_load_data()
+	_build_shell()
+	for it in _items:
+		_add_item(it)
+	_add_characters()
+	_sort_cards()
+	_cam = Camera3D.new()
+	add_child(_cam)
+	_cam.make_current()
+	_update_camera(Vector2.ZERO)
+	if Flow.mode == Flow.Mode.MENU:        # scena uruchomiona wprost z edytora (F6)
+		Flow.mode = Flow.Mode.DIALOG
+		Flow._on_timeline_ended()
+	_refresh()
+	Dialogic.VAR.variable_changed.connect(_on_variable_changed)
+	await _assemble()
+	if first_visit_timeline != "" and not _visited.has(room_id) and Flow.mode == Flow.Mode.FREE:
+		_visited[room_id] = true
+		Flow.play(first_visit_timeline)
+
+
+func _load_data() -> void:
+	var d: Dictionary = ROOMS[room_id]
+	_dir = d.dir
+	_pos = d.pos
+	_vp = d.vp
+	_f = d.f
+	_ceiling = d.ceiling
+	_view = d.view
+	_orbit = d.orbit
+	_walls = d.walls
+	_items = d.items
+	_img = (load(_dir + "background.png") as Texture2D).get_size()
+	if exit_room == "":
+		var targets := []
+		for it in _items:
+			if it.get("target", "") != "":
+				targets.append(it.target)
+		if targets.has(Router.previous_room_id):
+			exit_room = Router.previous_room_id
+		elif not targets.is_empty():
+			exit_room = targets[0]
+
+
+func _on_variable_changed(_info: Dictionary) -> void:
+	_refresh()
+
+
+## Pokazuje i chowa przedmioty zależnie od zmiennych fabularnych (show_if).
+func _refresh() -> void:
+	for c in _cards:
+		c.root.visible = GameState.check(c.show_if)
+		for sh in c.shadows:
+			sh.visible = c.root.visible
+
+
+# ---------- budowa ----------
+
+## Punkt 3D, który w obrazie leży w pikselu px, na głębokości z.
+func _point(px: Vector2, z: float) -> Vector3:
+	return Vector3((px.x - _vp.x) / _f * z, (_vp.y - px.y) / _f * z, -z)
+
+
+func _floor_depth(y: float) -> float:
+	return EYE * _f / maxf(y - _vp.y, 1.0)
+
+
+func _wall_depth(x: float) -> float:
+	var i := 0
+	while i < _walls.size() - 2 and x > _walls[i + 1][0]:
+		i += 1
+	# na płaskiej ścianie liniowo zmienia się odwrotność głębokości
+	var t := (x - float(_walls[i][0])) / float(_walls[i + 1][0] - _walls[i][0])
+	return 1.0 / lerpf(1.0 / float(_walls[i][1]), 1.0 / float(_walls[i + 1][1]), t)
+
+
+## Bryła pokoju: gęsta siatka, w każdym punkcie najbliższa z powierzchni ściana/podłoga/sufit.
+func _build_shell() -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.03, 0.015, 0.05)
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+	var nx := 240
+	var ny := 140
+	var m := _img * 0.12                    # zapas poza obrazem (tło odbite lustrzanie)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in ny + 1:
+		for i in nx + 1:
+			var p := Vector2(lerpf(-m.x, _img.x + m.x, i / float(nx)), lerpf(-m.y, _img.y + m.y, j / float(ny)))
+			var z := _wall_depth(p.x)
+			if p.y > _vp.y:
+				z = minf(z, _floor_depth(p.y))
+			else:
+				z = minf(z, _ceiling * _f / maxf(_vp.y - p.y, 1.0))
+			st.set_uv(Vector2(i / float(nx), j / float(ny)))
+			st.add_vertex(_point(p, z))
+	for j in ny:
+		for i in nx:
+			var a := j * (nx + 1) + i
+			for k in [a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1]:
+				st.add_index(k)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.extra_cull_margin = 4.0
+	_shell = ShaderMaterial.new()
+	_shell.shader = Shader.new()
+	_shell.shader.code = SHELL_SHADER
+	_shell.set_shader_parameter("tex", load(_dir + "background.png"))
+	_shell.set_shader_parameter("vp", _vp)
+	_shell.set_shader_parameter("img", _img)
+	_shell.set_shader_parameter("focal", _f)
+	_shell.set_shader_parameter("eye", EYE)
+	mi.material_override = _shell
+	add_child(mi)
+
+
+func _add_item(it: Dictionary) -> void:
+	var tex: Texture2D = load(_dir + it.file + ".png")
+	var c := _add_card(tex, _pos[it.file], tex.get_size(), it.depth, it.label, it.kind)
+	c.id = it.file
+	c.timeline = it.get("timeline", "")
+	c.timeline_repeat = it.get("timeline_repeat", "")
+	c.target = it.get("target", "")
+	c.show_if = it.get("show_if", "")
+	c.locked_if = it.get("locked_if", "")
+
+
+## Postacie ze sceny (Characters/*, npc.gd) jako kartki. Ich pozycja i skala odpowiadają
+## węzłowi Background, na którym stoją w edytorze.
+func _add_characters() -> void:
+	var cast := get_node_or_null("Characters") as Node2D
+	if cast == null:
+		return
+	cast.visible = false
+	var bg := get_node_or_null("Background") as Sprite2D
+	var k := bg.scale.x if bg else 1.0
+	if bg:
+		bg.visible = false
+	var y0 := INF
+	var y1 := -INF
+	for n in cast.get_children():
+		if n is RoomNpc:
+			y0 = minf(y0, n.position.y)
+			y1 = maxf(y1, n.position.y)
+	for n in cast.get_children():
+		if not n is RoomNpc:
+			continue
+		var foot: Vector2 = n.position / k
+		var sc: float = n.scale.x / k
+		var z := _floor_depth(foot.y)
+		var c := _add_card(n.texture, foot + n.offset * sc, n.texture.get_size() * sc, [[foot.x, z]], "")
+		c.npc = n
+		c.id = n.name
+		c.timeline = n.timeline
+		c.repeat_label = n.repeat_label
+		c.show_if = n.show_if
+		var near := inverse_lerp(y0, y1, n.position.y) if y1 > y0 else 1.0
+		c.mat.set_shader_parameter("outline", 0.0)
+		c.mat.set_shader_parameter("tint", Vector3(0.88, 0.85, 0.98) * Vector3(0.88, 0.85, 0.98))
+		c.mat.set_shader_parameter("floor_shade", 0.35)
+		c.mat.set_shader_parameter("haze_color", Vector3(0.07, 0.055, 0.19))
+		c.mat.set_shader_parameter("haze", (1.0 - near) * 0.22)
+		_add_shadows(c, n, foot, sc, z, near)
+
+
+func _add_shadows(c: Card, n: RoomNpc, foot_px: Vector2, sc: float, z: float, near: float) -> void:
+	var foot := _point(foot_px, z) + Vector3(0, 0.01, 0)
+	# miękki cień pod stopami
+	var w: float = n._feet_width() * sc / _f * z
+	var mi := MeshInstance3D.new()
+	var q := PlaneMesh.new()
+	q.size = Vector2(w * 1.5, w * 0.75)
+	mi.mesh = q
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = RoomNpc._contact_texture(0.8)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.no_depth_test = true
+	mi.material_override = m
+	mi.position = foot
+	add_child(mi)
+	c.shadows.append(mi)
+	# sylwetka rzucona na podłogę w stronę widza (światło pada z okna w głębi)
+	var size: Vector2 = n.texture.get_size() * sc / _f * z
+	var v := -n.offset.y / n.texture.get_height()        # wiersz stóp w teksturze
+	var length := size.y * 0.35
+	var side := foot.x * 0.12
+	var x0: float = foot.x + n.offset.x * sc / _f * z
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for e in [[0.0, v], [1.0, 0.0]]:
+		for u in [0.0, 1.0]:
+			st.set_uv(Vector2(u, e[1]))
+			st.add_vertex(Vector3(x0 + size.x * u + side * e[0], foot.y, foot.z + length * e[0]))
+	for i in [0, 1, 2, 1, 3, 2]:
+		st.add_index(i)
+	var sh := MeshInstance3D.new()
+	sh.mesh = st.commit()
+	var sm := ShaderMaterial.new()
+	sm.shader = Shader.new()
+	sm.shader.code = SHADOW_SHADER
+	sm.set_shader_parameter("tex", n.texture)
+	sm.set_shader_parameter("opacity", 0.5 * lerpf(0.7, 1.0, near))
+	sh.material_override = sm
+	add_child(sh)
+	c.shadows.append(sh)
+
+
+## Dalsze kartki są rysowane pod bliższymi (przedmioty między sobą jak na liście).
+func _sort_cards() -> void:
+	_order = _cards.duplicate()
+	if _cards.any(func(c): return c.npc != null):
+		var doors := _order.filter(func(c): return c.kind == "door")
+		var rest := _order.filter(func(c): return c.kind != "door")
+		rest.sort_custom(func(a, b): return a.depth > b.depth)
+		_cards.assign(doors + rest)
+	for i in _cards.size():
+		_cards[i].mat.render_priority = i + 1
+
+
+## Głębokość w kolumnie x z listy punktów [x, metry] (liniowo zmienia się odwrotność).
+func _depth_at(pts: Array, x: float) -> float:
+	for i in pts.size() - 1:
+		if x <= pts[i + 1][0] or i == pts.size() - 2:
+			var t := (x - float(pts[i][0])) / float(pts[i + 1][0] - pts[i][0])
+			return 1.0 / lerpf(1.0 / float(pts[i][1]), 1.0 / float(pts[i + 1][1]), clampf(t, 0.0, 1.0))
+	return pts[0][1]
+
+
+## Kartka zajmująca w obrazie prostokąt (at, px), na głębokości z punktów pts.
+func _add_card(tex: Texture2D, at: Vector2, px: Vector2, pts: Array, label: String, kind := "floor") -> Card:
+	var c := Card.new()
+	c.label = label
+	c.at = at
+	c.px = px
+	c.kind = kind
+	c.depth = _depth_at(pts, at.x + px.x / 2)
+	c.img = tex.get_image()
+	if c.img.is_compressed():
+		c.img.decompress()
+	# zawias: przy podłodze, a u rzeczy wiszących na ścianie w ich środku
+	var pivot_px := at + px * Vector2(0.5, 1.0 if kind == "floor" else 0.5)
+	c.root = Node3D.new()
+	c.root.position = _point(pivot_px, _depth_at(pts, pivot_px.x))
+	add_child(c.root)
+	var mi := MeshInstance3D.new()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n := 1 if pts.size() == 1 else 32
+	for i in n:
+		var corner := []
+		for k in [i, i + 1]:
+			var x: float = at.x + px.x * k / float(n)
+			for v in [0.0, 1.0]:
+				corner.append(_point(Vector2(x, at.y + px.y * v), _depth_at(pts, x)) - c.root.position)
+		for k in [0, 2, 1, 1, 2, 3]:
+			st.add_vertex(corner[k])
+			c.tris.append(corner[k])
+	mi.mesh = st.commit()
+	c.mat = ShaderMaterial.new()
+	c.mat.shader = Shader.new()
+	c.mat.shader.code = CARD_SHADER
+	c.mat.set_shader_parameter("tex", tex)
+	c.mat.set_shader_parameter("origin", c.root.position)
+	c.mat.set_shader_parameter("rect", Vector4(at.x, at.y, px.x, px.y))
+	c.mat.set_shader_parameter("vp", _vp)
+	c.mat.set_shader_parameter("focal", _f)
+	mi.material_override = c.mat
+	c.root.add_child(mi)
+	_cards.append(c)
+	return c
+
+
+# ---------- kamera i celowanie ----------
+
+func _active() -> bool:
+	return Flow.can_interact() and not _busy
+
+
+func _process(delta: float) -> void:
+	var mouse := get_viewport().get_mouse_position()
+	if _active():
+		var view := get_viewport().get_visible_rect().size
+		var want := (mouse / view * 2.0 - Vector2.ONE).clamp(-Vector2.ONE, Vector2.ONE)
+		_look = _look.lerp(want, 1.0 - exp(-4.0 * delta))
+		_update_camera(_look)
+	_set_hover(_card_at(mouse) if _active() and not Hud.mouse_over_ui() else null)
+
+
+## Widok przesuwa się po obrazie, a kamera jednocześnie lekko krąży, co daje głębię.
+func _update_camera(look: Vector2) -> void:
+	var near := 0.1
+	var view := _img * _view
+	var slack := (_img - view) / 2.0 - Vector2(85, 35)      # zapas na ruch kamery przy krawędziach
+	_cam.position = Vector3(look.x * _orbit, -look.y * ORBIT_Y, 0)
+	var off := Vector2(_img.x / 2 - _vp.x + look.x * slack.x, _vp.y - _img.y / 2 - look.y * slack.y) * near / _f
+	off -= Vector2(_cam.position.x, _cam.position.y) / LOOK_DEPTH * near
+	_cam.set_frustum(view.y * near / _f, off, near, 40.0)
+
+
+func _card_at(screen: Vector2) -> Card:
+	# project_ray_normal() nie uwzględnia frustum_offset, więc promień liczymy sami
+	var view := get_viewport().get_visible_rect().size
+	var ndc := (screen / view - Vector2(0.5, 0.5)) * Vector2(view.x / view.y, -1.0) * _cam.size
+	var from := _cam.position
+	var dir := Vector3(ndc.x + _cam.frustum_offset.x, ndc.y + _cam.frustum_offset.y, -_cam.near)
+	for k in range(_cards.size() - 1, -1, -1):          # od najbliższej
+		var c := _cards[k]
+		if not c.root.visible:
+			continue
+		for i in range(0, c.tris.size(), 3):
+			var o := c.root.position
+			var hit = Geometry3D.ray_intersects_triangle(from, dir, c.tris[i] + o, c.tris[i + 1] + o, c.tris[i + 2] + o)
+			if hit == null:
+				continue
+			var p := Vector2(_vp.x - hit.x / hit.z * _f, _vp.y + hit.y / hit.z * _f)      # piksel obrazu
+			var uv := ((p - c.at) / c.px).clamp(Vector2.ZERO, Vector2.ONE * 0.9999)
+			if c.img.get_pixelv(Vector2i(uv * Vector2(c.img.get_size()))).a > 0.4:
+				return c
+			break
+	return null
+
+
+func _set_hover(c: Card) -> void:
+	if c == _hover:
+		return
+	if _hover:
+		_hover.mat.set_shader_parameter("hover", 0.0)
+		Hud.hide_tooltip()
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	_hover = c
+	if c:
+		c.mat.set_shader_parameter("hover", 1.0)
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+		if c.label != "":                   # imion postaci nie pokazujemy
+			Hud.show_tooltip(c.label)
+
+
+func _exit_tree() -> void:
+	Hud.hide_tooltip()
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+
+# ---------- sterowanie ----------
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _active():
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var c := _card_at(event.position)
+		if c:
+			get_viewport().set_input_as_handled()
+			if c.npc:
+				_shoot(c, event.position)
+			else:
+				_click(c)
+	elif exit_room != "" and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_set_hover(null)
+		if await Hud.confirm("Leave the room?"):
+			Router.go_to(exit_room)
+
+
+func _click(c: Card) -> void:
+	if c.target != "" and not (c.locked_if != "" and GameState.check(c.locked_if)):
+		_set_hover(null)
+		Router.go_to(c.target)
+		return
+	_busy = true
+	var tw := create_tween()
+	if c.kind == "door":                    # zamknięte drzwi: szarpnięcie
+		Sfx.play("door_locked")
+		var x := c.root.position.x
+		for a in [0.02, -0.02, 0.015, 0.0]:
+			tw.tween_property(c.root, "position:x", x + a, 0.05)
+	else:
+		for a in [0.06, -0.04, 0.0]:
+			tw.tween_property(c.root, "rotation:z", a, 0.07).set_trans(Tween.TRANS_SINE)
+	await tw.finished
+	_busy = false
+	var key := "%s/%s" % [room_id, c.id]
+	var t := c.timeline
+	if GameState.examined.has(key) and c.timeline_repeat != "":
+		t = c.timeline_repeat
+	GameState.examined[key] = true
+	if t != "":
+		Flow.play(t)
+
+
+## Strzał w postać: celownik zaciska się, widok obraca się ku niej i zaczyna się rozmowa.
+func _shoot(c: Card, screen: Vector2) -> void:
+	_set_hover(null)
+	_busy = true
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	var mark := Sprite2D.new()
+	mark.texture = SHOT_TEXTURE
+	mark.position = screen
+	mark.scale = Vector2(2.2, 2.2)
+	layer.add_child(mark)
+	var tw := layer.create_tween().set_parallel()
+	tw.tween_property(mark, "scale", Vector2(0.9, 0.9), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tw.tween_property(mark, "rotation", PI / 2, 0.18)
+	tw.chain().tween_property(mark, "modulate:a", 0.0, 0.15)
+	tw.chain().tween_callback(layer.queue_free)
+	var aim := Vector2((c.at.x + c.px.x / 2 - _img.x / 2) / ((1.0 - _view) * _img.x / 2), _look.y * 0.5)
+	var from := _look
+	var to := aim.clamp(-Vector2.ONE, Vector2.ONE)
+	var t2 := create_tween().set_parallel()
+	t2.tween_method(func(v): c.mat.set_shader_parameter("flash", v), 1.0, 0.0, 0.3)
+	t2.tween_method(func(v):
+		_look = from.lerp(to, v)
+		_update_camera(_look), 0.0, 1.0, 0.35).set_trans(Tween.TRANS_SINE)
+	await t2.finished
+	_busy = false
+	var key := "%s/%s" % [room_id, c.id]
+	var again := GameState.examined.has(key) and c.repeat_label != ""
+	GameState.examined[key] = true
+	if c.timeline != "":
+		Flow.play(c.timeline, c.repeat_label if again else "")
+
+
+## Ściany wysuwają się z podłogi, potem przedmioty wstają jak kartki w pop-up książce.
+func _assemble() -> void:
+	_set_hover(null)
+	_busy = true
+	for c in _cards:
+		c.root.rotation = Vector3(-PI / 2, 0, 0) if c.kind == "floor" else Vector3.ZERO
+		c.root.scale = Vector3.ONE * 0.01
+		for sh in c.shadows:
+			sh.scale = Vector3.ONE * 0.0001
+	_shell.set_shader_parameter("fold", 0.0)
+	var tw := create_tween().set_parallel()
+	tw.tween_method(func(v): _shell.set_shader_parameter("fold", v), 0.0, 1.0, FOLD).set_delay(0.15)
+	var t := 0.15 + FOLD * 0.85                 # przedmioty ruszają, zanim ściany całkiem staną
+	for c in _order:
+		for sh in c.shadows:
+			tw.tween_property(sh, "scale", Vector3.ONE, 0.01).set_delay(t + POP * 0.7)
+		match c.kind:
+			"door":                             # jest już namalowana w tle
+				tw.tween_property(c.root, "scale", Vector3.ONE, 0.01).set_delay(0.15 + FOLD)
+			"wall":                             # wyskakuje ze środka
+				tw.tween_property(c.root, "scale", Vector3.ONE, POP).set_delay(t).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				t += POP_STEP
+			_:                                  # wstaje z podłogi
+				tw.tween_property(c.root, "scale", Vector3.ONE, 0.02).set_delay(t)
+				tw.tween_property(c.root, "rotation:x", 0.0, POP).set_delay(t).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				t += CAST_STEP if c.npc else POP_STEP
+	await tw.finished
+	_busy = false

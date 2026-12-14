@@ -1,0 +1,296 @@
+=====================================================================
+  WZÓR SCENARIUSZA  –  Monster High
+=====================================================================
+
+Piszesz scenkę w zwykłym tekście (Notatnik, Word, Google Docs). Ja
+zamieniam ją 1:1 na oś czasu Dialogic (.dtl). Kwestie postaci piszesz
+PO ANGIELSKU (tak jak w grze), a uwagi dla mnie możesz pisać po polsku.
+
+SAMODZIELNA EDYCJA W GODOCIE (bez kodu):
+  1. Godot -> zakładka "Dialogic" na górze -> "Timeline".
+  2. Po lewej wybierasz dialog (np. prolog_03, talk_clawdeen) albo "+" = nowy.
+  3. Kwestia = karta "Text": wybierasz postać i pozę z listy, wpisujesz tekst.
+     Gra SAMA pokaże tę postać na środku i schowa poprzednią - nie trzeba
+     dodawać "Join"/"Leave". Frankie nie ma sprite'a; jej myśli = Text bez
+     postaci (narracja).
+  4. "Character -> Update" = zmiana pozy bez kwestii, z animacją
+     (Shake X, Bounce, Tada...). "Join" z animacją = efektowne wejście.
+  5. "Signal" = polecenie gry: room aula / music stop / sfx dlg_shock /
+     shake 1.5 / flash white 0.5 / intro Clawdeen / toast Tekst
+  6. W tekście kwestii możesz pisać skróty z sekcji 6 ({shock}, **słowo**,
+     {shake}, {p} ...).
+  7. Przełącznik "Text editor" u góry pokazuje dialog jako zwykły tekst.
+  8. Podgląd: F5 (cała gra) albo "Play timeline" w edytorze Dialogic.
+
+Zasada ogólna:
+  - jedna linia = jedno zdarzenie (kwestia, wejście postaci, muzyka...)
+  - polecenia w [NAWIASACH KWADRATOWYCH]
+  - uwagi dla mnie, których nie ma być w grze:  // tak jak tutaj
+  - jeśli czegoś nie ma na liście poniżej, opisz to słowami w //
+    uwadze, a ja to dorobię
+
+
+---------------------------------------------------------------------
+ 1. NAGŁÓWEK SCENY
+---------------------------------------------------------------------
+
+=== SCENA: ch1_04 | Odkrycie ciała ===
+
+  ch1_04   = nazwa pliku (rozdział_numer, małe litery, bez spacji)
+  po "|"   = Twój tytuł roboczy (tylko dla nas)
+
+
+---------------------------------------------------------------------
+ 2. GDZIE JESTEŚMY: POKÓJ, TŁO, PLANSZA
+---------------------------------------------------------------------
+
+[POKÓJ: pool]                   przejście do pokoju (lista pokoi na dole)
+[TŁO: 1_school]                 obrazek na cały ekran (art/scenes/)
+[TŁO: brak]                     zdjęcie obrazka, widać znowu pokój
+[PLANSZA: Chapter 1 | Family First]          plansza rozdziału
+[INTRO: Clawdeen]               plansza przedstawienia postaci
+[CUTSCENKA: monitor]            animowana scena (np. monitor, monstromi_drop)
+[CUTSCENKA: koniec]             koniec animowanej sceny
+[CUTSCENKA: poza scary]         zmiana miny Monstromi na monitorze
+[EKRAN: czarny | 1s]            // przejście, ściemnienie itp.: opisz,
+                                // a dodam, jeśli jeszcze go nie ma
+
+
+---------------------------------------------------------------------
+ 3. MUZYKA I DŹWIĘKI
+---------------------------------------------------------------------
+
+[MUZYKA: Homicide]              zmiana muzyki (wystarczy kawałek nazwy)
+[MUZYKA: stop]                  cisza
+[DŹWIĘK: drzwi_skrzypią]        efekt dźwiękowy (audio/sfx/)
+                                Jeśli pliku jeszcze nie ma, napisz, jaki
+                                dźwięk ma być; dodasz plik albo ja
+                                zostawię miejsce i Ci powiem.
+
+
+---------------------------------------------------------------------
+ 4. POSTACIE NA EKRANIE (SPRITE)
+---------------------------------------------------------------------
+
+WEJŚCIE: Clawdeen (angry) | wsuwa się z lewej
+WYJŚCIE: Clawdeen | zanika
+WYJŚCIE: wszyscy
+
+  (angry)  = poza z listy na dole
+  miejsce: zawsze środek - na ekranie jest jedna postać (ta, która mówi)
+  efekt wejścia/wyjścia (opcjonalny):
+           pojawia się / zanika / wsuwa się z lewej / z prawej /
+           z dołu / z góry / przybliża się / podskakuje
+
+Zmiana pozy bez kwestii:
+POZA: Clawdeen (crying_angry)
+
+Efekt na postaci (podczas kwestii albo osobno):
+EFEKT: Clawdeen | trzęsie się
+  dostępne: trzęsie się (na boki) / drży (góra-dół) / podskok /
+            tada / bicie serca
+
+
+---------------------------------------------------------------------
+ 5. KWESTIE
+---------------------------------------------------------------------
+
+Clawdeen (angry): The pool is empty! What the...
+
+  - poza w nawiasie zmienia minę na czas tej kwestii; bez nawiasu
+    zostaje ta, która była
+  - postać, której nie ma na ekranie, a mówi: dodam ją sama
+    (WEJŚCIE na środek), chyba że napiszesz  // bez sprite'a
+
+Narracja / myśli bez imienia: zwykła linia bez dwukropka
+  The next morning...
+
+Głos (krótki okrzyk z audio/voice/) – na końcu linii:
+  Clawdeen (angry): The pool is empty!   {głos: CLD_ANGRY}
+
+Efekt postaci przy kwestii – na końcu linii:
+  Frankie (shocked): No way!   {efekt: podskok}
+
+
+---------------------------------------------------------------------
+ 6. TEKST: ŻÓŁTE SŁOWA I INNE OZDOBY
+---------------------------------------------------------------------
+
+**red puddle**        ŻÓŁTE wyróżnienie (ważne słowa, jak w Danganronpie)
+                      + dźwięk "dlg_word" w chwili, gdy słowo się pojawia
+                      W Wordzie / Google Docs możesz zamiast tego
+                      po prostu zaznaczyć tekst żółtym zakreślaczem
+                      i przysłać plik .docx.
+__słowo__             kursywa
+~słowo~               drżący tekst (strach, zimno)
+...[pauza]            pauza w środku kwestii (domyślnie 0,5 s)
+[pauza 2s]            dłuższa pauza
+<wolno>tekst</wolno>  tekst pisze się wolniej
+
+EFEKTY W ŚRODKU KWESTII (dźwięk/wstrząs dokładnie w tym miejscu tekstu):
+  {shock}     duży szok "!!"          {surprise}  małe zaskoczenie "!"
+  {realize}   olśnienie (żarówka)     {question}  zdziwienie "?"
+  {angry}     złość                   {nervous}   nerwowość (kropla potu)
+  {sad}       smutek                  {dread}     złowrogie uderzenie
+  {laugh}     śmiech Monstromi        {impact}    uderzenie / łomot
+  {jump}      podskok postaci
+  {shake}     wstrząs ekranu  ({shake 1.5} = mocniej)
+  {flash}     biały błysk ekranu
+  {p}         pauza ({p 1.5} = 1,5 s)
+  Przykład:  Frankie (shocked): {shock}Wait.{p} The nails are {shake}inside?!
+  Dźwięki przypisujesz w przeglądarce F9 (sloty dlg_*, screen_shake,
+  screen_flash, announce_chime, monitor_on/off, fire, wind...).
+
+
+---------------------------------------------------------------------
+ 7. FABUŁA: ZMIENNE, KULE PRAWDY, KOMUNIKATY
+---------------------------------------------------------------------
+
+[USTAW: ch1.zbrodnia = tak]            flaga fabularna
+[KULA PRAWDY: ch1_sok | Red Puddle | The puddle by the pool is red, not green.]
+                                       nowa Kula Prawdy (id | tytuł | opis)
+                                       – dodam ją do Kul i do komunikatu
+[KOMUNIKAT: New item: iCoffin (Tab)]   krótki napis na ekranie
+[PRZEDMIOT: icoffin]                   gracz dostaje przedmiot
+
+
+---------------------------------------------------------------------
+ 8. WYBORY I WARUNKI
+---------------------------------------------------------------------
+
+WYBÓR:
+> Ask about the bottles
+    Deuce (serious): Six bottles. I counted them.
+> Show the Red Puddle  [jeśli: kule.ch1_sok]
+    Frankie (objection): Then explain this!
+> Leave
+    // koniec rozmowy
+
+  Opcje zaczynają się od ">", to, co się po nich dzieje, piszesz
+  z wcięciem (spacja / tab). [jeśli: ...] = opcja widoczna tylko,
+  gdy flaga albo Kula Prawdy jest zdobyta.
+
+JEŚLI: ch1.kaluza
+    Frankie (thinking): I've seen that puddle before...
+INACZEJ:
+    Frankie: Hm.
+
+SKOK: rozprawa          // przejście do miejsca oznaczonego niżej
+ETYKIETA: rozprawa
+
+
+---------------------------------------------------------------------
+ 9. ZWIEDZANIE, ROZMOWY, KONIEC SCENY
+---------------------------------------------------------------------
+
+[ZWIEDZANIE: pool | cel: ch1.kaluza | potem: ch1_03_narada]
+    gracz chodzi sam; gdy znajdzie wszystkie cele, rusza scena "potem"
+[ZWIEDZANIE: wolne]           swobodne chodzenie bez celu
+[DALEJ: ch1_05]               od razu następna scena
+[MENU]                        powrót do menu
+
+Rozmowa z postacią w pokoju (pierwsza i każda kolejna):
+=== ROZMOWA: talk_toralei ===
+  ... pierwsza rozmowa ...
+--- PONOWNIE ---
+  ... krótka kwestia przy kolejnych kliknięciach ...
+
+Klikalny przedmiot w pokoju:
+=== PRZEDMIOT W POKOJU: entrance | statue ===
+  ... kwestie ...
+--- PONOWNIE ---
+  ... (opcjonalnie) ...
+
+
+=====================================================================
+ PRZYKŁAD
+=====================================================================
+
+=== SCENA: ch1_04 | Odkrycie ciała ===
+[POKÓJ: pool]
+[MUZYKA: Homicide]
+// rano, wszyscy przybiegają nad basen
+WEJŚCIE: Clawdeen (angry) | wsuwa się z lewej
+Clawdeen (angry): The pool is empty! What the...   {głos: CLD_ANGRY}
+WEJŚCIE: Draculaura (scared) | prawo
+Draculaura (scared): ~Blood...~ so much **blood**...   {efekt: trzęsie się}
+Frankie (shocked): Wait...[pauza] Lagoona's blood isn't red.
+[USTAW: ch1.zbrodnia = tak]
+WYJŚCIE: wszyscy
+[DŹWIĘK: monitor_on]
+[CUTSCENKA: monitor]
+Monstromi: Shhh, our little mermaid is only __sleeping__.
+[CUTSCENKA: poza scary]
+Monstromi: Find out who did it. I'm watching.
+[CUTSCENKA: koniec]
+[KULA PRAWDY: ch1_raport | Monstromi's Report #1 | Lagoona was found at the bottom of the empty pool.]
+[ZWIEDZANIE: pool | cel: ch1.kaluza | potem: ch1_03_narada]
+
+
+=====================================================================
+ ŚCIĄGA: CO JEST W GRZE (stan na 06.12.2026)
+=====================================================================
+
+POZY POSTACI
+  Abbey       neutral, slight_smile, chin, presenting, side_glance,
+              embarassed, embarassed_blush, surprised, encourage, facepalm
+  Clawd       neutral, flex, shout, thumbs_up, point, serious, worried,
+              defiant, fight, sad
+  Clawdeen    neutral, grin, arms_crossed, angry, pointing, confused,
+              hungry, serious, crying_angry, blush, sassy, stunned,
+              suspicious
+  Cleo        neutral, elegant_smile, laugh, haughty, lecturing,
+              side_glance, outburst, annoyed
+  Deuce       neutral, neck_rub, feeding, cool, defensive, serious, sad,
+              angry
+  Draculaura  neutral, idol_wink, happy, scared, innocent, nervous,
+              crying, breakdown, terrified, faint
+  Frankie     neutral, thinking, objection, shocked, troubled,
+              determined, sad, idea
+  Ghoulia     neutral, gaming, thinking, explaining, smile, sleepy, proud
+  Heath       neutral, flirt, excited, scared, crying, angry, thinking,
+              flirt_2, chill, fright, hesitant, dumb
+  Holt        neutral, manic, finger_guns, dj, flirt, laugh, angry
+  Jackson     neutral, idle, self_deprecating, nervous, shy, scared,
+              confused, music, accusing
+  Lagoona     neutral, kind, apologetic, nervous, scolding, crying,
+              apology, desperate
+  Monstromi   neutral, amused, cheer, happy, scary
+  Operetta    neutral, horns, guitar, jump, peace, scared, thinking,
+              smile, determined, hair, amused
+  Rochelle    neutral, rule, point, salute, bow, shout, waterfall_tears,
+              moved, disappointed, worried
+  Scarah      neutral, hands_on_hips, happy, mind_read, annoyed,
+              worried, shocked
+  Spectra     neutral, excited, polite, curious, gossip, scared, sad,
+              playful, laugh
+  Toralei     neutral, arms_crossed, smirk, angry_point, gritted, blush,
+              scheming, scared
+
+POKOJE
+  entrance, hall_west, hall_north, hall_east, hall_south, dorms,
+  dorm_frankie, aula, backstage, biteology, casketball_court,
+  clawculus, creepateria, dead_languages, kitchen, library,
+  locker_room, mad_science, pool, projector_room, school_shop,
+  teachers_lounge, toilets, trial_hall
+
+TŁA (art/scenes)
+  1_school
+
+MUZYKA (audio/music)
+  Beautiful Death, Beautiful Days (Piano Arrange), Re Beautiful Morning,
+  100 Mile Junk Food Dash, Homicide
+
+GŁOSY (audio/voice)
+  pełna lista i zasady: GLOSY.txt (np. CLD_ANGRY, DRA_PANIC, HEA_LAUGH)
+  UWAGA: głosy i poza mind_read Scarah o czytaniu w myślach - dopiero
+  od procesu 1
+
+DŹWIĘKI (audio/sfx)
+  jeszcze żadnych – dorzuć pliki .ogg / .wav albo opisz, czego potrzeba
+
+ANIMOWANE SCENY
+  monitor (Monstromi na monitorze w holu), monstromi_drop
+
+KULE PRAWDY
+  ch1_sok, ch1_butelki, ch1_raport

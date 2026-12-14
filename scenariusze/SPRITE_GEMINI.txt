@@ -1,0 +1,617 @@
+======================================================================
+ BRAKUJĄCE POZY POSTACI - prompty do Gemini (stan na 2026-12-14)
+======================================================================
+
+Razem 60 poz: 45 potrzebnych fabule (rozdziały 1-3) i 15 dodatkowych ([dodatkowa]).
+
+JAK UŻYWAĆ
+  1. Do każdej pozy załącz w Gemini DWA obrazki z art/sprites/<KOD>/:
+     <KOD>_00_neutral.png oraz plik podany jako "Wzór".
+  2. Wklej: PROMPT WSPÓLNY + "Keep exactly" postaci + opis pozy (wszystko po angielsku).
+  3. Generuj jedną pozę na raz, najlepiej w nowej rozmowie dla każdej postaci.
+     Zawsze załączaj oryginał, nie poprzedni wynik Gemini - inaczej strój powoli się rozjeżdża.
+  4. Gemini zwykle nie daje przezroczystości, więc każda postać ma dobrany jednolity
+     kolor tła, którego nie ma na sobie. Tło wycina się potem po kolorze.
+  5. Zapisz pod nazwą z nagłówka pozy, np. art/sprites/DRA/DRA_10_denial.png
+     (pion 9:16, najlepiej 1536x2752). Nowa poza musi być jeszcze dodana do postaci
+     w Dialogic (folder characters/), dopiero wtedy działa np. "Draculaura (denial): ...".
+
+POPRAWKI, GDY COŚ NIE WYJDZIE (wklej w tej samej rozmowie)
+  "Same image, but keep the outfit exactly as in the first reference."
+  "Same pose, but show the whole body including the shoes."
+  "Keep everything, change only the facial expression: ..."
+
+----------------------------------------------------------------------
+PROMPT WSPÓLNY (na początku każdego)
+----------------------------------------------------------------------
+Use the attached image(s) as the exact reference for the character and the art style.
+Draw THE SAME character in a new pose. Full body from head to feet (standing, unless the pose
+says otherwise), facing the viewer, centered, same body proportions and same camera height as in the reference.
+Same clean 2D cartoon style: thick dark outlines, flat colors with simple cel shading and
+highlights. Do not change the outfit, hair, colors or accessories. Add only the props that
+the pose description mentions. One character only, no text, no logo, no shadow on the ground, no scenery. Vertical image, 9:16, with empty
+space around the figure so that nothing is cut off.
+
+
+======================================================================
+DRA  Draculaura
+======================================================================
+Keep exactly: pale pink skin, pointed ears, small fangs, pink heart mark on the cheek,
+long black pigtails with pink streaks, pink corset vest with white lace collar, sheer
+black sleeves, white pleated skirt, dark tights, pink lace-up platform boots.
+Background: one solid flat bright green (#00FF00) color, nothing else.
+
+--- DRA_10_denial
+Wzór:  DRA_06_nervous.png
+Kiedy: Proces 1: broni się, kłamie, coraz słabiej
+She is desperately denying an accusation: leaning slightly back, both palms raised in
+front of her chest, shaking her head, pigtails swinging. A forced, trembling smile that
+does not match her wide, frightened eyes, a few sweat drops on her forehead. She is a
+sweet girl who is terrible at lying.
+
+--- DRA_11_confession
+Wzór:  DRA_09_crying.png
+Kiedy: Proces 1: przyznanie się
+The moment after confessing: all the panic is gone, only exhaustion and guilt. Standing
+with shoulders dropped, head lowered, hands clasped loosely in front of her skirt,
+looking up with wet, red-rimmed eyes. Silent tears on her cheeks, mouth closed. Quiet
+and heartbroken, not screaming.
+
+--- DRA_12_farewell
+Wzór:  DRA_05_innocent.png
+Kiedy: Przed egzekucją: pożegnanie z Clawdeen
+A brave goodbye: a small, warm, trembling smile through tears, head tilted to the side,
+one hand pressed over her heart, the other raised in a tiny wave. She is trying to
+comfort her best friend although she is terrified.
+
+--- DRA_13_homesick   [dodatkowa]
+Wzór:  DRA_06_nervous.png
+Kiedy: Po filmie z motywem: boi się o ojca
+She has just seen something that worries her deeply: hugging herself with both arms,
+looking down and to the side, eyebrows drawn together, lips pressed tight, lost in
+thought and keeping a secret.
+
+
+======================================================================
+SCA  Scarah
+======================================================================
+Keep exactly: pale green skin, completely white eyes without pupils, black hair with a
+fringe, flipped ends and a lime green headband, teal lips, lime green sleeveless
+turtleneck top, dark olive mini skirt with a belt, dark green high heels.
+Background: one solid flat magenta (#FF00FF) color, nothing else.
+
+--- SCA_07_guilty
+Wzór:  SCA_05_worried.png
+Kiedy: Rozdz. 2: wie, że to przez nią zginął Clawd
+She is hiding terrible guilt: shoulders hunched, one hand gripping her other forearm
+tightly, head turned away from the viewer, white eyes looking down, lips pressed
+together. A shy, polite girl who wants to say something but cannot.
+
+--- SCA_08_crying
+Wzór:  SCA_06_shocked.png
+Kiedy: Proces 2: przyznanie się, to był wypadek
+She breaks down and confesses that it was an accident: knees slightly bent inward, both
+hands open in front of her as if begging to be believed, eyebrows raised in anguish, big
+tears running from her white eyes, mouth open mid-sob.
+
+--- SCA_09_overwhelmed
+Wzór:  SCA_03_mind_read.png
+Kiedy: Dopiero OD procesu 1 (tajemnica!): za dużo cudzych myśli
+Too many voices at once: both hands pressed hard over her ears, eyes squeezed shut,
+teeth clenched, body curled forward, a few small motion lines around her head.
+
+--- SCA_10_determined   [dodatkowa]
+Wzór:  SCA_01_hands_on_hips.png
+Kiedy: Proces 1: przełamuje nieśmiałość i pomaga
+A shy girl who found her courage: standing straight, one fist held at her chest, the
+other hand open toward the viewer as she speaks up, steady serious look, chin slightly
+raised.
+
+
+======================================================================
+CWD  Clawd
+======================================================================
+Keep exactly: brown skin, wolf ears with a gold earring, teal checked flat cap, dark
+teal patterned scarf, white patterned shirt with rolled sleeves, yellow vest, dark navy
+trousers with a teal belt, yellow lace-up boots.
+Background: one solid flat magenta (#FF00FF) color, nothing else.
+
+--- CWD_10_whisper
+Wzór:  CWD_05_serious.png
+Kiedy: Rozdz. 2: tajny plan z Clawdeen i Deuce'em
+Sharing a secret plan: leaning toward the viewer, one hand shielding his mouth as he
+whispers, the other hand low, gesturing to keep quiet. Eyes glancing sideways as if
+checking for cameras, a tense, confident half-smile.
+
+--- CWD_11_drowsy
+Wzór:  CWD_06_worried.png
+Kiedy: Rozdz. 2: środki nasenne zaczynają działać
+He is suddenly very sleepy and does not understand why: swaying on his feet, one hand
+rubbing his eyes, the other reaching out for balance, eyelids half closed, mouth
+slightly open, ears drooping, cap slightly crooked.
+
+--- CWD_12_big_brother   [dodatkowa]
+Wzór:  CWD_03_thumbs_up.png
+Kiedy: Ciepłe sceny z Clawdeen, żeby jego śmierć bolała
+A caring, proud big brother: relaxed stance, one hand scratching the back of his neck,
+the other hand in his pocket, a soft, sincere smile with gentle eyes. Warmer and calmer
+than his usual show-off grin.
+
+
+======================================================================
+CLD  Clawdeen
+======================================================================
+Keep exactly: brown skin, golden eyes, long curly auburn hair, wolf ears with earrings,
+black cropped jacket with a pale purple fur collar, red tiger-striped top, gold bead
+necklace, purple ruffled skirt with a gold studded belt, purple strappy knee-high
+platform sandals.
+Background: one solid flat bright green (#00FF00) color, nothing else.
+
+--- CLD_13_grief
+Wzór:  CLD_07_serious.png
+Kiedy: Po śmierci Draculaury i Clawda
+Silent grief: standing with her arms wrapped tightly around herself, wolf ears folded
+down, head lowered, hair falling partly over her face, empty tired eyes looking at the
+floor. She is a fighter with no fight left at this moment.
+
+--- CLD_14_sobbing
+Wzór:  CLD_08_crying_angry.png
+Kiedy: Znalezienie ciała Clawda / głosowanie na Draculaurę
+Completely heartbroken, not angry: knees bent, both hands clutching the fur collar at
+her chest, head thrown slightly back, eyes shut, tears streaming, mouth wide open in a
+howl of pain, ears flat.
+
+--- CLD_15_whisper
+Wzór:  CLD_12_suspicious.png
+Kiedy: Rozdz. 2: tajny plan
+Conspiring: leaning in, index finger raised to her lips in a shushing gesture, other
+hand on her hip, sharp eyes glancing to the side, a serious and sly expression.
+
+--- CLD_16_soft_smile   [dodatkowa]
+Wzór:  CLD_10_sassy.png
+Kiedy: Przyjaźń z Draculaurą i Frankie
+A rare gentle moment: relaxed shoulders, one hand tucking hair behind her ear, a warm,
+genuine, closed-mouth smile and kind eyes.
+
+
+======================================================================
+DEU  Deuce
+======================================================================
+Keep exactly: light skin, living green snakes as a mohawk, dark red wraparound
+sunglasses, green scales on his upper arm, grey striped sleeveless hoodie vest, red
+T-shirt with a white skull print, black fingerless gloves, chain necklace, black jeans
+with a wallet chain, black and white checkered slip-on shoes.
+Background: one solid flat pure blue (#0000FF) color, nothing else.
+
+--- DEU_08_eyes_burning
+Wzór:  DEU_04_defensive.png
+Kiedy: Rozdz. 3: nagły ból oczu za kulisami
+Sudden burning pain in his eyes: doubled over, sunglasses pulled off and held in one
+hand, the other hand pressed over his tightly CLOSED eyes, teeth clenched, his snakes
+thrashing in panic in all directions. His open eyes must never be visible.
+
+--- DEU_09_broken
+Wzór:  DEU_06_sad.png
+Kiedy: Rozdz. 3: skamienił Operettę, wszyscy go oskarżają
+In shock at what he thinks he has done: staring down at his own trembling open hands,
+shoulders collapsed, mouth slightly open, a tear running from under his sunglasses, all
+snakes hanging limp. Sunglasses ON.
+
+--- DEU_10_exhausted
+Wzór:  DEU_01_neck_rub.png
+Kiedy: Rozdz. 3: ćwiczy bez przerwy, żeby nie myśleć o Clawdzie
+Worn out after training for hours: bent forward slightly, one hand on his knee, the
+other wiping sweat from his forehead with his forearm, a small towel around his neck,
+heavy breathing, a fake 'I'm fine' smile. Snakes tired and drooping. Sunglasses ON.
+
+--- DEU_11_shocked   [dodatkowa]
+Wzór:  DEU_04_defensive.png
+Kiedy: Każde odkrycie ciała; brak teraz zaskoczenia
+Stunned: one step back, one hand gripping his sunglasses frame, the other arm out to the
+side, mouth open, eyebrows high above the sunglasses, snakes standing straight up with
+open mouths.
+
+
+======================================================================
+CLE  Cleo
+======================================================================
+Keep exactly: tan skin, blue-green eyes with dramatic purple eyeshadow, turquoise gem on
+the cheek, very long black hair with gold streaks and a straight fringe, large gold
+earrings, turquoise draped top with sheer layers, gold mummy bandages wrapped around her
+arms and legs, gold platform sandals.
+Background: one solid flat magenta (#FF00FF) color, nothing else.
+
+--- CLE_08_defending
+Wzór:  CLE_06_outburst.png
+Kiedy: Proces 3: broni Deuce'a, pierwszy raz naprawdę się boi
+A queen protecting someone she loves: standing with one arm thrown out to the side as if
+shielding a person behind her, the other hand clenched at her chest, fierce eyes shining
+with held-back tears, mouth open mid-speech. Desperate, not arrogant.
+
+--- CLE_09_tearful
+Wzór:  CLE_07_annoyed.png
+Kiedy: Egzekucje, Deuce w niebezpieczeństwie
+Too proud to cry in public: chin raised, head turned away, the back of one hand at her
+mouth, eyes closed with a single tear and slightly smudged makeup, other arm stiff at
+her side.
+
+--- CLE_10_scared
+Wzór:  CLE_05_side_glance.png
+Kiedy: Odkrycia ciał; teraz Cleo nie ma w ogóle strachu
+Her royal composure slips: one step back, both hands raised close to her collarbone,
+loose bandages fluttering, wide eyes with small pupils, lips parted. She is trying to
+look dignified and failing.
+
+--- CLE_11_tender   [dodatkowa]
+Wzór:  CLE_01_elegant_smile.png
+Kiedy: Prywatne sceny z Deuce'em
+A soft side nobody usually sees: hands loosely folded in front of her, head slightly
+lowered, looking up with a shy, real smile and a light blush.
+
+
+======================================================================
+SPE  Spectra
+======================================================================
+Keep exactly: ghostly white skin, long wavy violet hair with lavender streaks, light
+blue eyes, black and purple corset dress with a ragged tulle skirt, chain belt,
+translucent pale hands and forearms, purple lace-up boots.
+Background: one solid flat bright green (#00FF00) color, nothing else.
+
+--- SPE_09_unsettling_calm
+Wzór:  SPE_02_polite.png
+Kiedy: Rozdz. 1: dziwnie spokojna, fałszywy trop
+Unsettlingly calm: standing perfectly still and upright, hands folded neatly in front of
+her, head tilted a little too far to one side, a small peaceful smile, half-lidded eyes
+looking straight at the viewer. Polite, but it gives you chills.
+
+--- SPE_10_defensive
+Wzór:  SPE_05_scared.png
+Kiedy: Proces 1: oskarżona
+Offended by an accusation: one hand on her chest, the other held up flat toward the
+viewer, eyebrows sharply lowered, mouth open mid-argument, hair floating up as if lifted
+by wind.
+
+--- SPE_11_appearing
+Wzór:  SPE_07_playful.png
+Kiedy: Rozdz. 1: ujawnienie, że istnieje
+Materialising out of thin air: floating a little above the ground, one hand lifted in
+greeting, mischievous smile. Her legs and the ends of her hair fade into soft
+translucent violet mist while her face and upper body are solid.
+
+--- SPE_12_serious   [dodatkowa]
+Wzór:  SPE_03_curious.png
+Kiedy: Śledztwo: dziennikarka, nie plotkarka
+A real reporter at work: holding a small purple notebook and a pen, writing without
+looking at the page, focused narrowed eyes, no smile.
+
+
+======================================================================
+ABB  Abbey
+======================================================================
+Keep exactly: pale blue skin with a subtle shimmer, small tusks, very long white hair
+with blue, pink and purple streaks, white fur headband, purple snowflake earring, icy
+purple and blue crystal-patterned mini dress with white fur trim, white fur cuffs, big
+white fur boots.
+Background: one solid flat bright green (#00FF00) color, nothing else.
+
+--- ABB_09_guarding
+Wzór:  ABB_00_neutral.png
+Kiedy: Rozdz. 1: pilnuje drzwi do basenu
+An immovable guard: feet planted wide, both arms stretched out to the sides blocking the
+way, chin down, calm and absolutely firm expression. Strong and blunt, not theatrical.
+
+--- ABB_10_guilt
+Wzór:  ABB_05_embarassed.png
+Kiedy: Po śmierci Lagoony: obiecała jej pilnować
+A strong person who feels she failed: head bowed, hair falling forward, one fist pressed
+to her chest, the other hand hanging open, eyes closed, jaw tight. One frozen tear like
+a tiny ice crystal on her cheek. Restrained grief.
+
+--- ABB_11_angry
+Wzór:  ABB_08_facepalm.png
+Kiedy: Procesy; teraz Abbey nie ma złości
+Cold fury: leaning forward, both fists clenched at her sides, small tusks visible,
+eyebrows low, frosty breath coming from her mouth and a little frost around her fists.
+Controlled, quiet anger.
+
+
+======================================================================
+JAC  Jackson
+======================================================================
+Keep exactly: light skin, messy black hair with blond streaks in the fringe, rectangular
+glasses, yellow shirt, blue bow tie, black and grey checkered sweater vest, grey
+trousers, blue and green high-top sneakers.
+Background: one solid flat magenta (#FF00FF) color, nothing else.
+
+--- JAC_04_transforming
+Wzór:  JAC_07_music.png
+Kiedy: Rozdz. 2: muzyka zmienia go w Holta
+Losing control to his other self: one hand grabbing his head, the other reaching out for
+help, glasses slipping off, one half of his face grinning wildly while the other half is
+terrified. The tips of his hair are catching orange fire and blue skin is spreading up
+his neck and one hand.
+
+--- JAC_09_guilty
+Wzór:  JAC_03_shy.png
+Kiedy: Rozdz. 2: nie pamięta, co robił jako Holt
+Afraid of what he may have done: staring down, both hands twisting the hem of his
+sweater vest, shoulders up to his ears, eyes wet behind his glasses, biting his lip.
+
+--- JAC_10_determined   [dodatkowa]
+Wzór:  JAC_08_accusing.png
+Kiedy: Proces: nieśmiały chłopak w końcu się stawia
+A timid boy standing up for someone: pushing up his glasses with one finger, the other
+fist clenched at his side, knees slightly shaky but the look is steady and brave.
+
+
+======================================================================
+HOL  Holt
+======================================================================
+Keep exactly: bright blue skin, flame hair, large headphones, red leather jacket with
+gold trim and studs, black and white T-shirt, purple pinstripe trousers with flames at
+the bottom, black and yellow high-top sneakers.
+Background: one solid flat bright green (#00FF00) color, nothing else.
+
+--- HOL_07_defensive
+Wzór:  HOL_06_angry.png
+Kiedy: Rozdz. 2: siła i temper czynią go podejrzanym
+Wrongly accused and annoyed: both arms spread wide, palms up in a 'what did I even do?!'
+gesture, leaning forward, one eyebrow up, mouth open mid-protest, hair flames flaring a
+bit higher.
+
+--- HOL_08_confused
+Wzór:  HOL_00_neutral.png
+Kiedy: Pojawia się i nie wie, co się działo wcześniej
+He has just come to and has no idea where he is: one hand lifting one side of his
+headphones, the other scratching his flaming hair, squinting, crooked half-open mouth,
+flames small and low.
+
+--- HOL_09_serious   [dodatkowa]
+Wzór:  HOL_03_dj.png
+Kiedy: Po śmierci Clawda; cichy Holt robi wrażenie
+The party is over: headphones down around his neck, hands in his jacket pockets, flames
+burning low and dark orange, looking straight ahead without a smile.
+
+
+======================================================================
+GHO  Ghoulia
+======================================================================
+Keep exactly: pale grey skin, long blue hair with a green headband, white cat-eye
+glasses, red lips, off-shoulder dark red and white striped top under a white top with a
+red cherry print and red trim, fishnet gloves, red trousers with black lightning details
+and a white skull-buckle belt, tall black and red lace-up boots.
+Background: one solid flat bright green (#00FF00) color, nothing else.
+
+--- GHO_07_shocked
+Wzór:  GHO_05_sleepy.png
+Kiedy: Odkrycia ciał, przełomy w procesie
+For once she reacts fast: glasses knocked crooked, eyes wide open, one hand covering her
+mouth, the other dropping to her side, hair jolted back.
+
+--- GHO_08_objection
+Wzór:  GHO_03_explaining.png
+Kiedy: Procesy: najmądrzejsza w klasie obala tezę
+A calm logical counter: arm fully extended, pointing straight at the viewer, the other
+hand on her glasses, one lens catching the light, cool certain expression. Slow zombie
+posture, no shouting.
+
+--- GHO_09_sad
+Wzór:  GHO_05_sleepy.png
+Kiedy: Po śmierci przyjaciół
+Quiet zombie sadness: slouched more than usual, holding her switched-off game console
+against her chest with both hands, glasses slightly fogged, lips turned down, eyes
+lowered.
+
+
+======================================================================
+FRA  Frankie
+======================================================================
+Keep exactly: mint green skin with stitches, one blue and one green eye, long black and
+white streaked hair, neck bolts, blue skull earrings, black and teal plaid dress with a
+white collar, polka dot tie, sheer sleeves, pearl belt, black and white striped platform
+heels.
+Background: one solid flat magenta (#FF00FF) color, nothing else.
+
+--- FRA_08_deja_vu
+Wzór:  FRA_04_troubled.png
+Kiedy: Cała gra: przebłyski z zapomnianych 2 lat
+A flash of a lost memory: one hand at her temple, the other reaching toward something
+invisible, eyes wide and unfocused, small blue electric sparks jumping between her neck
+bolts. Confused, not in pain.
+
+--- FRA_09_crying
+Wzór:  FRA_06_sad.png
+Kiedy: Egzekucje
+Crying for a friend: both hands clenched in front of her chest, shoulders shaking, tears
+running down her cheeks, mouth trembling, looking slightly upward. Weak sparks fizzling
+at her neck bolts.
+
+--- FRA_10_evidence
+Wzór:  FRA_05_determined.png
+Kiedy: Procesy: pokazuje Truth Bullet
+Presenting proof: one arm stretched confidently toward the viewer, holding up a pink
+coffin-shaped smartphone with its screen facing the viewer, the other hand on her hip,
+focused and confident look.
+
+--- FRA_11_happy   [dodatkowa]
+Wzór:  FRA_07_idea.png
+Kiedy: Wolny czas, wręczanie prezentów
+Bright first-day-of-school enthusiasm: both hands clasped under her chin, shoulders
+raised, big open smile, sparkling eyes, tiny cheerful sparks at her bolts.
+
+
+======================================================================
+LAG  Lagoona
+======================================================================
+Keep exactly: aqua blue skin, curly blond hair with blue streaks and a pink flower, fin-
+like ears, small fins on her forearms and calves, gold necklace, pink scaled top,
+cropped teal fish-scale hoodie vest with black sleeves, black sparkly shorts with teal
+trim, pale fishnet tights, black and white striped platform sandals.
+Background: one solid flat pure blue (#0000FF) color, nothing else.
+
+--- LAG_08_excited
+Wzór:  LAG_01_kind.png
+Kiedy: Prolog: 'A pool! A real pool!' (teraz gra tu poza kind)
+Pure joy: bouncing on her toes, both fists raised near her cheeks, big open-mouthed
+smile, shining eyes, curls bouncing, fins perked up.
+
+--- LAG_09_dried_out   [dodatkowa]
+Wzór:  LAG_07_desperate.png
+Kiedy: Rozdz. 1: wysycha bez wody
+Dehydrated and weak but still friendly: fanning herself with one hand, the other hand on
+her forehead, skin slightly dull and dry, fins drooping, tired half-closed eyes, an
+apologetic weak smile.
+
+
+======================================================================
+OPE  Operetta
+======================================================================
+Keep exactly: lilac skin, big red victory-roll hairstyle with a black and red bow,
+silver web-patterned half mask over one eye, white puff-sleeve blouse, purple corset,
+red musical-note tattoo on her arm, rolled-up dark jeans with a skull belt, black and
+white platform boots.
+Background: one solid flat bright green (#00FF00) color, nothing else.
+
+--- OPE_11_angry
+Wzór:  OPE_08_determined.png
+Kiedy: Rozdz. 2-3: konflikty, podejrzenia; brak teraz złości
+Southern temper: leaning in, one finger jabbing toward the viewer, the other fist on her
+hip, one eyebrow sharply raised, teeth showing, curls bouncing. Sassy and dangerous.
+
+--- OPE_12_mourning
+Wzór:  OPE_06_thinking.png
+Kiedy: Po procesie 2
+Singing a quiet goodbye: eyes closed, one hand over her heart, the other holding a
+single black rose, head bowed, a faint sad smile.
+
+--- OPE_13_note   [dodatkowa]
+Wzór:  OPE_09_hair.png
+Kiedy: Rozdz. 3: dostaje liścik (zaproszenie za kulisy)
+Suspicious about an invitation: holding a small folded paper note up in one hand and
+reading it, other hand on her hip, head tilted, one eye narrowed, lips pursed.
+
+
+======================================================================
+ROC  Rochelle
+======================================================================
+Keep exactly: light grey stone skin, pink and teal straight hair with a fringe, small
+horns/ears, grey bat-like gargoyle wings, black and white striped top, black and pale
+pink stained-glass patterned skirt, pink socks, grey stone platform heels.
+Background: one solid flat bright green (#00FF00) color, nothing else.
+
+--- ROC_10_protecting
+Wzór:  ROC_05_shout.png
+Kiedy: Wszystkie rozdziały: gargulec broni przyjaciół
+A guardian in action: wings fully spread, one arm stretched back as if shielding someone
+behind her, the other palm held out toward the viewer in a stop gesture, brave, stern
+face.
+
+--- ROC_11_shocked
+Wzór:  ROC_09_worried.png
+Kiedy: Odkrycia ciał
+Frozen like a statue: standing rigid, hands at her cheeks, pink eyes wide, mouth a small
+open O, wings snapped tight and stiff, a few tiny stone cracks on her cheek.
+
+
+======================================================================
+TOR  Toralei
+======================================================================
+Keep exactly: orange skin with darker tiger stripes, short orange and black hair
+covering one eye, cat ears with a ring, long striped tail, black leather jacket with
+pink stitching, orange scarf, ripped magenta top, yellow studded belt, black ripped
+trousers, red and black platform heels.
+Background: one solid flat pure blue (#0000FF) color, nothing else.
+
+--- TOR_06_laugh
+Wzór:  TOR_02_smirk.png
+Kiedy: Procesy: bawi ją cudzy kłopot
+Mocking laughter: head tilted back, one hand on her stomach, the other pointing lazily
+at the viewer, eyes closed, fangs showing in a wide grin, tail curling playfully.
+
+--- TOR_07_shaken
+Wzór:  TOR_09_scared.png
+Kiedy: Po egzekucji: maska twardzielki pęka
+Pretending not to care and failing: arms crossed tightly as if cold, face turned away,
+ears flattened, eye wide and glossy, jaw tight, tail wrapped close around her own leg.
+
+--- TOR_10_serious   [dodatkowa]
+Wzór:  TOR_01_arms_crossed.png
+Kiedy: Śledztwo: mówi coś ważnego bez kpiny
+No jokes this time: hands in her jacket pockets, standing straight, level cold stare at
+the viewer, tail completely still.
+
+
+======================================================================
+HEA  Heath
+======================================================================
+Keep exactly: pale yellow skin, pointed ears, flame-shaped orange and red hair, black
+varsity jacket with white and pink trim and flame cuffs, grey T-shirt, dark blue rolled-
+up jeans, black sneakers with flames.
+Background: one solid flat pure blue (#0000FF) color, nothing else.
+
+--- HEA_12_grief   [dodatkowa]
+Wzór:  HEA_10_hesitant.png
+Kiedy: Po śmierci Lagoony i Clawda: klasowy błazen milknie
+The class clown has nothing funny to say: hands in his pockets, shoulders slumped,
+looking at the floor, hair burned down to small dim embers with a thin wisp of smoke,
+mouth closed.
+
+
+======================================================================
+MON  Monstromi
+======================================================================
+Keep exactly: a plush rag doll bear, left half white with a skull-like eye socket and
+stitched grin, right half black with a pink button eye, pink bow on a tall rabbit ear,
+seam of pink thread down the middle, round belly with an X navel. Simple toy body, no
+clothes.
+Background: one solid flat bright green (#00FF00) color, nothing else.
+
+--- MON_06_burning
+Wzór:  MON_04_scary.png
+Kiedy: Prolog: Heath ją podpala ('Hot, hot, hot!'), teraz gra tu scary
+Comic panic while on fire: running in place, arms flailing, flames on the top of the ear
+and the back, smoke, small black scorch marks, mouth wide open in a cartoon scream, the
+button eye hanging by a thread.
+
+--- MON_07_oracle_cards
+Wzór:  MON_01_amused.png
+Kiedy: Rozdz. 1: wyrok i egzekucja 'The Sun'
+A fortune teller announcing a verdict: one paw holding up a large tarot-style card with
+a golden smiling sun on it, the other paw hiding two more cards behind the back, tilted
+head, sly delighted grin.
+
+--- MON_08_mystery_box
+Wzór:  MON_03_happy.png
+Kiedy: Rozdz. 3: ogłasza tajemniczą broń
+A game show host: presenting a black gift box with a pink ribbon and a big question mark
+on one paw, the other paw gesturing to it proudly, excited grin.
+
+--- MON_09_angry
+Wzór:  MON_04_scary.png
+Kiedy: Złamanie zasad
+Sudden rage: leaning toward the viewer, both paws clenched, skull side showing a glowing
+red light deep in the eye socket, stitched mouth stretched into a snarl, body seam
+straining.
+
+--- MON_10_judge
+Wzór:  MON_00_neutral.png
+Kiedy: Każdy proces
+Presiding over a trial: wearing a small white judge's wig over the ear, holding a wooden
+gavel raised high in one paw, other paw on the hip, smug expression.
+
+--- MON_11_bored   [dodatkowa]
+Wzór:  MON_05_sit.png
+Kiedy: Gdy proces się przeciąga
+Bored: sitting on the ground, head propped on one paw, the other paw tapping the floor,
+half-asleep look, a tiny yawn.
+
+
+======================================================================
+TO LEPIEJ ZROBIĆ JAKO ILUSTRACJE (nie pozy)
+======================================================================
+  - ciało Lagoony na pustym basenie, obok czerwona kałuża (sok z buraków)
+  - przemiana Draculaury w nietoperza i egzekucja "The Sun"
+  - Clawd niosący trzy kije bejsbolowe do pokoju (widziany oczami Scarah)
+  - miejsce śmierci Clawda
+  - skamieniała Operetta na krześle wśród luster
+  - egzekucja Scarah

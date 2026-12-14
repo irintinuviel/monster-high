@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
+[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
+[ext_resource type="Texture2D" path="res://art/rooms/egyptology.png" id="bg"]
+
+[node name="egyptology" type="Node2D"]
+script = ExtResource("room")
+room_id = "egyptology"
+display_name = "Egyptology"
+assemble_on_enter = false
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.697674, 0.697674)
+texture = ExtResource("bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+
+[node name="Door" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Hallway"
+target_room = "hall_2f"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Door"]
+polygon = PackedVector2Array(2459.3, 764.0, 2459.3, 390.7, 2497.7, 293.0, 2546.5, 230.2, 2595.3, 293.0, 2647.7, 390.7, 2647.7, 764.0)

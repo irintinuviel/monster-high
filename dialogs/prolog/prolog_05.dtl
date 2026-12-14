@@ -1,0 +1,21 @@
+[signal arg="music stop"]
+[signal arg="sfx announce_chime"]
+[wait time="0.6"]
+[signal arg="sfx monitor_on"]
+[signal arg="cutscene monitor"]
+Monstromi: Ding-dong! It is now ten o'clock. **Night-time** has officially begun!
+[signal arg="cutscene pose happy"]
+Monstromi: Lights out, my little monsters. Sweet dreams... and don't let the bedbugs bite!
+[signal arg="cutscene pose scary"]
+Monstromi: I'll be watching you. {p 0.3}All. {p 0.3}Night. {p 0.3}Long.
+[signal arg="cutscene end"]
+[signal arg="sfx monitor_off"]
+[signal arg="room dorm_frankie"]
+[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+I lie down, but I can't sleep.
+Fifteen monsters. One school. And a rule that says one of us has to...
+No. Nobody's going to do it. {p 0.3}Not if I can help it.
+[wait time="0.8"]
+...Pink thread. {p 0.5}Why do I keep thinking about **pink thread**?
+[signal arg="music stop"]
+jump ch1_01/

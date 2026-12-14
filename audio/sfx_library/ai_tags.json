@@ -1,0 +1,2837 @@
+{
+ "HS_SE_000.wav": {
+  "duration": 0.36,
+  "category": "click",
+  "tags": [
+   [
+    "Ringtone",
+    0.366
+   ],
+   [
+    "Telephone bell ringing",
+    0.164
+   ],
+   [
+    "Telephone",
+    0.149
+   ],
+   [
+    "Sound effect",
+    0.067
+   ],
+   [
+    "Buzzer",
+    0.045
+   ]
+  ]
+ },
+ "HS_SE_001.wav": {
+  "duration": 2.0,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.765
+   ],
+   [
+    "Music",
+    0.217
+   ]
+  ]
+ },
+ "HS_SE_002.wav": {
+  "duration": 1.57,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Burst, pop",
+    0.191
+   ],
+   [
+    "Bang",
+    0.166
+   ],
+   [
+    "Breaking",
+    0.125
+   ],
+   [
+    "Explosion",
+    0.125
+   ],
+   [
+    "Sound effect",
+    0.089
+   ]
+  ]
+ },
+ "HS_SE_003.wav": {
+  "duration": 0.46,
+  "category": "click",
+  "tags": [
+   [
+    "Crack",
+    0.518
+   ],
+   [
+    "Breaking",
+    0.051
+   ],
+   [
+    "Coin (dropping)",
+    0.047
+   ]
+  ]
+ },
+ "HS_SE_004.wav": {
+  "duration": 0.71,
+  "category": "impact",
+  "tags": [
+   [
+    "Heart murmur",
+    0.097
+   ],
+   [
+    "Sound effect",
+    0.084
+   ],
+   [
+    "Music",
+    0.048
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.045
+   ]
+  ]
+ },
+ "HS_SE_005.wav": {
+  "duration": 1.01,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.163
+   ],
+   [
+    "Beep, bleep",
+    0.158
+   ]
+  ]
+ },
+ "HS_SE_006.wav": {
+  "duration": 0.63,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Clang",
+    0.212
+   ],
+   [
+    "Ding",
+    0.046
+   ],
+   [
+    "Chink, clink",
+    0.044
+   ]
+  ]
+ },
+ "HS_SE_007.wav": {
+  "duration": 0.62,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Crack",
+    0.145
+   ],
+   [
+    "Crackle",
+    0.119
+   ],
+   [
+    "Breaking",
+    0.105
+   ],
+   [
+    "Speech",
+    0.043
+   ]
+  ]
+ },
+ "HS_SE_008.wav": {
+  "duration": 2.0,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Boing",
+    0.471
+   ],
+   [
+    "Sound effect",
+    0.162
+   ],
+   [
+    "Music",
+    0.053
+   ]
+  ]
+ },
+ "HS_SE_009.wav": {
+  "duration": 0.57,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.195
+   ],
+   [
+    "Music",
+    0.166
+   ]
+  ]
+ },
+ "HS_SE_010.wav": {
+  "duration": 0.74,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.278
+   ],
+   [
+    "Clatter",
+    0.096
+   ],
+   [
+    "Car",
+    0.07
+   ],
+   [
+    "Whir",
+    0.069
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.066
+   ],
+   [
+    "Vehicle",
+    0.066
+   ]
+  ]
+ },
+ "HS_SE_011.wav": {
+  "duration": 0.79,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.237
+   ],
+   [
+    "Grunt",
+    0.07
+   ],
+   [
+    "Fart",
+    0.068
+   ],
+   [
+    "Speech",
+    0.046
+   ]
+  ]
+ },
+ "HS_SE_012.wav": {
+  "duration": 1.68,
+  "category": "sequence",
+  "tags": [
+   [
+    "Music",
+    0.446
+   ],
+   [
+    "Sound effect",
+    0.218
+   ],
+   [
+    "Funny music",
+    0.04
+   ]
+  ]
+ },
+ "HS_SE_013.wav": {
+  "duration": 0.29,
+  "category": "jingle",
+  "tags": [
+   [
+    "Sound effect",
+    0.177
+   ],
+   [
+    "Plop",
+    0.127
+   ],
+   [
+    "Boing",
+    0.101
+   ],
+   [
+    "Music",
+    0.05
+   ],
+   [
+    "Speech",
+    0.04
+   ]
+  ]
+ },
+ "HS_SE_014.wav": {
+  "duration": 0.83,
+  "category": "impact",
+  "tags": [
+   [
+    "Sound effect",
+    0.182
+   ],
+   [
+    "Synthesizer",
+    0.128
+   ],
+   [
+    "Music",
+    0.096
+   ],
+   [
+    "Musical instrument",
+    0.065
+   ],
+   [
+    "Electronic music",
+    0.046
+   ]
+  ]
+ },
+ "HS_SE_015.wav": {
+  "duration": 0.47,
+  "category": "click",
+  "tags": [
+   [
+    "Crack",
+    0.304
+   ],
+   [
+    "Breaking",
+    0.102
+   ],
+   [
+    "Scrape",
+    0.06
+   ],
+   [
+    "Crackle",
+    0.058
+   ]
+  ]
+ },
+ "HS_SE_016.wav": {
+  "duration": 0.37,
+  "category": "click",
+  "tags": [
+   [
+    "Whip",
+    0.149
+   ],
+   [
+    "Burst, pop",
+    0.074
+   ],
+   [
+    "Artillery fire",
+    0.059
+   ],
+   [
+    "Explosion",
+    0.047
+   ]
+  ]
+ },
+ "HS_SE_017.wav": {
+  "duration": 0.41,
+  "category": "click",
+  "tags": [
+   [
+    "Scrape",
+    0.064
+   ],
+   [
+    "Bang",
+    0.044
+   ]
+  ]
+ },
+ "HS_SE_018.wav": {
+  "duration": 0.46,
+  "category": "click",
+  "tags": [
+   [
+    "Sound effect",
+    0.282
+   ],
+   [
+    "Beep, bleep",
+    0.097
+   ],
+   [
+    "Ringtone",
+    0.079
+   ],
+   [
+    "Alarm clock",
+    0.056
+   ],
+   [
+    "Squeak",
+    0.045
+   ]
+  ]
+ },
+ "HS_SE_019.wav": {
+  "duration": 0.45,
+  "category": "click",
+  "tags": [
+   [
+    "Sound effect",
+    0.303
+   ],
+   [
+    "Boing",
+    0.059
+   ],
+   [
+    "Music",
+    0.043
+   ]
+  ]
+ },
+ "HS_SE_020.wav": {
+  "duration": 0.37,
+  "category": "click",
+  "tags": [
+   [
+    "Zipper (clothing)",
+    0.196
+   ],
+   [
+    "Sound effect",
+    0.103
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.094
+   ],
+   [
+    "Bang",
+    0.065
+   ],
+   [
+    "Whack, thwack",
+    0.049
+   ]
+  ]
+ },
+ "HS_SE_021.wav": {
+  "duration": 0.42,
+  "category": "click",
+  "tags": [
+   [
+    "Beep, bleep",
+    0.595
+   ],
+   [
+    "Sound effect",
+    0.208
+   ],
+   [
+    "Music",
+    0.119
+   ],
+   [
+    "Ringtone",
+    0.11
+   ]
+  ]
+ },
+ "HS_SE_022.wav": {
+  "duration": 0.45,
+  "category": "jingle",
+  "tags": [
+   [
+    "Sound effect",
+    0.279
+   ],
+   [
+    "Beep, bleep",
+    0.162
+   ],
+   [
+    "Music",
+    0.094
+   ]
+  ]
+ },
+ "HS_SE_023.wav": {
+  "duration": 1.48,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.599
+   ],
+   [
+    "Sound effect",
+    0.261
+   ],
+   [
+    "Electronic music",
+    0.236
+   ],
+   [
+    "Dubstep",
+    0.127
+   ],
+   [
+    "Cacophony",
+    0.064
+   ]
+  ]
+ },
+ "HS_SE_024.wav": {
+  "duration": 1.83,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.17
+   ],
+   [
+    "Music",
+    0.13
+   ],
+   [
+    "Ringtone",
+    0.046
+   ]
+  ]
+ },
+ "HS_SE_025.wav": {
+  "duration": 1.25,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Gunshot, gunfire",
+    0.294
+   ],
+   [
+    "Artillery fire",
+    0.152
+   ],
+   [
+    "Bang",
+    0.103
+   ],
+   [
+    "Explosion",
+    0.066
+   ],
+   [
+    "Fusillade",
+    0.062
+   ],
+   [
+    "Burst, pop",
+    0.053
+   ]
+  ]
+ },
+ "HS_SE_026.wav": {
+  "duration": 0.93,
+  "category": "jingle",
+  "tags": [
+   [
+    "Bell",
+    0.436
+   ],
+   [
+    "Bicycle bell",
+    0.105
+   ],
+   [
+    "Doorbell",
+    0.046
+   ]
+  ]
+ },
+ "HS_SE_027.wav": {
+  "duration": 1.04,
+  "category": "impact",
+  "tags": [
+   [
+    "Bang",
+    0.549
+   ],
+   [
+    "Sound effect",
+    0.222
+   ],
+   [
+    "Explosion",
+    0.134
+   ],
+   [
+    "Burst, pop",
+    0.085
+   ],
+   [
+    "Music",
+    0.083
+   ],
+   [
+    "Slam",
+    0.062
+   ]
+  ]
+ },
+ "HS_SE_028.wav": {
+  "duration": 0.9,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.095
+   ],
+   [
+    "Burst, pop",
+    0.058
+   ],
+   [
+    "Explosion",
+    0.042
+   ]
+  ]
+ },
+ "HS_SE_029.wav": {
+  "duration": 1.35,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.626
+   ],
+   [
+    "Musical instrument",
+    0.079
+   ],
+   [
+    "Sound effect",
+    0.07
+   ]
+  ]
+ },
+ "HS_SE_030.wav": {
+  "duration": 1.72,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Whoosh, swoosh, swish",
+    0.396
+   ],
+   [
+    "Sound effect",
+    0.189
+   ],
+   [
+    "Bang",
+    0.107
+   ],
+   [
+    "Whip",
+    0.066
+   ],
+   [
+    "Burst, pop",
+    0.063
+   ],
+   [
+    "Music",
+    0.059
+   ]
+  ]
+ },
+ "HS_SE_031.wav": {
+  "duration": 4.5,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.205
+   ],
+   [
+    "Explosion",
+    0.185
+   ],
+   [
+    "Bang",
+    0.179
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.127
+   ],
+   [
+    "Sound effect",
+    0.104
+   ],
+   [
+    "Burst, pop",
+    0.095
+   ]
+  ]
+ },
+ "HS_SE_032.wav": {
+  "duration": 3.78,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.51
+   ],
+   [
+    "Musical instrument",
+    0.06
+   ],
+   [
+    "Sound effect",
+    0.047
+   ],
+   [
+    "Television",
+    0.045
+   ],
+   [
+    "Ding",
+    0.041
+   ],
+   [
+    "Drum kit",
+    0.04
+   ]
+  ]
+ },
+ "HS_SE_033.wav": {
+  "duration": 0.97,
+  "category": "impact",
+  "tags": [
+   [
+    "Heart sounds, heartbeat",
+    0.897
+   ],
+   [
+    "Hum",
+    0.705
+   ],
+   [
+    "Throbbing",
+    0.649
+   ]
+  ]
+ },
+ "HS_SE_034.wav": {
+  "duration": 0.95,
+  "category": "impact",
+  "tags": [
+   [
+    "Heart sounds, heartbeat",
+    0.606
+   ],
+   [
+    "Heart murmur",
+    0.403
+   ],
+   [
+    "Throbbing",
+    0.366
+   ],
+   [
+    "Hum",
+    0.274
+   ],
+   [
+    "Music",
+    0.085
+   ]
+  ]
+ },
+ "HS_SE_035.wav": {
+  "duration": 2.58,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Firecracker",
+    0.192
+   ],
+   [
+    "Explosion",
+    0.163
+   ],
+   [
+    "Burst, pop",
+    0.15
+   ],
+   [
+    "Machine gun",
+    0.089
+   ],
+   [
+    "Gunshot, gunfire",
+    0.087
+   ],
+   [
+    "Fireworks",
+    0.074
+   ]
+  ]
+ },
+ "HS_SE_036.wav": {
+  "duration": 1.38,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.233
+   ],
+   [
+    "Vehicle horn, car horn, honking",
+    0.163
+   ],
+   [
+    "Telephone bell ringing",
+    0.144
+   ],
+   [
+    "Ringtone",
+    0.102
+   ]
+  ]
+ },
+ "HS_SE_037.wav": {
+  "duration": 1.4,
+  "category": "impact",
+  "tags": [
+   [
+    "Sound effect",
+    0.559
+   ],
+   [
+    "Music",
+    0.166
+   ],
+   [
+    "Electronic music",
+    0.044
+   ],
+   [
+    "Musical instrument",
+    0.041
+   ]
+  ]
+ },
+ "HS_SE_100.wav": {
+  "duration": 0.92,
+  "category": "jingle",
+  "tags": [
+   [
+    "Vehicle horn, car horn, honking",
+    0.331
+   ],
+   [
+    "Sound effect",
+    0.063
+   ],
+   [
+    "Ringtone",
+    0.06
+   ]
+  ]
+ },
+ "HS_SE_101.wav": {
+  "duration": 1.46,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Cash register",
+    0.383
+   ],
+   [
+    "Ding",
+    0.058
+   ]
+  ]
+ },
+ "HS_SE_102.wav": {
+  "duration": 0.64,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Ding",
+    0.093
+   ],
+   [
+    "Bell",
+    0.086
+   ],
+   [
+    "Bicycle bell",
+    0.069
+   ]
+  ]
+ },
+ "HS_SE_103.wav": {
+  "duration": 1.9,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Scrape",
+    0.072
+   ],
+   [
+    "Zipper (clothing)",
+    0.059
+   ]
+  ]
+ },
+ "HS_SE_104.wav": {
+  "duration": 0.48,
+  "category": "click",
+  "tags": [
+   [
+    "Sound effect",
+    0.326
+   ],
+   [
+    "Coin (dropping)",
+    0.114
+   ],
+   [
+    "Creak",
+    0.06
+   ],
+   [
+    "Scrape",
+    0.047
+   ]
+  ]
+ },
+ "HS_SE_105.wav": {
+  "duration": 0.28,
+  "category": "click",
+  "tags": [
+   [
+    "Crack",
+    0.206
+   ],
+   [
+    "Scrape",
+    0.139
+   ],
+   [
+    "Crackle",
+    0.056
+   ],
+   [
+    "Sound effect",
+    0.054
+   ]
+  ]
+ },
+ "HS_SE_110.wav": {
+  "duration": 1.16,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.254
+   ],
+   [
+    "Bang",
+    0.102
+   ]
+  ]
+ },
+ "HS_SE_116.wav": {
+  "duration": 0.74,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.08
+   ],
+   [
+    "Smash, crash",
+    0.051
+   ]
+  ]
+ },
+ "HS_SE_122.wav": {
+  "duration": 0.93,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.524
+   ],
+   [
+    "Ringtone",
+    0.151
+   ],
+   [
+    "Sound effect",
+    0.125
+   ],
+   [
+    "Musical instrument",
+    0.04
+   ]
+  ]
+ },
+ "HS_SE_123.wav": {
+  "duration": 0.55,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.374
+   ],
+   [
+    "Music",
+    0.201
+   ],
+   [
+    "Boing",
+    0.05
+   ],
+   [
+    "Speech",
+    0.041
+   ]
+  ]
+ },
+ "HS_SE_126.wav": {
+  "duration": 2.72,
+  "category": "jingle",
+  "tags": [
+   [
+    "Sound effect",
+    0.105
+   ],
+   [
+    "Ding",
+    0.096
+   ],
+   [
+    "Sonar",
+    0.079
+   ],
+   [
+    "Sine wave",
+    0.04
+   ]
+  ]
+ },
+ "HS_SE_127.wav": {
+  "duration": 0.25,
+  "category": "click",
+  "tags": [
+   [
+    "Ringtone",
+    0.07
+   ],
+   [
+    "Squeak",
+    0.063
+   ],
+   [
+    "Sound effect",
+    0.057
+   ]
+  ]
+ },
+ "HS_SE_133.wav": {
+  "duration": 1.64,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.593
+   ],
+   [
+    "Boing",
+    0.565
+   ],
+   [
+    "Music",
+    0.385
+   ],
+   [
+    "Grunt",
+    0.059
+   ]
+  ]
+ },
+ "HS_SE_139.wav": {
+  "duration": 0.18,
+  "category": "jingle",
+  "tags": [
+   [
+    "Door",
+    0.128
+   ],
+   [
+    "Slam",
+    0.086
+   ]
+  ]
+ },
+ "HS_SE_140.wav": {
+  "duration": 2.78,
+  "category": "sequence",
+  "tags": [
+   [
+    "Chop",
+    0.266
+   ],
+   [
+    "Whack, thwack",
+    0.089
+   ],
+   [
+    "Crack",
+    0.069
+   ]
+  ]
+ },
+ "HS_SE_141.wav": {
+  "duration": 3.07,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Chop",
+    0.117
+   ],
+   [
+    "Wood",
+    0.064
+   ],
+   [
+    "Sound effect",
+    0.059
+   ]
+  ]
+ },
+ "HS_SE_142.wav": {
+  "duration": 2.28,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Knock",
+    0.255
+   ],
+   [
+    "Door",
+    0.104
+   ],
+   [
+    "Slam",
+    0.071
+   ],
+   [
+    "Thunk",
+    0.063
+   ],
+   [
+    "Tap",
+    0.044
+   ]
+  ]
+ },
+ "HS_SE_143.wav": {
+  "duration": 2.28,
+  "category": "sequence",
+  "tags": [
+   [
+    "Knock",
+    0.253
+   ],
+   [
+    "Door",
+    0.06
+   ]
+  ]
+ },
+ "HS_SE_144.wav": {
+  "duration": 3.39,
+  "category": "sequence",
+  "tags": [
+   [
+    "Knock",
+    0.205
+   ],
+   [
+    "Tap",
+    0.103
+   ],
+   [
+    "Typewriter",
+    0.082
+   ]
+  ]
+ },
+ "HS_SE_145.wav": {
+  "duration": 0.49,
+  "category": "click",
+  "tags": [
+   [
+    "Door",
+    0.094
+   ],
+   [
+    "Speech",
+    0.07
+   ],
+   [
+    "Crack",
+    0.043
+   ]
+  ]
+ },
+ "HS_SE_146.wav": {
+  "duration": 0.39,
+  "category": "click",
+  "tags": [
+   [
+    "Door",
+    0.099
+   ],
+   [
+    "Breaking",
+    0.044
+   ],
+   [
+    "Knock",
+    0.042
+   ]
+  ]
+ },
+ "HS_SE_147.wav": {
+  "duration": 1.73,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.053
+   ]
+  ]
+ },
+ "HS_SE_148.wav": {
+  "duration": 2.37,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.132
+   ]
+  ]
+ },
+ "HS_SE_149.wav": {
+  "duration": 2.18,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.137
+   ],
+   [
+    "Scrape",
+    0.082
+   ],
+   [
+    "Sliding door",
+    0.057
+   ],
+   [
+    "Door",
+    0.042
+   ]
+  ]
+ },
+ "HS_SE_150.wav": {
+  "duration": 0.4,
+  "category": "click",
+  "tags": [
+   [
+    "Knock",
+    0.844
+   ],
+   [
+    "Door",
+    0.068
+   ]
+  ]
+ },
+ "HS_SE_151.wav": {
+  "duration": 0.97,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.338
+   ],
+   [
+    "Grunt",
+    0.057
+   ]
+  ]
+ },
+ "HS_SE_152.wav": {
+  "duration": 0.98,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Typewriter",
+    0.18
+   ],
+   [
+    "Rattle",
+    0.067
+   ]
+  ]
+ },
+ "HS_SE_153.wav": {
+  "duration": 1.61,
+  "category": "sequence",
+  "tags": [
+   [
+    "Typewriter",
+    0.517
+   ],
+   [
+    "Chopping (food)",
+    0.089
+   ],
+   [
+    "Sound effect",
+    0.046
+   ]
+  ]
+ },
+ "HS_SE_154.wav": {
+  "duration": 1.14,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Slam",
+    0.077
+   ],
+   [
+    "Whack, thwack",
+    0.074
+   ],
+   [
+    "Door",
+    0.072
+   ],
+   [
+    "Bang",
+    0.068
+   ],
+   [
+    "Smash, crash",
+    0.046
+   ],
+   [
+    "Hammer",
+    0.045
+   ]
+  ]
+ },
+ "HS_SE_155.wav": {
+  "duration": 4.05,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Vehicle",
+    0.074
+   ]
+  ]
+ },
+ "HS_SE_156.wav": {
+  "duration": 4.74,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Tubular bells",
+    0.161
+   ],
+   [
+    "Ding-dong",
+    0.155
+   ],
+   [
+    "Bell",
+    0.146
+   ],
+   [
+    "Church bell",
+    0.135
+   ],
+   [
+    "Doorbell",
+    0.103
+   ],
+   [
+    "Music",
+    0.081
+   ]
+  ]
+ },
+ "HS_SE_157.wav": {
+  "duration": 4.61,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.455
+   ],
+   [
+    "Ringtone",
+    0.217
+   ],
+   [
+    "Ding",
+    0.207
+   ],
+   [
+    "Ding-dong",
+    0.103
+   ],
+   [
+    "Jingle, tinkle",
+    0.077
+   ],
+   [
+    "Marimba, xylophone",
+    0.044
+   ]
+  ]
+ },
+ "HS_SE_158.wav": {
+  "duration": 2.28,
+  "category": "jingle",
+  "tags": [
+   [
+    "Doorbell",
+    0.896
+   ],
+   [
+    "Ding-dong",
+    0.135
+   ]
+  ]
+ },
+ "HS_SE_159.wav": {
+  "duration": 2.0,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Tick-tock",
+    0.2
+   ],
+   [
+    "Tick",
+    0.148
+   ]
+  ]
+ },
+ "HS_SE_160.wav": {
+  "duration": 2.0,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Bang",
+    0.312
+   ],
+   [
+    "Explosion",
+    0.261
+   ],
+   [
+    "Burst, pop",
+    0.211
+   ],
+   [
+    "Sound effect",
+    0.129
+   ]
+  ]
+ },
+ "HS_SE_161.wav": {
+  "duration": 3.48,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Vehicle",
+    0.3
+   ],
+   [
+    "Car",
+    0.097
+   ],
+   [
+    "Heavy engine (low frequency)",
+    0.077
+   ],
+   [
+    "Medium engine (mid frequency)",
+    0.076
+   ],
+   [
+    "Whir",
+    0.075
+   ],
+   [
+    "Bus",
+    0.075
+   ]
+  ]
+ },
+ "HS_SE_162.wav": {
+  "duration": 2.18,
+  "category": "jingle",
+  "tags": [
+   [
+    "Bicycle bell",
+    0.488
+   ],
+   [
+    "Bell",
+    0.451
+   ],
+   [
+    "Ding",
+    0.058
+   ]
+  ]
+ },
+ "HS_SE_163.wav": {
+  "duration": 1.97,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sliding door",
+    0.093
+   ],
+   [
+    "Door",
+    0.081
+   ],
+   [
+    "Slam",
+    0.065
+   ],
+   [
+    "Drawer open or close",
+    0.059
+   ],
+   [
+    "Speech",
+    0.055
+   ]
+  ]
+ },
+ "HS_SE_164.wav": {
+  "duration": 1.52,
+  "category": "whoosh",
+  "tags": []
+ },
+ "HS_SE_165.wav": {
+  "duration": 0.39,
+  "category": "click",
+  "tags": [
+   [
+    "Sound effect",
+    0.14
+   ],
+   [
+    "Whack, thwack",
+    0.105
+   ],
+   [
+    "Speech",
+    0.059
+   ],
+   [
+    "Cash register",
+    0.05
+   ],
+   [
+    "Music",
+    0.043
+   ]
+  ]
+ },
+ "HS_SE_166.wav": {
+  "duration": 0.05,
+  "category": "click",
+  "tags": [
+   [
+    "Ding",
+    0.075
+   ],
+   [
+    "Clang",
+    0.056
+   ],
+   [
+    "Speech",
+    0.053
+   ],
+   [
+    "Music",
+    0.051
+   ],
+   [
+    "Beep, bleep",
+    0.045
+   ]
+  ]
+ },
+ "HS_SE_170.wav": {
+  "duration": 3.52,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Percussion",
+    0.151
+   ],
+   [
+    "Drum",
+    0.078
+   ],
+   [
+    "Music",
+    0.071
+   ],
+   [
+    "Thunk",
+    0.059
+   ],
+   [
+    "Wood block",
+    0.054
+   ],
+   [
+    "Musical instrument",
+    0.053
+   ]
+  ]
+ },
+ "HS_SE_200.wav": {
+  "duration": 7.18,
+  "category": "ambience",
+  "tags": [
+   [
+    "Music",
+    0.805
+   ],
+   [
+    "Sound effect",
+    0.362
+   ],
+   [
+    "Scary music",
+    0.115
+   ],
+   [
+    "Reverberation",
+    0.049
+   ]
+  ]
+ },
+ "HS_SE_201.wav": {
+  "duration": 5.5,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.669
+   ],
+   [
+    "Sound effect",
+    0.214
+   ],
+   [
+    "Television",
+    0.137
+   ],
+   [
+    "Electronic music",
+    0.042
+   ]
+  ]
+ },
+ "HS_SE_202.wav": {
+  "duration": 1.18,
+  "category": "impact",
+  "tags": [
+   [
+    "Sound effect",
+    0.174
+   ],
+   [
+    "Music",
+    0.042
+   ]
+  ]
+ },
+ "HS_SE_203.wav": {
+  "duration": 1.0,
+  "category": "jingle",
+  "tags": [
+   [
+    "Sound effect",
+    0.17
+   ],
+   [
+    "Beep, bleep",
+    0.107
+   ],
+   [
+    "Ding-dong",
+    0.081
+   ],
+   [
+    "Ding",
+    0.062
+   ],
+   [
+    "Music",
+    0.06
+   ],
+   [
+    "Doorbell",
+    0.055
+   ]
+  ]
+ },
+ "HS_SE_204.wav": {
+  "duration": 0.5,
+  "category": "jingle",
+  "tags": [
+   [
+    "Sound effect",
+    0.165
+   ],
+   [
+    "Beep, bleep",
+    0.163
+   ],
+   [
+    "Music",
+    0.155
+   ],
+   [
+    "Ding-dong",
+    0.06
+   ]
+  ]
+ },
+ "HS_SE_205.wav": {
+  "duration": 0.3,
+  "category": "jingle",
+  "tags": [
+   [
+    "Beep, bleep",
+    0.117
+   ],
+   [
+    "Music",
+    0.102
+   ],
+   [
+    "Sound effect",
+    0.07
+   ]
+  ]
+ },
+ "HS_SE_206.wav": {
+  "duration": 0.25,
+  "category": "click",
+  "tags": [
+   [
+    "Beep, bleep",
+    0.286
+   ],
+   [
+    "Music",
+    0.224
+   ],
+   [
+    "Ding",
+    0.09
+   ],
+   [
+    "Sound effect",
+    0.051
+   ],
+   [
+    "Ringtone",
+    0.043
+   ]
+  ]
+ },
+ "HS_SE_207.wav": {
+  "duration": 0.31,
+  "category": "jingle",
+  "tags": [
+   [
+    "Buzzer",
+    0.179
+   ],
+   [
+    "Vehicle horn, car horn, honking",
+    0.109
+   ],
+   [
+    "Beep, bleep",
+    0.081
+   ],
+   [
+    "Air horn, truck horn",
+    0.074
+   ],
+   [
+    "Siren",
+    0.06
+   ],
+   [
+    "Speech",
+    0.049
+   ]
+  ]
+ },
+ "HS_SE_208.wav": {
+  "duration": 3.19,
+  "category": "sequence",
+  "tags": [
+   [
+    "Computer keyboard",
+    0.735
+   ],
+   [
+    "Typing",
+    0.711
+   ],
+   [
+    "Typewriter",
+    0.047
+   ]
+  ]
+ },
+ "HS_SE_209.wav": {
+  "duration": 3.04,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Tools",
+    0.111
+   ],
+   [
+    "Engine",
+    0.078
+   ],
+   [
+    "Vibration",
+    0.062
+   ],
+   [
+    "Power tool",
+    0.056
+   ],
+   [
+    "Vehicle",
+    0.041
+   ]
+  ]
+ },
+ "HS_SE_210.wav": {
+  "duration": 0.78,
+  "category": "jingle",
+  "tags": [
+   [
+    "Sound effect",
+    0.328
+   ],
+   [
+    "Machine gun",
+    0.198
+   ],
+   [
+    "Bang",
+    0.191
+   ],
+   [
+    "Gunshot, gunfire",
+    0.13
+   ],
+   [
+    "Fusillade",
+    0.045
+   ]
+  ]
+ },
+ "HS_SE_211.wav": {
+  "duration": 0.41,
+  "category": "click",
+  "tags": [
+   [
+    "Knock",
+    0.286
+   ],
+   [
+    "Door",
+    0.068
+   ]
+  ]
+ },
+ "HS_SE_212.wav": {
+  "duration": 1.82,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Explosion",
+    0.586
+   ],
+   [
+    "Burst, pop",
+    0.318
+   ],
+   [
+    "Artillery fire",
+    0.054
+   ],
+   [
+    "Bang",
+    0.048
+   ],
+   [
+    "Gunshot, gunfire",
+    0.043
+   ]
+  ]
+ },
+ "HS_SE_213.wav": {
+  "duration": 0.72,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Explosion",
+    0.183
+   ],
+   [
+    "Thunder",
+    0.079
+   ],
+   [
+    "Burst, pop",
+    0.065
+   ]
+  ]
+ },
+ "HS_SE_214.wav": {
+  "duration": 9.48,
+  "category": "ambience",
+  "tags": [
+   [
+    "Explosion",
+    0.86
+   ],
+   [
+    "Eruption",
+    0.767
+   ],
+   [
+    "Burst, pop",
+    0.435
+   ],
+   [
+    "Boom",
+    0.055
+   ],
+   [
+    "Music",
+    0.048
+   ]
+  ]
+ },
+ "HS_SE_215.wav": {
+  "duration": 11.37,
+  "category": "ambience",
+  "tags": [
+   [
+    "Car",
+    0.57
+   ],
+   [
+    "Vehicle",
+    0.53
+   ],
+   [
+    "Skidding",
+    0.389
+   ],
+   [
+    "Race car, auto racing",
+    0.192
+   ],
+   [
+    "Music",
+    0.104
+   ],
+   [
+    "Car passing by",
+    0.085
+   ]
+  ]
+ },
+ "HS_SE_216.wav": {
+  "duration": 4.11,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Explosion",
+    0.218
+   ],
+   [
+    "Smash, crash",
+    0.165
+   ],
+   [
+    "Gunshot, gunfire",
+    0.09
+   ],
+   [
+    "Burst, pop",
+    0.083
+   ],
+   [
+    "Artillery fire",
+    0.057
+   ],
+   [
+    "Door",
+    0.056
+   ]
+  ]
+ },
+ "HS_SE_217.wav": {
+  "duration": 2.72,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Breaking",
+    0.794
+   ],
+   [
+    "Glass",
+    0.306
+   ],
+   [
+    "Chink, clink",
+    0.183
+   ],
+   [
+    "Sound effect",
+    0.063
+   ]
+  ]
+ },
+ "HS_SE_218.wav": {
+  "duration": 2.71,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Breaking",
+    0.547
+   ],
+   [
+    "Glass",
+    0.274
+   ],
+   [
+    "Shatter",
+    0.183
+   ],
+   [
+    "Chink, clink",
+    0.138
+   ]
+  ]
+ },
+ "HS_SE_219.wav": {
+  "duration": 1.14,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.115
+   ],
+   [
+    "Sound effect",
+    0.065
+   ],
+   [
+    "Breaking",
+    0.063
+   ]
+  ]
+ },
+ "HS_SE_220.wav": {
+  "duration": 1.49,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.153
+   ],
+   [
+    "Bell",
+    0.069
+   ]
+  ]
+ },
+ "HS_SE_221.wav": {
+  "duration": 0.39,
+  "category": "click",
+  "tags": [
+   [
+    "Bang",
+    0.421
+   ],
+   [
+    "Sound effect",
+    0.237
+   ],
+   [
+    "Whack, thwack",
+    0.058
+   ],
+   [
+    "Door",
+    0.055
+   ]
+  ]
+ },
+ "HS_SE_222.wav": {
+  "duration": 0.9,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Burst, pop",
+    0.388
+   ],
+   [
+    "Explosion",
+    0.304
+   ],
+   [
+    "Bang",
+    0.089
+   ],
+   [
+    "Artillery fire",
+    0.078
+   ],
+   [
+    "Gunshot, gunfire",
+    0.073
+   ],
+   [
+    "Sound effect",
+    0.059
+   ]
+  ]
+ },
+ "HS_SE_223.wav": {
+  "duration": 1.1,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Gunshot, gunfire",
+    0.139
+   ],
+   [
+    "Artillery fire",
+    0.109
+   ],
+   [
+    "Bang",
+    0.107
+   ],
+   [
+    "Burst, pop",
+    0.104
+   ],
+   [
+    "Explosion",
+    0.085
+   ],
+   [
+    "Sound effect",
+    0.067
+   ]
+  ]
+ },
+ "HS_SE_224.wav": {
+  "duration": 0.48,
+  "category": "click",
+  "tags": [
+   [
+    "Whip",
+    0.708
+   ],
+   [
+    "Slap, smack",
+    0.087
+   ]
+  ]
+ },
+ "HS_SE_225.wav": {
+  "duration": 0.64,
+  "category": "jingle",
+  "tags": [
+   [
+    "Bang",
+    0.131
+   ],
+   [
+    "Sound effect",
+    0.074
+   ],
+   [
+    "Burst, pop",
+    0.045
+   ],
+   [
+    "Explosion",
+    0.044
+   ]
+  ]
+ },
+ "HS_SE_226.wav": {
+  "duration": 1.36,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Ding",
+    0.162
+   ],
+   [
+    "Clang",
+    0.083
+   ],
+   [
+    "Ping",
+    0.04
+   ]
+  ]
+ },
+ "HS_SE_227.wav": {
+  "duration": 2.19,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Clang",
+    0.1
+   ],
+   [
+    "Ding",
+    0.083
+   ],
+   [
+    "Sound effect",
+    0.073
+   ],
+   [
+    "Breaking",
+    0.053
+   ],
+   [
+    "Chink, clink",
+    0.048
+   ]
+  ]
+ },
+ "HS_SE_228.wav": {
+  "duration": 0.47,
+  "category": "click",
+  "tags": [
+   [
+    "Slam",
+    0.102
+   ],
+   [
+    "Whack, thwack",
+    0.094
+   ],
+   [
+    "Door",
+    0.059
+   ],
+   [
+    "Sound effect",
+    0.049
+   ]
+  ]
+ },
+ "HS_SE_229.wav": {
+  "duration": 0.84,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Bell",
+    0.272
+   ],
+   [
+    "Clang",
+    0.089
+   ],
+   [
+    "Ding",
+    0.065
+   ],
+   [
+    "Sound effect",
+    0.046
+   ]
+  ]
+ },
+ "HS_SE_230.wav": {
+  "duration": 1.4,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Breaking",
+    0.415
+   ],
+   [
+    "Chink, clink",
+    0.133
+   ],
+   [
+    "Sound effect",
+    0.056
+   ],
+   [
+    "Clang",
+    0.045
+   ],
+   [
+    "Glass",
+    0.041
+   ]
+  ]
+ },
+ "HS_SE_231.wav": {
+  "duration": 0.59,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Breaking",
+    0.108
+   ],
+   [
+    "Sigh",
+    0.056
+   ],
+   [
+    "Sound effect",
+    0.052
+   ]
+  ]
+ },
+ "HS_SE_232.wav": {
+  "duration": 1.93,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Breaking",
+    0.073
+   ],
+   [
+    "Sound effect",
+    0.048
+   ]
+  ]
+ },
+ "HS_SE_233.wav": {
+  "duration": 0.76,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Whoosh, swoosh, swish",
+    0.192
+   ],
+   [
+    "Sound effect",
+    0.156
+   ],
+   [
+    "Explosion",
+    0.078
+   ],
+   [
+    "Slam",
+    0.051
+   ],
+   [
+    "Bang",
+    0.042
+   ]
+  ]
+ },
+ "HS_SE_234.wav": {
+  "duration": 4.91,
+  "category": "impact",
+  "tags": [
+   [
+    "Explosion",
+    0.524
+   ],
+   [
+    "Eruption",
+    0.517
+   ],
+   [
+    "Burst, pop",
+    0.194
+   ]
+  ]
+ },
+ "HS_SE_235.wav": {
+  "duration": 0.28,
+  "category": "click",
+  "tags": [
+   [
+    "Applause",
+    0.31
+   ],
+   [
+    "Speech",
+    0.065
+   ],
+   [
+    "Rain on surface",
+    0.064
+   ],
+   [
+    "Sound effect",
+    0.047
+   ],
+   [
+    "Clapping",
+    0.041
+   ]
+  ]
+ },
+ "HS_SE_236.wav": {
+  "duration": 0.6,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.05
+   ],
+   [
+    "Crackle",
+    0.047
+   ]
+  ]
+ },
+ "HS_SE_237.wav": {
+  "duration": 1.38,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Zipper (clothing)",
+    0.093
+   ],
+   [
+    "Spray",
+    0.07
+   ],
+   [
+    "Tearing",
+    0.044
+   ]
+  ]
+ },
+ "HS_SE_238.wav": {
+  "duration": 1.49,
+  "category": "sequence",
+  "tags": [
+   [
+    "Crumpling, crinkling",
+    0.101
+   ],
+   [
+    "Crackle",
+    0.077
+   ],
+   [
+    "Crack",
+    0.073
+   ],
+   [
+    "Breaking",
+    0.045
+   ]
+  ]
+ },
+ "HS_SE_239.wav": {
+  "duration": 2.62,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.151
+   ],
+   [
+    "Scrape",
+    0.069
+   ],
+   [
+    "Flap",
+    0.059
+   ],
+   [
+    "Rustle",
+    0.042
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.042
+   ]
+  ]
+ },
+ "HS_SE_240.wav": {
+  "duration": 2.01,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Crowing, cock-a-doodle-doo",
+    0.825
+   ],
+   [
+    "Chicken, rooster",
+    0.771
+   ],
+   [
+    "Fowl",
+    0.69
+   ],
+   [
+    "Cluck",
+    0.19
+   ],
+   [
+    "Animal",
+    0.063
+   ],
+   [
+    "Bird",
+    0.04
+   ]
+  ]
+ },
+ "HS_SE_241.wav": {
+  "duration": 1.58,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Sound effect",
+    0.22
+   ],
+   [
+    "Grunt",
+    0.082
+   ],
+   [
+    "Music",
+    0.062
+   ]
+  ]
+ },
+ "HS_SE_242.wav": {
+  "duration": 5.09,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Music",
+    0.793
+   ],
+   [
+    "Television",
+    0.496
+   ],
+   [
+    "Ringtone",
+    0.064
+   ],
+   [
+    "Sound effect",
+    0.055
+   ]
+  ]
+ },
+ "HS_SE_244.wav": {
+  "duration": 3.65,
+  "category": "whoosh",
+  "tags": [
+   [
+    "Burst, pop",
+    0.258
+   ],
+   [
+    "Bang",
+    0.25
+   ],
+   [
+    "Sound effect",
+    0.168
+   ],
+   [
+    "Explosion",
+    0.147
+   ],
+   [
+    "Music",
+    0.115
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.096
+   ]
+  ]
+ },
+ "HS_SE_245.wav": {
+  "duration": 9.15,
+  "category": "ambience",
+  "tags": [
+   [
+    "Music",
+    0.505
+   ],
+   [
+    "Crack",
+    0.366
+   ],
+   [
+    "Sound effect",
+    0.163
+   ],
+   [
+    "Squish",
+    0.091
+   ],
+   [
+    "Speech",
+    0.052
+   ],
+   [
+    "Shuffling cards",
+    0.043
+   ]
+  ]
+ },
+ "HS_SE_246.wav": {
+  "duration": 17.58,
+  "category": "ambience",
+  "tags": [
+   [
+    "Crack",
+    0.784
+   ],
+   [
+    "Music",
+    0.415
+   ],
+   [
+    "Sound effect",
+    0.131
+   ],
+   [
+    "Crunch",
+    0.043
+   ]
+  ]
+ },
+ "HS_SE_247.wav": {
+  "duration": 17.37,
+  "category": "ambience",
+  "tags": [
+   [
+    "Crack",
+    0.912
+   ],
+   [
+    "Music",
+    0.466
+   ],
+   [
+    "Sound effect",
+    0.108
+   ]
+  ]
+ },
+ "HS_SE_248.wav": {
+  "duration": 17.97,
+  "category": "ambience",
+  "tags": [
+   [
+    "Crack",
+    0.725
+   ],
+   [
+    "Music",
+    0.45
+   ],
+   [
+    "Crunch",
+    0.1
+   ],
+   [
+    "Sound effect",
+    0.086
+   ],
+   [
+    "Speech",
+    0.047
+   ],
+   [
+    "Inside, small room",
+    0.042
+   ]
+  ]
+ },
+ "HS_SE_249.wav": {
+  "duration": 18.05,
+  "category": "ambience",
+  "tags": [
+   [
+    "Crack",
+    0.863
+   ],
+   [
+    "Music",
+    0.378
+   ],
+   [
+    "Sound effect",
+    0.127
+   ],
+   [
+    "Crunch",
+    0.062
+   ]
+  ]
+ },
+ "HS_SE_250.wav": {
+  "duration": 16.03,
+  "category": "ambience",
+  "tags": [
+   [
+    "Crack",
+    0.707
+   ],
+   [
+    "Music",
+    0.601
+   ],
+   [
+    "Sound effect",
+    0.142
+   ],
+   [
+    "Crunch",
+    0.076
+   ],
+   [
+    "Speech",
+    0.053
+   ]
+  ]
+ },
+ "HS_SE_251.wav": {
+  "duration": 7.03,
+  "category": "ambience",
+  "tags": [
+   [
+    "Sound effect",
+    0.177
+   ],
+   [
+    "Music",
+    0.176
+   ],
+   [
+    "Crack",
+    0.112
+   ],
+   [
+    "Liquid",
+    0.112
+   ],
+   [
+    "Squish",
+    0.069
+   ],
+   [
+    "Drip",
+    0.067
+   ]
+  ]
+ },
+ "HS_SE_257.wav": {
+  "duration": 1.91,
+  "category": "whoosh",
+  "tags": [
+   [
+    "White noise",
+    0.198
+   ],
+   [
+    "Vehicle",
+    0.106
+   ],
+   [
+    "Speech",
+    0.099
+   ],
+   [
+    "Car",
+    0.041
+   ]
+  ]
+ }
+}

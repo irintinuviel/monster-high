@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
+[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
+[ext_resource type="Texture2D" path="res://art/rooms/bathrooms.png" id="bg"]
+
+[node name="bathrooms" type="Node2D"]
+script = ExtResource("room")
+room_id = "bathrooms"
+display_name = "Bathrooms"
+assemble_on_enter = false
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.697674, 0.697674)
+texture = ExtResource("bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+
+[node name="Door" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Locker Room"
+target_room = "locker_room"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Door"]
+polygon = PackedVector2Array(1008.1, 881.9, 1008.1, 690.7, 1039.5, 638.4, 1084.9, 608.4, 1130.2, 638.4, 1161.6, 690.7, 1161.6, 881.9)

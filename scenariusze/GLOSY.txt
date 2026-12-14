@@ -1,0 +1,733 @@
+=====================================================================
+ GŁOSY POSTACI – krótkie okrzyki na początek kwestii (jak w Danganronpie)
+=====================================================================
+
+NAGRANE PLIKI (stan na 2026-12-14)
+  Pliki nazywają się audio/voice/<KOD>/<KOD>_<OPIS>.wav, np.
+  DRA_PANIC.wav, GHO_SAD.wav - opis mówi, do jakiej sytuacji pasują.
+  Numery V01-V11 poniżej to tylko lista pomysłów, nie trzeba ich używać.
+  Głos podpina się kartą "Voice" tuż przed kwestią (szynę Voice gra ustawia sama).
+  Bez nagrań: Monstromi.
+  Treść nagrań jest na końcu pliku (bez Ghoulii i części starszych klipów).
+
+  Głosy AI (Rochelle i Scarah, 32 kHz) wyrównuje do kreskówki
+  tools/voice_match.py (instrukcja w środku pliku).
+  Nieprzerobione oryginały: audio/voice_ai_oryginaly/
+
+  Nagrania urwane w pół dźwięku wygładza tools/voice_endings.py (po dodaniu nowych
+  głosów wystarczy uruchomić go jeszcze raz). Wersje sprzed wygładzenia:
+  audio/voice_przed_wygladzeniem/
+
+!!! TAJEMNICA SCARAH !!!
+  O tym, że Scarah czyta w myślach, gracz dowiaduje się dopiero NA PROCESIE 1.
+  Przed tym momentem nie wolno używać jej pozy mind_read ani nagrań:
+    SCA_I KNOW, SCA_I_HEARD, SCA_I HEARD_ANGRY, SCA_NOT_EASY,
+    SCA_NOT_THINKIN, SCA_STUPID, SCA_WISH_I_COULDNT, SCA_BAD_INTENTIONS,
+    SCA_YOU_READ_MY_MIND
+
+GDZIE I JAK NAZYWAĆ PLIKI
+  audio/voice/<KOD>/<KOD>_V<nr>_<typ>.wav
+
+  np.  audio/voice/DRA/DRA_V04_surprised.wav
+       audio/voice/CLD/CLD_V03_angry.wav
+
+  - KOD = trzy litery postaci (tabela niżej) – ten sam co przy sprite'ach
+  - nr i typ są STAŁE dla wszystkich postaci (tabela typów niżej),
+    więc V04 to zawsze zaskoczenie, V05 zawsze strach itd.
+  - jeśli nagrasz kilka wersji jednego typu, dopisz literę:
+       DRA_V07_laugh_a.wav, DRA_V07_laugh_b.wav
+  - format: WAV (może być też .ogg), mono, 44,1 kHz, długość 0,3–1,5 s,
+    bez ciszy na początku, głośność wyrównana między postaciami
+
+KODY POSTACI
+  FRA Frankie        DRA Draculaura     CLD Clawdeen      LAG Lagoona
+  CLE Cleo           GHO Ghoulia        ABB Abbey         OPE Operetta
+  SPE Spectra        ROC Rochelle       TOR Toralei       SCA Scarah
+  DEU Deuce          CWD Clawd          HEA Heath         JAC Jackson
+  HOL Holt           MON Monstromi
+  (uwaga: CLD = Clawdeen, CWD = Clawd – tak jak foldery sprite'ów)
+
+TYPY (te same numery dla każdej postaci)
+  V01 greet       powitanie, zagadanie            pozy: neutral, happy, kind...
+  V02 objection   sprzeciw na rozprawie           pozy: objection, point...
+  V03 angry       złość, krzyk                    pozy: angry, shout, outburst...
+  V04 surprised   zaskoczenie „Huh?!”             pozy: shocked, stunned, confused...
+  V05 scared      strach, pisk                    pozy: scared, terrified, fright...
+  V06 thinking    zastanowienie „Hmm...”          pozy: thinking, chin, curious...
+  V07 laugh       śmiech                          pozy: laugh, amused, grin...
+  V08 sad         smutek, westchnienie            pozy: sad, crying, troubled...
+  V09 agree       zgoda, pewność siebie           pozy: determined, cool, proud...
+  V10 signature   firmowe powiedzonko postaci
+
+PRIORYTET: najpierw V01, V03, V04, V05 – te są najczęściej w obecnych
+dialogach. Reszta może dojść później.
+
+---------------------------------------------------------------------
+PROPOZYCJE KWESTII (po angielsku; możesz zmienić słowa, byle typ pasował)
+---------------------------------------------------------------------
+
+FRA – Frankie
+  V01 greet      "Hi there!"
+  V02 objection  "That's not right!"
+  V03 angry      "Hey, stop it!"
+  V04 surprised  "Wha—?!"
+  V05 scared     "Eek!"
+  V06 thinking   "Hmm..."
+  V07 laugh      (chichot)
+  V08 sad        "Oh no..."
+  V09 agree      "Got it!"
+  V10 signature  "Voltageous!"
+
+DRA – Draculaura
+  V01 greet      "Hi, hi!"
+  V02 objection  "That's not true!"
+  V03 angry      "Hmph!"
+  V04 surprised  "Oh my ghoul!"
+  V05 scared     "Eeeek!"
+  V06 thinking   "Hmmm..."
+  V07 laugh      "Hehe!"
+  V08 sad        (pociągnięcie nosem) "...Daddy..."
+  V09 agree      "Totally!"
+  V10 signature  "Fangtastic!"
+
+CLD – Clawdeen
+  V01 greet      "Hey, ghoul."
+  V02 objection  "That's a lie!"
+  V03 angry      "Back off!"
+  V04 surprised  "What?!"
+  V05 scared     "Whoa!"
+  V06 thinking   "Hmm..."
+  V07 laugh      "Ha!"
+  V08 sad        "Ugh..."
+  V09 agree      "You got it."
+  V10 signature  "Clawsome!"
+
+LAG – Lagoona
+  V01 greet      "G'day!"
+  V02 objection  "That's not right, mate!"
+  V03 angry      "Oi!"
+  V04 surprised  "Crikey!"
+  V05 scared     "Oh no!"
+  V06 thinking   "Hmm..."
+  V07 laugh      "Hehe!"
+  V08 sad        "Oh, mate..."
+  V09 agree      "No worries!"
+  V10 signature  "Fintastic!"
+
+CLE – Cleo
+  V01 greet      "Greetings."
+  V02 objection  "Wrong!"
+  V03 angry      "How dare you!"
+  V04 surprised  "Excuse me?!"
+  V05 scared     "Eek!"
+  V06 thinking   "Hmm."
+  V07 laugh      "Ohohoho!"
+  V08 sad        "Ugh..."
+  V09 agree      "Naturally."
+  V10 signature  "Bow to your queen!"
+
+GHO – Ghoulia (mówi normalnie, spokojnie)
+  V01 greet      "Hi."
+  V02 objection  "Incorrect."
+  V03 angry      "Hey!"
+  V04 surprised  "Huh?"
+  V05 scared     "Ah!"
+  V06 thinking   "Hmm..."
+  V07 laugh      "Heh."
+  V08 sad        "Oh..."
+  V09 agree      "Logical."
+  V10 signature  "Fascinating."
+
+ABB – Abbey (akcent)
+  V01 greet      "Hello."
+  V02 objection  "Is not true!"
+  V03 angry      "Enough!"
+  V04 surprised  "What is this?"
+  V05 scared     "Ah!"
+  V06 thinking   "Hmm."
+  V07 laugh      "Ha!"
+  V08 sad        "Hmph..."
+  V09 agree      "Yes. Is good."
+  V10 signature  "Abbey is always right."
+
+OPE – Operetta (południowy akcent)
+  V01 greet      "Hey there, darlin'."
+  V02 objection  "That ain't right!"
+  V03 angry      "Now hold on!"
+  V04 surprised  "Well, I'll be!"
+  V05 scared     "Oh my stars!"
+  V06 thinking   "Hmm..."
+  V07 laugh      "Haha!"
+  V08 sad        "Aw, shucks..."
+  V09 agree      "You betcha!"
+  V10 signature  "Let's rock!"
+
+SPE – Spectra
+  V01 greet      "Oooh, hello!"
+  V02 objection  "That's not the story!"
+  V03 angry      "Hey!"
+  V04 surprised  "Ooh?!"
+  V05 scared     "Eep!"
+  V06 thinking   "Hmm..."
+  V07 laugh      (chichot)
+  V08 sad        "Oh, dear..."
+  V09 agree      "Juicy!"
+  V10 signature  "Breaking news!"
+
+ROC – Rochelle (francuski akcent)
+  V01 greet      "Bonjour!"
+  V02 objection  "Non! That is incorrect!"
+  V03 angry      "That is against the rules!"
+  V04 surprised  "Quoi?!"
+  V05 scared     "Ah!"
+  V06 thinking   "Hmm..."
+  V07 laugh      "Hehe."
+  V08 sad        "Oh, non..."
+  V09 agree      "Oui!"
+  V10 signature  "Rules are rules!"
+
+TOR – Toralei
+  V01 greet      "Well, well."
+  V02 objection  "Purr-lease. That's wrong."
+  V03 angry      (syk) "Hsss!"
+  V04 surprised  "Huh?!"
+  V05 scared     "Mrrow!"
+  V06 thinking   "Hmm..."
+  V07 laugh      "Heh heh."
+  V08 sad        "Whatever..."
+  V09 agree      "Purr-fect."
+  V10 signature  "Cat got your tongue?"
+
+SCA – Scarah
+  V01 greet      "Hi there."
+  V02 objection  "That's not what you were thinking!"  (dopiero od procesu 1)
+  V03 angry      "Stop!"
+  V04 surprised  "Oh?!"
+  V05 scared     "Ah!"
+  V06 thinking   "Hmm..."
+  V07 laugh      "Hehe."
+  V08 sad        "Oh..."
+  V09 agree      "I know."
+  V10 signature  "I heard that."  (dopiero od procesu 1)
+
+DEU – Deuce
+  V01 greet      "Yo!"
+  V02 objection  "No way, man!"
+  V03 angry      "Back off!"
+  V04 surprised  "Whoa!"
+  V05 scared     "Whoa, whoa!"
+  V06 thinking   "Hmm..."
+  V07 laugh      "Heh."
+  V08 sad        "Man..."
+  V09 agree      "Cool."
+  V10 signature  "Stay cool."
+
+CWD – Clawd
+  V01 greet      "Hey!"
+  V02 objection  "That's wrong!"
+  V03 angry      (warknięcie) "Back off!"
+  V04 surprised  "What?!"
+  V05 scared     "Whoa!"
+  V06 thinking   "Hmm..."
+  V07 laugh      "Haha!"
+  V08 sad        "Aw, man..."
+  V09 agree      "Let's go!"
+  V10 signature  "Game on!"
+
+HEA – Heath
+  V01 greet      "Hey, hey!"
+  V02 objection  "Hold up, that's wrong!"
+  V03 angry      "Hey!"
+  V04 surprised  "Whoa?!"
+  V05 scared     "Aaah!"
+  V06 thinking   "Uhh..."
+  V07 laugh      "Hahaha!"
+  V08 sad        "Aww..."
+  V09 agree      "Smokin'!"
+  V10 signature  "Too hot to handle!"
+
+JAC – Jackson (nieśmiały)
+  V01 greet      "Oh, um, hi."
+  V02 objection  "Um, that's not right..."
+  V03 angry      "H-hey!"
+  V04 surprised  "Huh?!"
+  V05 scared     "Yikes!"
+  V06 thinking   "Hmm..."
+  V07 laugh      (nerwowy śmiech)
+  V08 sad        (westchnienie)
+  V09 agree      "Okay."
+  V10 signature  "Sorry!"
+
+HOL – Holt
+  V01 greet      "Yo, yo, yo!"
+  V02 objection  "Nah, that's whack!"
+  V03 angry      "Hey!"
+  V04 surprised  "Whoa!"
+  V05 scared     "Woah!"
+  V06 thinking   "Hmm?"
+  V07 laugh      "Hahaha!"
+  V08 sad        "Bummer..."
+  V09 agree      "Rockin'!"
+  V10 signature  "Turn it up!"
+
+MON – Monstromi (słodko-groźna; ma swoje typy)
+  V01 greet      "Welcome, students!"
+  V03 angry      "How rude!"
+  V04 surprised  "Oh my!"
+  V06 thinking   "Hmmm~"
+  V07 laugh      "Hehehe~"
+  V09 agree      "Wonderful!"
+  V10 signature  "I'm watching you~"
+  V11 scary      "Punishment time!"
+
+---------------------------------------------------------------------
+TREŚĆ NOWYCH NAGRAŃ (* = już użyte w dialogach; spisane automatycznie,
+więc pojedyncze słowa mogą się różnić)
+---------------------------------------------------------------------
+
+ABB
+    ABB_ACCUSING                                   It was you!
+    ABB_ANGRY                                      You want war with Abbey? You get war.
+    ABB_CHILL_GHOULS                               Huh, chill ghouls.
+  * ABB_CONFUSED                                   This makes no sense!
+    ABB_DONT_MENTION_IT                            Do not mention it.
+    ABB_HEY!                                       Hey!
+    ABB_HIDING_SADNESS                             (ukrywa smutek) ...am not sad.
+    ABB_HI_FRANKIE                                 FRANKIE!
+    ABB_HUH                                        Huh?
+    ABB_IM_FINE_SAD                                I'm fine.
+  * ABB_INTRODUCTION                               It is Abbey.
+    ABB_IN_MY_VILLAGE                              in my village.
+    ABB_IS_NOT_NECESSARY                           is not necessary.
+    ABB_ITS_OVER_YOURE_OUT                         It is over, you are out.
+    ABB_I_DONT_KNOW                                I... I don't know.
+    ABB_I_LOVE_IT                                  Actually, I love it!
+    ABB_I_REALLY_DID                               I really did.
+  * ABB_I_UNDERSTAND                               I understand perfectly.
+    ABB_MOMENT_PLEASE                              Moment, please.
+    ABB_MUST_START_AGAIN                           Must start again.
+    ABB_NEED_TO_COOL_DOWN                          Need to cool down?
+    ABB_NOT_POSSIBLE                               Not possible.
+    ABB_NO_MORE_MONKEY_BUSINESS                    No more monkey business!
+    ABB_OH!                                        Oh!
+    ABB_PERHAPS_WE_CAN_DAWDLE                      Perhaps we can dawdle for a little while.
+  * ABB_PIECE_OF_PIE                               Piece of pie.
+    ABB_SHUT_UP                                    Sometimes it's better to just close the mouth.
+    ABB_SILLY_IDEA                                 I have silly ideas.
+    ABB_SOB                                        (szloch)
+    ABB_THERE_YOU_ARE                              There you are!
+    ABB_THIS_I_WOULD_LIKE                          This I would like very much.
+    ABB_TO_BE_CLEAR                                Just to be clear.
+    ABB_VERY_FUNNY_SACRASTIC                       Hahaha, very funny!
+    ABB_WHATS_GOING_ON                             What is going on?
+
+CLD
+    CLD_ANGRY_YOU_ARE_SUCH_A                       You are such a-
+    CLD_BE_READY                                   Be ready.
+    CLD_GOT_IT_QUESTION                            Got it?
+    CLD_ILL_SHOW_HER                               Oh, I'll show her!
+    CLD_JUST_WATCH_ME                              Just watch me!
+    CLD_OKAY_CLAWD_SIT                             Okay, Clawd, sit!
+    CLD_PLEASE_SARCASTIC                           Please!
+    CLD_WAIT                                       Wait...
+    CLD_WHY_QUESTION                               Why?
+
+CLE
+    CLE_SHOCK                                      (krzyk)
+    CLE_SORRY                                      If I gave apologies, I would give you one right now.
+  * CLE_WASTED_ENOUG_ON_YOU                        I've wasted enough of my precious time with you!
+    CLE_YOUVE_GOT_SOME_NERVE                       You've got some nerve!
+
+CWD
+    CWD_AND_BOOM                                   and BOOM!
+    CWD_ANGRY_I_HOPE_YOU_PROUD_OF_YOURSELF         I hope you're proud of yourself.
+    CWD_BRO                                        Bro.
+    CWD_CALM_DOWN                                  Whoa, slow your growls.
+    CWD_COME_ON!                                   Come on!
+    CWD_DAMNIT                                     Furball!
+    CWD_DIDNT_YOU                                  Didn't you?
+  * CWD_DO_SOMETHING_BOUT_IT!                      You gonna do something about it?
+    CWD_DUDE                                       Dude.
+    CWD_HEY_SIS                                    Hey sis.
+    CWD_I_KNOW_IM_A_ANIMAL                         I know I'm an animal.
+    CWD_I_MEAN                                     I mean...
+    CWD_NO                                         No!
+    CWD_PLEASE                                     Please!
+    CWD_PROMISE                                    Promise.
+    CWD_RIGHT_QUESTION                             Right?
+    CWD_SOB                                        (szloch)
+    CWD_SORRY                                      Sorry.
+    CWD_THATS_WHAT_SHE_SAID                        That's what she said!
+    CWD_WHATS_GOTTEN_INTO_YOU                      What's gotten into you?
+    CWD_YES_MAAM                                   Yes, ma'am!
+    CWD_YOURE_CRAZY                                You're acting crazy. I'm outta here.
+    CWD_YOURE_GENIUS                               You're a genius!
+    CWD_YOU_KNOW                                   You know.
+
+DEU
+    DEU_ANGRY_ON_GUY                               About time I find this guy and tell him to knock it off.
+    DEU_DONT_TURN_YOUR_BACK_WHEN_IM_TALKIN_TO_YOU  Don't turn your back on me when I'm talking to you
+    DEU_DONT_WORRY                                 Don't worry.
+  * DEU_EASY_BRO                                   Easy, bro.
+    DEU_EXCITED_CEMENTED                           cemented.
+    DEU_EXCITED_WICKED!                            Wicked!
+  * DEU_GREETING                                   Totally rad. Sup, ghoul.
+    DEU_HERES_WHAT_WE_GOTTA_DO                     Here's what we gotta do.
+    DEU_HI                                         Whoa there!
+  * DEU_HOLDUP_ASEC                                Hold up a sec.
+    DEU_I_JUST..                                   I just...
+    DEU_I_WISH_I_HAD_SOMETHING_LIKE_THAT           I wish I had something like that.
+  * DEU_LET_ME_EXPLAIN!                            Let me explain.
+  * DEU_OVER_HERE                                  Over here.
+  * DEU_ROCK_SOLID                                 Rock solid!
+    DEU_SAD                                        Stone cold.
+    DEU_SLIIICK                                    Slick!
+    DEU_THANKS_IRONIC                              Thanks?
+    DEU_TOTALLY                                    Totally.
+    DEU_UH                                         Uh...
+    DEU_UH_OKAY                                    Uh, okay.
+  * DEU_WATCHIT_YO                                 Watch it, yo!
+  * DEU_WELL...                                    Well,
+    DEU_WHATEVERDUDE                               Whatever, dude.
+  * DEU_WHOA_WHOA                                  Whoa, whoa!
+    DEU_YEAH                                       Yeah.
+    DEU_YEAH_I_THINK_SO                            Yeah, I think so.
+    DEU_YOURE_WRONG                                You're wrong!
+    DEU_YOU_KNOW                                   You know?
+    DEU_YOU_OKAY                                   You okay?
+
+DRA
+    DRA_ME_TOO                                     Me too.
+    DRA_REALLY_QUESTION                            Really?
+
+FRA
+    FRA_DISAPPOINTED                               It's like my heart came unstitched.
+    FRA_DONT_WORR_BOUT_ME                          Don't worry about me, I went to the charger before we started.
+  * FRA_EXCITED_VOLTAGE                            Voltage!
+    FRA_HEY_CAREFUL                                Hey! Careful!
+  * FRA_HEY_WAIT                                   Hey, wait!
+  * FRA_HMM                                        Hmm...
+    FRA_I_CANT_BELIEVE_THIS                        I can't believe this!
+    FRA_KNEW WE COULD DO IT                        I knew we could do it. We just had to tighten the bolts and give it our best.
+    FRA_MAKE_A_CHOICE                              I've got to make a choice.
+  * FRA_NEDD_TO_THINK                              Just need a moment to think.
+    FRA_SAD                                        Aww, it's like you cut my stitching.
+  * FRA_SHOCKING                                   Shocking!
+  * FRA_THAT_FILPPED_A_SWITCH                      That flipped a switch!
+  * FRA_WHOAH                                      Woah!
+  * FRA_WOW_RUDE                                   Wow, rude.
+  * FRA_WRONG!                                     Wrong!
+    FRA_YES_EXCITED                                Yes!
+  * FRA_YOURE_RIGHT                                You're right!
+
+HEA
+    HEA_AM_I_RIGHT                                 Am I right?
+  * HEA_EMBARASSED                                 (zakłopotane "uh...")
+    HEA_HEYYY                                      Heyyy!
+    HEA_INTRODUCTION_PT1                           I didn't introduce myself earlier.
+  * HEA_INTRODUCTION_PT2                           Burns. Heath Burns.
+  * HEA_IS_IT_HOT_IN_HERE                          Wow, is it hot in here?
+    HEA_KARATE                                     (okrzyki karate) Hee-yah!
+    HEA_SAD_WHOAH                                  Whoa!
+    HEA_SORRY                                      Check me out!  (nazwa mówi co innego - sprawdź)
+    HEA_WHOOAH                                     Whoa!
+
+HOL
+    HOLT_TRANSFORMATION_ALLRIGHT                   (przemiana) ...all right, all right!
+    HOL_AND_I_THOUGHT_MAYBE                        And I thought maybe.
+    HOL_ANNOYED_UGH                                Aww.
+    HOL_AW_MAAAN                                   Oh, man!
+    HOL_BACK_TO_JACKSON                            (przemiana w Jacksona) What happened?
+    HOL_CHUCKLE                                    (chichot)
+    HOL_COME_ON                                    Come on!
+    HOL_DONT_WORRY_BOUT_ME                         Hey, don't you worry about me!
+    HOL_ENCOURAGING                                Let me hear you say ho-o-o!
+    HOL_EVERYBODY_LOOKIN_AT_ME                     Yo, what is everybody looking at? Oh, wait! That'll be me!
+    HOL_HI                                         Frankie Fine!
+    HOL_HI_LISTEN_FRANKIE                          So, hey, listen, Frankie Fine...
+    HOL_ID_DIDNT_DO_IT                             I didn't do it!
+  * HOL_INTRODUCTION                               Holt Hyde!
+    HOL_ITS_BEEN_TOO_LONG                          Oh, it's been too long!
+    HOL_I_BETTER_ROCK_THIS_SCHOOL                  I better rock this school while I can!
+    HOL_I_CANT                                     (śpiewnie, powtarza „yeah”)
+    HOL_I_DONT_KNOW_WHAT_COMES_OVER_ME             Look, I don't know what comes over me.
+    HOL_I_KNOW_I_CAME_ON_A_LITTLE_STRONG           I know I came on a little strong
+    HOL_I_WAS_FRAMED                               I was framed, yo!
+    HOL_I_WAS_THINKIN                              I was thinking.
+    HOL_LET_ME_OUTTA_HERE                          Let me outta here!
+    HOL_LIKE_ME                                    Like me.
+    HOL_MAY_JUST_YOU_KNOW                          may just, you know...
+    HOL_NOT_ME                                     You got the wrong dude, dudes!
+    HOL_NO_JAIL_CAN_HOLD                           No jail can hold Holt Hyde!
+  * HOL_READY_TO_PARTY                             You ready to party?
+    HOL_SHES_RIGHT                                 She's right, yo.
+    HOL_TRANSFORMATION_MUSIC                       Finally! Sweet music, thank you!
+    HOL_UH                                         Ugh!
+    HOL_VERY_EXCITED                               Oh, yeah, yeah, yeah!
+    HOL_WOOO                                       Whoa!
+  * HOL_YEAH                                       Yeah!
+    HOL_YEEEEEAH                                   YEAH!
+  * HOL_YO                                         Yo!
+  * HOL_YOU_MISS_ME                                You miss me?
+    HOL_YOU_WILL_NEVER_KEEP_ME_LOCKED              You will never keep me in here, chumps!
+    HOL_YO_FRAKIEEE                                Yo, Frankie!
+
+JAC
+  * JACKSON_IM_SORRY                               I'm s- I'm sorry.
+    JACKSON_WHAT_HAPPENED                          Oh, what happened?
+    JAC_ALL_BECAUSE_OF_HIM                         It's all because of him!
+    JAC_AND_THEN                                   And then...
+    JAC_ANGRY_AT_HOLT                              I have so much to say to that guy.
+    JAC_ANYWAY                                     Anyway...
+    JAC_AWESOME                                    awesome
+    JAC_BELIEVE_ME                                 Believe me!
+    JAC_BUT                                        But...
+    JAC_DISAPPOINTED_AW_MAN                        Aw, man!
+    JAC_DONT_KNOW_WHAT_TO_EXPECT                   I didn't really know what to expect.
+    JAC_EMBARASSED                                 You make me nervous.
+    JAC_ENTHUSIASTIC_YES                           Yes!
+    JAC_EVIDENCE_ALL_OVER_ME                       I just woke up with the evidence all over me.
+    JAC_EXCITED                                    Sweet!
+    JAC_GLAD_TO_COME_BACK_LATER                    I'm glad to come back later.
+    JAC_HEY_SLOW_DOWN                              Hey, slow down.
+    JAC_HEY_UM                                     Hey, um...
+  * JAC_HI_FRANKIE                                 Oh, hey, Frankie.
+    JAC_HOLT_TRANSFORMATION_START                  (przemiana w Holta)
+    JAC_HOW_CAN_YOU                                How can you?
+    JAC_HUH                                        Huh.
+    JAC_HUUUH                                      (zaskoczenie)
+    JAC_IDBE_GLAD_TO                               I'd be glad to-
+    JAC_IDC_RESIGNATED                             I don't care.
+    JAC_IM_AGAINST                                 I'm against.
+    JAC_IM_PART_MONSTER_TOO                        I'm part monster too!
+  * JAC_INTRODUCTION                               I'm, um, Jackson.
+  * JAC_ITS_MY_FAULT                               It's my fault.
+    JAC_I_DIDNT_D_IT                               I didn't do it!
+    JAC_I_FIGURED_IT_OUT!                          I figured it out!
+    JAC_I_GET_IT                                   I get it.
+    JAC_I_HAD_TO...                                I, uh, had to...
+    JAC_I_KNOW                                     I know.
+    JAC_ME                                         Me!
+  * JAC_MUSIC_OHNO                                 Music. Oh no.
+    JAC_NAH                                        Nah.
+    JAC_NERVOUS_BLACKED_OUT                        I must have been so nervous, I blacked out.
+  * JAC_NOTHING                                    Nothing.
+    JAC_NOT_AGAIN                                  Oh, not again.
+    JAC_NO_HOLT_DID                                No, Holt did!
+    JAC_OKAY                                       Okay.
+    JAC_PANIC                                      Oh man, oh man, oh man!
+  * JAC_PANICKING_I_I                              I-I-I...!
+    JAC_SOMEONE_FRAMING_ME                         Look, someone is framing me!
+    JAC_SORRY                                      Sorry!
+    JAC_SO_FAST_I_DIDNT_SEE                        It all happened so fast, I didn't see.
+    JAC_SO_HEY                                     So, hey.
+    JAC_STUPID_HUH                                 Stupid, huh?
+    JAC_THANK                                      Um, look, I just wanted to thank you.
+    JAC_THANKS_UM                                  Thanks, uh...
+    JAC_THEY_CONSTANTLY_REMIND_ME                  I can't go a day without somebody reminding me.
+    JAC_UGH                                        Ugh.
+    JAC_VERY_EXCITED                               Whoa! Genius!
+    JAC_WELL...                                    Well...
+    JAC_WE_CANT_KEEP_DOIN_THIS                     We can't keep doing this.
+    JAC_WHATS_EVERYBODY_TALKIN_ABOUT               What's everybody talking about?
+    JAC_WHAT_ARE_YOU_GUYS_DOING_HERE               What are you guys doing here?
+    JAC_WHAT_DID_HOLT_DO_NOW                       What did Holt do now?
+    JAC_WHAT_IS_HAPPENING_TO_ME                    Oh, what is happening to me?
+    JAC_YOU_CAN_DO_THIS                            You can do this!
+    JAC_YOU_DONT_NEED_TO_EXPLAIN                   You don't need to explain.
+    JAC_YOU_SLAY_ME                                Oh, you slay me!
+
+LAG
+    LAG_CMON                                       Come on!
+  * LAG_DAMN                                       Crikey!
+    LAG_GOOD_FOR_YOU                               Good on ya mate!
+  * LAG_NO                                         No!
+
+OPE
+  * OPE_AMUSED                                     Oh, honey.
+    OPE_ANGRY_HOW_BOUT_THAT                        How about that?
+    OPE_CHUCKLE                                    (chichot)
+    OPE_DISAPPOINTED                               Oh...
+    OPE_FINE                                       Fine!
+    OPE_GOLLY                                      Golly!
+    OPE_HOLDUP_A_SEC                               Hold up a sec.
+    OPE_ILL_TAKE_IT                                I'll take it.
+    OPE_IM_IN                                      I'm in.
+    OPE_IM_SERIOUS                                 I am serious
+    OPE_IM_TELLIN_YALL                             I'm telling y'all.
+    OPE_ITS_CRAZY                                  It's pretty crazy.
+    OPE_IVE_SEEN_WORSE                             I've seen worse.
+    OPE_I_CANT_WATCH_THIS                          I do not know if I can watch this.
+    OPE_I_DONT_HAVE_AN_ATTITUDE_PROBLEM            I don't have an attitude problem.
+    OPE_I_SHOULDNT_BE_TALKIN_TO_YOU                I shouldn't be talking to you.
+    OPE_LAUGH                                      (śmiech)
+  * OPE_MY_MUSIC                                   And my music can whoop y'all's music!
+    OPE_OH_ALL_RIGHT                               Oh, all right.
+    OPE_RECKON_I_DID                               I reckon I did.
+    OPE_SAME                                       I'm so the same way!
+    OPE_SHORT_LAUGH                                (krótki śmiech)
+    OPE_SO_SORRY_BOUT_THAT                         I'm so sorry about that, sugar!
+    OPE_SO_TOUCHED                                 I'm just so touched by your story.
+    OPE_SWEETIE                                    Sweetie.
+    OPE_THANKS                                     Thanks, hun.
+    OPE_THATS_ALLRIGHT_DARLIN                      That's alright, darlin'.
+    OPE_THEY_DONT_GET_IT                           They don't get it.
+    OPE_WATCH_THIS                                 Watch this!
+    OPE_WHATD_I_DO_QUESTION                        What'd I do?
+    OPE_YOURE_JOKING                               That can't be serious, right?
+  * OPE_YOU_KNOW_WHAT_AM_SAYIN                     You know what I'm sayin'.
+    OPE_YOU_KNOW_WHAT_IM_GONNA_DO                  You know what I'm gonna do?
+
+ROC
+    ROC_ACCEPT                                     I accept it.
+  * ROC_AGAINST_RULES                              It is very much against school rules.
+    ROC_AH                                         Ha!
+    ROC_ALWAYS_VIGILANT                            I am always vigilant.
+    ROC_CORRECT                                    You are correct.
+    ROC_DO_MY_BEST                                 I'll do my best.
+  * ROC_FORBIDDEN                                  It is forbidden.
+    ROC_HAH_NON                                    Hah, non.
+  * ROC_HM                                         Huh?
+    ROC_HMPH                                       Hmph!
+    ROC_HM_QUESTION                                Hm?
+    ROC_INCORRECT                                  Non! That is incorrect!
+  * ROC_INTRODUCTION                               I am Rochelle.
+    ROC_I_PROTECT                                  I shall protect us all!
+    ROC_MAKERS_OF_TROUBLE                          Makers of trouble?
+    ROC_MERCI                                      Merci!
+    ROC_NO                                         No.
+    ROC_NOTHING_GOOD_YOU                           Nothing good comes out of the likes of you.
+    ROC_NOT_DISAPPOINT_YOU                         I will not disappoint you.
+    ROC_NOT_FEEL_GOOD                              Ah, does not feel good.
+    ROC_NOT_FOR_ME                                 Not for me.
+    ROC_OH_EXCITED                                 Oh!
+    ROC_SCARED                                     Oh!
+    ROC_SHUTUP                                     You shall not speak.
+    ROC_THANK_YOU                                  Thank you.
+    ROC_WHAT                                       (zdziwienie)
+    ROC_YES                                        Oui!
+  * ROC_YOU_CANT                                   You are not supposed to do that?
+
+SCA
+    SCA_AH!                                        HUH?
+    SCA_BAD_INTENTIONS                             I sensed bad intentions here.
+    SCA_CALM_DOWN                                  Please calm down.
+    SCA_CHUCKLE                                    Heh heh!
+  * SCA_GLAD                                       I'm glad!
+    SCA_GRAND                                      Grand!
+  * SCA_HI                                         Hey you lass!
+  * SCA_HMM                                        Hmmm...
+    SCA_I HEARD_ANGRY                              I heard that.
+    SCA_I KNOW                                     I know what you're thinking
+    SCA_I_FEEL_YOU                                 I feel ya.
+    SCA_I_HEARD                                    I heard that
+  * SCA_LOVELY                                     Lovely.
+    SCA_MAYBE                                      Maybe.
+    SCA_NOT_EASY                                   It's not easy to surprise a telepath.
+    SCA_NOT_THINKIN                                That's not what you were thinking!
+    SCA_OH                                         Oh!
+  * SCA_SORRY                                      Sorry.
+    SCA_STUPID                                     I hear no thoughts on your brain.
+    SCA_THANK                                      Thank you.
+    SCA_UGH                                        Ah!
+    SCA_WISH_I_COULDNT                             Wish I couldn't have heard that.
+    SCA_YOU_DO_NOT                                 You do not want to hear me scream.
+    SCA_YOU_READ_MY_MIND                           You've read my mind.
+
+SPE
+    SPE_AS_SUCH                                    As such!
+    SPE_BIG_SCHOOL_BIG_PROBLEMS                    Big school, big problems.
+    SPE_BYE_BYE                                    Buh-bye!
+    SPE_HEAVENS_NO                                 Heavens, no!
+    SPE_HOWDYOU_FEEL                               How'd you feel?
+  * SPE_INTRODUCTION                               My given name is Spectra Vondergeist.
+    SPE_IN_CASE_YOUVBEEN_WONDERING                 And in case you were wondering,
+    SPE_ISNT_IT_TRUE                               Isn't it true?
+    SPE_IT_APPEARS_TO_BE                           It appears to be
+    SPE_I_BETTER_DISAPPEAR                         I better make like a ghost and disappear.
+    SPE_I_REPORT_THE_NEWS                          (wg nazwy pliku) I report the news.
+    SPE_I_SEE                                      I see.
+  * SPE_I_SIMPLY_HAD_TO_DOCUMENT_YOU               I simply had to document you.
+  * SPE_I_SMELL_A_SCOOP                            I smell a scoop!
+    SPE_I_THOUGHT_IVE_SEEN_IT_ALL                  And I thought I'd seen it all.
+    SPE_OH!                                        Oh!
+    SPE_SORRY                                      My apologies.
+    SPE_SORRY_IM_LATE                              Sorry, I'm late.
+    SPE_SO_WHO_DID_IT                              So who did it?
+    SPE_THATS_WHEN_IT_HIT_ME                       That's when it hit me.
+    SPE_THATS_WHERE_I_COME_IN                      That's where I come in.
+  * SPE_THE_TRUTH_IS_ALWAYS_OUT_THERE              The truth is always out there.
+
+TOR
+    TOR_ACTUALLY                                   Actually...
+    TOR_AGREE                                      Finally, some monster makes sense!
+    TOR_ANGRY_BRAWL                                You wanna settle this once and for all?
+    TOR_ANNOYED                                    Time for this kitty to scratch.
+  * TOR_ANYWAY                                     Anyway.
+    TOR_AWW_YOURE_RIGHT                            Aw, you're right!
+    TOR_BUT_IT_SURE_IS_FUN                         Hmm, but it sure is fun!
+    TOR_CHUCKLE                                    Hehe.
+    TOR_COME_ON!                                   Come on!
+    TOR_CURIOUS_KITTY                              I'm a curious kitty.
+    TOR_DISAPPOINTED                               (mruknięcie zawodu)
+    TOR_DISGUSTING                                 It's disgusting!
+    TOR_EMBARASSED                                 Um...
+    TOR_ENOUGH!                                    Enough!
+    TOR_EXHAUSTED_SIGH                             (westchnienie)
+    TOR_FINE                                       Fine!
+    TOR_GOT_IT                                     Got it!
+    TOR_GO_ON                                      Mm-hmm. Go on. I'm all ears.
+    TOR_HISS.mp3                                   (syk)
+    TOR_HUH                                        Huh.
+    TOR_ITS_NOT_NICE                               It's not nice.
+    TOR_I_ADMIRE_IT                                I have to say, I admire it.
+    TOR_I_KNOW                                     I know!
+    TOR_JUST_BEAT_THEM                             Just beat them.
+    TOR_JUST_LUCKY_IGUESS                          Just lucky, I guess.
+  * TOR_JUST_REMEMBER                              Just remember...
+    TOR_KEEP_YOUR_CLAWS_OFF                        Keep your claws off.
+    TOR_LAUGH                                      hahaha
+    TOR_LEARN_FROM_THE_MEOWSTER                    Learn from the meowster.
+    TOR_LOOK_WHOS_LYING_LIKE_DOG                   Wow, look who's lying like a dog!
+    TOR_MEOW_BORED                                 (znudzone miauknięcie)
+  * TOR_MEOW_PLAYFUL                               (miauknięcie)
+    TOR_NICE_TRY                                   Nice try.
+    TOR_NO                                         No!
+    TOR_NOOOOOOUGH                                 No! Ugh!
+    TOR_NOTHING                                    Nothing.
+    TOR_NO_IDEA_WHAT_THAT_MEANS                    I have no idea what any of this means.
+    TOR_OH_DEAR                                    Oh, dear!
+    TOR_OH_DREAM_ON                                Oh, dream on!
+    TOR_OH_NO                                      Oh, no.
+    TOR_OH_NOOO                                    No!
+  * TOR_OH_RIGHT                                   Oh, right. Of course.
+    TOR_OKAY_AMUSED                                Okay.
+    TOR_PURRFECT                                   Purrfect!
+    TOR_SAD                                        (smutek)
+    TOR_SAD_FUNNY_OR_BOTH                          Huh, I can't tell if it's funny, sad, or both!
+    TOR_SHEEESH                                    Sheesh!
+    TOR_SHOCKED                                    I wish I could say I'm shocked.
+    TOR_SO                                         So...
+    TOR_SO_I_DONT_CARE                             So I don't care.
+    TOR_SO_NOT                                     So not.
+    TOR_STUPID                                     Stupid.
+    TOR_SUGGESTIONS_ANYONE                         Suggestions, anyone?
+    TOR_TAHT_WAS_MY_BAD                            That was my bad.
+    TOR_THANKS                                     Thanks, or whatever.
+  * TOR_THATS_FUN_TO_ME                            That's fun, to me.
+    TOR_THIS_ISNT_GOOD                             Oh, this isn't good.
+    TOR_THIS_SHOW_IS_NOT_OVER                      Oh, this show's not over.
+    TOR_TIRED_OKAY                                 Okay...
+    TOR_TOTALLY                                    Totally.
+    TOR_UGH                                        Ugh!
+    TOR_UGHHH                                      Ugh!
+    TOR_UGH_RAWR                                   (ugh, warknięcie)
+    TOR_WAIT_A_SEC                                 Wait a second.
+    TOR_WATCH_IT                                   Ah, watch it.
+    TOR_WHATS_THE_MATTER                           What's the matter?
+  * TOR_WHATS_YOUR_DEAL                            What's your deal?
+    TOR_WHY_YOU_LOOKIN_AT_ME                       Why is everyone looking at me?
+  * TOR_WOW                                        Wow!
+    TOR_YEAH                                       Yeah!
+    TOR_YES_YES_YES                                Yes, yes, yes.
+    TOR_YOU_KNOW                                   You know!

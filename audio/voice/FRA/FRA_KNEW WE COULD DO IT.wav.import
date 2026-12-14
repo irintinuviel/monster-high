@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://j36nwce26k5m"
+path="res://.godot/imported/FRA_KNEW WE COULD DO IT.wav-3e9be9d625f1b53c95258af6223d7755.sample"
+
+[deps]
+
+source_file="res://audio/voice/FRA/FRA_KNEW WE COULD DO IT.wav"
+dest_files=["res://.godot/imported/FRA_KNEW WE COULD DO IT.wav-3e9be9d625f1b53c95258af6223d7755.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

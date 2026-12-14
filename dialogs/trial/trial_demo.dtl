@@ -1,0 +1,20 @@
+[signal arg="room trial_hall"]
+[signal arg="trial dead Cleo"]
+Monstromi (happy): Welcome, welcome, to your very first Class Trial!
+Monstromi: Take your places, everyone. Somebody in this circle is a murderer!
+Frankie (determined): Then let's figure out who did it. Together.
+[voice path="res://audio/voice/CLD/CLD_OH_WELL.wav" volume="2.0" bus="Voice"]
+Clawdeen (serious): Fine. But I'm not going to pretend this is easy.
+[voice path="res://audio/voice/DEU/DEU_LET_ME_EXPLAIN!.wav" volume="2.0" bus="Voice"]
+Deuce (defensive): Don't look at me! I was in the locker room the whole time!
+[signal arg="trial focus Draculaura"]
+Draculaura (nervous): ...
+[voice path="res://audio/voice/FRA/FRA_WRONG!.wav" volume="1.0" bus="Voice"]
+Frankie (objection): No, that's wrong!
+[signal arg="trial shake"]
+[voice path="res://audio/voice/JAC/JACKSON_IM_SORRY.wav" volume="2.0" bus="Voice"]
+Jackson (nervous): S-sorry, I didn't see anything...
+[voice path="res://audio/voice/HOL/HOL_YO.wav" volume="2.0" bus="Voice"]
+Holt: Speak for yourself, dude! I saw plenty!
+[signal arg="trial overview"]
+Monstromi (scary): Heh-heh-heh... let the debate begin!

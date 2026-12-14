@@ -1,0 +1,20 @@
+For a long time, nobody says a word.
+[voice path="res://audio/voice/JAC/JAC_PANICKING_I_I.wav" volume="-1.0" bus="Voice"]
+Jackson (scared): Sh-she's joking. Right? It's some kind of... sick prank?
+[voice path="res://audio/voice/TOR/TOR_OH_RIGHT.wav" volume="6.0" bus="Voice"]
+Toralei (scheming): A prank with boarded windows and a fireproof teddy bear? Sure.
+leave --All--
+[voice path="res://audio/voice/GHO/GHO_TOLD_YOU.wav" volume="-3.0" bus="Voice"]
+Ghoulia (thinking): If nobody kills, nobody leaves. But nobody dies either. It's simple math.
+[voice path="res://audio/voice/ABB/ABB_I_UNDERSTAND.wav" volume="5.0" bus="Voice"]
+Abbey (chin): Ghoulia is right. Then nobody kills. Done.
+leave --All--
+[voice path="res://audio/voice/CLE/CLE_SAD.wav" volume="2.0" bus="Voice"]
+Cleo (haughty): Fine. Nobody kills anybody, we find a way out, and my father sues this school into dust.
+leave Cleo
+[voice path="res://audio/voice/FRA/FRA_YOURE_RIGHT.wav" volume="-1.0" bus="Voice"]
+Frankie (determined): Then let's split up and search the school. Exits, phones, anything.
+Frankie (determined): We'll meet in the dormitories before night-time.
+[signal arg="music res://audio/music/1-07.-Re-Beautiful-Morning.ogg"]
+[signal arg="toast The school is open. Check the kitchen, the pool and your room"]
+[signal arg="explore aula prolog_05 ch0.kuchnia,ch0.basen,ch0.szpulka"]

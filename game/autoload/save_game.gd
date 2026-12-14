@@ -1,0 +1,163 @@
+extends Node
+## Zapis i wczytanie gry: 6 slotów w user://saves/.
+##
+## Zapisywać można tylko w swobodnym zwiedzaniu (iCoffin > System > Save Game).
+## Slot = slot_N.save (stan gry), slot_N_dialogic.tres (zmienne i stan Dialogic),
+## slot_N.png (miniatura - kadr sprzed otwarcia iCoffina).
+## Pokój może dodać własne dane: get_save_state() -> Dictionary i apply_save_state(d)
+## (np. korytarz zapamiętuje, gdzie stoi gracz).
+
+const DIR := "user://saves/"
+const SLOTS := 6
+const VERSION := 1
+const THUMB := Vector2i(384, 216)
+
+## true w trakcie wczytywania (np. sala rozpraw nie puszcza wtedy sceny pokazowej)
+var loading := false
+var _shot: Image
+
+
+func _ready() -> void:
+	DirAccess.make_dir_recursive_absolute(DIR)
+
+
+func _path(slot: int, ext: String) -> String:
+	return DIR + "slot_%d%s" % [slot, ext]
+
+
+func has_save(slot: int) -> bool:
+	return FileAccess.file_exists(_path(slot, ".save"))
+
+
+func any_save() -> bool:
+	return latest_slot() >= 0
+
+
+func latest_slot() -> int:
+	var best := -1
+	var best_t := -1.0
+	for s in range(1, SLOTS + 1):
+		var info := slot_info(s)
+		if not info.is_empty() and float(info.get("time", 0)) > best_t:
+			best_t = float(info.get("time", 0))
+			best = s
+	return best
+
+
+## {time, date, chapter, time_of_day, room, room_name} albo {} dla pustego slotu
+func slot_info(slot: int) -> Dictionary:
+	var data := _read(slot)
+	return data.get("info", {})
+
+
+func thumbnail(slot: int) -> Texture2D:
+	var p := _path(slot, ".png")
+	if not FileAccess.file_exists(p):
+		return null
+	var img := Image.load_from_file(p)
+	return ImageTexture.create_from_image(img) if img else null
+
+
+## Kadr gry do miniatury - iCoffin woła to tuż przed pojawieniem się telefonu.
+func capture_scene() -> void:
+	_shot = get_viewport().get_texture().get_image()
+
+
+func can_save() -> bool:
+	return Flow.mode == Flow.Mode.FREE and Router.current_room_id != ""
+
+
+func save(slot: int) -> bool:
+	if not can_save():
+		return false
+	var scene := get_tree().current_scene
+	var info := {
+		"time": Time.get_unix_time_from_system(),
+		"date": Time.get_datetime_string_from_system(false, true),
+		"chapter": Hud.get_chapter(),
+		"time_of_day": Hud.get_time_text(),
+		"room": Router.current_room_id,
+		"room_name": String(scene.get("display_name")) if scene and scene.get("display_name") != null else Router.current_room_id,
+	}
+	var music: AudioStream = Hud.current_music()
+	var data := {
+		"version": VERSION,
+		"info": info,
+		"game": {
+			"examined": GameState.examined.duplicate(),
+			"trial_absent": GameState.trial_absent.duplicate(),
+			"presents": GameState.presents.duplicate(),
+			"backlog": GameState.backlog.duplicate(),
+			"explore_next": Flow.explore_next,
+			"explore_vars": Flow.explore_vars,
+			"chapter": Hud.get_chapter(),
+			"time": Hud.get_time_state(),
+			"music": music.resource_path if music else "",
+		},
+		"room_state": scene.call("get_save_state") if scene and scene.has_method("get_save_state") else {},
+	}
+	if ResourceSaver.save(Dialogic.get_full_state(), _path(slot, "_dialogic.tres")) != OK:
+		return false
+	var f := FileAccess.open(_path(slot, ".save"), FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_var(data)
+	f.close()
+	var img: Image = _shot if _shot else get_viewport().get_texture().get_image()
+	if img:
+		img = img.duplicate()
+		img.resize(THUMB.x, THUMB.y, Image.INTERPOLATE_BILINEAR)
+		img.save_png(_path(slot, ".png"))
+	return true
+
+
+func load_slot(slot: int) -> bool:
+	var data := _read(slot)
+	if data.is_empty():
+		return false
+	var state = ResourceLoader.load(_path(slot, "_dialogic.tres"), "", ResourceLoader.CACHE_MODE_IGNORE)
+	if not state is DialogicSaveState:
+		return false
+	loading = true
+	Hud.close_all()
+	var game: Dictionary = data.get("game", {})
+	Flow.mode = Flow.Mode.MENU            # żeby koniec bieżącego dialogu nic nie uruchomił
+	Dialogic.end_timeline()
+	Dialogic.load_full_state(state)
+	GameState.examined = game.get("examined", {}).duplicate()
+	GameState.trial_absent = game.get("trial_absent", {}).duplicate()
+	GameState.presents = game.get("presents", {}).duplicate()
+	GameState.backlog = game.get("backlog", []).duplicate()
+	Flow.explore_next = game.get("explore_next", "")
+	Flow.explore_vars = game.get("explore_vars", PackedStringArray())
+	Hud.set_chapter(game.get("chapter", "01"))
+	var t: Array = game.get("time", ["day", ""])
+	Hud.set_time(t[0], t[1])
+	await Router.go_to(data.info.room, true)
+	var scene := get_tree().current_scene
+	var room_state: Dictionary = data.get("room_state", {})
+	if scene and scene.has_method("apply_save_state") and not room_state.is_empty():
+		scene.call("apply_save_state", room_state)
+	var music_path: String = game.get("music", "")
+	if music_path != "" and ResourceLoader.exists(music_path):
+		Hud.play_music(load(music_path))
+	Flow.enter_free()
+	loading = false
+	return true
+
+
+func delete(slot: int) -> void:
+	for ext in [".save", "_dialogic.tres", ".png"]:
+		if FileAccess.file_exists(_path(slot, ext)):
+			DirAccess.remove_absolute(_path(slot, ext))
+
+
+func _read(slot: int) -> Dictionary:
+	var p := _path(slot, ".save")
+	if not FileAccess.file_exists(p):
+		return {}
+	var f := FileAccess.open(p, FileAccess.READ)
+	if f == null:
+		return {}
+	var d = f.get_var()
+	return d if d is Dictionary and d.get("version", 0) == VERSION else {}
