@@ -213,7 +213,9 @@ func _drop_capsule() -> void:
 
 
 func _open_capsule() -> void:
-	var present: Array = DATA.LIST.pick_random() if not DATA.LIST.is_empty() else []
+	# prezenty specjalne (4. pole = rozdział) nie wypadają z automatu
+	var pool := DATA.LIST.filter(func(p: Array) -> bool: return p.size() < 4)
+	var present: Array = pool.pick_random() if not pool.is_empty() else []
 	var count := 0
 	if present.is_empty():
 		GameState.coins += COST
