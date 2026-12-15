@@ -1,0 +1,75 @@
+## Wolny czas: Clawd. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Clawd (thumbs_up): Hey, Frankie! Perfect timing. I was going stir-crazy over here.
+Clawd (serious): Everyone's been on edge since that announcement. Somebody's gotta keep morale up, right?
+Should I spend time with Clawd?
+- Yes
+	set {ft.answer} = "yes"
+	Clawd (thumbs_up): Awesome! Let's go!
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Clawd.
+"You throw, I catch. Ready? Go long!" said Clawd.
+He caught every single one. Even the terrible ones.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Clawd (neutral) center
+Should I give Clawd a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Clawd (thumbs_up): {surprise}Aw yeah! Frankie, you're the best!
+Clawd (flex): I owe you one. Seriously. Anyone bugs you, you come find me.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Clawd (thumbs_up): Nice one! Thanks, Frankie.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Clawd (neutral): Hey, thanks. Appreciate it.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Clawd (worried): Oh. Uh... thanks? I guess?
+Clawd (neutral): I'm gonna go shoot some hoops. Solo. Catch you later.
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Clawd (shout): {angry}Gah! My nose! Frankie, my nose!
+Clawd (sad): I can't smell anything now. Everything is that. Please go.
+leave --All--
+[end_timeline]
+label talk1
+Clawd (neutral): Hey, Frankie. You hungry? I'm always hungry. Werewolf thing.
+Clawd (worried): Honestly? I can't sit still in here. Back home, I'd just run it off. Laps around the woods until my head's clear.
+Frankie: There's a gym, isn't there?
+Clawd (defiant): It's not the same. Running in circles in a cage is still running in a cage.
+Clawd (serious): And that stitched-up ragdoll sitting up there, laughing at us... someone should knock her off her chair.
+Clawd (neutral): ...Forget I said that. Just blowing off steam. Wanna go throw some balls around?
+leave --All--
+[end_timeline]
+label talk
+Clawd (thumbs_up): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

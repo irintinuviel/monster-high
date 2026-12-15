@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Monster High"
+config/name="Monster High: Killing Scaremester"
 run/main_scene="res://game/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
@@ -54,6 +54,7 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "ch1_01": "res://dialogs/ch1/ch1_01.dtl",
+"ch1_02": "res://dialogs/ch1/ch1_02.dtl",
 "ch1_03_narada": "res://dialogs/ch1/ch1_03_narada.dtl",
 "ch1_kitchen_fridge": "res://dialogs/ch1/ch1_kitchen_fridge.dtl",
 "ch1_pool_body": "res://dialogs/ch1/ch1_pool_body.dtl",
@@ -76,6 +77,20 @@ directories/dtl_directory={
 "frankie_room_monitor": "res://dialogs/frankie_room/frankie_room_monitor.dtl",
 "frankie_room_shower": "res://dialogs/frankie_room/frankie_room_shower.dtl",
 "frankie_room_table": "res://dialogs/frankie_room/frankie_room_table.dtl",
+"ft_abbey": "res://dialogs/freetime/ft_abbey.dtl",
+"ft_clawd": "res://dialogs/freetime/ft_clawd.dtl",
+"ft_clawdeen": "res://dialogs/freetime/ft_clawdeen.dtl",
+"ft_cleo": "res://dialogs/freetime/ft_cleo.dtl",
+"ft_deuce": "res://dialogs/freetime/ft_deuce.dtl",
+"ft_draculaura": "res://dialogs/freetime/ft_draculaura.dtl",
+"ft_ghoulia": "res://dialogs/freetime/ft_ghoulia.dtl",
+"ft_heath": "res://dialogs/freetime/ft_heath.dtl",
+"ft_jackson": "res://dialogs/freetime/ft_jackson.dtl",
+"ft_lagoona": "res://dialogs/freetime/ft_lagoona.dtl",
+"ft_operetta": "res://dialogs/freetime/ft_operetta.dtl",
+"ft_rochelle": "res://dialogs/freetime/ft_rochelle.dtl",
+"ft_scarah": "res://dialogs/freetime/ft_scarah.dtl",
+"ft_toralei": "res://dialogs/freetime/ft_toralei.dtl",
 "prolog_01": "res://dialogs/prolog/prolog_01.dtl",
 "prolog_02": "res://dialogs/prolog/prolog_02.dtl",
 "prolog_03": "res://dialogs/prolog/prolog_03.dtl",
@@ -151,6 +166,10 @@ variables={
 "Scarah": 0,
 "Spectra": 0,
 "Toralei": 0
+},
+"ft": {
+"answer": "",
+"present": ""
 },
 "items": {
 "icoffin": false

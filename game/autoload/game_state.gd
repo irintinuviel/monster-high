@@ -17,6 +17,20 @@ var examined := {}
 var trial_absent := {}
 ## Posiadane prezenty: id -> liczba sztuk (lista prezentów w game/data/presents.gd).
 var presents := {}
+## Skull Coins do automatu z prezentami w sklepie (game/ui/present_machine.gd).
+## Skąd się biorą: pierwsze obejrzenie rzeczy w pokoju (COINS_FIRST_LOOK) i wynik procesu
+## (sygnały "trial mistake" / "trial reward"), a także sygnał "coins <ile>".
+var coins := 0
+## Błędy na trwającym procesie (zeruje je "trial reward").
+var trial_mistakes := 0
+const COINS_FIRST_LOOK := 1
+const TRIAL_COINS := 10            # za proces bez błędów (przed premią)
+const TRIAL_MISTAKE_COST := 2      # tyle mniej za każdy błąd
+const TRIAL_MIN_COINS := 2         # nawet przy wielu błędach
+const TRIAL_FLAWLESS_BONUS := 5    # premia za proces bez ani jednego błędu
+## Wolny czas (Free Time, game/data/gifts.gd): ile tur zostało i oś czasu po ostatniej.
+var free_time_left := 0
+var free_time_next := ""
 ## Historia dialogów do Backlogu: [[imię, tekst], ...] (najnowsze na końcu).
 var backlog: Array = []
 const BACKLOG_MAX := 400
@@ -29,6 +43,32 @@ func present_count(id: String) -> int:
 ## Dodaje (albo przy ujemnej liczbie zabiera) prezent; liczba sztuk 0..99.
 func add_present(id: String, amount := 1) -> void:
 	presents[id] = clampi(present_count(id) + amount, 0, 99)
+
+
+## Dodaje (ujemne: zabiera) monety i pokazuje komunikat.
+func add_coins(n: int, why := "") -> void:
+	coins = maxi(coins + n, 0)
+	if n > 0:
+		Hud.toast("+%d Skull Coin%s%s" % [n, "" if n == 1 else "s", ("  (%s)" % why) if why != "" else ""])
+
+
+## Wołane przy oglądaniu rzeczy w pokoju: pierwszy raz = moneta. Zwraca, czy to pierwszy raz.
+func first_look(key: String, has_timeline: bool) -> bool:
+	var first := not examined.has(key)
+	examined[key] = true
+	if first and has_timeline:
+		add_coins(COINS_FIRST_LOOK)
+	return first
+
+
+## Koniec procesu: monety za wynik (base = ile za proces bez błędów).
+func trial_reward(base := TRIAL_COINS) -> void:
+	var n := maxi(base - trial_mistakes * TRIAL_MISTAKE_COST, TRIAL_MIN_COINS)
+	if trial_mistakes == 0:
+		add_coins(n + TRIAL_FLAWLESS_BONUS, "flawless trial!")
+	else:
+		add_coins(n, "trial: %d mistake%s" % [trial_mistakes, "" if trial_mistakes == 1 else "s"])
+	trial_mistakes = 0
 
 
 func add_backlog(who: String, text: String) -> void:

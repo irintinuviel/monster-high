@@ -1,0 +1,75 @@
+## Wolny czas: Rochelle. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Rochelle (bow): Bonjour, Frankie! You look like someone who needs a friend. I am very good at being one.
+Rochelle (worried): Since last night I have checked every door twice. All locked. It is very unsettling, mon amie.
+Should I spend time with Rochelle?
+- Yes
+	set {ft.answer} = "yes"
+	Rochelle (bow): Bon! Follow me, Frankie.
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Rochelle.
+"And this rooftop is the most beautiful in all of Scaris. And this one. And this one," said Rochelle.
+She showed me every page of her guidebook. Every single page.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Rochelle (neutral) center
+Should I give Rochelle a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Rochelle (moved): {surprise}Mon dieu! Frankie, this is magnifique!
+Rochelle (waterfall_tears): I am so moved, I could cry. In fact, I am crying. Gargoyle tears are very heavy.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Rochelle (bow): How very kind. Merci beaucoup, Frankie.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Rochelle (neutral): Ah, a present. Merci. It is the thought that counts, oui?
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Rochelle (disappointed): Oh. I see. This is... not quite to my taste.
+Rochelle (neutral): Perhaps we can spend time together on another occasion.
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Rochelle (shout): {angry}Non! Absolutely not! Gargoyles are made of stone, Frankie!
+Rochelle (worried): Do you know what happens to stone in water? It sinks! Straight to the bottom!
+leave --All--
+[end_timeline]
+label talk1
+Rochelle (rule): Frankie! Did you know night time lasts from ten until seven? It is in the regulations. I have memorized all of them.
+Frankie: All of them? Already?
+Rochelle (salute): In Scaris, gargoyles are guardians. We watch over the buildings at night. It is in our stone.
+Rochelle (worried): Here, there is so much to guard. So many doors, so many friends. I cannot watch them all.
+Frankie: You don't have to do it alone.
+Rochelle (moved): ...You are very kind. Then I will watch the east side, and you will watch my back. D'accord?
+leave --All--
+[end_timeline]
+label talk
+Rochelle (moved): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

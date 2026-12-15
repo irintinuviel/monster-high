@@ -1,4 +1,5 @@
 join Monstromi (happy) center
+[voice path="res://audio/voice/MON/MON_OKAY_TIMES_UP.wav" volume="2.0" bus="Voice"]
 Monstromi (happy): The investigation is over! Time for a Class Trial, my little monsters!
 leave Monstromi
 [signal arg="room trial_hall"]

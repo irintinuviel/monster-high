@@ -1,0 +1,18 @@
+The next morning...
+[signal arg="room pool"]
+join Clawdeen (angry) center
+[voice path="res://audio/voice/CLD/CLD_SHOCK.wav" volume="1.0" bus="Voice"]
+Clawdeen (angry): The pool is empty! What the...
+leave Clawdeen
+set {ch1.zbrodnia} = true
+join Draculaura (scared) center
+[voice path="res://audio/voice/DRA/DRA_OMYGOTH.wav" bus="Voice"]
+Draculaura (scared): Blood... so much blood...
+leave Draculaura
+join Monstromi (amused) center
+[voice path="res://audio/voice/MON/MON_PUHUHU_5.wav" volume="6.0" bus="Voice"]
+Monstromi (amused): Shhh, our little mermaid is only sleeping.
+leave Monstromi
+set {kule.ch1_raport} = true
+[signal arg="toast New Truth Bullet: Monstromi's Report #1"]
+[signal arg="explore pool ch1_03_narada ch1.kaluza,ch1.butelki,ch1.lodowka"]

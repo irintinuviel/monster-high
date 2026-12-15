@@ -1,0 +1,75 @@
+## Wolny czas: Toralei. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Toralei (smirk): Ugh, it's you again. What, nothing better to do, stitches?
+Toralei (scheming): Everyone's been tiptoeing around since that ragdoll's little speech. Honestly? Best entertainment I've had all week.
+Should I spend time with Toralei?
+- Yes
+	set {ft.answer} = "yes"
+	Toralei (smirk): Fine. But you're buying the snacks, stitches.
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Toralei.
+"So here's the plan. We swap the salt and sugar in the creepateria. Nobody will ever know," said Toralei.
+Everybody knew. She blamed me. I think that means we're friends now.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Toralei (neutral) center
+Should I give Toralei a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Toralei (blush): {surprise}...Hmph. Well. I suppose this is... acceptable. Purrfectly acceptable.
+Toralei (smirk): Don't let it go to your head, stitches. But I'm keeping it.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Toralei (smirk): Hm. Not bad, for you. I'll take it.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Toralei (arms_crossed): Okay. Whatever. Thanks, I guess.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Toralei (gritted): Ew. What am I supposed to do with this?
+Toralei (arms_crossed): Shoo. I've got better things to do.
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Toralei (angry_point): {angry}Rules?! You're giving ME rules?!
+Toralei (gritted): Get lost, stitches, before I scratch that smile off your face.
+leave --All--
+[end_timeline]
+label talk1
+Toralei (smirk): Well, well. Presents now? Trying to butter me up, stitches?
+Frankie: I just wanted to talk.
+Toralei (scheming): Talk. Sure. Everyone wants something. What's your angle?
+Frankie: No angle. You looked bored.
+Toralei (arms_crossed): ...I AM bored. Do you know how boring it is to be locked in with a bunch of goody-goodies and two werewolves? The smell alone.
+Toralei (blush): Fine. You can stay. But if you tell anyone I was nice to you, I'll deny everything.
+leave --All--
+[end_timeline]
+label talk
+Toralei (smirk): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

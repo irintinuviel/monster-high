@@ -1,0 +1,75 @@
+## Wolny czas: Lagoona. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Lagoona (kind): G'day, Frankie! Fancy a chat? I could use a mate right about now.
+Lagoona (nervous): I can't stop thinking about what Monstromi said. Kill to get out. Who even jokes about something like that?
+Should I spend time with Lagoona?
+- Yes
+	set {ft.answer} = "yes"
+	Lagoona (kind): Ripper! Lead the way, mate.
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Lagoona.
+"Did you know frogs drink through their skin? Imagine if we did that! You'd never need a cup again," said Lagoona.
+She told me frog facts until I knew more about frogs than I ever needed to.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Lagoona (neutral) center
+Should I give Lagoona a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Lagoona (kind): {surprise}Strewth! Frankie, that's beaut! How'd you know?
+Lagoona (kind): You're a real mate, you know that? I'm gonna treasure this.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Lagoona (kind): Aw, cheers, Frankie! That's ace.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Lagoona (kind): Thanks heaps! That's real nice of you.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Lagoona (nervous): Oh... cheers, I guess. Not really my thing, if I'm honest.
+Lagoona (apologetic): Sorry, mate. Maybe we catch up another time, yeah?
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Lagoona (scolding): {angry}Frankie! Some of those little fellas could've been my friends!
+Lagoona (crying): How could you even... I need to be alone for a bit.
+leave --All--
+[end_timeline]
+label talk1
+Lagoona (kind): Frankie! Wanna hear a secret? Promise you won't laugh.
+Lagoona (apologetic): I snuck my frogs into the pool room. Just a few little ones. They were drying out in my bag.
+Frankie: Frogs? In the pool?
+Lagoona (nervous): Well, not IN the pool. In the corner, by the drain. It's damp there. I go and check on them at night, when nobody's around.
+Lagoona (kind): Everyone else thinks it's creepy down there after dark. Suits me fine. More quiet for me and the little guys.
+Lagoona (kind): You should come say hi sometime. They're dead friendly. Well. Not dead. Just friendly.
+leave --All--
+[end_timeline]
+label talk
+Lagoona (kind): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

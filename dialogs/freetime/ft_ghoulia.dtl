@@ -1,0 +1,76 @@
+## Wolny czas: Ghoulia. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Ghoulia (neutral): Frankie. I calculated an eighty-seven percent chance you'd come talk to me today.
+Ghoulia (thinking): Locked doors. Limited food. Too many variables. I don't like where the numbers are going.
+Should I spend time with Ghoulia?
+- Yes
+	set {ft.answer} = "yes"
+	Ghoulia (smile): As predicted. Come on.
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Ghoulia.
+"Chess. You're white. You have eleven moves before I win. Ten. Nine," said Ghoulia.
+I lasted six moves. She said it was my best performance yet.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Ghoulia (neutral) center
+Should I give Ghoulia a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Ghoulia (proud): {surprise}Frankie. This is exactly what I would have chosen myself. The probability of that was very low.
+Ghoulia (smile): I'm adding you to my list of people I trust. It's a very short list.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Ghoulia (smile): Excellent choice. Statistically, you're getting good at this.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Ghoulia (neutral): Thank you. I'll find an efficient use for it.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Ghoulia (thinking): Hmm. I'm trying to think of a reason I'd ever need this. I'm still thinking.
+Ghoulia (neutral): Let's skip today. I have reading to do.
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Ghoulia (sleepy): {nervous}...No. Absolutely not. My stomach is two hundred years old.
+Ghoulia (neutral): Please leave. Slowly. Take that with you.
+leave --All--
+[end_timeline]
+label talk1
+Ghoulia (gaming): Shh. I'm counting.
+Frankie: Counting what?
+Ghoulia (explaining): Cameras. Eleven in this hall alone. They rotate every eight seconds, except that one. That one's watching you.
+Frankie (shocked): {shock}Me?!
+Ghoulia (smile): Relax. It's watching everyone. Whoever built this place wanted to see every corner, all the time.
+Ghoulia (thinking): It's not the cameras that bother me. It's that whoever set this up thought of everything. Everything except one thing, I hope.
+Ghoulia (proud): Patterns always have a weak spot. I'll find it. Want to help me count?
+leave --All--
+[end_timeline]
+label talk
+Ghoulia (smile): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

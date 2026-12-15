@@ -3,10 +3,12 @@
 [wait time="0.6"]
 [signal arg="sfx monitor_on"]
 [signal arg="cutscene monitor"]
+[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="6.0" bus="Voice"]
 Monstromi: Ding-dong! Attention, attention! Is everyone awake? Good!
 [signal arg="cutscene pose happy"]
 Monstromi: All students, please come to the **auditorium** right away for the welcome ceremony!
 [signal arg="cutscene pose cheer"]
+[voice path="res://audio/voice/MON/MON_QUICKLY_QUICKLY_QUICKLY_QUICKLY.wav" volume="1.0" bus="Voice"]
 Monstromi: Don't dawdle, my little monsters! I hate waiting!
 [signal arg="cutscene end"]
 [signal arg="sfx monitor_off"]

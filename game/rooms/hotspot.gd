@@ -53,7 +53,7 @@ func activate() -> void:
 	var t := timeline
 	if GameState.examined.has(key) and timeline_repeat != "":
 		t = timeline_repeat
-	GameState.examined[key] = true
+	GameState.first_look(key, t != "")
 	if t != "":
 		Sfx.play("examine")
 		Flow.play(t)

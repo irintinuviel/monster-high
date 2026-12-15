@@ -1,0 +1,76 @@
+## Wolny czas: Deuce. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Deuce (cool): Yo, Frankie! What's up? Wanna chill for a bit?
+Deuce (serious): I counted Draculaura's iron juice again. Still six bottles. I just... need to keep checking.
+Should I spend time with Deuce?
+- Yes
+	set {ft.answer} = "yes"
+	Deuce (cool): Cool. Let's bounce.
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Deuce.
+"One-on-one, me and you. Casketball. I'll even play with one hand," said Deuce.
+He played with one hand. He still won by forty points.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Deuce (neutral) center
+Should I give Deuce a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Deuce (cool): {surprise}Whoa. No way. Frankie, you're seriously awesome.
+Deuce (neck_rub): The guys are gonna be so jealous. Thanks, for real.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Deuce (cool): Nice! Thanks, Frankie. That's rad.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Deuce (neutral): Oh, cool. Thanks.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Deuce (defensive): Uh... thanks? I don't really... yeah, no.
+Deuce (neck_rub): Maybe we chill some other time, okay?
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Deuce (angry): {angry}Whoa, whoa! Point that thing somewhere else!
+Deuce (defensive): Do you know what happens when I see myself in one of those? Neither do I, and I don't wanna find out!
+leave --All--
+[end_timeline]
+label talk1
+Deuce (feeding): Hey, Frankie. Want some? It's just toast with a little something on it. My secret recipe.
+Frankie: You cook?
+Deuce (neck_rub): Don't spread it around. Casketball star by day, master chef by... also day. I'm a busy guy.
+Deuce (serious): Somebody has to keep track of the food here. I counted everything in the pantry. Twice.
+Deuce (sad): If Monstromi keeps the pantry locked, Lala's iron juice won't last. I'm trying to make it stretch.
+Frankie: That's really kind of you.
+Deuce (cool): Eh. That's what friends do. Plus, a hungry vampire? Scary.
+leave --All--
+[end_timeline]
+label talk
+Deuce (cool): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

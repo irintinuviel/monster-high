@@ -538,7 +538,7 @@ func _click(c: Card) -> void:
 	var t := c.timeline
 	if GameState.examined.has(key) and c.timeline_repeat != "":
 		t = c.timeline_repeat
-	GameState.examined[key] = true
+	GameState.first_look(key, t != "")
 	if t != "":
 		Flow.play(t)
 
@@ -571,6 +571,9 @@ func _shoot(c: Card, screen: Vector2) -> void:
 	_busy = false
 	var key := "%s/%s" % [room_id, c.id]
 	var again := GameState.examined.has(key) and c.repeat_label != ""
+	if c.npc and Flow.is_hangout_target(c.npc.label):
+		Flow.hang_out(c.npc.label)          # wolny czas: spędzanie czasu i prezent
+		return
 	GameState.examined[key] = true
 	if c.timeline != "":
 		Flow.play(c.timeline, c.repeat_label if again else "")

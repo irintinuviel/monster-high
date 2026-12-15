@@ -23,5 +23,6 @@ Ghoulia (thinking): Nobody has an alibi yet. Guessing won't change that.
 Lagoona: Ghoulia's right, mates! We've got to look at the evidence first!
 [voice path="res://audio/voice/HEA/HEA_EMBARASSED.wav" volume="4.0" bus="Voice"]
 Heath: Uh... do we HAVE any evidence?
+[voice path="res://audio/voice/MON/MON_PUHUHU_6.wav" volume="5.0" bus="Voice"]
 Monstromi (happy): Ooh, look at you all, squabbling like real detectives! Now THIS is a Class Trial!
 Frankie (objection): Then let's do this properly. One clue at a time!

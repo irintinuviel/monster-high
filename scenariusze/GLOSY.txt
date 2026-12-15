@@ -7,7 +7,7 @@ NAGRANE PLIKI (stan na 2026-12-14)
   DRA_PANIC.wav, GHO_SAD.wav - opis mówi, do jakiej sytuacji pasują.
   Numery V01-V11 poniżej to tylko lista pomysłów, nie trzeba ich używać.
   Głos podpina się kartą "Voice" tuż przed kwestią (szynę Voice gra ustawia sama).
-  Bez nagrań: Monstromi.
+  Monstromi: 232 klipy (głos Monophanie, z folderu jako_Monophanie_v3), lista na końcu pliku.
   Treść nagrań jest na końcu pliku (bez Ghoulii i części starszych klipów).
 
   Głosy AI (Rochelle i Scarah, 32 kHz) wyrównuje do kreskówki
@@ -731,3 +731,238 @@ TOR
     TOR_YEAH                                       Yeah!
     TOR_YES_YES_YES                                Yes, yes, yes.
     TOR_YOU_KNOW                                   You know!
+
+MON  (! = mówi o Monokumie, niedźwiedziu, Danganronpie, rodzinie itp. - nie pasuje do Monstromi;
+      (odgłos) = śmiech / okrzyk bez słów)
+    MON_OF_COURSE                          Of course!
+    MON_OOPS_DID_I_SAY_THAT                Oops, did I say that out loud?
+    MON_PUHUHU                             (odgłos) Puhuhuhuhuhu!
+    MON_OH_JUST_TO_REMIND_YOU              Oh, just to remind you all.
+    MON_HIYAPYAPYAP_HIT_THE_NAIL_SQUARE    Hiyap-yap-yap! Hit the nail square on the noggin!
+    MON_YOURE_RIGHT_THEYRE_NOT             You're right, they're not.
+    MON_AH_YOU_REMEMBER_THAT               Ah! You remember that?
+    MON_HUH_YOURE_ASKING_ME                Huh? You're asking me?
+    MON_WELL_HERES_HOW_I_LOOK              Well, here's how I look at it.
+    MON_ROGER_THAT                         Roger that!
+    MON_NO_WAITING_NO_HOLDING_ON           No waiting! No holding on!
+    MON_WAS_THAT                           Was that?
+    MON_HMM_HMM                            (odgłos) Hmm. Hmm.
+    MON_WHOA_DEJA_VU                       Whoa! Deja vu!
+    MON_YOU_SERIOUSLY_FORGOT               You seriously forgot?
+    MON_YOU_GOT_IT_BOSS_SHUTTING           You got it, boss! Shutting up now!
+  * MON_OKAY_TIMES_UP                      Okay, time's up!
+    MON_WHATS_IT_GONNA_BE_WHATS            What's it gonna be? What's it gonna be?
+    MON_SO_LISTEN_UP                       So listen up!
+    MON_YOU_GUYS_WIN                       You guys win!
+    MON_BUT_IF_YOU_CANT                    But if you can't...
+    MON_THEN_I_WIN                         Then I win!
+    MON_YEP_SURE_WILL                      Yep, sure will.
+    MON_HMM                                (odgłos) Hmm?
+    MON_HUH_I_LAID_A_TRAP                  Huh? I laid a trap?
+    MON_PUHUHU_FIGURED_IT_OUT_HUH          Puhuhu! Figured it out, huh?
+    MON_HMM_SO_YOU_THINK_THEYRE            Hmm? So you think they're fake?
+    MON_HOW                                How?
+    MON_BUT_THAT_PARTS_STILL_A             But that part's still a secret.
+    MON_AW_NUTS_YA_GOT_ME                  Aw, nuts! Ya got me!
+    MON_HA_HA_HA_HA_HA                     (odgłos) Ha ha ha ha ha ha! Ha ha ha ha ha ha ha!
+    MON_LETS_START_OFF_WITH_A              Let's start off with a nice easy question.
+    MON_YOU_NEVER_SAW_THEIR_FACE           You never saw their face, right?
+    MON_IS_IT_THE_RIGHT_HAND               Is it the right hand?
+    MON_OR_THE_LEFT_HAND                   Or the left hand?
+    MON_MAYBE_THE_RIGHT_FOOT               Maybe the right foot.
+    MON_OR_PERHAPS_THE_LEFT_FOOT           Or perhaps the left foot.
+    MON_BUT_THAT_STILL_DOESNT_PROVE        But that still doesn't prove that it was me.
+    MON_HUH_SHOW_ME_WHAT                   Huh? Show me what?
+    MON_BBBTHATS_JUST_A_WILD_GUESS         B-b-b-that's just a wild guess!
+    MON_WORKED_UP                          Worked up?
+  ! MON_YOUR_FAMILY                        Your family.
+    MON_GET_ME_OUT                         Get me out!
+    MON_NOTHINGS_GONNA_BECOME_OBVIOUS      Nothing's gonna become obvious!
+    MON_BECAUSE_KYOKOS_TOTALLY_DELUSIONAL  Because Kyoko's totally delusional!
+    MON_JUNKO_ENOSHIMA                     Junko Enoshima?
+    MON_LEON_KUWATA                        Leon Kuwata?
+    MON_CHIHIRO_FUJISAKI                   Chihiro Fujisaki?
+    MON_MONDO_OWADA                        Mondo Owada?
+    MON_KIYOTAKA_ISHIMARU                  Kiyotaka Ishimaru.
+    MON_HIFUMI_YAMADA                      Hifumi Yamada?
+    MON_CELESTIA_LU_WHATEVER               Celestia Lu... whatever.
+    MON_NO_NO_NO                           No, no, no!
+    MON_HMM_2                              (odgłos) Hmm...
+    MON_PUHUHU_PUHUHUHUHUHUHU              (odgłos) Puhuhu! Puhuhuhuhuhuhu!
+    MON_OH                                 (odgłos) Oh?
+  * MON_PUHUHUHU_AS_IF                     Puhuhuhu! As if!
+    MON_I_TRIED_TO_PROTECT_HER             I tried to protect her identity.
+    MON_WHEN_DID_I_DO_THAT                 When did I do that?
+    MON_THAT_WHOLE_POWER_OUTAGE_THING      That whole power outage thing was just a fluke!
+    MON_WWHATS_SO_UNUSUAL_ABOUT_THEM       W-what's so unusual about them?
+    MON_XANADU                             Xanadu!
+    MON_XANADU_TIMES_TWO                   Xanadu times two!
+    MON_NO_WAIT_HOLD_ON                    No, wait, hold on!
+    MON_OVER                               Over.
+  * MON_PUHUHU_PUHUHUHU                    (odgłos) Puhuhu! Puhuhuhu!
+  * MON_HEY_HEY                            Hey! Hey!
+    MON_UHHUH                              (odgłos) Uh-huh.
+  * MON_NOW_THEN                           Now then!
+    MON_WELL                               Well?
+    MON_HEY_UM                             Hey, um...
+  * MON_WELL_NOW                           Well, now.
+    MON_IN_OTHER_WORDS                     In other words...
+    MON_HMM_3                              (odgłos) Hmm.
+    MON_YES_INDEED                         Yes, indeed!
+    MON_HUUUUH                             (odgłos) Huuuuh!
+    MON_ACTUALLY                           Actually...
+    MON_YOU_GUYS                           You guys!
+    MON_YOU_GUYS_2                         You guys?
+  * MON_WHY_YOU                            Why you!
+    MON_UNBELIEVABLE                       Un-be-lievable.
+    MON_WHAT_ARE_YOU_THINKING              What are you thinking?
+    MON_NNGH                               (odgłos) Nngh!
+    MON_DAMN_IT                            Damn it!
+    MON_NYEH                               (odgłos) Nyeh!
+    MON_YOU_TOO                            You too?
+    MON_HEY                                Hey!
+  * MON_NNNNNNNNNNNN                       (odgłos) NNNNNNNNNNNN!
+    MON_WHAT_THE_HECK                      WHAT THE HECK?!
+    MON_PUNG_PUNG                          (odgłos) Pung! Pung!
+    MON_HEY_COME_ON_NOW                    Hey, come on now!
+  * MON_PUHUHU_2                           (odgłos) Puhuhu!
+  * MON_PUHUHU_3                           (odgłos) Puhuhu!
+  * MON_PUHUHU_4                           (odgłos) Puhuhuhu!
+  * MON_NYAHAHAHAHA                        (odgłos) Nya-hahahaha!
+    MON_YOOHOO                             Yoo-hoo!
+    MON_AAAAAAAAHAHAHAHAHAHAHA             (odgłos) AAAAAAAAHAHAHAHAHAHAHA!
+    MON_WAHAHAHAHAHAHAHAHA                 (odgłos) Wahahahahahahahaha!
+    MON_I_CANT_WAIT_I_CANT                 I can't wait! I can't wait!
+    MON_OKAY                               Okay.
+  * MON_PUHUHU_5                           (odgłos) Puhuhu...
+    MON_THIS_IS_KINDA_DEPRESSING           This is kinda depressing.
+  * MON_PUHUHU_6                           (odgłos) Puhuhu!
+  * MON_PHEW                               (odgłos) Phew!
+    MON_WHAT_ARE_YOU_GONNA_DO              What are you gonna do?
+    MON_HUH                                (odgłos) Huh?
+    MON_WAWA                               (odgłos) Wawa?
+    MON_WHATS_THIS                         What's this?
+    MON_WHATS_THE_MATTER                   What's the matter?
+    MON_SAY_WHAAAAT                        Say whaaaat?
+  * MON_WELL_NOW_WELL_NOW_WELL             Well now, well now, well now, well now.
+    MON_BOY_TOUGH_CROWD                    Boy, tough crowd.
+  * MON_HMM_4                              (odgłos) Hmm...
+    MON_SHING                              (odgłos) Shing!
+    MON_PUHUHU_7                           (odgłos) Puhuhu!
+    MON_HELLO                              Hello.
+  * MON_PUHUHU_8                           (odgłos) Puhuhu!
+  ! MON_I_AM_MONOKUMA                      I am Monokuma!
+  ! MON_MONOKUMA_APPEARS                   Monokuma appears!
+  * MON_HIYA                               Hiya!
+    MON_DID_YOU_CALL_FOR_ME                Did you call for me?
+    MON_GOOD_MORNING                       Good morning!
+    MON_YOU_NEED_SOMETHING                 You need something?
+    MON_BUHBYE                             Buh-bye!
+  * MON_SEE_YA_LATER                       See ya later!
+    MON_JUST_A_MINUTE                      Just a minute!
+  * MON_VERY_NICE                          Very nice!
+  * MON_YAHA                               (odgłos) Ya-ha!
+    MON_WHAT                               What?
+    MON_I_DONT_BELIEVE_IT                  I don't believe it!
+  * MON_WOW                                Wow!
+  * MON_PUHUHU_9                           (odgłos) Puhuhu!
+    MON_WELL_DONE                          Well done!
+    MON_ISNT_THAT_WONDERFUL                Isn't that wonderful?
+    MON_YEP                                Yep!
+    MON_ITS_TRUE                           It's true!
+    MON_OF_COURSE_2                        Of course!
+    MON_WRONG                              Wrong!
+    MON_BZZZZT                             (odgłos) Bzzzzt!
+    MON_TOO_BAD                            Too bad!
+    MON_HMM_5                              (odgłos) Hmm?
+    MON_BUT_HOLD_ON                        But hold on!
+    MON_WELL_2                             Well?
+    MON_ARE_YOU_SURE                       Are you sure?
+    MON_HA                                 (odgłos) Ha!
+    MON_I_GOT_IT                           I got it!
+    MON_FOUND_IT                           Found it!
+    MON_MOST_SUSPICIOUS                    Most suspicious.
+    MON_BABAM_BABAM                        (odgłos) Ba-bam! Ba-bam!
+    MON_WATCH_OUT                          Watch out!
+    MON_NO_NO_YOU_CANT_GO                  No, no, you can't go any further!
+    MON_UHOH                               (odgłos) Uh-oh.
+    MON_DISGUSTING                         Disgusting.
+  * MON_LISTEN_UP                          Listen up!
+    MON_IF_YOU_PLEASE                      If you please.
+  * MON_HA_HA                              (odgłos) Ha, ha!
+    MON_COME_ON                            Come on!
+    MON_HOW_STRANGE                        How strange.
+  * MON_TADA                               Ta-da!
+    MON_TODAY_IM_FEELING_WHITE             Today, I'm feeling white!
+    MON_TODAY_IM_FEELING_BLACK             Today, I'm feeling black.
+    MON_YOU_GUYS_3                         You guys!
+    MON_PUHUHUHUHUHUHUH                    (odgłos) Puhuhuhuhuhuhuh!
+  ! MON_BEAR_IT                            Bear it!
+    MON_I_CAN_BARELY_CONTAIN_MYSELF        I can barely contain myself!
+    MON_WHATS_WRONG                        What's wrong?
+    MON_GRAWR                              (odgłos) Grawr!
+    MON_SPIKE                              Spike!
+  ! MON_DANGANRONPA                        Danganronpa!
+    MON_YOU_WANT_ME_TO_PUNISH              You want me to punish you guys?
+    MON_THRILLS_CHILLS_KILLS               Thrills, chills, kills!
+    MON_EXTREME                            Extreme!
+    MON_ARE_YOU_SURE_ABOUT_THIS            Are you sure about this?
+    MON_IM_NOT_LISTENING                   I'm not listening!
+    MON_YOURE_GETTING_ALL_RILED_UP         You're getting all riled up!
+    MON_WHWHAT_ARE_YOU_EVEN_TALKING        Wh-what are you even talking about?
+    MON_THATS_IMPOSSIBLE                   That's impossible!
+    MON_PROOF_PROOF_PROOF                  Proof, proof, proof!
+    MON_RAWR                               (odgłos) Rawr!
+    MON_I_CANT_HEAR_YOU                    I can't hear you!
+    MON_BETTER_LUCK_NEXT_TIME              Better luck next time!
+    MON_WHAT_WHAT_DO_YOU_WANT              What? What do you want?
+  * MON_PUNISHMENT_IS_WAITING_FOR_YOU      Punishment is waiting for you.
+    MON_ENOUGH_ALREADY                     Enough already!
+    MON_YEAH                               Yeah!
+    MON_HOLD_ON_JUST_A_SECOND              Hold on just a second!
+    MON_BECAUSE_THIS_IS_JUST_THE           Because this is just the demo!
+    MON_HA_HA_HA_HA_HA_2                   (odgłos) Ha ha ha ha! Ha ha ha ha ha ha!
+    MON_HEARTPOUNDING_EXCITEMENT           Heart-pounding excitement!
+    MON_WHICH_IS_WHY_I_SAID                Which is why I said I need that pick-me-up.
+    MON_ONCE_AGAIN_HAPPY_NEW_DAY           Once again, happy new day!
+  ! MON_BUT_I_DONT_CAUSE_IM                But I don't, cause I'm a bear!
+  ! MON_MONOKUMA_APPEARS_2                 Monokuma appears!
+    MON_WRONG_2                            Wrong!
+    MON_BOY_TOUGH_CROWD_2                  Boy, tough crowd.
+    MON_OKAY_2                             Okay.
+  ! MON_IM_NOT_A_TEDDY_BEAR                I'm not a teddy bear.
+    MON_NICE_TO_MEET_YOU_ALL               Nice to meet you all.
+    MON_BLABBERING                         Blabbering.
+  ! MON_DESPAIR_THATS_ALL                  Despair, that's all.
+    MON_HUP_YEAH                           Hup, yeah!
+    MON_ARE_YOU                            Are you?
+    MON_ITS_TIME_FOR_THE_LONGAWAITED       It's time for the long-awaited...
+    MON_CLASS_TRIAL                        Class trial!
+    MON_NOW_PAY_ATTENTION_AND_REMEMBER     Now pay attention and remember this well.
+    MON_ONE_TWO_THREE_FOUR                 One, two, three, four!
+    MON_OH_THATS_RIGHT                     Oh, that's right.
+    MON_EMERGENCY_EMERGENCY                Emergency! Emergency!
+    MON_A_BODY_HAS_BEEN_DISCOVERED         A body has been discovered!
+    MON_YOU_REMEMBER_WHERE_TO_MEET         You remember where to meet, right?
+    MON_WELL_NO_BIGGIE                     Well, no biggie.
+    MON_GAH                                (odgłos) Gah!
+    MON_PUHUHUHU_PUHUHUHUHU                (odgłos) Puhuhuhu! Puhuhuhuhu!
+    MON_THIS                               This!
+  * MON_HOW_DARE_YOU_DEFY_ME               How dare you defy me!
+    MON_THIS_WASNT_PART_OF_THE             This wasn't part of the deal!
+    MON_HMM_OKAY                           Hmm, okay.
+    MON_YOU_HAVENT_FORGOTTEN_HAVE_YOU      You haven't forgotten, have you?
+    MON_WHAT_IM_HOLDING_HOSTAGE            What I'm holding hostage?
+  * MON_ATTENTION_ATTENTION                Attention, attention!
+    MON_PLEASE_GATHER_IN_THE_GYM           Please gather in the gym as soon as you possibly can.
+  * MON_QUICKLY_QUICKLY_QUICKLY_QUICKLY    Quickly, quickly, quickly, quickly!
+  * MON_PUHUHUHU_SEE_YOU_LATER             Puhuhuhu! See you later!
+    MON_ALTHOUGH_THAT_DAWN_IS_TOTALLY      Although that dawn is totally pitch black.
+    MON_OF_COURSE_THEN_THAT_LEADS          Of course, then that leads to drought.
+    MON_ANYWAY_LETS_GET_STARTED            Anyway, let's get started!
+    MON_PUHUHUHU_PUHUHU                    (odgłos) Puhuhuhu! Puhuhu!
+    MON_HA_HA_HA_HA_HA_3                   (odgłos) Ha ha ha ha ha!
+    MON_INTERESTING                        Interesting.
+  * MON_PUHUHU_10                          (odgłos) Puhuhu!
+  * MON_PUHUHU_11                          (odgłos) Puhuhuhuhuhuhu!
+  ! MON_HEADMASTER                         Headmaster.

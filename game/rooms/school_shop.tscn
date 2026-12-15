@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
 [ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
 [ext_resource type="Texture2D" path="res://art/rooms/school_shop.png" id="bg"]
+[ext_resource type="Script" path="res://game/rooms/present_machine.gd" id="machine"]
+[ext_resource type="Script" path="res://game/rooms/machine_hotspot.gd" id="machine_hot"]
 
 [node name="school_shop" type="Node2D"]
 script = ExtResource("room")
@@ -16,6 +18,9 @@ scale = Vector2(0.697674, 0.697674)
 texture = ExtResource("bg")
 centered = false
 
+[node name="PresentMachine" type="Node2D" parent="."]
+script = ExtResource("machine")
+
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Hotspots" type="Node2D" parent="."]
@@ -27,3 +32,10 @@ target_room = "hall_south"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorHallway"]
 polygon = PackedVector2Array(90, 1560, 90, 330, 140, 230, 210, 190, 290, 240, 360, 340, 380, 1500)
+
+[node name="Machine" type="Area2D" parent="Hotspots"]
+script = ExtResource("machine_hot")
+label = "Present Machine"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Machine"]
+polygon = PackedVector2Array(2058, 558, 2135, 488, 2278, 466, 2421, 488, 2505, 593, 2512, 767, 2463, 907, 2512, 1256, 2512, 1388, 2002, 1388, 1995, 1256, 2058, 963, 2065, 907, 2055, 733)

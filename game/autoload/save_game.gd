@@ -87,6 +87,10 @@ func save(slot: int) -> bool:
 			"examined": GameState.examined.duplicate(),
 			"trial_absent": GameState.trial_absent.duplicate(),
 			"presents": GameState.presents.duplicate(),
+			"coins": GameState.coins,
+			"trial_mistakes": GameState.trial_mistakes,
+			"free_time_left": GameState.free_time_left,
+			"free_time_next": GameState.free_time_next,
 			"backlog": GameState.backlog.duplicate(),
 			"explore_next": Flow.explore_next,
 			"explore_vars": Flow.explore_vars,
@@ -127,6 +131,10 @@ func load_slot(slot: int) -> bool:
 	GameState.examined = game.get("examined", {}).duplicate()
 	GameState.trial_absent = game.get("trial_absent", {}).duplicate()
 	GameState.presents = game.get("presents", {}).duplicate()
+	GameState.coins = int(game.get("coins", 0))
+	GameState.trial_mistakes = int(game.get("trial_mistakes", 0))
+	GameState.free_time_left = int(game.get("free_time_left", 0))
+	GameState.free_time_next = String(game.get("free_time_next", ""))
 	GameState.backlog = game.get("backlog", []).duplicate()
 	Flow.explore_next = game.get("explore_next", "")
 	Flow.explore_vars = game.get("explore_vars", PackedStringArray())

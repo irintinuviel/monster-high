@@ -17,4 +17,7 @@ Frankie (determined): Then let's split up and search the school. Exits, phones, 
 Frankie (determined): We'll meet in the dormitories before night-time.
 [signal arg="music res://audio/music/1-07.-Re-Beautiful-Morning.ogg"]
 [signal arg="toast The school is open. Check the kitchen, the pool and your room"]
+# TEST wolnego czasu (usuń przed wydaniem): 3 tury z uczniami w holu + 5 monet na prezenty
+[signal arg="coins 5"]
+[signal arg="freetime 3"]
 [signal arg="explore aula prolog_05 ch0.kuchnia,ch0.basen,ch0.szpulka"]

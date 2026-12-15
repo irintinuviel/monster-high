@@ -8,6 +8,11 @@ const TITLE_FONT := preload("res://art/ui/fonts/Creepster-Regular.ttf")
 const NAME_FONT := preload("res://game/ui/dialog/font_name.tres")
 const ICOFFIN := preload("res://game/ui/icoffin.gd")
 const TRUTH_BULLETS := preload("res://game/ui/truth_bullets.gd")
+const PRESENT_MACHINE := preload("res://game/ui/present_machine.gd")
+const FREE_TIME := preload("res://game/ui/free_time_banner.gd")
+const PRESENT_PICKER := preload("res://game/ui/present_picker.gd")
+const FRAGMENT := preload("res://game/ui/friendship_fragment.gd")
+const PICK_CANCEL := "#cancel"
 
 ## Pory dnia: identyfikator -> [ikona, napis na tabliczce].
 const TIMES := {
@@ -81,6 +86,10 @@ var _duck_tween: Tween
 var _frame_tween: Tween
 var _bar_tween: Tween
 var _icoffin: CanvasLayer
+var _machine: Control          # automat z prezentami w sklepie
+var _free_time: Control        # plansza FREE TIME (game/ui/free_time_banner.gd)
+var _picker: Control           # wybór prezentu dla ucznia (game/ui/present_picker.gd)
+var _fragment: Control         # plansza "Friendship Fragment obtained!"
 var _icoffin_button: Button
 var _time_state := ["day", ""]
 
@@ -91,6 +100,20 @@ func _ready() -> void:
 	_build()
 	_icoffin = ICOFFIN.new()
 	add_child(_icoffin)
+	_machine = PRESENT_MACHINE.new()
+	add_child(_machine)
+	var ft_layer := CanvasLayer.new()          # nad dialogami, pod ściemnianiem ekranu
+	ft_layer.layer = 95
+	add_child(ft_layer)
+	_free_time = FREE_TIME.new()
+	ft_layer.add_child(_free_time)
+	var pick_layer := CanvasLayer.new()
+	pick_layer.layer = 89
+	add_child(pick_layer)
+	_picker = PRESENT_PICKER.new()
+	pick_layer.add_child(_picker)
+	_fragment = FRAGMENT.new()
+	pick_layer.add_child(_fragment)
 	Dialogic.Text.speaker_updated.connect(_on_speaker)
 	Dialogic.Text.text_started.connect(_on_text_started)
 	Dialogic.Text.about_to_show_text.connect(func(info: Dictionary): _on_speaker(info.get("character")))
@@ -111,7 +134,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _icoffin.is_open():
+	if _icoffin.is_open() or _machine.visible:
 		return          # skróty M / E nie otwierają nic pod iCoffinem
 	if event.is_action_pressed("open_icoffin") and _hotkeys_on and ICOFFIN.unlocked() and not overlay_open():
 		toggle_icoffin()
@@ -197,6 +220,7 @@ func close_all() -> void:
 	_evidence.hide()
 	if _icoffin:
 		_icoffin.close()
+	_machine.hide()
 	for w in get_tree().get_nodes_in_group("menu_window"):
 		w.queue_free()
 	hide_tooltip()
@@ -231,7 +255,14 @@ func mouse_over_ui() -> bool:
 
 func overlay_open() -> bool:
 	return _map.visible or _evidence.visible or is_confirm_open() or menu_open() \
-			or (_icoffin != null and _icoffin.is_open())
+			or (_icoffin != null and _icoffin.is_open()) or (_machine != null and _machine.visible) \
+			or (_free_time != null and _free_time.visible) or (_picker != null and _picker.visible) \
+			or (_fragment != null and _fragment.visible)
+
+
+## Ekran automatu z prezentami (hotspot w sklepie: game/rooms/machine_hotspot.gd).
+func open_present_machine() -> void:
+	_machine.open()
 
 
 func is_confirm_open() -> bool:
@@ -348,6 +379,24 @@ func toast(text: String) -> void:
 	tw.tween_interval(2.2)
 	tw.tween_property(_toast, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(_toast.hide)
+
+
+## Wybór prezentu dla ucznia: id prezentu, "" (bez prezentu) albo PICK_CANCEL.
+func pick_present(who: String) -> String:
+	return await _picker.pick(who)
+
+
+## Plansza "Friendship Fragment obtained!" z sercem z Report Card; czeka na klik.
+func friendship_fragment(who: String, old_level: int, new_level: int) -> void:
+	await _fragment.play(who, old_level, new_level)
+
+
+## Plansza FREE TIME; dialog czeka, aż zniknie.
+func free_time_banner() -> void:
+	var paused_before: bool = Dialogic.paused
+	Dialogic.paused = true
+	await _free_time.play()
+	Dialogic.paused = paused_before
 
 
 func chapter_card(title: String, subtitle := "") -> void:

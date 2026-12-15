@@ -21,6 +21,8 @@ extends Node3D
 ##   trial debate             start dyskusji (Nonstop Debate): szybki obrót kamery po sali
 ##                            z napisem NONSTOP DEBATE, potem cięcie na pierwszego mówiącego
 ##   trial spin [s] [obroty]  sam obrót bez napisu (dialog czeka), np. trial spin 3.6 2
+##   trial mistake            zła odpowiedź gracza (liczy się do wyniku)
+##   trial reward [ile]       koniec procesu: Skull Coins za wynik (GameState.trial_reward)
 ## Gdy ktoś mówi, kamera stoi spokojnie; między mówiącymi robi tylko krótki zwrot.
 ## Po wejściu do sali bez trwającego dialogu odpala się scena pokazowa `intro_timeline`.
 ## Lista zmarłych jest w GameState.trial_absent i zostaje na kolejne rozprawy.

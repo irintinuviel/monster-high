@@ -17,6 +17,11 @@ extends Node3D
 ## Gracz pojawia się przed drzwiami pokoju, z którego przyszedł (Router.previous_room_id).
 ## Jeśli pokój `target` istnieje (game/rooms/<id>.tscn), drzwi do niego prowadzą,
 ## w przeciwnym razie są zamknięte i odpala się oś czasu `locked_timeline`.
+##
+## Kilka korytarzy w jednej przestrzeni (parter): corridor_network.gd buduje je jako
+## fragmenty (`segment_mode`). Fragment ma wtedy otwarty początek/koniec (`open_back`,
+## `open_end`) i otwory w bocznych ścianach: {"style": "opening", "side", "z", "width"}
+## - tam dochodzi inny korytarz, więc nie ma ściany, kolumny, szafek ani obrazów.
 
 const RETICLE := preload("res://art/ui/crosshair.png")
 const RETICLE_LOCK := preload("res://art/ui/crosshair_lock.png")
@@ -63,6 +68,13 @@ const TEX_CEIL_GREY := preload("res://art/corridor/ceiling_grey.png")
 ]
 @export var locked_timeline := "door_locked"
 
+@export_group("Połączenia")
+## tylko geometria (bez gracza, UI i muzyki) - fragment corridor_network.gd
+@export var segment_mode := false
+## brak ściany na początku / na końcu (tam dochodzi inny korytarz)
+@export var open_back := false
+@export var open_end := false
+
 @export_group("Dekoracje")
 ## Dekoracje przy ścianach: {"type": "fountain" / "trophies", "side": "left"/"right", "z": pozycja}.
 ## Szafki same robią im miejsce.
@@ -102,9 +114,22 @@ var _skip_motion := 0
 
 func _ready() -> void:
 	_snap_to_bays()
+	if segment_mode:
+		set_process(false)
+		set_physics_process(false)
+		set_process_unhandled_input(false)
+		_build_geometry()
+		return
 	Hud.set_room_name(display_name)
 	Router.play_room_music(music)
 	_build_environment()
+	CorridorProps.water_materials.clear()
+	_build_geometry()
+	_build_player()
+	_build_ui()
+
+
+func _build_geometry() -> void:
 	_build_shell()
 	_build_pillars_and_lights()
 	_build_wainscot_and_paintings()
@@ -113,8 +138,6 @@ func _ready() -> void:
 	_build_lockers()
 	if cozy:
 		_build_cozy()
-	_build_player()
-	_build_ui()
 
 
 func _exit_tree() -> void:
@@ -253,6 +276,7 @@ func _mat(tex: Texture2D, color := Color.WHITE, uv_scale := 0.5, rough := 0.85) 
 	m.albedo_texture = tex
 	m.albedo_color = color
 	m.uv1_triplanar = true
+	m.uv1_world_triplanar = true      # wzór ciągnie się przez sąsiednie kawałki ścian i korytarze
 	m.uv1_scale = Vector3.ONE * uv_scale
 	m.roughness = rough
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
@@ -320,17 +344,63 @@ func _build_shell() -> void:
 	for k in n:
 		var seg := minf(pillar_every, length - k * pillar_every)
 		var zc := -k * pillar_every - seg / 2.0
-		_box(Vector3(w + 2, 0.2, seg), Vector3(0, -0.1, zc), floor_mat)
+		# we fragmencie posadzka tylko w środku, żeby nie nachodziła na posadzkę sąsiedniego korytarza
+		_box(Vector3(w if segment_mode else w + 2, 0.2, seg), Vector3(0, -0.1, zc), floor_mat)
 		for side in [-1.0, 1.0]:
-			_box(Vector3(0.4, wall_height, seg), Vector3(side * (w / 2 + 0.2), wall_height / 2, zc), wall)
+			for p in _wall_pieces(zc + seg / 2.0, zc - seg / 2.0, side):
+				_box(Vector3(0.4, wall_height, p[0] - p[1]), Vector3(side * (w / 2 + 0.2), wall_height / 2, (p[0] + p[1]) / 2.0), wall)
 		var vs := CSGPolygon3D.new()
 		vs.polygon = vault_poly
 		vs.depth = seg
 		vs.material = vault
 		vs.position.z = zc + seg / 2.0
 		add_child(vs)
-	for zw in [0.2, -length - 0.2]:
-		_box(Vector3(w + 2, height + 0.6, 0.4), Vector3(0, (height + 0.6) / 2, zw), wall)
+	if not open_back:
+		_box(Vector3(w + 2, height + 0.6, 0.4), Vector3(0, (height + 0.6) / 2, 0.2), wall)
+	if not open_end:
+		_box(Vector3(w + 2, height + 0.6, 0.4), Vector3(0, (height + 0.6) / 2, -length - 0.2), wall)
+
+
+## Otwory w bocznych ścianach (tam dochodzi inny korytarz).
+func _openings(side: float) -> Array:
+	var out := []
+	for d in doors:
+		if d.get("style", "") == "opening" and _on_side(d, side):
+			out.append(d)
+	return out
+
+
+func _on_side(d: Dictionary, side: float) -> bool:
+	var s: String = d.get("side", "")
+	return (s == "left" and side < 0) or (s == "right" and side > 0)
+
+
+func _in_opening(z: float, side: float, margin := 0.0) -> bool:
+	for d in _openings(side):
+		if absf(z - float(d.get("z", 0.0))) < float(d.get("width", width)) / 2.0 + margin:
+			return true
+	return false
+
+
+## Kawałki ściany [z_od, z_do] (z_od > z_do) w przedziale, z wyciętymi otworami.
+## shrink: o ile węższy otwór (boazeria zachodzi na czoło ściany dochodzącego korytarza).
+func _wall_pieces(z_a: float, z_b: float, side: float, shrink := 0.0) -> Array:
+	var pieces := [[z_a, z_b]]
+	for d in _openings(side):
+		var hw := (float(d.get("width", width)) - shrink) / 2.0
+		var o_a := float(d.get("z", 0.0)) + hw
+		var o_b := float(d.get("z", 0.0)) - hw
+		var out := []
+		for p in pieces:
+			if o_b >= p[0] or o_a <= p[1]:
+				out.append(p)
+				continue
+			if p[0] > o_a:
+				out.append([p[0], o_a])
+			if o_b > p[1]:
+				out.append([o_b, p[1]])
+		pieces = out
+	return pieces.filter(func(p): return p[0] - p[1] > 0.01)
 
 
 ## Kolumny z bazami i kapitelami, żebra sklepienia (ostrołuki w poprzek korytarza),
@@ -358,7 +428,10 @@ func _build_pillars_and_lights() -> void:
 	var z := -pillar_every / 2.0
 	var i := 0
 	while z > -length + 0.5:
+		var open_here := _in_opening(z, -1.0, 0.35) or _in_opening(z, 1.0, 0.35)
 		for side in [-1.0, 1.0]:
+			if _in_opening(z, side, 0.35):
+				continue                         # w otworze nie ma kolumny
 			var x: float = side * (width / 2 - 0.35)
 			_box(Vector3(0.7, wall_height, 0.7), Vector3(x, wall_height / 2, z), stone)
 			_box(Vector3(1.05, 0.12, 1.05), Vector3(x, 0.06, z), stone, false)
@@ -374,19 +447,21 @@ func _build_pillars_and_lights() -> void:
 				b.position = Vector3(x - side * 0.36, rng.randf_range(2.6, 4.2), z)
 				b.rotation.y = -side * PI / 2
 				add_child(b)
-		# żebro sklepienia: ostrołuk w poprzek korytarza
-		var rib := CSGPolygon3D.new()
-		rib.polygon = _arch_ring(span, wall_height, height - 0.35, 0.38)
-		rib.depth = 0.5
-		rib.material = stone
-		rib.position.z = z + 0.25
-		add_child(rib)
+		# żebro sklepienia: ostrołuk w poprzek korytarza (nie nad otworem - nie miałoby kolumny)
+		if not open_here:
+			var rib := CSGPolygon3D.new()
+			rib.polygon = _arch_ring(span, wall_height, height - 0.35, 0.38)
+			rib.depth = 0.5
+			rib.material = stone
+			rib.position.z = z + 0.25
+			add_child(rib)
 		# świeczniki na co drugiej parze kolumn, fioletowe światło pod sklepieniem na pozostałych
 		if i % 2 == 0:
 			for side in [-1.0, 1.0]:
 				var x: float = side * (width / 2 - 0.75)
-				_box(Vector3(0.12, 0.35, 0.12), Vector3(x, 2.8, z), iron, false)
-				_box(Vector3(0.06, 0.14, 0.06), Vector3(x, 3.03, z), flame, false)
+				if not _in_opening(z, side, 0.35):
+					_box(Vector3(0.12, 0.35, 0.12), Vector3(x, 2.8, z), iron, false)
+					_box(Vector3(0.06, 0.14, 0.06), Vector3(x, 3.03, z), flame, false)
 				var light := OmniLight3D.new()
 				light.position = Vector3(x - side * 0.4, 3.1, z)
 				light.light_color = Color(1.0, 0.72, 0.48)
@@ -442,11 +517,16 @@ func _snap_to_bays() -> void:
 	for d in decorations:
 		new_decos.append(d.duplicate())
 	var items: Array = []
+	var taken := {}
 	for d in new_doors + new_decos:
-		if d.get("side", "") in ["left", "right"]:
+		if d.get("style", "") == "opening":
+			# otwór stoi tam, gdzie go wpisano, a przęsła, które zasłania, są zajęte
+			for k in range(1, max_k + 1):
+				if absf(-k * pillar_every - float(d.get("z", 0.0))) < float(d.get("width", width)) / 2.0 + 1.3:
+					taken["%s%d" % [d.side, k]] = true
+		elif d.get("side", "") in ["left", "right"]:
 			items.append(d)
 	items.sort_custom(func(a, b): return float(a.get("z", 0.0)) > float(b.get("z", 0.0)))
-	var taken := {}
 	for d in items:
 		var want := clampi(roundi(-float(d.get("z", 0.0)) / pillar_every), 1, max_k)
 		var best := -1
@@ -481,6 +561,8 @@ func _door_transform(d: Dictionary) -> Transform3D:
 
 func _build_doors() -> void:
 	for d in doors:
+		if d.get("style", "") == "opening":
+			continue
 		var dd: Dictionary = d.duplicate()
 		match dd.get("side", ""):
 			"back":
@@ -493,6 +575,13 @@ func _build_doors() -> void:
 		door.transform = _door_transform(dd)
 		add_child(door)
 		door.build(dd, NAME_FONT)
+
+
+func _has_door(side: String) -> bool:
+	for d in doors:
+		if d.get("side", "") == side:
+			return true
+	return false
 
 
 func _door_near(z: float, side: float) -> bool:
@@ -513,7 +602,6 @@ func _door_near(z: float, side: float) -> bool:
 
 ## Fontanny, gabloty z trofeami itp. (CorridorProps) przy ścianach.
 func _build_decorations() -> void:
-	CorridorProps.water_materials.clear()
 	for d in decorations:
 		var node := CorridorProps.make(d.get("type", ""))
 		var xf := _door_transform(d)
@@ -575,17 +663,36 @@ func _build_wainscot_and_paintings() -> void:
 		var seg := minf(pillar_every, length - k * pillar_every)
 		var zc := -k * pillar_every - seg / 2.0
 		for side in [-1.0, 1.0]:
-			var q := MeshInstance3D.new()
-			var qm := QuadMesh.new()
-			qm.size = Vector2(seg, 1.15)
-			q.mesh = qm
-			var m: StandardMaterial3D = wain.duplicate()
-			m.uv1_scale = Vector3(seg / 2.3, 1, 1)
-			q.material_override = m
-			q.position = Vector3(side * (width / 2 - 0.01), 0.575, zc)
-			q.rotation.y = -side * PI / 2
-			add_child(q)
-			_box(Vector3(0.1, 0.07, seg), Vector3(side * (width / 2 - 0.05), 1.18, zc), rail, false)
+			for p in _wall_pieces(zc + seg / 2.0, zc - seg / 2.0, side, 0.8):
+				var piece: float = p[0] - p[1]
+				var pc: float = (p[0] + p[1]) / 2.0
+				var q := MeshInstance3D.new()
+				var qm := QuadMesh.new()
+				qm.size = Vector2(piece, 1.15)
+				q.mesh = qm
+				var m: StandardMaterial3D = wain.duplicate()
+				m.uv1_scale = Vector3(piece / 2.3, 1, 1)
+				q.material_override = m
+				q.position = Vector3(side * (width / 2 - 0.01), 0.575, pc)
+				q.rotation.y = -side * PI / 2
+				add_child(q)
+				_box(Vector3(0.1, 0.07, piece), Vector3(side * (width / 2 - 0.05), 1.18, pc), rail, false)
+	# boazeria na pustej ścianie końcowej (róg, w którym korytarz skręca)
+	for e in [["back", 0.0, open_back], ["end", -length, open_end]]:
+		if e[2] or _has_door(e[0]):
+			continue
+		var face := 1.0 if e[0] == "end" else -1.0         # kierunek do środka korytarza (+z dla końca)
+		var q := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(width, 1.15)
+		q.mesh = qm
+		var m: StandardMaterial3D = wain.duplicate()
+		m.uv1_scale = Vector3(width / 2.3, 1, 1)
+		q.material_override = m
+		q.position = Vector3(0, 0.575, float(e[1]) + face * 0.01)
+		q.rotation.y = 0.0 if face > 0 else PI
+		add_child(q)
+		_box(Vector3(width, 0.07, 0.1), Vector3(0, 1.18, float(e[1]) + face * 0.05), rail, false)
 	# obrazy: w co drugim przęśle, naprzemiennie po stronach (nie nad drzwiami)
 	var z := -pillar_every
 	var idx := 0

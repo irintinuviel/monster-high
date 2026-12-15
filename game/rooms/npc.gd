@@ -136,6 +136,9 @@ func flash() -> float:
 
 
 func talk() -> void:
+	if Flow.is_hangout_target(label):
+		Flow.hang_out(label)
+		return
 	var key := "%s/%s" % [Router.current_room_id, name]
 	var again := GameState.examined.has(key) and repeat_label != ""
 	GameState.examined[key] = true

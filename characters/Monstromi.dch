@@ -51,6 +51,51 @@
 "scale": 1,
 "scene": ""
 },
+"apologizing": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/MON/MON_06_apologizing.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"laugh": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/MON/MON_07_laugh.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"threatening": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/MON/MON_08_threatening.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"moji": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/MON/MON_09_moji.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"blushing": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/MON/MON_10_blushing.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "scary": {
 "export_overrides": {
 "image": "\"res://art/sprites_half/MON/MON_04_scary.png\""

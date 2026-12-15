@@ -1,7 +1,10 @@
 [signal arg="cutscene monstromi_drop"]
+[voice path="res://audio/voice/MON/MON_HEY_HEY.wav" volume="5.0" bus="Voice"]
 Monstromi: Ahem! Testing, testing... Is this thing on?
+[voice path="res://audio/voice/MON/MON_HIYA.wav" volume="6.0" bus="Voice"]
 Monstromi: Welcome, welcome, my dear students! What a terrifically gruesome turnout!
 [voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="-5.0" bus="Voice"]
 Frankie: W-What is that thing?!
+[voice path="res://audio/voice/MON/MON_TADA.wav" volume="1.0" bus="Voice"]
 Monstromi: I am Monstromi, your new headmaster! And I have a wonderful announcement for all of you...
 [signal arg="cutscene end"]

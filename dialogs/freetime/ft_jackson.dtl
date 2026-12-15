@@ -1,0 +1,76 @@
+## Wolny czas: Jackson. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Jackson (nervous): Oh! Frankie. Hi. Did you... want something? Not that you have to want something.
+Jackson (nervous): I keep checking the windows. Still boarded up. I don't know why I expected anything different.
+Should I spend time with Jackson?
+- Yes
+	set {ft.answer} = "yes"
+	Jackson (shy): R-really? Okay. Yeah. Let's go.
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Jackson.
+"Want to see something cool? If you mix these two... wait, not those two. Not those two!" said Jackson.
+Nothing exploded. That was apparently a first.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Jackson (neutral) center
+Should I give Jackson a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Jackson (shy): {surprise}Oh. Oh wow. You... you remembered I like this stuff?
+Jackson (nervous): Nobody ever... I mean. Thank you, Frankie. Really.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Jackson (shy): That's really nice. Thank you.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Jackson (nervous): Oh! For me? Um, thanks.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Jackson (nervous): Ah, um. That's... I'm not really... sorry.
+Jackson (self_deprecating): I'm gonna go sit in a corner and be awkward by myself. It's a talent.
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Jackson (scared): {nervous}N-no, no, no. Please don't play that. Please. Not here.
+Jackson (accusing): You don't understand what happens! Just... take it away. Please.
+leave --All--
+[end_timeline]
+label talk1
+Jackson (nervous): Um. Can I tell you something? Sorry. I never know if I'm supposed to.
+Frankie: You're fine, Jackson. What are you reading?
+Jackson (shy): Chemistry. It's calming. Atoms always do what they're supposed to do.
+Jackson (self_deprecating): Unlike me. Sometimes I... lose track of time. Like, whole hours. I wake up somewhere and I don't know how I got there.
+Frankie: That sounds scary.
+Jackson (nervous): It happens when it gets loud. Parties, concerts... Please don't tell anyone. It's weird enough being the only normie-looking guy here.
+Jackson (shy): Thanks for listening. Most people don't.
+leave --All--
+[end_timeline]
+label talk
+Jackson (shy): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

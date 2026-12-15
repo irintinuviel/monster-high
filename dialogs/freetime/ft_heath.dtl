@@ -1,0 +1,76 @@
+## Wolny czas: Heath. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Heath (flirt): Well, hey there, Frankie. Lookin' electric today. Get it? Because... bolts.
+Heath (hesitant): Not gonna lie, that whole 'kill to graduate' speech kinda killed my vibe. Heh. Bad choice of words.
+Should I spend time with Heath?
+- Yes
+	set {ft.answer} = "yes"
+	Heath (excited): Sweet! Let's make it legendary!
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Heath.
+"Watch this! I can toast bread with my hands! ...Okay, I can burn bread with my hands," said Heath.
+We ate the less burnt half. It was still pretty burnt.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Heath (neutral) center
+Should I give Heath a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Heath (excited): {surprise}DUDE! Frankie! This is the best thing anyone has ever given me!
+Heath (flirt): So, uh, does this mean we're like, a thing now? No? Cool, cool. Still awesome!
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Heath (excited): Sweet! Thanks, Frankie, you're the coolest. I mean, hottest. Whatever!
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Heath (chill): Oh, hey, thanks. Neat.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Heath (hesitant): Uh. Huh. Okay. Is this, like, a prank? Because it's a lame prank.
+Heath (chill): I'm gonna go do... stuff. Later.
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Heath (fright): {shock}AAH! Cold! Cold cold cold! Are you trying to put me out?!
+Heath (crying): My flames! Look at my flames, Frankie! They're tiny now!
+leave --All--
+[end_timeline]
+label talk1
+Heath (angry): Can you believe them? I just wanted to go for a swim! One swim!
+Frankie: Who?
+Heath (dumb): Draculaura and Clawdeen. They were at the pool, so I figured, hey, perfect time for a dip, right?
+Frankie: ...Was it really the swim you were interested in?
+Heath (hesitant): I mean. Mostly. Partly. A little. Anyway, Clawdeen literally threw me out. Like, picked me up and threw me.
+Heath (chill): Also, fire plus water? Turns out, steam. A lot of steam. Probably for the best.
+Heath (flirt_2): But hey, I'm hanging out with you now, so who's the real winner here?
+leave --All--
+[end_timeline]
+label talk
+Heath (excited): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

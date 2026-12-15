@@ -1,0 +1,76 @@
+## Wolny czas: Draculaura. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Draculaura (happy): Frankie! Hi, hi! I'm so bored I started naming the cameras. That one's Gerald.
+Draculaura (nervous): Deuce keeps counting my iron juice bottles. Six left. I'm trying really hard not to think about it.
+Should I spend time with Draculaura?
+- Yes
+	set {ft.answer} = "yes"
+	Draculaura (happy): Yay! Come on, I know the comfiest bench in the whole hall!
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Draculaura.
+"We should totally start a club. Fangs, frills and friendship! You can be vice president," said Draculaura.
+Time flew by as she planned the club's very pink logo.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Draculaura (neutral) center
+Should I give Draculaura a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Draculaura (happy): {surprise}For me?! Oh my ghoul, oh my ghoul, it's PERFECT!
+Draculaura (idol_wink): You totally get me, Frankie. This is going straight into my favorite things drawer!
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Draculaura (happy): Aww, that's so sweet! I love it. Pink-promise I'll take care of it!
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Draculaura (innocent): Oh! Thank you, Frankie. That's... really thoughtful of you!
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Draculaura (nervous): Oh. Um. Wow. That's... very... something.
+Draculaura (innocent): I'll just keep it somewhere safe. Far away. I mean, safe! Maybe another time, okay?
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Draculaura (terrified): {shock}Eek! Get it away, get it away!
+Draculaura (crying): Frankie, how could you?! I thought we were friends!
+leave --All--
+[end_timeline]
+label talk1
+Draculaura (happy): Frankie! Come sit with me. I found the comfiest bench in the whole hall.
+Draculaura (innocent): Is it weird that I'm homesick already? I keep thinking about Daddy all alone in our castle.
+Frankie: Your dad must be worried sick.
+Draculaura (nervous): He worries about everything. Sunlight. Garlic. Boys. Me, eating my vegetables. Well... I'm the vegetarian, so that one's easy.
+Draculaura (innocent): He always says a vampire who can't turn into a bat is still a vampire. He says it so nicely that I almost believe him.
+Draculaura (nervous): Deuce says I've only got a few bottles of iron juice left. Without it I get so dizzy...
+Draculaura (happy): But you know what? Sitting here with you, it doesn't feel so scary. Let's do this again, 'kay?
+leave --All--
+[end_timeline]
+label talk
+Draculaura (happy): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

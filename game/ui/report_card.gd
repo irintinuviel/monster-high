@@ -10,6 +10,7 @@ extends "res://game/ui/icoffin_sheet.gd"
 ## Dane: game/data/report_cards.gd, poziom: zmienna Dialogic friendship.<Imię>.
 
 const DATA := preload("res://game/data/report_cards.gd")
+const HEART := preload("res://game/ui/friendship_heart.gd")
 const NAME_FONT := Fonts.NAME
 const SKULETTES := "res://art/ui/skulettes/"
 const CODES := {"Abbey": "ABB", "Clawd": "CWD", "Clawdeen": "CLD", "Cleo": "CLE", "Deuce": "DEU",
@@ -277,72 +278,10 @@ func _process(delta: float) -> void:
 		_heart.queue_redraw()
 
 
-func _heart_points(scale: float) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	for k in 72:
-		var t := TAU * k / 72.0
-		var x := 16 * pow(sin(t), 3)
-		var y := -(13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t))
-		pts.append(Vector2(x, y + 2) * scale)
-	return pts
-
-
 func _draw_heart() -> void:
 	var lv := level()
-	var n := DATA.MAX_LEVEL
 	var pulse := 1.0 + 0.03 * sin(_t * 3.0) * (1.0 if lv > 0 else 0.0)
-	var s := 4.1 * pulse
-	var heart := _heart_points(s)
-	# cień i biała obwódka
-	_heart.draw_colored_polygon(Geometry2D.offset_polygon(heart, 9)[0], Color("#2a0f3d"))
-	_heart.draw_colored_polygon(Geometry2D.offset_polygon(heart, 5)[0], Color.WHITE)
-	_heart.draw_colored_polygon(heart, Color("#3a1d4e"))
-	# kawałki: kliny z poszarpanymi brzegami, od środka serca
-	var c := Vector2(0, 1) * s
-	for k in n:
-		var a0 := -PI / 2 + TAU * k / n
-		var a1 := -PI / 2 + TAU * (k + 1) / n
-		var wedge := PackedVector2Array([c])
-		wedge.append_array(_crack(c, a0, s, k))
-		var far := 40.0 * s
-		for j in 9:
-			var a := lerpf(a0, a1, j / 8.0)
-			wedge.append(c + Vector2(cos(a), sin(a)) * far)
-		var back := _crack(c, a1, s, (k + 1) % n)
-		back.reverse()
-		wedge.append_array(back)
-		for frag in Geometry2D.intersect_polygons(heart, wedge):
-			var shrunk := Geometry2D.offset_polygon(frag, -2.2)
-			if shrunk.is_empty():
-				continue
-			var p: PackedVector2Array = shrunk[0]
-			if k < lv:
-				_heart.draw_colored_polygon(p, PINK)
-				# odblask w górnej części kawałka
-				var hi := Geometry2D.offset_polygon(p, -5.0)
-				if not hi.is_empty():
-					var top := Geometry2D.intersect_polygons(hi[0], PackedVector2Array([
-						Vector2(-200, -200), Vector2(200, -200), Vector2(200, -12 * s), Vector2(-200, -2 * s)]))
-					for tp in top:
-						_heart.draw_colored_polygon(tp, Color(1, 0.62, 0.82))
-			else:
-				_heart.draw_colored_polygon(p, Color("#4b2a63"))
-			var outline := p.duplicate()
-			outline.append(p[0])
-			_heart.draw_polyline(outline, Color("#1c0c26") if k < lv else Color("#7a4f99"), 2.0, true)
-
-
-## Poszarpana linia pęknięcia od środka serca w kierunku a.
-func _crack(c: Vector2, a: float, s: float, seed_k: int) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	var dir := Vector2(cos(a), sin(a))
-	var nrm := Vector2(-dir.y, dir.x)
-	var offs := [0.0, 1.6, -1.4, 1.2, -1.0, 0.0]
-	for j in range(1, 6):
-		var o: float = offs[j] * (1.0 if seed_k % 2 == 0 else -1.0)
-		pts.append(c + dir * (j * 5.0 * s) + nrm * o * s)
-	pts.append(c + dir * 40.0 * s)
-	return pts
+	HEART.paint(_heart, lv, 4.1 * pulse)
 
 
 # ---------- sterowanie (wywoływane z iCoffina) ----------

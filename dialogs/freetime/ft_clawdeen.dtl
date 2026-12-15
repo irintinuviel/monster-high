@@ -1,0 +1,75 @@
+## Wolny czas: Clawdeen. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Clawdeen (sassy): Hey, ghoul. You look like you need some company. Or a makeover. Maybe both.
+Clawdeen (arms_crossed): A locked pantry. Seriously. That stitched-up ragdoll really knows how to ruin a ghoul's appetite.
+Should I spend time with Clawdeen?
+- Yes
+	set {ft.answer} = "yes"
+	Clawdeen (grin): Finally, someone with good taste in company. Let's go, ghoul.
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Clawdeen.
+"Turn around. Slowly. Yep, that jacket needs a new hem. Leave it with me," said Clawdeen.
+She fixed it in five minutes flat, and it looked better than new.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Clawdeen (neutral) center
+Should I give Clawdeen a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Clawdeen (grin): {surprise}No way. Frankie, do you know how hard it is to get one of these?
+Clawdeen (sassy): Okay, you officially have taste. I'm designing you something fierce as a thank you.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Clawdeen (grin): Ooh, nice pick. You've got a good eye, ghoul.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Clawdeen (neutral): Huh. Thanks, Frankie. I'll find a use for it.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Clawdeen (arms_crossed): Really? This is what you thought of when you thought of me?
+Clawdeen (suspicious): Let's just... hang out another time.
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Clawdeen (angry): {angry}Is this supposed to be funny? Because I'm not laughing.
+Clawdeen (crying_angry): I am NOT a dog, Frankie! Werewolf. Wolf. Get it right!
+leave --All--
+[end_timeline]
+label talk1
+Clawdeen (neutral): Hold still. No, really, hold still. Your seams are fascinating.
+Frankie: My... seams?
+Clawdeen (grin): These stitches are tiny. Even. Double-locked at the ends. Whoever sewed you knew exactly what they were doing.
+Frankie (thinking): I don't remember who did. I just woke up like this, I guess.
+Clawdeen (serious): Well, they were a pro. I'd kill to sew like that. Figure of speech! Figure of speech.
+Clawdeen (sassy): When we get out of here, I'm opening my own boutique. Fur, leather, the works. You're gonna be my first model.
+leave --All--
+[end_timeline]
+label talk
+Clawdeen (grin): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

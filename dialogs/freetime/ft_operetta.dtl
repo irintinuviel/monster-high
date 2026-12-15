@@ -1,0 +1,75 @@
+## Wolny czas: Operetta. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Operetta (smile): Well, howdy, sugar. Come to keep a girl company?
+Operetta (thinking): That ragdoll's voice is stuck in my head like a scratched record. And trust me, sugar, I know records.
+Should I spend time with Operetta?
+- Yes
+	set {ft.answer} = "yes"
+	Operetta (smile): Well, all right, sugar. Let's go.
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Operetta.
+"Clap on the two and the four, darlin'! No, the OTHER two!" said Operetta.
+I never found the beat, but she said I had heart.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Operetta (neutral) center
+Should I give Operetta a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Operetta (horns): {surprise}Well, butter my biscuit! Now THAT is what I call a gift!
+Operetta (smile): Darlin', you just earned yourself a front-row seat at my next show.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Operetta (smile): Ain't that sweet. Thank ya kindly, sugar.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Operetta (neutral): Well, thank ya. I reckon I'll find a spot for it.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Operetta (thinking): Hmm. That ain't exactly my style, sugar.
+Operetta (hair): Tell ya what, let's pick this up another day.
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Operetta (determined): {angry}Oh, no. No, no, no. That sugary noise ain't music!
+Operetta (scared): Get it outta here before it rots my ears clean off!
+leave --All--
+[end_timeline]
+label talk1
+Operetta (guitar): Pull up a chair, sugar. I'm workin' on a new tune.
+Frankie: It's really good. What's it called?
+Operetta (thinking): Ain't got a name yet. It's about bein' locked up somewhere, missin' the open road.
+Operetta (hair): My daddy raised me in the catacombs under an opera house. I know a thing or two about stayin' hidden.
+Operetta (neutral): Folks don't need to see your face to hear your voice. Sometimes it's better if they don't.
+Operetta (peace): Anyhow. Music's how I keep my head straight. You're welcome to listen anytime.
+leave --All--
+[end_timeline]
+label talk
+Operetta (smile): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

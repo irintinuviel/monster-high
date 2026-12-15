@@ -9,8 +9,14 @@ extends Node
 ##                                      będą true, sama startuje następna oś
 ##   free                               swobodne zwiedzanie bez celu
 ##   title <tytuł>|<podtytuł>           plansza rozdziału
+##   freetime [tury] [następna_oś]      plansza FREE TIME; z turami: wolny czas z uczniami w holu
+##                                      (prezenty, przyjaźń - game/data/gifts.gd), po ostatniej turze
+##                                      startuje następna oś, np. freetime 3 ch1_02
 ##   toast <tekst>                      krótki komunikat na ekranie
 ##   present <id> [ile]                 daje prezent (lista: game/data/presents.gd) i pokazuje komunikat
+##   coins <ile>                        daje Skull Coins do automatu z prezentami w sklepie (ujemne zabiera)
+##   trial mistake                      błąd na procesie (zła odpowiedź) - mniej monet na koniec
+##   trial reward [ile]                 koniec procesu: monety za wynik (domyślnie 10, -2 za błąd, +5 bez błędów)
 ##   music <ścieżka.ogg> / music stop   muzyka w tle
 ##   room <id> <ścieżka muzyki>         przejście do pokoju z inną muzyką niż jego własna (jednorazowo)
 ##   hud off / hud on                   schowaj / pokaż ramkę: pasek z głośnikiem, rozdział i pora dnia
@@ -43,7 +49,10 @@ extends Node
 ## Przykład w osi czasu:  [signal arg="explore pool ch1_03 ch1.kaluza"]
 
 enum Mode { MENU, DIALOG, FREE }
+var _hanging := false      # trwa wspólny czas z uczniem (hang_out)
 
+const GIFTS := preload("res://game/data/gifts.gd")
+const REPORT_CARDS := preload("res://game/data/report_cards.gd")
 const PRESENTS := preload("res://game/data/presents.gd")
 const START_TIMELINE := "prolog_01"
 
@@ -79,6 +88,10 @@ func new_game() -> void:
 	GameState.examined.clear()
 	GameState.trial_absent.clear()
 	GameState.presents.clear()
+	GameState.coins = 0
+	GameState.trial_mistakes = 0
+	GameState.free_time_left = 0
+	GameState.free_time_next = ""
 	GameState.backlog.clear()
 	explore_next = ""
 	play(START_TIMELINE)
@@ -152,11 +165,18 @@ func _on_signal(arg: Variant) -> void:
 			_go_room(parts[1])
 		"free":
 			explore_next = ""
+		"freetime":
+			if parts.size() > 1 and parts[1].is_valid_int():
+				GameState.free_time_left = int(parts[1])
+				GameState.free_time_next = parts[2] if parts.size() > 2 else ""
+			Hud.free_time_banner()
 		"title":
 			var t := rest.split("|")
 			Hud.chapter_card(t[0], t[1] if t.size() > 1 else "")
 		"toast":
 			Hud.toast(rest)
+		"coins":
+			GameState.add_coins(int(parts[1]) if parts.size() > 1 else 1)
 		"present":
 			_give_present(parts[1] if parts.size() > 1 else "", int(parts[2]) if parts.size() > 2 else 1)
 		"music":
@@ -181,6 +201,12 @@ func _on_signal(arg: Variant) -> void:
 			else:
 				_cutscene(parts[1] if parts.size() > 1 else "end")
 		"trial":
+			if parts.size() > 1 and parts[1] == "mistake":
+				GameState.trial_mistakes += 1
+				return
+			if parts.size() > 1 and parts[1] == "reward":
+				GameState.trial_reward(int(parts[2]) if parts.size() > 2 else GameState.TRIAL_COINS)
+				return
 			if parts.size() > 2 and parts[1] in ["dead", "alive"]:
 				if parts[1] == "dead":
 					GameState.trial_absent[parts[2]] = true
@@ -195,6 +221,83 @@ func _on_signal(arg: Variant) -> void:
 			Router.go_to_menu()
 		_:
 			push_warning("Flow: unknown signal command: " + text)
+
+
+## Czy strzał w tę postać ma otworzyć wspólny czas zamiast zwykłej rozmowy.
+func is_hangout_target(who: String) -> bool:
+	return GameState.free_time_left > 0 and who in GIFTS.CAST
+
+
+## Wolny czas z uczniem: pytanie, prezent, reakcja, wspólny czas, przyjaźń.
+func hang_out(who: String) -> void:
+	if _hanging:
+		return
+	_hanging = true
+	await _hang_out(who)
+	_hanging = false
+
+
+func _hang_out(who: String) -> void:
+	var t := GIFTS.timeline(who)
+	# 1. dwie kwestie o niedawnych wydarzeniach i pytanie Yes / No (-> ft.answer);
+	#    po Yes uczeń mówi jeszcze jedno zdanie
+	GameState.set_var("ft.answer", "")
+	await _play_and_wait(t, "greet")
+	if GameState.get_var("ft.answer") != "yes":
+		return
+	# 2. czarne tło: co robimy razem, "we grew a little closer", powrót do sceny
+	await _play_and_wait(t, "together")
+	# 3. prezent; okay i lepiej = długa rozmowa i fragment przyjaźni
+	var level := _friendship(who)
+	var give := false
+	if _owns_any_present():
+		GameState.set_var("ft.answer", "")
+		await _play_and_wait(t, "gift_ask")
+		give = GameState.get_var("ft.answer") == "yes"
+	if give:
+		var present: String = await Hud.pick_present(who)
+		if present != Hud.PICK_CANCEL and present != "":
+			GameState.add_present(present, -1)
+			var p := PRESENTS.find(present)
+			GameState.set_var("ft.present", p[1] if not p.is_empty() else present)
+			var r := GIFTS.rating(who, present)
+			await _play_and_wait(t, r)
+			if GIFTS.opens_hangout(r):
+				var label := "talk%d" % (level + 1)
+				if not GIFTS.has_label(who, label):
+					label = "talk"
+				await _play_and_wait(t, label)
+				if level < REPORT_CARDS.MAX_LEVEL:
+					GameState.set_var("friendship." + who, level + 1)
+					await Hud.friendship_fragment(who, level, level + 1)
+	_use_free_time()
+
+
+func _friendship(who: String) -> int:
+	var v = GameState.get_var("friendship." + who)
+	return clampi(int(v) if (v is int or v is float) else 0, 0, REPORT_CARDS.MAX_LEVEL)
+
+
+func _use_free_time() -> void:
+	GameState.free_time_left = maxi(GameState.free_time_left - 1, 0)
+	if GameState.free_time_left > 0:
+		return
+	var next := GameState.free_time_next
+	GameState.free_time_next = ""
+	if next != "":
+		play.call_deferred(next)       # po zamknięciu bieżącej osi czasu
+
+
+func _owns_any_present() -> bool:
+	for p in PRESENTS.LIST:
+		if GameState.present_count(p[0]) > 0:
+			return true
+	return false
+
+
+func _play_and_wait(timeline: String, label: String) -> void:
+	play(timeline, label)
+	await Dialogic.timeline_ended
 
 
 func _give_present(id: String, amount: int) -> void:

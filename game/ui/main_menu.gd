@@ -164,6 +164,22 @@ func _build() -> void:
 	row.add_child(crest)
 	row.add_child(_logo_word("HIGH"))
 
+	# podtytuł gry pod logo
+	var sub := Label.new()
+	sub.text = "Killing Scaremester"
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_font_override("font", Fonts.CREEPY)
+	sub.add_theme_font_size_override("font_size", 58)
+	sub.add_theme_color_override("font_color", Color.WHITE)
+	sub.add_theme_color_override("font_outline_color", Color(0.04, 0.0, 0.06))
+	sub.add_theme_constant_override("outline_size", 10)
+	sub.add_theme_color_override("font_shadow_color", PINK)
+	sub.add_theme_constant_override("shadow_offset_x", 5)
+	sub.add_theme_constant_override("shadow_offset_y", 6)
+	sub.size = Vector2(panel_size.x, 90)
+	sub.position = Vector2(0, 200)
+	panel.add_child(sub)
+
 	var box := VBoxContainer.new()
 	box.size = Vector2(560, 0)
 	box.position = Vector2((panel_size.x - 560) / 2, 300)

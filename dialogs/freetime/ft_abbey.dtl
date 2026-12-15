@@ -1,0 +1,76 @@
+## Wolny czas: Abbey. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Abbey (neutral): Frankie. You are here. Abbey is also here. We can be here together.
+Abbey (chin): Pantry is locked. Abbey does not need human food. Abbey needs only ice. And maybe yak cheese.
+Should I spend time with Abbey?
+- Yes
+	set {ft.answer} = "yes"
+	Abbey (slight_smile): Good. Abbey was hoping you would say this.
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Abbey.
+"Abbey made you ice sculpture. Is you. See? Bolts," said Abbey.
+It was a surprisingly good likeness. It melted by lunch.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Abbey (neutral) center
+Should I give Abbey a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Abbey (surprised): {surprise}This is... for Abbey? This is good gift. Very good gift.
+Abbey (embarassed_blush): In mountains, we say friend who brings cold is friend for life. You are now friend for life.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Abbey (slight_smile): Is nice. Abbey likes. Thank you.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Abbey (neutral): Hm. Is gift. Abbey accepts gift.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Abbey (side_glance): Why would Abbey want this? Is useless.
+Abbey (neutral): Today, Abbey is busy. Go.
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Abbey (facepalm): {angry}Too hot! Is too hot! You want to melt Abbey?!
+Abbey (side_glance): This is not friend behavior. Go away.
+leave --All--
+[end_timeline]
+label talk1
+Abbey (neutral): You are staring. Why?
+Frankie: Sorry! It's just, there's frost on the window next to you.
+Abbey (presenting): Yes. Abbey makes frost when Abbey is thinking. Or angry. Or happy. Mostly happy.
+Abbey (chin): In mountains, I had Shiver. Little mammoth. Very fluffy. She is waiting for me. So Abbey must go home.
+Abbey (encourage): Until then, Abbey will protect friends. If Abbey stands in front of door, nobody passes. Nobody.
+Frankie: I believe you.
+Abbey (slight_smile): Good. Is true.
+leave --All--
+[end_timeline]
+label talk
+Abbey (slight_smile): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]

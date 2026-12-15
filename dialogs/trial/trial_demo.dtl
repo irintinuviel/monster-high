@@ -1,5 +1,6 @@
 [signal arg="room trial_hall"]
 [signal arg="trial dead Cleo"]
+[voice path="res://audio/voice/MON/MON_YAHA.wav" volume="3.0" bus="Voice"]
 Monstromi (happy): Welcome, welcome, to your very first Class Trial!
 Monstromi: Take your places, everyone. Somebody in this circle is a murderer!
 Frankie (determined): Then let's figure out who did it. Together.
@@ -17,4 +18,5 @@ Jackson (nervous): S-sorry, I didn't see anything...
 [voice path="res://audio/voice/HOL/HOL_YO.wav" volume="2.0" bus="Voice"]
 Holt: Speak for yourself, dude! I saw plenty!
 [signal arg="trial overview"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_10.wav" volume="3.0" bus="Voice"]
 Monstromi (scary): Heh-heh-heh... let the debate begin!

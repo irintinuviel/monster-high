@@ -1,0 +1,76 @@
+## Wolny czas: Cleo. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+[end_timeline]
+label greet
+Cleo (haughty): Oh, it's you. I suppose I could spare a moment for one of my loyal subjects.
+Cleo (annoyed): Boarded windows, locked doors, and now a locked pantry. When my father hears about this, Monstromi will be a pile of loose thread.
+Should I spend time with Cleo?
+- Yes
+	set {ft.answer} = "yes"
+	Cleo (haughty): Very well. You may accompany me. Try to keep up.
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label together
+leave --All--
+[background arg="res://art/scenes/black.png" fade="0.6"]
+I spent some time with Cleo.
+"Lesson one in being fabulous: never let them see you sweat. Lesson two: never sweat," said Cleo.
+I sat through a full royal etiquette class. I think I passed.
+I feel like we grew a little closer together.
+[background arg="" fade="0.6"]
+[end_timeline]
+label gift_ask
+join Cleo (neutral) center
+Should I give Cleo a present?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label love
+Frankie: I got you something. {ft.present}!
+Cleo (elegant_smile): {surprise}Finally, a gift worthy of royalty!
+Cleo (laugh): Frankie, darling, I may have underestimated you. You may stand a little closer to me from now on.
+[end_timeline]
+label like
+Frankie: I got you something. {ft.present}!
+Cleo (elegant_smile): Hmm. Acceptable. More than acceptable, actually. Thank you.
+[end_timeline]
+label okay
+Frankie: I got you something. {ft.present}!
+Cleo (haughty): How... quaint. I suppose it's the thought that counts.
+[end_timeline]
+label dislike
+Frankie: I got you something. {ft.present}!
+Cleo (annoyed): Is this a joke? Do I look like the kind of ghoul who uses THIS?
+Cleo (haughty): Come back when you've learned something about class.
+leave --All--
+[end_timeline]
+label hate
+Frankie: I got you something. {ft.present}!
+Cleo (outburst): {angry}Ugh! Get that away from my wrappings this instant!
+Cleo (annoyed): Do you have any idea how hard it is to get the smell out of five-thousand-year-old linen?!
+leave --All--
+[end_timeline]
+label talk1
+Cleo (haughty): Ah, Frankie. You may sit. Not there, that's Deuce's spot. There.
+Cleo (lecturing): Back home, I had servants for everything. Someone to fan me, someone to carry my bags, someone to carry the someone who carried my bags.
+Frankie: That sounds... exhausting. For them.
+Cleo (side_glance): Hmph. Here, I have to brush my own hair. Like a commoner.
+Cleo (neutral): ...Don't tell anyone, but I'm terrible at it. Look at this. It's a disaster.
+Frankie: Want me to help?
+Cleo (elegant_smile): ...Fine. But if you pull, you're banished.
+leave --All--
+[end_timeline]
+label talk
+Cleo (elegant_smile): Thanks for today, Frankie. Same time next time?
+leave --All--
+[end_timeline]
