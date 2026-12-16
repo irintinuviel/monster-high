@@ -197,7 +197,7 @@ func build(d: Dictionary, label_font: Font) -> void:
 ## z gzymsem, bez łuku i witraża; nad drzwiami mała lampka.
 func _build_plain(d: Dictionary) -> void:
 	width = d.get("width", 1.3)
-	leaf_h = 2.4
+	leaf_h = 3.0                  # wyższe niż sale (ich skrzydło 2,35 m + witraż), ale bez łuku i okna
 	arch_top = leaf_h + 0.35
 	var w := width
 	var frame_mat := _wood(Color(1.2, 1.0, 0.85), 0.55)
@@ -232,6 +232,9 @@ func _build_plain(d: Dictionary) -> void:
 	add_child(hinge)
 	_hinges.append({"node": hinge, "angle": deg_to_rad(-95.0)})
 	_build_leaf(hinge, 1.0, w - 0.01, leaf_mat, panel_mat, groove, metal)
+	# piktogram na skrzydle (np. syrena / tryton na toaletach) - obraca się razem z drzwiami
+	if d.has("sign"):
+		_icon_plate(d.sign, Vector3(w / 2.0, 1.72, 0.046), hinge, 0.42)
 	# mała lampka nad drzwiami
 	var lamp := MeshInstance3D.new()
 	var sm := SphereMesh.new()
@@ -260,19 +263,22 @@ func _build_plain(d: Dictionary) -> void:
 
 
 ## Kwadratowa tabliczka z dwukolorową ikoną sali (art/ui/room_icons/) w srebrnej ramce.
-func _icon_plate(path: String, pos: Vector3) -> void:
+## parent: węzeł, do którego przyczepić (skrzydło drzwi, żeby obracało się razem z nim).
+func _icon_plate(path: String, pos: Vector3, parent: Node3D = null, side := 0.5) -> void:
+	if parent == null:
+		parent = self
 	var tex: Texture2D = load(path)
 	if tex == null:
 		return
-	const SIDE := 0.5                                  # bok ikony (m)
+	var SIDE := side                                   # bok ikony (m)
 	var silver := StandardMaterial3D.new()
 	silver.albedo_color = Color(0.78, 0.74, 0.84)
 	silver.metallic = 0.85
 	silver.roughness = 0.3
 	var dark := StandardMaterial3D.new()
 	dark.albedo_color = Color(0.12, 0.04, 0.16)
-	_box(self, Vector3(SIDE + 0.14, SIDE + 0.14, 0.05), pos + Vector3(0, 0, 0.025), silver)
-	_box(self, Vector3(SIDE + 0.04, SIDE + 0.04, 0.02), pos + Vector3(0, 0, 0.055), dark)
+	_box(parent, Vector3(SIDE + 0.14, SIDE + 0.14, 0.05), pos + Vector3(0, 0, 0.025), silver)
+	_box(parent, Vector3(SIDE + 0.04, SIDE + 0.04, 0.02), pos + Vector3(0, 0, 0.055), dark)
 	for k in 4:                                        # nity w rogach ramki
 		var rv := MeshInstance3D.new()
 		var sm := SphereMesh.new()
@@ -283,7 +289,7 @@ func _icon_plate(path: String, pos: Vector3) -> void:
 		var sx := 1.0 if k % 2 == 0 else -1.0
 		var sy := 1.0 if k < 2 else -1.0
 		rv.position = pos + Vector3(sx * (SIDE / 2.0 + 0.035), sy * (SIDE / 2.0 + 0.035), 0.055)
-		add_child(rv)
+		parent.add_child(rv)
 	var face := MeshInstance3D.new()
 	var q := QuadMesh.new()
 	q.size = Vector2(SIDE, SIDE)
@@ -296,7 +302,7 @@ func _icon_plate(path: String, pos: Vector3) -> void:
 	m.roughness = 0.6
 	face.material_override = m
 	face.position = pos + Vector3(0, 0, 0.067)
-	add_child(face)
+	parent.add_child(face)
 
 
 ## Okrągła tabliczka ze skulette ucznia (drzwi w akademiku, art/ui/skulettes/).

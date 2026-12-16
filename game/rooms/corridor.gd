@@ -275,8 +275,9 @@ func _shoot(door: Door3D) -> void:
 		Sfx.play("door_locked")
 		await door.rattle()
 		_busy = false
-		if locked_timeline != "":
-			Flow.play(locked_timeline)
+		var lt: String = door.data.get("locked_timeline", locked_timeline)   # drzwi mogą mieć własny tekst
+		if lt != "":
+			Flow.play(lt)
 
 ## Wejście w łuk ze schodami przenosi od razu (bez celowania i klikania).
 ## Fragment korytarza (segment_mode) przekazuje to scenie, która steruje graczem.

@@ -112,9 +112,25 @@
             -0.0000000437113882867379
           ],
           "side": "back",
+          "style": "plain",
           "target": "toilets",
           "world": [
             -8.0,
+            -41.5
+          ],
+          "z": 0.0
+        },
+        {
+          "label": "Boys' Toilets",
+          "normal": [
+            -1.0,
+            -0.0000000437113882867379
+          ],
+          "side": "end",
+          "style": "plain",
+          "target": "boys_toilets",
+          "world": [
+            22.0,
             -41.5
           ],
           "z": 0.0

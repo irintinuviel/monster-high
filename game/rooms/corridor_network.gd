@@ -44,7 +44,11 @@ static func segments() -> Array:
 		{"id": "hall_north", "name": "North Hallway", "length": L_NORTH, "yaw": -90.0,
 			"pos": Vector3(-NORTH_JOIN, 0, zn),
 			"doors": [
-				{"label": "Toilets", "side": "back", "z": 0.0, "target": "toilets", "style": "plain"},
+				{"label": "Toilets", "side": "back", "z": 0.0, "target": "toilets", "style": "plain",
+					"sign": "res://art/ui/toilet_signs/siren.png"},
+				# toaleta chłopców: tylko drzwi, nie da się wejść
+				{"label": "Boys' Toilets", "side": "end", "z": 0.0, "target": "boys_toilets", "style": "plain",
+					"sign": "res://art/ui/toilet_signs/triton.png", "locked_timeline": "door_boys_toilets"},
 				{"side": "right", "z": -NORTH_JOIN, "style": "opening", "width": GAP},
 				{"label": "Casketball Court", "side": "left", "z": -15.0, "target": "casketball_court"},
 				{"label": "Locker Room", "side": "left", "z": -21.5, "target": "locker_room"},

@@ -10,6 +10,9 @@ INK, PALE = np.array([46, 18, 66.]), np.array([246, 238, 252.])
 os.makedirs(DST, exist_ok=True)
 AREA = 104.0
 CANVAS = 180
+# ręczna poprawka dla skulette, których powierzchnia myli (Spectra ma półprzezroczysty,
+# zanikający dół - liczy się jako mniejsza i wychodzi za duża)
+SCALE = {"Spectra.png": 0.86}
 
 for f in sorted(os.listdir(SRC)):
     if not f.endswith(".png"):
@@ -44,7 +47,7 @@ for f in sorted(os.listdir(SRC)):
     # wszystkie ikony w jednym rozmiarze: ta sama powierzchnia sylwetki (pierwiastek z pola
     # = AREA px), wyśrodkowane w kwadracie CANVAS x CANVAS - wtedy żadna nie wychodzi większa
     area = (np.asarray(im)[..., 3] > 127).sum()
-    k = AREA / max(np.sqrt(area), 1.0)
+    k = AREA / max(np.sqrt(area), 1.0) * SCALE.get(f, 1.0)
     im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     sq = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
     sq.alpha_composite(im, ((CANVAS - im.width) // 2, (CANVAS - im.height) // 2))

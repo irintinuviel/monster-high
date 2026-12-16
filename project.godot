@@ -74,6 +74,7 @@ directories/dtl_directory={
 "ch1_pool_puddle": "res://dialogs/ch1/ch1_pool_puddle.dtl",
 "cutscene_monitor": "res://dialogs/demo/cutscene_monitor.dtl",
 "cutscene_monstromi": "res://dialogs/demo/cutscene_monstromi.dtl",
+"door_boys_toilets": "res://dialogs/prolog/door_boys_toilets.dtl",
 "door_locked": "res://dialogs/prolog/door_locked.dtl",
 "entrance_camera": "res://dialogs/entrance/entrance_camera.dtl",
 "entrance_gate": "res://dialogs/prolog/entrance_gate.dtl",
