@@ -5,6 +5,7 @@ extends RefCounted
 ## (kolejne kwestie w osi czasu to reakcja Frankie na trafienie).
 ##
 ## Pola debaty:
+##   "time"        sekundy na całą debatę (domyślnie 300); gdy się skończą - Time's up
 ##   "type"        "counter" = pomarańczowe słabe punkty (No, that's wrong!)
 ##                 "agree"   = niebieskie punkty zgody (I agree!)
 ##   "bullets"     id Kul Prawdy załadowanych na tę debatę (game/data/kule/*.tres)
@@ -72,6 +73,13 @@ const WRONG_LINES := [
 ]
 
 ## Odpowiedź Frankie po błędzie (wtedy ekran się trzęsie i traci kawałek serca).
+## Myśli Frankie, gdy wszystkie wypowiedzi przeleciały bez trafienia (debata stoi do kliknięcia).
+const THINK_LINES := [
+	"Hmm... I need to think this through again.",
+	"Something in there doesn't add up. Let me listen one more time.",
+	"I missed it... Come on, Frankie, focus!",
+]
+
 const FRANKIE_LINES := [
 	"Ugh... that came out all wrong.",
 	"Wait, no... that's not what I meant!",

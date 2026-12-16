@@ -67,6 +67,7 @@ var _spot: SpotLight3D
 var _speaking: Sprite3D
 var _t := 0.0
 var _shake := 0.0
+var talk_bob := true          # false w Nonstop Debate: mówiący stoi nieruchomo
 # kamera opisana we współrzędnych walcowych wokół środka sali
 var _cam_from := {}
 var _cam_to := {}
@@ -442,7 +443,7 @@ func _process(delta: float) -> void:
 		_cam.position += Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * 0.12 * _shake
 	# mówiąca postać lekko podskakuje
 	for sp in _all_sprites():
-		var talk := absf(sin(_t * 12.0)) * 0.025 if sp == _speaking else 0.0
+		var talk := absf(sin(_t * 12.0)) * 0.025 if sp == _speaking and talk_bob else 0.0
 		sp.scale = Vector3(1.0 + talk * 0.4, 1.0 - talk, 1.0)
 	# uczniowie stoją przodem do środka; widziani od tyłu są tylko ciemną sylwetką
 	for k in _seats:

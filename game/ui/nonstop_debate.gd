@@ -3,7 +3,13 @@ extends Control
 ## w świecące punkty. Pomarańczowe = sprzeciw (No, that's wrong!), niebieskie = zgoda (I agree!).
 ## Część punktów to wabiki. Dane debat: game/data/debates.gd. Start: sygnał "debate <id>".
 ##
-## Mysz = celownik, lewy klik = strzał, kółko myszy / Q / E = wybór Kuli.
+## Mysz = celownik, lewy klik / Enter = strzał, kółko myszy / Q / E = wybór Kuli.
+## Pad: gałka (lewa lub prawa) = celownik, A = strzał / dalej, LB / RB lub krzyżak = wybór Kuli,
+## LT (trzymać) = Skupienie, RT (trzymać) = przyspieszenie.
+## Shift / prawy przycisk myszy (trzymać) = Skupienie: zwalnia debatę, zużywa pasek skupienia,
+## który powoli się odnawia. Spacja (trzymać) = przyspieszenie. Zegar w lewym górnym rogu
+## odlicza czas debaty ("time" w debates.gd). Gdy przelecą wszystkie wypowiedzi, Frankie
+## myśli na głos (THINK_LINES) i debata czeka na kliknięcie, potem leci od początku.
 ## Po błędzie mówiący zwraca Frankie uwagę, ekran się trzęsie, Frankie traci kawałek serca
 ## (game/ui/trial_hearts.gd) i debata zaczyna się od nowa. Gdy serca się skończą: Try again.
 
@@ -17,6 +23,19 @@ const C_AGREE := Color("3fc4ff")
 const ENTER := 0.35
 const EXIT := 0.3
 const SHOT_TIME := 0.16
+const FOCUS_SCALE := 0.35        # tempo debaty w Skupieniu
+const FAST_SCALE := 2.6          # tempo przy przyspieszeniu
+const FOCUS_DRAIN := 0.25        # zużycie paska na sekundę
+const FOCUS_REGEN := 0.07        # odnawianie na sekundę, gdy nie skupiamy się
+const THOUGHT := Color("8ff0ff")
+const PINK := Color("ff4fae")
+const PINK_HI := Color("ff9fd2")
+const DARK := Color(0.1, 0.0, 0.14, 0.92)
+const INTRO_STEP := 0.28         # odstęp między kulami w pokazie na starcie
+const INTRO_HOLD := 1.5          # ile pokaz stoi po załadowaniu ostatniej kuli
+const SKUL_DIR := "res://art/ui/skulettes/"
+const PAD_AIM := 1250.0          # prędkość celownika na gałce (px/s)
+const PAD_DEAD := 0.18
 const CENTERS := [Vector2(960, 430), Vector2(900, 560), Vector2(1010, 390), Vector2(950, 600)]
 
 var _type := "counter"
@@ -38,6 +57,21 @@ var _box_text: Label
 var _cut: Control
 var _over: Control
 var _hint: Label
+var _time_left := 300.0
+var _time_total := 300.0
+var _focus := 1.0               # pasek skupienia 0..1
+var _focusing := false
+var _fast := false
+var _ts := 1.0                  # tempo debaty (Skupienie / przyspieszenie)
+var _tint: ColorRect
+var _clock: Label
+var _scene_bob = null
+var _frame_was := true
+var _intro_t := 0.0
+var _cyl_rot := 0.0             # obrót bębna (animowany przy zmianie Kuli)
+var _cyl_to := 0.0
+var _pad := false               # ostatnio używany pad (zmienia podpowiedzi przy przyciskach)
+var _skul := {}                 # skulette mówiących (portret w prawym dolnym rogu)
 
 
 func _ready() -> void:
@@ -52,14 +86,30 @@ func _ready() -> void:
 	_hint = Label.new()
 	_hint.text = "Mouse - aim     Click - shoot     Q / E / wheel - change Truth Bullet"
 	_hint.add_theme_font_override("font", Fonts.BOLD)
-	_hint.add_theme_font_size_override("font_size", 24)
+	_hint.add_theme_font_size_override("font_size", 22)
 	_hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.75))
 	_hint.add_theme_color_override("font_outline_color", Color(0.1, 0.0, 0.12))
 	_hint.add_theme_constant_override("outline_size", 8)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint.position = Vector2(0, 1030)
+	_hint.position = Vector2(0, 118)
 	_hint.size = Vector2(1920, 40)
 	add_child(_hint)
+	_tint = ColorRect.new()                     # fioletowa poświata Skupienia
+	_tint.color = Color(0.45, 0.1, 0.75, 0.0)
+	_tint.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_tint)
+	move_child(_tint, 0)
+	_clock = Label.new()
+	_clock.add_theme_font_override("font", Fonts.STAMP)
+	_clock.add_theme_font_size_override("font_size", 58)
+	_clock.add_theme_color_override("font_color", Color.WHITE)
+	_clock.add_theme_color_override("font_outline_color", Color(0.12, 0.0, 0.16))
+	_clock.add_theme_constant_override("outline_size", 14)
+	_clock.position = Vector2(1400, 22)
+	_clock.size = Vector2(420, 80)
+	_clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(_clock)
 
 
 func is_running() -> bool:
@@ -73,6 +123,9 @@ func play(id: String) -> void:
 		push_warning("Nie ma debaty '%s' w game/data/debates.gd" % id)
 		return
 	_type = data.get("type", "counter")
+	_time_total = float(data.get("time", 300.0))
+	_time_left = _time_total
+	_focus = 1.0
 	_load_bullets(data.get("bullets", []))
 	_load_statements(data.get("statements", []))
 	if _stmts.is_empty():
@@ -83,6 +136,11 @@ func play(id: String) -> void:
 	_scene = get_tree().current_scene
 	if _scene != null and not _scene.has_method("focus"):
 		_scene = null
+	if _scene != null:
+		_scene_bob = _scene.get("talk_bob")
+		_scene.set("talk_bob", false)            # mówiący nie podskakuje w czasie debaty
+	_frame_was = Hud._frame.visible
+	Hud.set_frame_visible(false)
 	if GameState.trial_hp <= 0:
 		GameState.trial_hp = GameState.TRIAL_HEART_PIECES
 	if _scene != null:
@@ -96,9 +154,14 @@ func play(id: String) -> void:
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.25)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	_reticle = get_global_mouse_position()
+	await _bullet_showcase()
 	_restart()
 	await _done
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Hud.set_frame_visible(_frame_was)
+	if is_instance_valid(_scene) and _scene_bob != null:
+		_scene.set("talk_bob", _scene_bob)
+	_tint.color.a = 0.0
 	for s in _stmts:
 		if is_instance_valid(s.node):
 			s.node.queue_free()
@@ -141,6 +204,49 @@ func _restart() -> void:
 	_next()
 
 
+## Pokaz Kul Prawdy na starcie: bęben po lewej, Kule wjeżdżają po kolei. Klik pomija.
+func _bullet_showcase() -> void:
+	_state = "intro"
+	_intro_t = 0.0
+	_cyl_rot = 0.0
+	_cyl_to = 0.0
+	var total := INTRO_STEP * _bullets.size() + 0.35 + INTRO_HOLD
+	var loaded := -1
+	while _intro_t < total and _state == "intro":
+		await get_tree().process_frame
+		_intro_t += get_process_delta_time()
+		var k := int((_intro_t - 0.35) / INTRO_STEP)
+		if k > loaded and k < _bullets.size() and _intro_t >= 0.35:
+			loaded = k
+			_cyl_to -= TAU / 6.0
+			Sfx.play("debate_load")
+	_state = "busy"
+
+
+## Wszystkie wypowiedzi przeleciały: Frankie myśli na głos, debata czeka na kliknięcie.
+func _loop_pause() -> void:
+	_state = "busy"
+	var node: Control = _stmts[_idx].node
+	var tw := create_tween()
+	tw.tween_property(node, "modulate:a", 0.0, 0.25)
+	await tw.finished
+	if _scene != null:
+		_scene.focus("Frankie")
+	await _say("", DATA.THINK_LINES[randi() % DATA.THINK_LINES.size()], true)
+	_restart()
+
+
+## Skończył się czas: jak przy pękniętym sercu - ekran końca i debata od nowa z pełnym zegarem.
+func _time_up() -> void:
+	_state = "busy"
+	Sfx.play("debate_timeout")
+	for s in _stmts:
+		s.node.visible = false
+	await _game_over("TIME'S UP", "The debate went on too long...\nClick to try the debate again.")
+	_time_left = _time_total
+	_restart()
+
+
 func _next() -> void:
 	_idx = (_idx + 1) % _stmts.size()
 	for j in _stmts.size():
@@ -170,11 +276,30 @@ func _seat_angle(who: String) -> float:
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	_reticle = get_global_mouse_position()
+	var stick := Vector2(Input.get_joy_axis(0, JOY_AXIS_LEFT_X), Input.get_joy_axis(0, JOY_AXIS_LEFT_Y))
+	var stick2 := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
+	if stick2.length() > stick.length():
+		stick = stick2
+	if stick.length() > PAD_DEAD:
+		_pad = true
+		var k := (stick.length() - PAD_DEAD) / (1.0 - PAD_DEAD)
+		_reticle += stick.normalized() * k * k * PAD_AIM * delta
+		_reticle = _reticle.clamp(Vector2(20, 20), Vector2(1900, 1060))
+	_update_speed(delta)
 	if _state == "play":
-		_t += delta
-		if _t >= _stmts[_idx].life:
-			_next()
+		_t += delta * _ts
+		_time_left = maxf(_time_left - delta, 0.0)
+		if _time_left <= 0.0:
+			_time_up()
+		elif _t >= _stmts[_idx].life:
+			if _idx == _stmts.size() - 1:
+				_loop_pause()
+			else:
+				_next()
+	_cyl_rot = lerpf(_cyl_rot, _cyl_to, 1.0 - exp(-14.0 * delta))
+	var cs := int(_time_left * 100.0)
+	_clock.text = "%02d:%02d:%02d" % [cs / 6000, (cs / 100) % 60, cs % 100]
+	_clock.add_theme_color_override("font_color", Color("ff4f6e") if _time_left < 30.0 else Color.WHITE)
 	if _idx >= 0 and _state in ["play", "busy"]:
 		_place(_stmts[_idx])
 	_hover = -1
@@ -192,6 +317,33 @@ func _process(delta: float) -> void:
 		sh.life -= delta
 	_shards = _shards.filter(func(sh): return sh.life > 0.0)
 	queue_redraw()
+
+
+## Skupienie (Shift / prawy przycisk) i przyspieszenie (Spacja) - tylko w trakcie debaty.
+func _update_speed(delta: float) -> void:
+	var playing := _state == "play"
+	var lt := Input.get_joy_axis(0, JOY_AXIS_TRIGGER_LEFT) > 0.4
+	var rt := Input.get_joy_axis(0, JOY_AXIS_TRIGGER_RIGHT) > 0.4
+	var want_focus := playing and (Input.is_key_pressed(KEY_SHIFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) or lt)
+	var want_fast := playing and (Input.is_key_pressed(KEY_SPACE) or rt) and not want_focus
+	if want_focus and _focus > 0.0:
+		if not _focusing:
+			Sfx.play("debate_focus")
+		_focusing = true
+		_focus = maxf(_focus - FOCUS_DRAIN * delta, 0.0)
+	else:
+		_focusing = false
+		_focus = minf(_focus + FOCUS_REGEN * delta, 1.0)
+	if want_fast and not _fast:
+		Sfx.play("debate_fast")
+	_fast = want_fast
+	var target := FOCUS_SCALE if _focusing else (FAST_SCALE if _fast else 1.0)
+	_ts = lerpf(_ts, target, 1.0 - exp(-12.0 * delta))
+	_tint.color.a = lerpf(_tint.color.a, 0.22 if _focusing else 0.0, 1.0 - exp(-10.0 * delta))
+	_clock.visible = _state not in ["off", "intro"]
+	_hint.visible = _state == "play"
+	_hint.text = ("Stick - aim     A - shoot     LB / RB - change Truth Bullet" if _pad
+			else "Mouse - aim     Click - shoot     Q / E / wheel - change Truth Bullet")
 
 
 func _place(s: Dictionary) -> void:
@@ -238,7 +390,14 @@ func _input(event: InputEvent) -> void:
 	if not visible:
 		return
 	if event is InputEventMouseMotion:
+		_reticle = get_global_mouse_position()
+		_pad = false
 		return
+	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		_pad = true
+	elif event is InputEventKey or event is InputEventMouseButton:
+		_pad = false
+	var pad_a: bool = event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_A
 	var used := true
 	match _state:
 		"play":
@@ -256,12 +415,25 @@ func _input(event: InputEvent) -> void:
 						_switch(-1)
 					KEY_E, KEY_S, KEY_DOWN:
 						_switch(1)
-					KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+					KEY_ENTER, KEY_KP_ENTER:
 						_shoot()
+			elif event is InputEventJoypadButton and event.pressed:
+				match event.button_index:
+					JOY_BUTTON_A:
+						_shoot()
+					JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_LEFT:
+						_switch(-1)
+					JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_RIGHT:
+						_switch(1)
+		"intro":
+			if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
+					or (event is InputEventKey and event.pressed and not event.echo
+						and event.physical_keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]) or pad_a:
+				_state = "busy"
 		"talk", "over":
 			if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
 					or (event is InputEventKey and event.pressed and not event.echo
-						and event.physical_keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]):
+						and event.physical_keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]) or pad_a:
 				_advance.emit()
 	if used:
 		get_viewport().set_input_as_handled()
@@ -271,13 +443,14 @@ func _switch(dir: int) -> void:
 	if _bullets.size() < 2:
 		return
 	_sel = posmod(_sel + dir, _bullets.size())
+	_cyl_to -= dir * TAU / 6.0
 	Sfx.play("debate_bullet_switch")
 
 
 func _shoot() -> void:
 	if not _shot.is_empty() or _bullets.is_empty():
 		return
-	_shot = {"from": Vector2(260, 930), "to": _reticle, "t": 0.0}
+	_shot = {"from": Vector2(250, 990), "to": _reticle, "t": 0.0}
 	Sfx.play("debate_shoot")
 
 
@@ -401,9 +574,11 @@ func _wrong(node: Statement, hit: int) -> void:
 
 
 ## Kwestia w okienku na dole ekranu; czeka na klik / Enter.
-func _say(who: String, text: String) -> void:
+func _say(who: String, text: String, thought := false) -> void:
 	_box_name.text = who
+	_box_name.visible = who != ""
 	_box_text.text = text
+	_box_text.add_theme_color_override("font_color", THOUGHT if thought else Color.WHITE)
 	_box_text.visible_ratio = 0.0
 	_box.visible = true
 	_state = "talk"
@@ -418,7 +593,7 @@ func _say(who: String, text: String) -> void:
 	_state = "busy"
 
 
-func _game_over() -> void:
+func _game_over(head := "HEARTBROKEN", body := "Frankie's stitches came apart...\nClick to try the debate again.") -> void:
 	_over = Control.new()
 	_over.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -428,7 +603,7 @@ func _game_over() -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_over.add_child(dim)
 	var title := Label.new()
-	title.text = "HEARTBROKEN"
+	title.text = head
 	title.add_theme_font_override("font", Fonts.STAMP)
 	title.add_theme_font_size_override("font_size", 140)
 	title.add_theme_color_override("font_color", Color("ff4fae"))
@@ -439,7 +614,7 @@ func _game_over() -> void:
 	title.size = Vector2(1920, 180)
 	_over.add_child(title)
 	var sub := Label.new()
-	sub.text = "Frankie's stitches came apart...\nClick to try the debate again."
+	sub.text = body
 	sub.add_theme_font_override("font", Fonts.BOLD)
 	sub.add_theme_font_size_override("font_size", 40)
 	sub.add_theme_color_override("font_color", Color.WHITE)
@@ -467,26 +642,23 @@ func _burst(at: Vector2, col: Color, n: int) -> void:
 
 func _draw() -> void:
 	var col := C_AGREE if _type == "agree" else C_COUNTER
-	# Kula Prawdy w komorze (lewy dół) i pozostałe nad nią
-	if not _bullets.is_empty() and _state in ["play", "busy"]:
-		var base := Vector2(70, 900)
-		for k in range(1, mini(_bullets.size(), 4)):
-			var b: Dictionary = _bullets[(_sel + k) % _bullets.size()]
-			_bullet_shape(base - Vector2(0, 70 * k), b.title, col, 0.45 - k * 0.1)
-		_bullet_shape(base, _bullets[_sel].title, col, 1.0)
+	if _state == "intro":
+		_draw_showcase()
+	elif _state != "off":
+		_draw_hud()
 	# lecąca Kula
 	if not _shot.is_empty():
 		var p: Vector2 = _shot.from.lerp(_shot.to, _shot.t)
 		var dir: Vector2 = (_shot.to - _shot.from).normalized()
-		draw_line(p - dir * 90, p, Color(col, 0.5), 10)
+		draw_line(p - dir * 90, p, Color(PINK, 0.5), 10)
 		draw_circle(p, 16, Color.WHITE)
-		draw_circle(p, 11, col)
+		draw_circle(p, 11, PINK)
 	for sh in _shards:
-		var s: float = sh.size
+		var sz: float = sh.size
 		var pts := PackedVector2Array()
 		for j in 3:
 			var a: float = sh.rot + j * TAU / 3.0 + (0.4 if j == 1 else 0.0)
-			pts.append(sh.pos + Vector2(cos(a), sin(a)) * s)
+			pts.append(sh.pos + Vector2(cos(a), sin(a)) * sz)
 		var c: Color = sh.col
 		c.a = clampf(sh.life * 2.0, 0.0, 1.0)
 		draw_colored_polygon(pts, c)
@@ -495,8 +667,8 @@ func _draw() -> void:
 		var rc := Color.WHITE
 		var rad := 40.0
 		if _hover >= 0:
-			var p: Dictionary = _stmts[_idx].node.points[_hover]
-			rc = C_AGREE if p.type == "agree" else C_COUNTER
+			var hp: Dictionary = _stmts[_idx].node.points[_hover]
+			rc = C_AGREE if hp.type == "agree" else col
 			rad = 48.0 + 4.0 * sin(Time.get_ticks_msec() / 90.0)
 		draw_arc(_reticle, rad, 0, TAU, 48, Color(0, 0, 0, 0.6), 7)
 		draw_arc(_reticle, rad, 0, TAU, 48, rc, 4)
@@ -507,24 +679,181 @@ func _draw() -> void:
 		draw_circle(_reticle, 5, rc)
 
 
-func _bullet_shape(pos: Vector2, title: String, col: Color, alpha: float) -> void:
+## Pokaz na starcie: duży bęben po lewej i lista Kul wjeżdżających jedna po drugiej.
+func _draw_showcase() -> void:
+	var fade := clampf(_intro_t / 0.3, 0.0, 1.0)
+	draw_rect(Rect2(Vector2.ZERO, Vector2(1920, 1080)), Color(0.05, 0.0, 0.08, 0.45 * fade))
+	_draw_cylinder(Vector2(-30, 540), 330.0, _cyl_rot, fade)
+	var n := _bullets.size()
+	var top := 540.0 - (n - 1) * 46.0
+	for k in n:
+		var t0 := 0.35 + k * INTRO_STEP
+		var e := clampf((_intro_t - t0) / 0.3, 0.0, 1.0)
+		if e <= 0.0:
+			continue
+		var slide := 1.0 - pow(1.0 - e, 3.0)
+		var x := lerpf(-700.0, 300.0 + absf(k - (n - 1) / 2.0) * -26.0 + 40.0, slide)
+		_bullet_pill(Vector2(x, top + k * 92.0), _bullets[k].title, e, 1.25, true)
+	var title_a := clampf((_intro_t - 0.1) / 0.3, 0.0, 1.0)
+	var font: Font = Fonts.STAMP
+	draw_string_outline(font, Vector2(0, 250), "LOADING TRUTH BULLETS", HORIZONTAL_ALIGNMENT_CENTER, 1920, 70, 16, Color(0.12, 0.0, 0.16, title_a))
+	draw_string(font, Vector2(0, 250), "LOADING TRUTH BULLETS", HORIZONTAL_ALIGNMENT_CENTER, 1920, 70, Color(PINK_HI, title_a))
+
+
+## Interfejs w czasie debaty (jak w Danganronpie, ale różowy).
+func _draw_hud() -> void:
 	var font: Font = Fonts.BOLD
-	var fs := 30 if alpha >= 1.0 else 24
-	var w := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 90.0
-	var h := 58.0 if alpha >= 1.0 else 46.0
-	var r := Rect2(pos - Vector2(0, h / 2.0), Vector2(w, h))
-	var body := StyleBoxFlat.new()
-	body.bg_color = Color(0.08, 0.02, 0.12, 0.88 * alpha)
-	body.border_color = Color(col, alpha)
-	body.set_border_width_all(4)
-	body.corner_radius_top_left = 8
-	body.corner_radius_bottom_left = 8
-	body.corner_radius_top_right = int(h / 2.0)
-	body.corner_radius_bottom_right = int(h / 2.0)
-	draw_style_box(body, r)
-	draw_rect(Rect2(r.position + Vector2(14, 12), Vector2(26, h - 24)), Color(col, alpha))
-	draw_string(font, r.position + Vector2(56, h / 2.0 + fs * 0.36), title, HORIZONTAL_ALIGNMENT_LEFT,
-			-1, fs, Color(1, 1, 1, alpha))
+	# --- bęben i aktualna Kula (lewy dół)
+	_draw_cylinder(Vector2(-20, 1000), 170.0, _cyl_rot, 1.0)
+	if not _bullets.is_empty():
+		_bullet_pill(Vector2(150, 992), _bullets[_sel].title, 1.0, 1.0, true)
+		if _bullets.size() > 1:
+			var nx: Dictionary = _bullets[(_sel + 1) % _bullets.size()]
+			_bullet_pill(Vector2(120, 920), nx.title, 0.4, 0.8, false)
+	# --- przyciski z boku: Skupienie i przyspieszenie
+	_side_button(Vector2(0, 300), "LT" if _pad else "SHIFT", _focusing, "focus")
+	_side_button(Vector2(0, 400), "RT" if _pad else "SPACE", _fast, "fast")
+	# --- zegar (Label) + pasek skupienia pod nim (prawy górny róg)
+	var bar := Rect2(Vector2(1500, 106), Vector2(300, 22))
+	draw_rect(bar.grow(4), DARK)
+	var fill := PINK.lerp(PINK_HI, 0.5 + 0.5 * sin(Time.get_ticks_msec() / 110.0)) if _focusing else PINK
+	draw_rect(Rect2(bar.position, Vector2(bar.size.x * _focus, bar.size.y)), fill)
+	draw_rect(bar.grow(4), Color.WHITE, false, 3)
+	_star(Vector2(1830, 117), 17.0, Color.WHITE)
+	_star(Vector2(1830, 117), 11.0, PINK)
+	# --- pasek postępu START -> FINISH (prawa krawędź)
+	var col := Rect2(Vector2(1846, 170), Vector2(40, 470))
+	draw_rect(col, DARK)
+	draw_rect(col, Color(PINK, 0.9), false, 3)
+	_vtext(Vector2(1874, 630), "START", font, 22)
+	_vtext(Vector2(1874, 290), "FINISH", font, 22)
+	if _idx >= 0 and not _stmts.is_empty():
+		var prog := (float(_idx) + clampf(_t / _stmts[_idx].life, 0.0, 1.0)) / _stmts.size()
+		var y := lerpf(col.end.y - 10.0, col.position.y + 10.0, prog)
+		draw_colored_polygon(PackedVector2Array([Vector2(1832, y - 12), Vector2(1832, y + 12), Vector2(1850, y)]), Color.WHITE)
+	# --- portret (skulette) i pasek z imieniem mówiącego (prawy dół)
+	if _idx >= 0 and _state in ["play", "busy"] and not _stmts.is_empty():
+		var who: String = _stmts[_idx].who
+		var band := PackedVector2Array([Vector2(820, 1032), Vector2(1920, 990), Vector2(1920, 1040), Vector2(800, 1078)])
+		draw_colored_polygon(band, PINK)
+		draw_polyline(PackedVector2Array([Vector2(820, 1032), Vector2(1920, 990)]), Color.WHITE, 4)
+		draw_set_transform(Vector2(1640, 1032), -0.038, Vector2.ONE)
+		draw_string_outline(Fonts.NAME, Vector2(-400, 0), who, HORIZONTAL_ALIGNMENT_RIGHT, 640, 40, 10, Color(0.3, 0.0, 0.2))
+		draw_string(Fonts.NAME, Vector2(-400, 0), who, HORIZONTAL_ALIGNMENT_RIGHT, 640, 40, Color.WHITE)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		var fr := Rect2(Vector2(1718, 820), Vector2(170, 170))
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = DARK
+		sb.border_color = PINK
+		sb.set_border_width_all(5)
+		sb.set_corner_radius_all(18)
+		draw_style_box(sb, fr)
+		var tex := _skulette(who)
+		if tex:
+			var sz := tex.get_size()
+			var f := 130.0 / maxf(sz.x, sz.y)
+			draw_texture_rect(tex, Rect2(fr.get_center() - sz * f / 2.0, sz * f), false)
+
+
+func _skulette(who: String) -> Texture2D:
+	if not _skul.has(who):
+		var path := SKUL_DIR + who + ".png"
+		_skul[who] = load(path) if ResourceLoader.exists(path) else null
+	return _skul[who]
+
+
+## Bęben rewolweru: różowa tarcza z 6 komorami i srebrną obręczą.
+func _draw_cylinder(c: Vector2, r: float, rot: float, a: float) -> void:
+	draw_circle(c, r * 1.08, Color(0.85, 0.8, 0.9, 0.85 * a))
+	draw_circle(c, r, Color(0.78, 0.12, 0.45, a))
+	draw_circle(c, r * 0.94, Color(PINK, a))
+	for j in 6:
+		var ang := rot + j * TAU / 6.0
+		var hc := c + Vector2(cos(ang), sin(ang)) * r * 0.56
+		draw_circle(hc, r * 0.24, Color(0.35, 0.0, 0.2, a))
+		draw_circle(hc, r * 0.2, Color(0.08, 0.0, 0.1, a))
+	draw_circle(c, r * 0.17, Color(0.35, 0.0, 0.2, a))
+	draw_circle(c, r * 0.1, Color(PINK_HI, a))
+	for j in 12:                                     # nacięcia na obręczy
+		var ang := rot * 0.5 + j * TAU / 12.0
+		draw_line(c + Vector2(cos(ang), sin(ang)) * r * 1.0, c + Vector2(cos(ang), sin(ang)) * r * 1.08,
+				Color(0.45, 0.4, 0.5, a), 4)
+
+
+## Kula Prawdy jak w Danganronpie: podłużna łuska z zaokrąglonym czubkiem, różowa.
+func _bullet_pill(left: Vector2, title: String, a: float, sc: float, glow: bool) -> void:
+	var font: Font = Fonts.BOLD
+	var fs := int(30 * sc)
+	var h := 56.0 * sc
+	var w := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 70.0 * sc
+	var body := Rect2(left - Vector2(0, h / 2.0), Vector2(w, h))
+	if glow:
+		var g := StyleBoxFlat.new()
+		g.bg_color = Color(PINK, 0.0)
+		g.shadow_color = Color(PINK, 0.55 * a)
+		g.shadow_size = int(16 * sc)
+		g.set_corner_radius_all(int(h / 2.0))
+		draw_style_box(g, body)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.86, 0.22, 0.56, a)
+	sb.border_color = Color(1, 0.86, 0.94, a)
+	sb.set_border_width_all(int(maxf(3.0 * sc, 2.0)))
+	sb.corner_radius_top_left = int(10 * sc)
+	sb.corner_radius_bottom_left = int(10 * sc)
+	sb.corner_radius_top_right = int(h / 2.0)
+	sb.corner_radius_bottom_right = int(h / 2.0)
+	draw_style_box(sb, body)
+	# jaśniejszy pas u góry (połysk) i czubek łuski
+	draw_rect(Rect2(body.position + Vector2(10 * sc, 6 * sc), Vector2(w - 50 * sc, h * 0.22)), Color(1, 1, 1, 0.22 * a))
+	var tip := Rect2(Vector2(body.end.x - h * 0.9, body.position.y), Vector2(h * 0.9, h))
+	var ts := StyleBoxFlat.new()
+	ts.bg_color = Color(1, 0.62, 0.82, a)
+	ts.border_color = Color(1, 0.86, 0.94, a)
+	ts.set_border_width_all(int(maxf(3.0 * sc, 2.0)))
+	ts.corner_radius_top_right = int(h / 2.0)
+	ts.corner_radius_bottom_right = int(h / 2.0)
+	draw_style_box(ts, tip)
+	draw_rect(Rect2(Vector2(body.position.x + 8 * sc, body.position.y + 8 * sc), Vector2(6 * sc, h - 16 * sc)), Color(1, 0.86, 0.94, a))
+	var base := body.position + Vector2(26 * sc, h / 2.0 + fs * 0.36)
+	draw_string_outline(font, base, title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(8 * sc), Color(0.3, 0.0, 0.18, a))
+	draw_string(font, base, title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, a))
+
+
+## Przycisk przy lewej krawędzi (Skupienie / przyspieszenie); różowy, gdy trzymany.
+func _side_button(pos: Vector2, key: String, on: bool, icon: String) -> void:
+	var r := Rect2(pos + Vector2(-30, 0), Vector2(200, 76))
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = PINK if on else Color(0.22, 0.14, 0.26, 0.85)
+	sb.border_color = Color.WHITE if on else Color(1, 1, 1, 0.5)
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(38)
+	draw_style_box(sb, r)
+	var c := pos + Vector2(126, 38)
+	draw_circle(c, 30, Color(1, 1, 1, 0.95))
+	var ic := PINK if not on else Color(0.5, 0.0, 0.3)
+	if icon == "fast":
+		for dx in [-12.0, 4.0]:
+			draw_colored_polygon(PackedVector2Array([c + Vector2(dx, -14), c + Vector2(dx, 14), c + Vector2(dx + 16, 0)]), ic)
+	else:
+		# błyskawica skupienia
+		draw_colored_polygon(PackedVector2Array([c + Vector2(4, -20), c + Vector2(-12, 4), c + Vector2(-1, 4),
+				c + Vector2(-5, 20), c + Vector2(12, -5), c + Vector2(1, -5)]), ic)
+	draw_string_outline(Fonts.BOLD, pos + Vector2(4, 48), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 6, Color(0.12, 0.0, 0.16))
+	draw_string(Fonts.BOLD, pos + Vector2(4, 48), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color.WHITE)
+
+
+func _star(c: Vector2, r: float, col: Color) -> void:
+	var pts := PackedVector2Array()
+	for j in 10:
+		var ang := -PI / 2.0 + j * PI / 5.0
+		pts.append(c + Vector2(cos(ang), sin(ang)) * (r if j % 2 == 0 else r * 0.45))
+	draw_colored_polygon(pts, col)
+
+
+func _vtext(pos: Vector2, text: String, font: Font, fs: int) -> void:
+	draw_set_transform(pos, -PI / 2.0, Vector2.ONE)
+	draw_string(font, Vector2.ZERO, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 func _build_box() -> void:
