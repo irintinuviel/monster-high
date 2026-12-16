@@ -1057,6 +1057,13 @@ func _bench(side: float, z: float, ln: float) -> void:
 
 
 ## Boazeria z gotyckimi płycinami wzdłuż ścian i obrazy w złotych ramach.
+func _end_door(side: String) -> Dictionary:
+	for d in doors:
+		if d.get("side", "") == side:
+			return d
+	return {}
+
+
 func _build_wainscot_and_paintings() -> void:
 	var wain := StandardMaterial3D.new()
 	wain.albedo_texture = TEX_WAINSCOT
@@ -1084,21 +1091,34 @@ func _build_wainscot_and_paintings() -> void:
 				add_child(q)
 				_box(Vector3(0.1, 0.07, piece), Vector3(side * (width / 2 - 0.05), 1.18, pc), rail, false)
 	# boazeria na pustej ścianie końcowej (róg, w którym korytarz skręca)
+	# (przy drzwiach na ścianie końcowej - tylko po obu stronach drzwi)
 	for e in [["back", 0.0, open_back], ["end", -length, open_end]]:
-		if e[2] or _has_door(e[0]):
+		if e[2]:
 			continue
 		var face := 1.0 if e[0] == "end" else -1.0         # kierunek do środka korytarza (+z dla końca)
-		var q := MeshInstance3D.new()
-		var qm := QuadMesh.new()
-		qm.size = Vector2(width, 1.15)
-		q.mesh = qm
-		var m: StandardMaterial3D = wain.duplicate()
-		m.uv1_scale = Vector3(width / 2.3, 1, 1)
-		q.material_override = m
-		q.position = Vector3(0, 0.575, float(e[1]) + face * 0.01)
-		q.rotation.y = 0.0 if face > 0 else PI
-		add_child(q)
-		_box(Vector3(width, 0.07, 0.1), Vector3(0, 1.18, float(e[1]) + face * 0.05), rail, false)
+		var spans := [[-width / 2.0, width / 2.0]]
+		var ed := _end_door(e[0])
+		if not ed.is_empty():
+			var free: float = ed.get("width", 1.3) / 2.0 + 0.3     # skrzydło + rama drzwi
+			if ed.get("style", "") != "plain":
+				continue                                          # duże drzwi zajmują całą ścianę
+			spans = [[-width / 2.0, -free], [free, width / 2.0]]
+		for sp in spans:
+			var w0: float = sp[0]
+			var w1: float = sp[1]
+			var pw := w1 - w0
+			var cx := (w0 + w1) / 2.0
+			var q := MeshInstance3D.new()
+			var qm := QuadMesh.new()
+			qm.size = Vector2(pw, 1.15)
+			q.mesh = qm
+			var m: StandardMaterial3D = wain.duplicate()
+			m.uv1_scale = Vector3(pw / 2.3, 1, 1)
+			q.material_override = m
+			q.position = Vector3(cx, 0.575, float(e[1]) + face * 0.01)
+			q.rotation.y = 0.0 if face > 0 else PI
+			add_child(q)
+			_box(Vector3(pw, 0.07, 0.1), Vector3(cx, 1.18, float(e[1]) + face * 0.05), rail, false)
 	# obrazy: w co drugim przęśle, naprzemiennie po stronach (nie nad drzwiami)
 	var z := -pillar_every
 	var idx := 0

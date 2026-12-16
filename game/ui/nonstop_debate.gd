@@ -24,7 +24,7 @@ const ENTER := 0.35
 const EXIT := 0.3
 const SHOT_TIME := 0.16
 const FOCUS_SCALE := 0.35        # tempo debaty w Skupieniu
-const FAST_SCALE := 2.6          # tempo przy przyspieszeniu
+const FAST_SCALE := 3.2          # tempo przy przyspieszeniu
 const FOCUS_DRAIN := 0.25        # zużycie paska na sekundę
 const FOCUS_REGEN := 0.07        # odnawianie na sekundę, gdy nie skupiamy się
 const THOUGHT := Color("8ff0ff")
@@ -81,7 +81,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_hearts = HEARTS.new()
 	add_child(_hearts)
-	_hearts.position = Vector2(960 - _hearts.size.x / 2.0, 26)
+	_hearts.scale = Vector2(0.6, 0.6)               # małe serca nad paskiem skupienia (prawy górny róg)
+	_hearts.position = Vector2(1800 - _hearts.size.x * 0.6, 96)
 	_build_box()
 	_hint = Label.new()
 	_hint.text = "Mouse - aim     Click - shoot     Q / E / wheel - change Truth Bullet"
@@ -338,7 +339,8 @@ func _update_speed(delta: float) -> void:
 		Sfx.play("debate_fast")
 	_fast = want_fast
 	var target := FOCUS_SCALE if _focusing else (FAST_SCALE if _fast else 1.0)
-	_ts = lerpf(_ts, target, 1.0 - exp(-12.0 * delta))
+	# przyspieszenie wchodzi od razu, zwolnienie i powrót płynnie
+	_ts = target if _fast and target > _ts else lerpf(_ts, target, 1.0 - exp(-12.0 * delta))
 	_tint.color.a = lerpf(_tint.color.a, 0.22 if _focusing else 0.0, 1.0 - exp(-10.0 * delta))
 	_clock.visible = _state not in ["off", "intro"]
 	_hint.visible = _state == "play"
@@ -714,19 +716,19 @@ func _draw_hud() -> void:
 	_side_button(Vector2(0, 300), "LT" if _pad else "SHIFT", _focusing, "focus")
 	_side_button(Vector2(0, 400), "RT" if _pad else "SPACE", _fast, "fast")
 	# --- zegar (Label) + pasek skupienia pod nim (prawy górny róg)
-	var bar := Rect2(Vector2(1500, 106), Vector2(300, 22))
+	var bar := Rect2(Vector2(1500, 162), Vector2(300, 22))
 	draw_rect(bar.grow(4), DARK)
 	var fill := PINK.lerp(PINK_HI, 0.5 + 0.5 * sin(Time.get_ticks_msec() / 110.0)) if _focusing else PINK
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * _focus, bar.size.y)), fill)
 	draw_rect(bar.grow(4), Color.WHITE, false, 3)
-	_star(Vector2(1830, 117), 17.0, Color.WHITE)
-	_star(Vector2(1830, 117), 11.0, PINK)
+	_star(Vector2(1830, 173), 17.0, Color.WHITE)
+	_star(Vector2(1830, 173), 11.0, PINK)
 	# --- pasek postępu START -> FINISH (prawa krawędź)
-	var col := Rect2(Vector2(1846, 170), Vector2(40, 470))
+	var col := Rect2(Vector2(1846, 220), Vector2(40, 440))
 	draw_rect(col, DARK)
 	draw_rect(col, Color(PINK, 0.9), false, 3)
-	_vtext(Vector2(1874, 630), "START", font, 22)
-	_vtext(Vector2(1874, 290), "FINISH", font, 22)
+	_vtext(Vector2(1874, 650), "START", font, 22)
+	_vtext(Vector2(1874, 340), "FINISH", font, 22)
 	if _idx >= 0 and not _stmts.is_empty():
 		var prog := (float(_idx) + clampf(_t / _stmts[_idx].life, 0.0, 1.0)) / _stmts.size()
 		var y := lerpf(col.end.y - 10.0, col.position.y + 10.0, prog)
