@@ -30,6 +30,8 @@ const FOCUS_REGEN := 0.07        # odnawianie na sekundę, gdy nie skupiamy się
 const THOUGHT := Color("8ff0ff")
 const PINK := Color("ff4fae")
 const PINK_HI := Color("ff9fd2")
+const FOCUS_COL := Color("b45cff")      # pasek skupienia (fiolet jak poświata Skupienia)
+const FOCUS_HI := Color("d9a6ff")
 const DARK := Color(0.1, 0.0, 0.14, 0.92)
 const INTRO_STEP := 0.28         # odstęp między kulami w pokazie na starcie
 const INTRO_HOLD := 1.5          # ile pokaz stoi po załadowaniu ostatniej kuli
@@ -343,9 +345,7 @@ func _update_speed(delta: float) -> void:
 	_ts = target if _fast and target > _ts else lerpf(_ts, target, 1.0 - exp(-12.0 * delta))
 	_tint.color.a = lerpf(_tint.color.a, 0.22 if _focusing else 0.0, 1.0 - exp(-10.0 * delta))
 	_clock.visible = _state not in ["off", "intro"]
-	_hint.visible = _state == "play"
-	_hint.text = ("Stick - aim     A - shoot     LB / RB - change Truth Bullet" if _pad
-			else "Mouse - aim     Click - shoot     Q / E / wheel - change Truth Bullet")
+	_hint.visible = false                    # bez podpowiedzi sterowania
 
 
 func _place(s: Dictionary) -> void:
@@ -718,11 +718,11 @@ func _draw_hud() -> void:
 	# --- zegar (Label) + pasek skupienia pod nim (prawy górny róg)
 	var bar := Rect2(Vector2(1500, 162), Vector2(300, 22))
 	draw_rect(bar.grow(4), DARK)
-	var fill := PINK.lerp(PINK_HI, 0.5 + 0.5 * sin(Time.get_ticks_msec() / 110.0)) if _focusing else PINK
+	var fill := FOCUS_COL.lerp(FOCUS_HI, 0.5 + 0.5 * sin(Time.get_ticks_msec() / 110.0)) if _focusing else FOCUS_COL
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * _focus, bar.size.y)), fill)
 	draw_rect(bar.grow(4), Color.WHITE, false, 3)
 	_star(Vector2(1830, 173), 17.0, Color.WHITE)
-	_star(Vector2(1830, 173), 11.0, PINK)
+	_star(Vector2(1830, 173), 11.0, FOCUS_COL)
 	# --- pasek postępu START -> FINISH (prawa krawędź)
 	var col := Rect2(Vector2(1846, 220), Vector2(40, 440))
 	draw_rect(col, DARK)

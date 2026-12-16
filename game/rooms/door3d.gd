@@ -234,7 +234,7 @@ func _build_plain(d: Dictionary) -> void:
 	_build_leaf(hinge, 1.0, w - 0.01, leaf_mat, panel_mat, groove, metal)
 	# piktogram na skrzydle (np. syrena / tryton na toaletach) - obraca się razem z drzwiami
 	if d.has("sign"):
-		_icon_plate(d.sign, Vector3(w / 2.0, 1.72, 0.046), hinge, 0.42)
+		_icon_plate(d.sign, Vector3(w / 2.0, 1.72 + leaf_h / 4.0, 0.046), hinge, 0.42)   # 1/4 drzwi nad wysokością oczu
 	# mała lampka nad drzwiami
 	var lamp := MeshInstance3D.new()
 	var sm := SphereMesh.new()

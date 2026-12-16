@@ -1084,7 +1084,7 @@ func _build_wainscot_and_paintings() -> void:
 				qm.size = Vector2(piece, 1.15)
 				q.mesh = qm
 				var m: StandardMaterial3D = wain.duplicate()
-				m.uv1_scale = Vector3(piece / 2.3, 1, 1)
+				m.uv1_scale = Vector3(maxf(1.0, roundf(piece / 0.575)) / 4.0, 1, 1)   # całe łuki (4 na kafel) - bez uciętych
 				q.material_override = m
 				q.position = Vector3(side * (width / 2 - 0.01), 0.575, pc)
 				q.rotation.y = -side * PI / 2
@@ -1113,7 +1113,7 @@ func _build_wainscot_and_paintings() -> void:
 			qm.size = Vector2(pw, 1.15)
 			q.mesh = qm
 			var m: StandardMaterial3D = wain.duplicate()
-			m.uv1_scale = Vector3(pw / 2.3, 1, 1)
+			m.uv1_scale = Vector3(maxf(1.0, roundf(pw / 0.575)) / 4.0, 1, 1)
 			q.material_override = m
 			q.position = Vector3(cx, 0.575, float(e[1]) + face * 0.01)
 			q.rotation.y = 0.0 if face > 0 else PI
@@ -1270,14 +1270,3 @@ func _build_ui() -> void:
 	_reticle.size = RETICLE.get_size()
 	_reticle.position = Vector2(960, 540) - _reticle.size / 2
 	layer.add_child(_reticle)
-	_hint = Label.new()
-	_hint.text = "WASD - walk   Mouse - look   Click - interact   Esc - free the cursor"
-	_hint.add_theme_font_size_override("font_size", 26)
-	_hint.add_theme_color_override("font_outline_color", Color(0.1, 0.02, 0.1))
-	_hint.add_theme_constant_override("outline_size", 8)
-	_hint.position = Vector2(560, 1000)
-	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(_hint)
-	var tw := create_tween()
-	tw.tween_interval(6.0)
-	tw.tween_property(_hint, "modulate:a", 0.0, 1.0)
