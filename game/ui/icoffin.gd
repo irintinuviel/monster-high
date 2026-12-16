@@ -339,6 +339,7 @@ func _show_system() -> void:
 	for spec in [["Save Game", _open_save.bind("save"), not can_save],
 			["Load Game", _open_save.bind("load"), not SaveGame.any_save()],
 			["Backlog", _open_backlog, false],
+			["Options", _open_options, false],
 			["Return to Title", _return_to_title, false]]:
 		var b := Button.new()
 		b.text = spec[0]
@@ -367,6 +368,12 @@ func _show_system() -> void:
 func _open_save(mode: String) -> void:
 	var w: MenuWindow = load("res://game/ui/menus/save_menu.gd").new()
 	w.mode = mode
+	get_tree().root.add_child(w)
+	w.closed.connect(func(): if _open and _state == "system": _show_system())
+
+
+func _open_options() -> void:
+	var w: MenuWindow = load("res://game/ui/menus/options_menu.gd").new()
 	get_tree().root.add_child(w)
 	w.closed.connect(func(): if _open and _state == "system": _show_system())
 
@@ -410,7 +417,7 @@ func _activate() -> void:
 			match APPS[_sel][0]:
 				"map":
 					close()
-					Hud.toggle_map()
+					Hud.toggle_map(false)
 				"bullets":
 					_show_bullets()
 				"presents":

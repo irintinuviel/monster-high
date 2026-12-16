@@ -12,6 +12,8 @@ const PRESENT_MACHINE := preload("res://game/ui/present_machine.gd")
 const FREE_TIME := preload("res://game/ui/free_time_banner.gd")
 const PRESENT_PICKER := preload("res://game/ui/present_picker.gd")
 const FRAGMENT := preload("res://game/ui/friendship_fragment.gd")
+const WHOS_LEFT := preload("res://game/ui/whos_left.gd")
+const NONSTOP_DEBATE := preload("res://game/ui/nonstop_debate.gd")
 const PICK_CANCEL := "#cancel"
 
 ## Pory dnia: identyfikator -> [ikona, napis na tabliczce].
@@ -90,6 +92,10 @@ var _machine: Control          # automat z prezentami w sklepie
 var _free_time: Control        # plansza FREE TIME (game/ui/free_time_banner.gd)
 var _picker: Control           # wybór prezentu dla ucznia (game/ui/present_picker.gd)
 var _fragment: Control         # plansza "Friendship Fragment obtained!"
+var _whos_left: Control        # plansza "Who's left?" (game/ui/whos_left.gd)
+var _debate: Control           # Nonstop Debate na rozprawie (game/ui/nonstop_debate.gd)
+var _last_chapter := ""        # ostatnia plansza rozdziału (do "Who's left?")
+var _last_chapter_sub := ""
 var _icoffin_button: Button
 var _time_state := ["day", ""]
 
@@ -107,6 +113,10 @@ func _ready() -> void:
 	add_child(ft_layer)
 	_free_time = FREE_TIME.new()
 	ft_layer.add_child(_free_time)
+	_whos_left = WHOS_LEFT.new()
+	ft_layer.add_child(_whos_left)
+	_debate = NONSTOP_DEBATE.new()
+	ft_layer.add_child(_debate)
 	var pick_layer := CanvasLayer.new()
 	pick_layer.layer = 89
 	add_child(pick_layer)
@@ -254,10 +264,11 @@ func mouse_over_ui() -> bool:
 
 
 func overlay_open() -> bool:
-	return _map.visible or _evidence.visible or is_confirm_open() or menu_open() \
+	return (_map.visible and not _map.get("live")) or _evidence.visible or is_confirm_open() or menu_open() \
 			or (_icoffin != null and _icoffin.is_open()) or (_machine != null and _machine.visible) \
 			or (_free_time != null and _free_time.visible) or (_picker != null and _picker.visible) \
-			or (_fragment != null and _fragment.visible)
+			or (_fragment != null and _fragment.visible) or (_whos_left != null and _whos_left.visible) \
+			or (_debate != null and _debate.is_running())
 
 
 ## Ekran automatu z prezentami (hotspot w sklepie: game/rooms/machine_hotspot.gd).
@@ -391,6 +402,45 @@ func friendship_fragment(who: String, old_level: int, new_level: int) -> void:
 	await _fragment.play(who, old_level, new_level)
 
 
+## Nonstop Debate (dane: game/data/debates.gd). Dialog czeka, aż gracz trafi właściwy punkt.
+func nonstop_debate(id: String) -> void:
+	if _debate.is_running():
+		return
+	Dialogic.paused = true
+	await _debate.play(id)
+	Dialogic.paused = false
+
+
+## Plansza "Who's left?"; newly = kto odpada teraz. Dialog czeka, aż gracz ją zamknie.
+func whos_left(newly: Array) -> void:
+	var paused_before: bool = Dialogic.paused
+	Dialogic.paused = true
+	var ch := _last_chapter if _last_chapter != "" else "Chapter " + str(int(get_chapter()))
+	await _whos_left.play(newly, ch, _last_chapter_sub)
+	Dialogic.paused = paused_before
+
+
+## Podgląd planszy "Who's left?" (klawisz F10, tylko w wersji testowej): Lagoona i Draculaura
+## odpadają na niby - lista zmarłych (GameState.trial_absent) wraca potem do stanu sprzed podglądu.
+func preview_whos_left() -> void:
+	if _whos_left.visible:
+		return
+	var saved: Dictionary = GameState.trial_absent.duplicate()
+	GameState.trial_absent.clear()
+	if _last_chapter == "":
+		_last_chapter = "Chapter 1"
+		_last_chapter_sub = "Family First"
+	await whos_left(["Lagoona", "Draculaura"])
+	GameState.trial_absent = saved
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
+			and event.keycode == KEY_F10:
+		get_viewport().set_input_as_handled()
+		preview_whos_left()
+
+
 ## Plansza FREE TIME; dialog czeka, aż zniknie.
 func free_time_banner() -> void:
 	var paused_before: bool = Dialogic.paused
@@ -400,6 +450,8 @@ func free_time_banner() -> void:
 
 
 func chapter_card(title: String, subtitle := "") -> void:
+	_last_chapter = title
+	_last_chapter_sub = subtitle
 	_card_title.text = title
 	_card_sub.text = subtitle
 	Sfx.play("chapter_card")
@@ -520,11 +572,15 @@ func toggle_icoffin() -> void:
 	_icoffin.toggle()
 
 
-func toggle_map() -> void:
+## live_ok = true (klawisz M): w korytarzu 3D mapa jest półprzezroczysta i można dalej chodzić.
+## Z iCoffina (live_ok = false) zawsze zwykła, pełna mapa - także w korytarzu.
+func toggle_map(live_ok := true) -> void:
 	_evidence.hide()
 	_map.visible = not _map.visible
 	Sfx.play("map_open" if _map.visible else "ui_back")
 	if _map.visible:
+		var scene := get_tree().current_scene
+		_map.call("set_live", live_ok and scene != null and scene.has_method("map_position"))
 		_map.call("refresh")
 
 

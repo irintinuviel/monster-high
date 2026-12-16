@@ -28,6 +28,10 @@ extends Node2D
 ## (hall_*); gdy pokój ich nie ma: drzwi, którymi się przyszło, albo pierwsze drzwi pokoju.
 ## Pokój bez żadnych drzwi i bez exit_room nie ma wyjścia przez Esc.
 @export var exit_room := ""
+## Drugie tło (np. pusty słoik po żabkach) - używane, gdy spełniony jest warunek
+## background_alt_if (jak show_if hotspotów, np. "ch1.zabki_zniknely"). Musi mieć ten sam rozmiar.
+@export var background_alt: Texture2D
+@export var background_alt_if := ""
 @export_group("Przewijanie")
 ## Gdzie ustawić widok przy wejściu (środek ekranu, w pikselach tła). (-1, -1) = środek tła.
 @export var camera_start := Vector2(-1, -1)
@@ -41,6 +45,7 @@ var _area := Vector2.ZERO   # rozmiar tła
 var _target := Vector2.ZERO # docelowy środek widoku
 
 static var _visited := {}
+var _bg_main: Texture2D
 
 
 func _ready() -> void:
@@ -79,6 +84,11 @@ func _on_variable_changed(_info: Dictionary) -> void:
 
 
 func _refresh_all(animated: bool) -> void:
+	var bg := get_node_or_null("Background") as Sprite2D
+	if bg and background_alt:
+		if _bg_main == null:
+			_bg_main = bg.texture
+		bg.texture = background_alt if GameState.check(background_alt_if) else _bg_main
 	for node in find_children("*", "", true, false):
 		if node.has_method("refresh_state"):
 			node.refresh_state(animated)
@@ -159,7 +169,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if exit_room != "" and event.is_action_pressed("ui_cancel") and Flow.can_interact():
 		get_viewport().set_input_as_handled()
 		Hud.hide_tooltip()
-		if await Hud.confirm("Leave the room?"):
+		if await Flow.ask_leave():
 			Router.go_to(exit_room)
 		return
 	# przeciąganie widoku prawym przyciskiem myszy

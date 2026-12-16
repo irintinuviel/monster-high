@@ -513,7 +513,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif exit_room != "" and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_set_hover(null)
-		if await Hud.confirm("Leave the room?"):
+		if await Flow.ask_leave():
 			Router.go_to(exit_room)
 
 

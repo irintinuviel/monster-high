@@ -53,6 +53,18 @@ directories/dch_directory={
 "Toralei": "res://characters/Toralei.dch"
 }
 directories/dtl_directory={
+"bite_blackboard": "res://dialogs/biteology/bite_blackboard.dtl",
+"bite_books": "res://dialogs/biteology/bite_books.dtl",
+"bite_camera": "res://dialogs/biteology/bite_camera.dtl",
+"bite_desk": "res://dialogs/biteology/bite_desk.dtl",
+"bite_frogs": "res://dialogs/biteology/bite_frogs.dtl",
+"bite_frogs_empty": "res://dialogs/biteology/bite_frogs_empty.dtl",
+"bite_jar_shelf": "res://dialogs/biteology/bite_jar_shelf.dtl",
+"bite_monitor": "res://dialogs/biteology/bite_monitor.dtl",
+"bite_plants": "res://dialogs/biteology/bite_plants.dtl",
+"bite_terrarium": "res://dialogs/biteology/bite_terrarium.dtl",
+"bite_textbook": "res://dialogs/biteology/bite_textbook.dtl",
+"bite_vine": "res://dialogs/biteology/bite_vine.dtl",
 "ch1_01": "res://dialogs/ch1/ch1_01.dtl",
 "ch1_02": "res://dialogs/ch1/ch1_02.dtl",
 "ch1_03_narada": "res://dialogs/ch1/ch1_03_narada.dtl",
@@ -91,6 +103,7 @@ directories/dtl_directory={
 "ft_rochelle": "res://dialogs/freetime/ft_rochelle.dtl",
 "ft_scarah": "res://dialogs/freetime/ft_scarah.dtl",
 "ft_toralei": "res://dialogs/freetime/ft_toralei.dtl",
+"leave_room": "res://dialogs/system/leave_room.dtl",
 "prolog_01": "res://dialogs/prolog/prolog_01.dtl",
 "prolog_02": "res://dialogs/prolog/prolog_02.dtl",
 "prolog_03": "res://dialogs/prolog/prolog_03.dtl",
@@ -147,6 +160,7 @@ variables={
 "butelki": false,
 "kaluza": false,
 "lodowka": false,
+"zabki_zniknely": false,
 "zbrodnia": false
 },
 "friendship": {

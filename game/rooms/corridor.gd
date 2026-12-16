@@ -11,6 +11,7 @@ extends Node3D
 ## Drzwi: {"label": nazwa na tabliczce, "side": "left"/"right"/"back"/"end",
 ##         "z": pozycja wzdłuż korytarza (m, ujemna = w głąb), "target": room_id,
 ##         opcjonalnie "style": "passage" (otwarte przejście do innego korytarza),
+##         przy przejściu "stairs": "up" / "down" - w ścianie jest otwór i widać schody,
 ##         "face": obrazek twarzy na tabliczce}.
 ## Strony liczą się patrząc od drzwi "back" w stronę "end" - tak jak na mapie pikselowej
 ## (game/ui/map_data.gd), kierunek marszu opisuje komentarz w scenie korytarza.
@@ -87,8 +88,12 @@ const TEX_CEIL_GREY := preload("res://art/corridor/ceiling_grey.png")
 @export_group("Wygląd")
 ## własna tekstura podłogi (np. dywan w akademiku); puste = płytki
 @export var floor_texture: Texture2D
+## Własna posadzka ma połysk jak domyślna (np. różowa na 2. piętrze).
+@export var floor_shiny := false
 ## szafki-trumny między kolumnami
 @export var lockers := true
+## Ławki na pustych kawałkach ściany (tam, gdzie nie ma szafek, drzwi ani dekoracji).
+@export var benches := false
 ## wystrój akademika: szary kamień, ciepłe światło i chodnik przez środek
 @export var cozy := false
 
@@ -101,6 +106,8 @@ const TEX_CEIL_GREY := preload("res://art/corridor/ceiling_grey.png")
 @export var reach := 7.0
 
 var _player: CharacterBody3D
+var _wall_used := {-1.0: [], 1.0: []}   # zajęte odcinki ścian [z_od, z_do] (szafki), dla ławek
+var _wall_mat: Material          # materiał ścian (dla przejść ze schodami)
 var _head: Node3D
 var _cam: Camera3D
 var _reticle: TextureRect
@@ -132,10 +139,12 @@ func _ready() -> void:
 func _build_geometry() -> void:
 	_build_shell()
 	_build_pillars_and_lights()
+	_build_vault_details()
 	_build_wainscot_and_paintings()
 	_build_doors()
 	_build_decorations()
 	_build_lockers()
+	_build_benches()
 	if cozy:
 		_build_cozy()
 
@@ -216,7 +225,7 @@ func _physics_process(delta: float) -> void:
 func ray_door() -> Door3D:
 	var from := _cam.global_position
 	var to := from - _cam.global_transform.basis.z * reach
-	var q := PhysicsRayQueryParameters3D.create(from, to)
+	var q := PhysicsRayQueryParameters3D.create(from, to, 1 | 2)     # warstwa 2: łuki schodów
 	q.exclude = [_player.get_rid()]
 	var r := get_world_3d().direct_space_state.intersect_ray(q)
 	if r and r.collider is Node and (r.collider as Node).has_meta("door3d"):
@@ -269,6 +278,20 @@ func _shoot(door: Door3D) -> void:
 		if locked_timeline != "":
 			Flow.play(locked_timeline)
 
+## Wejście w łuk ze schodami przenosi od razu (bez celowania i klikania).
+## Fragment korytarza (segment_mode) przekazuje to scenie, która steruje graczem.
+func _on_walked_in(door: Door3D) -> void:
+	# wejście na schody: od razu na inne piętro (bez otwierania drzwi i cofania kamery)
+	var root := get_tree().current_scene
+	if root == null or not root.has_method("_can_move") or not root.call("_can_move"):
+		return
+	var target: String = door.data.get("target", "")
+	if target != "" and Router.room_exists(target):
+		root.set("_busy", true)
+		root.set("_aimed", null)
+		Router.go_to(target)
+
+
 # ---------- budowa korytarza ----------
 
 func _mat(tex: Texture2D, color := Color.WHITE, uv_scale := 0.5, rough := 0.85) -> StandardMaterial3D:
@@ -309,7 +332,7 @@ func _build_environment() -> void:
 	env.background_color = Color(0.08, 0.05, 0.12)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.62, 0.56, 0.6) if cozy else Color(0.55, 0.45, 0.8)
-	env.ambient_light_energy = 0.6 if cozy else 0.55
+	env.ambient_light_energy = 0.6 if cozy else 0.3
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.26, 0.19, 0.22) if cozy else Color(0.25, 0.16, 0.38)
 	env.fog_density = 0.018 if cozy else 0.025
@@ -321,7 +344,7 @@ func _build_environment() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-60, 20, 0)
 	sun.light_color = Color(0.7, 0.75, 1.0)
-	sun.light_energy = 0.35
+	sun.light_energy = 0.35 if cozy else 0.18
 	add_child(sun)
 
 
@@ -330,8 +353,9 @@ func _build_environment() -> void:
 ## kilkoma lampami, więc długie ściany w jednym kawałku traciłyby światło.
 func _build_shell() -> void:
 	var w := width
-	var floor_mat := _mat(floor_texture if floor_texture else TEX_FLOOR, Color.WHITE, 0.5, 0.95 if floor_texture else 0.18)
+	var floor_mat := _mat(floor_texture if floor_texture else TEX_FLOOR, Color.WHITE, 0.5, 0.95 if floor_texture and not floor_shiny else 0.18)
 	var wall := _mat(TEX_WALL_GREY if cozy else TEX_WALL, Color(0.95, 0.95, 0.97) if cozy else Color(1.0, 0.97, 1.05), 0.33)
+	_wall_mat = wall
 	var vault := _mat(TEX_WALL_GREY if cozy else TEX_WALL, Color(0.6, 0.6, 0.62) if cozy else Color(0.6, 0.55, 0.7), 0.33)
 	# sklepienie: bryła, której spód ma kształt ostrołuku (żebra wystają z niego)
 	var arch := _arch_ring(w + 0.02, wall_height, height, 0.01)
@@ -356,9 +380,31 @@ func _build_shell() -> void:
 		vs.position.z = zc + seg / 2.0
 		add_child(vs)
 	if not open_back:
-		_box(Vector3(w + 2, height + 0.6, 0.4), Vector3(0, (height + 0.6) / 2, 0.2), wall)
+		_end_wall("back", 0.2, wall)
 	if not open_end:
-		_box(Vector3(w + 2, height + 0.6, 0.4), Vector3(0, (height + 0.6) / 2, -length - 0.2), wall)
+		_end_wall("end", -length - 0.2, wall)
+
+
+## Ściana na początku / końcu korytarza; przy schodach z otworem (resztę zasłania przejście).
+func _end_wall(side: String, z: float, wall: Material) -> void:
+	var w := width
+	var full := height + 0.6
+	var hole := -1.0
+	for d in doors:
+		if d.get("side", "") == side and d.has("stairs"):
+			hole = _stairs_hole(d) / 2.0
+	if hole < 0.0:
+		_box(Vector3(w + 2, full, 0.4), Vector3(0, full / 2, z), wall)
+		return
+	var side_w := (w + 2) / 2.0 - hole
+	for sx in [-1.0, 1.0]:
+		_box(Vector3(side_w, full, 0.4), Vector3(sx * (hole + side_w / 2.0), full / 2, z), wall)
+	_box(Vector3(hole * 2, full - wall_height, 0.4), Vector3(0, wall_height + (full - wall_height) / 2, z), wall)
+
+
+## Szerokość otworu w ścianie pod przejście ze schodami (z kamiennymi słupami).
+func _stairs_hole(d: Dictionary) -> float:
+	return float(d.get("width", 2.6)) + 0.8
 
 
 ## Otwory w bocznych ścianach (tam dochodzi inny korytarz).
@@ -367,6 +413,10 @@ func _openings(side: float) -> Array:
 	for d in doors:
 		if d.get("style", "") == "opening" and _on_side(d, side):
 			out.append(d)
+		elif d.has("stairs") and _on_side(d, side):     # za przejściem widać schody
+			var o: Dictionary = d.duplicate()
+			o["width"] = _stairs_hole(d)
+			out.append(o)
 	return out
 
 
@@ -387,7 +437,8 @@ func _in_opening(z: float, side: float, margin := 0.0) -> bool:
 func _wall_pieces(z_a: float, z_b: float, side: float, shrink := 0.0) -> Array:
 	var pieces := [[z_a, z_b]]
 	for d in _openings(side):
-		var hw := (float(d.get("width", width)) - shrink) / 2.0
+		var sh := minf(shrink, 0.4) if d.has("stairs") else shrink
+		var hw := (float(d.get("width", width)) - sh) / 2.0
 		var o_a := float(d.get("z", 0.0)) + hw
 		var o_b := float(d.get("z", 0.0)) - hw
 		var out := []
@@ -415,13 +466,6 @@ func _build_pillars_and_lights() -> void:
 	var bats := StandardMaterial3D.new()
 	bats.albedo_texture = TEX_BATS
 	bats.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	var flame := StandardMaterial3D.new()
-	flame.albedo_color = Color(1, 0.8, 0.45)
-	flame.emission_enabled = true
-	flame.emission = Color(1, 0.7, 0.35)
-	flame.emission_energy_multiplier = 3.0
-	var iron := StandardMaterial3D.new()
-	iron.albedo_color = Color(0.12, 0.1, 0.14)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	var span := width - 1.4                      # między wewnętrznymi ścianami kolumn
@@ -460,15 +504,19 @@ func _build_pillars_and_lights() -> void:
 			for side in [-1.0, 1.0]:
 				var x: float = side * (width / 2 - 0.75)
 				if not _in_opening(z, side, 0.35):
-					_box(Vector3(0.12, 0.35, 0.12), Vector3(x, 2.8, z), iron, false)
-					_box(Vector3(0.06, 0.14, 0.06), Vector3(x, 3.03, z), flame, false)
+					var sc := Sconce3D.new()         # kinkiet jak na sali rozpraw
+					sc.position = Vector3(x, 2.6, z)
+					sc.rotation.y = side * PI / 2.0   # ramię do środka korytarza
+					sc.scale = Vector3.ONE * 1.5
+					add_child(sc)
 				var light := OmniLight3D.new()
 				light.position = Vector3(x - side * 0.4, 3.1, z)
 				light.light_color = Color(1.0, 0.72, 0.48)
 				light.light_energy = 1.5
 				light.omni_range = 8.0
 				add_child(light)
-		else:
+		elif open_here:
+			# nad otworem nie ma żebra ani latarni: fioletowe światło pod sklepieniem
 			var up := OmniLight3D.new()
 			up.position = Vector3(0, wall_height + 1.2, z)
 			up.light_color = Color(1.0, 0.72, 0.5) if cozy else Color(0.55, 0.4, 1.0)
@@ -477,6 +525,243 @@ func _build_pillars_and_lights() -> void:
 			add_child(up)
 		z -= pillar_every
 		i += 1
+
+
+## Wysokość sklepienia (od spodu) nad punktem x w poprzek korytarza.
+func _vault_y(x: float) -> float:
+	var span := width + 0.02
+	var hgt := height - wall_height
+	var r := (hgt * hgt + span * span / 4.0) / span
+	var c := r - span / 2.0
+	var ax := clampf(absf(x), 0.0, span / 2.0)
+	return wall_height + sqrt(maxf(r * r - (ax + c) * (ax + c), 0.0))
+
+
+## Kawałek belki (prostopadłościan) z punktu a do b; up: w którą stronę "góra" belki.
+func _beam_xf(a: Vector3, b: Vector3, up: Vector3) -> Transform3D:
+	var f := (b - a).normalized()
+	var x := up.cross(f).normalized()
+	var y := f.cross(x).normalized()
+	return Transform3D(Basis(x, y, f), (a + b) / 2.0)
+
+
+## Wiele brył w jednej siatce (mniej obiektów = szybciej, a każde przęsło osobno,
+## bo renderer Compatibility oświetla obiekt najwyżej kilkoma lampami).
+func _merged(parts: Array, mat: Material) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for pr in parts:
+		st.append_from(pr[0], 0, pr[1])
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	add_child(mi)
+	return mi
+
+
+## Szczegóły sklepienia: żebra krzyżowe w każdym przęśle, żebro kalenicowe,
+## zworniki z kamienną rozetą, wiszące latarnie i girlandy z chorągiewek.
+func _build_vault_details() -> void:
+	var stone := StandardMaterial3D.new()
+	stone.albedo_texture = TEX_CEIL_GREY if cozy else TEX_CEIL
+	stone.albedo_color = Color(1.2, 1.2, 1.24) if cozy else Color(1.45, 1.2, 2.15)
+	stone.uv1_triplanar = true
+	stone.uv1_scale = Vector3.ONE * 0.6
+	stone.roughness = 0.7
+	var gold := StandardMaterial3D.new()
+	gold.albedo_color = Color(0.85, 0.62, 0.3)
+	gold.metallic = 0.7
+	gold.roughness = 0.35
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.13, 0.1, 0.16)
+	iron.metallic = 0.5
+	iron.roughness = 0.5
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.55, 0.2, 0.5)
+	glass.emission_enabled = true
+	glass.emission = Color(0.95, 0.35, 0.8)
+	glass.emission_energy_multiplier = 1.1
+	var flags := StandardMaterial3D.new()
+	flags.vertex_color_use_as_albedo = true
+	flags.cull_mode = BaseMaterial3D.CULL_DISABLED
+	flags.roughness = 0.9
+
+	# pozycje żeber poprzecznych (jak w _build_pillars_and_lights)
+	var ribs: Array = []                          # [z, czy jest żebro]
+	var z := -pillar_every / 2.0
+	while z > -length + 0.5:
+		ribs.append([z, not (_in_opening(z, -1.0, 0.35) or _in_opening(z, 1.0, 0.35))])
+		z -= pillar_every
+	var xs := width / 2.0 - 0.35                  # środek kolumny w poprzek
+	var box := BoxMesh.new()
+	box.size = Vector3(0.3, 0.3, 1.0)
+
+	for k in ribs.size():
+		var zr: float = ribs[k][0]
+		var has_rib: bool = ribs[k][1]
+		# --- przęsło między tym żebrem a następnym: żebra krzyżowe + kalenica + zwornik
+		if k + 1 < ribs.size() and has_rib and ribs[k + 1][1]:
+			var za := zr - 0.25
+			var zb: float = ribs[k + 1][0] + 0.25
+			var parts: Array = []
+			var steps := 14
+			for diag in [-1.0, 1.0]:
+				var prev := Vector3.ZERO
+				for j in steps + 1:
+					var t := float(j) / steps
+					var x: float = lerpf(-xs, xs, t) * diag
+					var p := Vector3(x, _vault_y(x) - 0.16, lerpf(za, zb, t))
+					if j > 0:
+						var len := prev.distance_to(p) + 0.05
+						var up := Vector3(-(_vault_y(x + 0.05) - _vault_y(x - 0.05)) / 0.1, 1.0, 0.0).normalized()
+						var xf := _beam_xf(prev, p, up)
+						xf.basis = xf.basis.scaled_local(Vector3(1, 1, len))
+						parts.append([box, xf])
+					prev = p
+			# kalenica: żebro wzdłuż szczytu
+			var ridge := BoxMesh.new()
+			ridge.size = Vector3(0.26, 0.22, absf(za - zb))
+			parts.append([ridge, Transform3D(Basis(), Vector3(0, height - 0.1, (za + zb) / 2.0))])
+			_merged(parts, stone)
+			# zwornik w skrzyżowaniu: rzeźbiona kamienna rozeta
+			var zm := (za + zb) / 2.0
+			var rp: Array = []
+			var disc := CylinderMesh.new()
+			disc.top_radius = 0.68
+			disc.bottom_radius = 0.6
+			disc.height = 0.24
+			disc.radial_segments = 24
+			rp.append([disc, Transform3D(Basis(), Vector3(0, height - 0.3, zm))])
+			var rim := TorusMesh.new()
+			rim.inner_radius = 0.52
+			rim.outer_radius = 0.66
+			rim.rings = 24
+			rim.ring_segments = 8
+			rp.append([rim, Transform3D(Basis(), Vector3(0, height - 0.43, zm))])
+			for pk in 8:                           # płatki rozety
+				var ang := TAU * pk / 8.0 + PI / 8.0
+				var petal := SphereMesh.new()
+				petal.radius = 0.12
+				petal.height = 0.16
+				petal.radial_segments = 12
+				petal.rings = 6
+				var pb := Basis(Vector3.UP, -ang).scaled(Vector3(2.1, 1.0, 1.0))
+				rp.append([petal, Transform3D(pb, Vector3(cos(ang) * 0.27, height - 0.45, zm + sin(ang) * 0.27))])
+			var bud := SphereMesh.new()                # środek
+			bud.radius = 0.13
+			bud.height = 0.2
+			rp.append([bud, Transform3D(Basis(), Vector3(0, height - 0.5, zm))])
+			for pk in 4:                           # liście tam, gdzie dochodzą żebra
+				var ang := TAU * pk / 4.0 + PI / 4.0
+				var leaf := SphereMesh.new()
+				leaf.radius = 0.11
+				leaf.height = 0.1
+				var lb := Basis(Vector3.UP, -ang).scaled(Vector3(2.2, 1.0, 1.0))
+				rp.append([leaf, Transform3D(lb, Vector3(cos(ang) * 0.72, height - 0.32, zm + sin(ang) * 0.72))])
+			_merged(rp, stone)
+			# ciemne tło między płatkami (wgłębienie)
+			var hollow := MeshInstance3D.new()
+			var hc := CylinderMesh.new()
+			hc.top_radius = 0.5
+			hc.bottom_radius = 0.5
+			hc.height = 0.02
+			hc.radial_segments = 24
+			hollow.mesh = hc
+			hollow.material_override = iron
+			hollow.position = Vector3(0, height - 0.43, zm)
+			add_child(hollow)
+		if not has_rib:
+			continue
+		if k % 2 == 1:
+			# --- latarnia na łańcuchu, zawieszona na szczycie żebra poprzecznego
+			var top := height - 0.73
+			var bottom := wall_height + 0.65
+			var lp: Array = []
+			var link := BoxMesh.new()
+			link.size = Vector3(0.05, 0.16, 0.05)
+			var y := top
+			var turn := false
+			while y > bottom + 0.1:
+				var xf := Transform3D(Basis(Vector3.UP, PI / 4.0 if turn else 0.0), Vector3(0, y - 0.08, zr))
+				lp.append([link, xf])
+				y -= 0.15
+				turn = not turn
+			var cap := CylinderMesh.new()
+			cap.top_radius = 0.06
+			cap.bottom_radius = 0.34
+			cap.height = 0.2
+			cap.radial_segments = 6
+			lp.append([cap, Transform3D(Basis(), Vector3(0, bottom - 0.1, zr))])
+			var foot := CylinderMesh.new()
+			foot.top_radius = 0.26
+			foot.bottom_radius = 0.05
+			foot.height = 0.18
+			foot.radial_segments = 6
+			lp.append([foot, Transform3D(Basis(), Vector3(0, bottom - 0.84, zr))])
+			for a6 in 6:                              # pionowe pręty ramy
+				var ang := TAU * (a6 + 0.5) / 6.0
+				var bar := BoxMesh.new()
+				bar.size = Vector3(0.04, 0.58, 0.04)
+				lp.append([bar, Transform3D(Basis(), Vector3(cos(ang) * 0.27, bottom - 0.47, zr + sin(ang) * 0.27))])
+			_merged(lp, iron)
+			var gl := MeshInstance3D.new()
+			var gc := CylinderMesh.new()
+			gc.top_radius = 0.3
+			gc.bottom_radius = 0.24
+			gc.height = 0.56
+			gc.radial_segments = 6
+			gl.mesh = gc
+			gl.material_override = glass
+			gl.position = Vector3(0, bottom - 0.47, zr)
+			add_child(gl)
+			var lamp := OmniLight3D.new()          # latarnia świeci na różowo
+			lamp.position = Vector3(0, bottom - 0.6, zr)
+			lamp.light_color = Color(1.0, 0.42, 0.78)
+			lamp.light_energy = 1.7
+			lamp.omni_range = 7.5
+			lamp.omni_attenuation = 1.4
+			add_child(lamp)
+		elif k % 4 == 2:
+			# --- girlanda z chorągiewek między kapitelami (przed kolumnami)
+			var zf := zr + 0.5
+			var x0 := -xs
+			var x1 := xs
+			var y0 := wall_height - 0.05
+			var sag := 0.75
+			var rope: Array = []
+			var cols := [Color(0.98, 0.36, 0.72), Color(0.55, 0.88, 0.3), Color(0.98, 0.82, 0.3), Color(0.3, 0.85, 0.85), Color(0.68, 0.42, 0.95)]
+			var st := SurfaceTool.new()
+			st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			var nflag := 11
+			var prev := Vector3(x0, y0, zf)
+			var rope_steps := 22
+			for j in rope_steps + 1:
+				var t := float(j) / rope_steps
+				var x := lerpf(x0, x1, t)
+				var p := Vector3(x, y0 - sag * (1.0 - pow(2.0 * t - 1.0, 2.0)), zf)
+				if j > 0:
+					var cyl2 := BoxMesh.new()
+					cyl2.size = Vector3(0.025, 0.025, prev.distance_to(p) + 0.01)
+					rope.append([cyl2, _beam_xf(prev, p, Vector3.FORWARD)])
+				prev = p
+			for j in nflag:
+				var t := (j + 0.5) / nflag
+				var x := lerpf(x0, x1, t)
+				var yc := y0 - sag * (1.0 - pow(2.0 * t - 1.0, 2.0))
+				var hw := (x1 - x0) / nflag * 0.42
+				var c: Color = cols[j % cols.size()]
+				st.set_color(c)
+				st.set_normal(Vector3.BACK)
+				st.add_vertex(Vector3(x - hw, yc, zf))
+				st.set_color(c)
+				st.add_vertex(Vector3(x + hw, yc, zf))
+				st.set_color(c.darkened(0.2))
+				st.add_vertex(Vector3(x, yc - 0.48, zf))
+			var fl := MeshInstance3D.new()
+			fl.mesh = st.commit()
+			fl.material_override = flags
+			add_child(fl)
+			_merged(rope, iron)
 
 
 ## Pierścień ostrołuku (żebro): rozpiętość span, początek łuku na y0, szczyt na y_top.
@@ -564,17 +849,26 @@ func _build_doors() -> void:
 		if d.get("style", "") == "opening":
 			continue
 		var dd: Dictionary = d.duplicate()
+		dd["wall_mat"] = _wall_mat
+		dd["wall_height"] = wall_height
 		match dd.get("side", ""):
 			"back":
-				if not dd.has("style") and dd.get("target", "") == "entrance":
-					dd["style"] = "grand"   # wielkie drzwi do holu, jak na tle holu
+				pass
 			"end":
 				if not dd.has("style") and not dd.has("double"):
 					dd["double"] = true
+		# ikona sali na tabliczce obok drzwi (tylko sale, które mają ikonę)
+		var icon_path := "res://art/ui/room_icons/%s.png" % dd.get("target", "")
+		if not dd.has("style") and not dd.has("face") and ResourceLoader.exists(icon_path):
+			dd["icon"] = icon_path
+		if not dd.has("style") and dd.get("target", "") == "entrance":
+			dd["style"] = "grand"           # wielkie drzwi do holu, jak na tle holu
+			dd["width"] = dd.get("width", 3.6)
 		var door := Door3D.new()
 		door.transform = _door_transform(dd)
 		add_child(door)
 		door.build(dd, NAME_FONT)
+		door.walked_in.connect(_on_walked_in.bind(door))
 
 
 func _has_door(side: String) -> bool:
@@ -588,7 +882,7 @@ func _door_near(z: float, side: float) -> bool:
 	for d in doors:
 		var s: String = d.get("side", "")
 		if (s == "left" and side < 0) or (s == "right" and side > 0):
-			var dw: float = d.get("width", 2.6 if d.get("style", "") == "passage" else (2.3 if d.get("double", false) else 1.5))
+			var dw: float = d.get("width", 3.6 if d.get("target", "") == "entrance" else (2.6 if d.get("style", "") == "passage" else (2.3 if d.get("double", false) else 1.5)))
 			if absf(float(d.get("z", 0.0)) - z) < dw / 2.0 + 1.2:
 				return true
 	for d in decorations:                     # dekoracje też zajmują miejsce przy ścianie
@@ -646,8 +940,119 @@ func _build_lockers() -> void:
 				body.add_child(cs)
 				body.transform = mi.transform
 				add_child(body)
+				_wall_used[side].append([lz - locker_width / 2.0, lz + locker_width / 2.0])
 				n += 1
 		z = z_next
+
+
+## Ławki: na każdym wolnym kawałku ściany między kolumnami (bez szafek, drzwi i dekoracji),
+## jeśli ma co najmniej BENCH_MIN m.
+const BENCH_MIN := 1.0
+const BENCH_MAX := 3.0
+
+func _build_benches() -> void:
+	if not benches:
+		return
+	for side in [-1.0, 1.0]:
+		var used: Array = _wall_used[side].duplicate()
+		for d in doors:
+			if not _on_side(d, side):
+				continue
+			var dw: float = d.get("width", 3.6 if d.get("target", "") == "entrance" else (2.6 if d.get("style", "") == "passage" else (2.3 if d.get("double", false) else 1.5)))
+			# przy drzwiach sal nic (tak jak szafki), przy otwartym przejściu tylko jego brzeg
+			var extra := 0.12 if d.get("style", "") == "opening" else 1.2
+			var dz := float(d.get("z", 0.0))
+			used.append([dz - dw / 2.0 - extra, dz + dw / 2.0 + extra])
+		for d in decorations:
+			if _on_side(d, side):
+				var half: float = CorridorProps.HALF_WIDTH.get(d.get("type", ""), 0.6)
+				var dz2 := float(d.get("z", 0.0))
+				used.append([dz2 - half - 0.3, dz2 + half + 0.3])
+		# przęsła między kolumnami + kawałek ściany przed pierwszą kolumną (od początku korytarza)
+		var spans := []
+		spans.append([-pillar_every / 2.0 + 0.6, -0.35])
+		var z := -pillar_every / 2.0
+		while z > -length + 0.5:
+			spans.append([maxf(z - pillar_every + 0.6, -length + (0.35 if not open_end else 0.6)), z - 0.6])
+			z -= pillar_every
+		for sp in spans:
+			var lo: float = sp[0]
+			var hi: float = sp[1]
+			for gap in _free_gaps(lo, hi, used):
+				var glen: float = gap[1] - gap[0]
+				if glen >= BENCH_MIN:
+					_bench(side, (gap[0] + gap[1]) / 2.0, minf(glen - 0.2, BENCH_MAX))
+
+
+func _free_gaps(lo: float, hi: float, used: Array) -> Array:
+	var cuts := used.filter(func(u): return u[1] > lo and u[0] < hi)
+	cuts.sort_custom(func(a, b): return a[0] < b[0])
+	var out := []
+	var cur := lo
+	for u in cuts:
+		if u[0] > cur:
+			out.append([cur, minf(u[0], hi)])
+		cur = maxf(cur, u[1])
+	if cur < hi:
+		out.append([cur, hi])
+	return out
+
+
+## Drewniana ławka z wysokim oparciem i fioletową poduszką, oparciem do ściany.
+func _bench(side: float, z: float, ln: float) -> void:
+	var b := Node3D.new()
+	b.name = "Bench"
+	b.set_meta("bench", true)
+	b.transform = Transform3D(Basis(Vector3.UP, -side * PI / 2.0), Vector3(side * (width / 2.0 - 0.12), 0, z))
+	add_child(b)
+	var wood := _mat(TEX_WOOD, Color(0.8, 0.6, 0.5), 1.2, 0.65)
+	var dark := _mat(TEX_WOOD, Color(0.5, 0.34, 0.27), 1.2, 0.7)
+	var velvet := StandardMaterial3D.new()
+	velvet.albedo_color = Color(0.56, 0.2, 0.62)
+	velvet.roughness = 0.95
+	var gold := StandardMaterial3D.new()
+	gold.albedo_color = Color(0.85, 0.65, 0.3)
+	gold.metallic = 0.8
+	gold.roughness = 0.35
+	var part := func(size: Vector3, pos: Vector3, m: Material) -> void:
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = size
+		mi.mesh = bm
+		mi.material_override = m
+		mi.position = pos
+		b.add_child(mi)
+	part.call(Vector3(ln, 0.08, 0.52), Vector3(0, 0.44, 0.34), wood)            # siedzisko
+	part.call(Vector3(ln - 0.14, 0.08, 0.46), Vector3(0, 0.52, 0.36), velvet)   # poduszka
+	part.call(Vector3(ln - 0.1, 0.1, 0.06), Vector3(0, 0.32, 0.58), dark)       # listwa z przodu
+	part.call(Vector3(ln, 0.68, 0.06), Vector3(0, 0.86, 0.08), dark)             # oparcie
+	var slats := maxi(2, int(ln / 0.3))
+	for k in slats:                                                              # pionowe szczebliny
+		var x := -ln / 2.0 + (k + 0.5) * ln / slats
+		part.call(Vector3(0.07, 0.56, 0.05), Vector3(x, 0.86, 0.12), wood)
+	part.call(Vector3(ln + 0.1, 0.08, 0.14), Vector3(0, 1.22, 0.08), wood)      # górna listwa
+	for sx in [-1.0, 1.0]:
+		var ex: float = sx * (ln / 2.0 + 0.03)
+		part.call(Vector3(0.1, 0.44, 0.5), Vector3(ex, 0.22, 0.34), dark)        # boki (nogi)
+		part.call(Vector3(0.1, 1.3, 0.12), Vector3(ex, 0.65, 0.08), wood)       # słupki oparcia
+		part.call(Vector3(0.1, 0.3, 0.08), Vector3(ex, 0.64, 0.55), wood)        # podpórka podłokietnika
+		part.call(Vector3(0.14, 0.06, 0.58), Vector3(ex, 0.8, 0.32), wood)       # podłokietnik
+		var ball := MeshInstance3D.new()                                         # złote gałki
+		var sm := SphereMesh.new()
+		sm.radius = 0.07
+		sm.height = 0.14
+		ball.mesh = sm
+		ball.material_override = gold
+		ball.position = Vector3(ex, 1.35, 0.08)
+		b.add_child(ball)
+	var body := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = Vector3(ln + 0.2, 1.0, 0.65)
+	cs.shape = sh
+	cs.position = Vector3(0, 0.5, 0.32)
+	body.add_child(cs)
+	b.add_child(body)
 
 
 ## Boazeria z gotyckimi płycinami wzdłuż ścian i obrazy w złotych ramach.
@@ -769,6 +1174,21 @@ func _painting(tex: Texture2D, size: Vector2, side: float, z: float) -> void:
 
 
 # ---------- zapis gry: gdzie stoi gracz ----------
+
+## Pozycja gracza dla mapy (półprzezroczysta mapa w korytarzu): korytarz, w którym stoi,
+## punkt w świecie (x, z) i kierunek patrzenia. Mapa parteru i 2F jest rysowana w tych
+## samych współrzędnych (tools/map3d/bake_map3d.py).
+func map_position() -> Dictionary:
+	return _map_pos_in(self)
+
+
+func _map_pos_in(c: Node3D) -> Dictionary:
+	if _player == null or c == null:
+		return {}
+	var p := _player.global_position
+	var f := -_player.global_transform.basis.z
+	return {"room": c.get("room_id"), "world": Vector2(p.x, p.z), "dir": Vector2(f.x, f.z).normalized()}
+
 
 func get_save_state() -> Dictionary:
 	return {"pos": _player.global_position, "yaw": _player.rotation.y, "pitch": _head.rotation.x}

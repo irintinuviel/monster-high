@@ -1,0 +1,8 @@
+# Pytanie przy wyjściu z pokoju (Esc / B), uruchamiane przez Flow.ask_leave().
+# Wynik w {ft.answer}: "yes" albo "no".
+Would you like to leave the room?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]

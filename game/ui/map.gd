@@ -10,6 +10,11 @@ extends Control
 ## przycisk). Pad: RT / LT = przybliż / oddal (wokół celownika), prawa gałka = przesuwanie.
 ## Schody przełączają piętro, tak samo zakładki, strzałki / krzyżak w lewo-prawo.
 ##
+## W korytarzu 3D mapa jest półprzezroczysta i nie zatrzymuje gracza ("na żywo", set_live):
+## można dalej chodzić, a różowa strzałka pokazuje, gdzie stoi i dokąd patrzy
+## (mapa parteru i 2F jest rysowana z korytarzy 3D: tools/map3d/bake_map3d.py,
+## pozycja w świecie przeliczana przez "world" w map_data.gd).
+##
 ## W czasie wolnym (Flow.Mode.FREE) na planie widać skulette uczniów w pokojach, w których
 ## stoją: dzieci węzła "Characters" w scenach pokoi (z ich warunkiem show_if), a Frankie
 ## tam, gdzie jest gracz. Ikony: art/ui/skulettes/<Imię>.png.
@@ -38,6 +43,7 @@ const DRAG_START := 8.0         # px ruchu, po którym klik staje się przeciąg
 static var _cast := {}
 var _here := {}                 # room_id -> imiona widoczne teraz
 var _icons := {}                # imię -> tekstura
+var _room_icons := {}           # ścieżka -> tekstura (pokoje w akademiku); wczytane przed rysowaniem
 
 var _floor := 0
 var _views: Array = []          # per piętro: {"tex": TextureRect, "img": Image, "mat": ShaderMaterial, "rooms": {index: room}}
@@ -57,6 +63,12 @@ var _drag_button := 0           # przycisk trzymany nad planem (0 = brak)
 var _drag_from := Vector2.ZERO
 var _dragging := false
 var _press_idx := -1
+var live := false                 # półprzezroczysta mapa w korytarzu, gracz chodzi dalej
+var _dim: ColorRect
+var _marker: Control              # strzałka gracza (dziecko planu bieżącego piętra)
+var _marker_at := {}              # ostatnia pozycja {"floor", "pos", "dir"}
+var _blink := 0.0
+var _live_room := ""              # korytarz, dla którego ostatnio podświetlono mapę
 
 
 func _ready() -> void:
@@ -65,6 +77,7 @@ func _ready() -> void:
 	dim.color = Color(0.07, 0.025, 0.11, 1.0)
 	add_child(dim)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_dim = dim
 	_build_header()
 	_clip = Control.new()
 	_clip.position = MAP_AREA.position
@@ -76,6 +89,9 @@ func _ready() -> void:
 	for i in DATA.FLOORS.size():
 		_views.append(_build_floor(DATA.FLOORS[i]))
 	_build_panel()
+	_marker = Control.new()
+	_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_marker.draw.connect(_draw_marker)
 	show_floor(0)
 
 
@@ -148,6 +164,9 @@ func _build_floor(f: Dictionary) -> Dictionary:
 	for r in f.rooms:
 		rooms[int(r.index)] = r
 	var boxes := _room_boxes(ids.get_image(), tex.get_width() / float(ids.get_width()))
+	for r in f.rooms:
+		if r.has("icon") and not _room_icons.has(r.icon) and ResourceLoader.exists(r.icon):
+			_room_icons[r.icon] = load(r.icon)
 	var labels := Control.new()
 	labels.set_anchors_preset(Control.PRESET_FULL_RECT)
 	labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -196,7 +215,23 @@ func _panel_label(pos: Vector2, font: Font, size: int, color: Color) -> Label:
 func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes: Dictionary) -> void:
 	# px = piksele ekranu na komórkę planu
 	var base := int(clampf(px * 6.0, 16, 26))
+	# pokoje uczniów w akademiku: wszystkie skulette w jednym rozmiarze (najmniejszy pokój)
+	var icon_s := INF
 	for r in f.rooms:
+		if r.pos != null and r.has("icon") and boxes.has(int(r.index)):
+			var bx0: Rect2 = boxes[int(r.index)]
+			icon_s = minf(icon_s, minf(bx0.size.x, bx0.size.y) * 0.86)
+	for r in f.rooms:
+		if r.pos != null and r.has("icon") and boxes.has(int(r.index)):
+			# monochromatyczne skulette zamiast napisu, proporcje bez zmian
+			var tex: Texture2D = _room_icons.get(r.icon)
+			var bx: Rect2 = boxes[int(r.index)]
+			if tex:
+				var ts := tex.get_size()
+				var k := icon_s / maxf(ts.x, ts.y)
+				var dsz := ts * k
+				c.draw_texture_rect(tex, Rect2(bx.get_center() - dsz / 2.0, dsz), false)
+			continue
 		if r.pos == null or r.label == "":
 			continue
 		var pos: Vector2 = r.pos
@@ -206,6 +241,8 @@ func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes
 			var w := LABEL_FONT.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, base).x
 			var left := pos.x < img_size.x / 2
 			var at := Vector2(pos.x - w - 6 if left else pos.x + 6, pos.y + base * 0.35)
+			if f.has("world"):                     # mapa z korytarzy 3D: napis wyśrodkowany nad schodami
+				at = Vector2(pos.x - w / 2.0, pos.y)
 			c.draw_string_outline(LABEL_FONT, at, t, HORIZONTAL_ALIGNMENT_LEFT, -1, base, 6, Color("#1d0a2a"))
 			c.draw_string(LABEL_FONT, at, t, HORIZONTAL_ALIGNMENT_LEFT, -1, base, PALE)
 			continue
@@ -220,43 +257,45 @@ func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes
 		var sub := String(r.sub)
 		var sub_size := maxi(size - 4, 13)
 		var h := lines.size() * size * 1.1 + (sub_size * 1.3 if sub != "" else 0.0)
-		var y := pos.y - h / 2 + size * 0.85
+		# uczniowie w pokoju: napis i ikony razem, na środku pokoju
+		var names: Array = _here.get(String(r.id), []).filter(func(n): return _icon(n) != null) if _here.has(String(r.id)) else []
+		var box: Rect2 = boxes.get(int(r.index), Rect2(pos, Vector2.ZERO))
+		var grid := _icon_grid(names.size(), box.size.x - 8, box.size.y - h - 10) if not names.is_empty() else Vector3.ZERO
+		var icons_h := grid.z * grid.x * 0.82 + grid.x * 0.18 + 4.0 if not names.is_empty() else 0.0
+		var y := pos.y - (h + icons_h) / 2 + size * 0.85
+		if not names.is_empty():
+			_draw_icons(c, names, Rect2(box.position.x + 4, pos.y - (h + icons_h) / 2 + h + 4, box.size.x - 8, icons_h - 4), grid)
 		for ln in lines:
 			c.draw_string(LABEL_FONT, Vector2(pos.x - max_w / 2, y), ln, HORIZONTAL_ALIGNMENT_CENTER, max_w, size, INK)
 			y += size * 1.1
 		if sub != "":
 			c.draw_string(SUB_FONT, Vector2(pos.x - max_w / 2, y + 2), sub, HORIZONTAL_ALIGNMENT_CENTER, max_w, sub_size, Color(INK, 0.75))
-	# uczniowie w pokojach
-	for r in f.rooms:
-		if r.pos == null or not _here.has(String(r.id)) or not boxes.has(int(r.index)):
-			continue
-		var names: Array = _here[String(r.id)].filter(func(n): return _icon(n) != null)
-		_draw_icons(c, names, boxes[int(r.index)], r.pos.y + base * 0.9)
 
 
-## Ikony w dolnej części pokoju (pod napisem), w rzędach; za mało miejsca = mniejsze ikony.
-func _draw_icons(c: Control, names: Array, box: Rect2, top: float) -> void:
-	var area := Rect2(box.position.x + 4, maxf(top, box.position.y + 4), box.size.x - 8, 0)
-	area.size.y = box.end.y - 4 - area.position.y
-	if area.size.y < 14:                      # niski pokój: ikony na całej wysokości
-		area = box.grow(-4)
-	var n := names.size()
+## Rozmiar ikon (x), liczba kolumn (y) i rzędów (z) dla n ikon w podanym miejscu.
+func _icon_grid(n: int, w: float, max_h: float) -> Vector3:
 	var s := ICON_MAX
+	max_h = maxf(max_h, 14.0)
 	while s > 12:
-		var cols := floori(area.size.x / (s * 0.82))
-		if cols > 0 and ceili(n / float(cols)) * s * 0.82 <= area.size.y + s * 0.18:
+		var cols := maxi(floori(w / (s * 0.82)), 1)
+		if ceili(n / float(cols)) * s * 0.82 + s * 0.18 <= max_h:
 			break
 		s -= 1.0
-	var step := s * 0.82                       # ikony lekko na siebie zachodzą
-	var cols := maxi(floori(area.size.x / step), 1)
-	var rows := ceili(n / float(cols))
+	var c := maxi(floori(w / (s * 0.82)), 1)
+	return Vector3(s, c, ceili(n / float(c)))
+
+
+## Ikony w rzędach, wyśrodkowane w podanym prostokącie (lekko na siebie zachodzą).
+func _draw_icons(c: Control, names: Array, area: Rect2, grid: Vector3) -> void:
+	var s := grid.x
+	var cols := int(grid.y)
+	var step := s * 0.82
+	var n := names.size()
 	for i in n:
 		var row := i / cols
 		var in_row := mini(cols, n - row * cols)
 		var x := area.get_center().x - (in_row - 1) * step / 2.0 + (i % cols) * step
 		var y := area.position.y + s / 2.0 + row * step
-		if rows * step < area.size.y:          # pionowo na środku wolnego miejsca
-			y += (area.size.y - rows * step) / 2.0
 		var tex := _icon(names[i])
 		if tex:
 			c.draw_texture_rect(tex, Rect2(x - s / 2.0, y - s / 2.0, s, s), false)
@@ -384,7 +423,13 @@ func _update_here() -> void:
 
 ## Pokój na planie: pokoje uczniów leżą w akademiku.
 static func _map_id(room_id: String) -> String:
-	return "dorms" if room_id.begins_with("dorm_") else room_id
+	if room_id.begins_with("dorm_"):
+		for f in DATA.FLOORS:              # pokój ucznia narysowany na planie
+			for r in f.rooms:
+				if r.id == room_id:
+					return room_id
+		return "dorms"
+	return room_id
 
 
 ## Dzieli napis na 1-2 linie mieszczące się w szerokości; [] gdy się nie da.
@@ -496,7 +541,10 @@ func _on_clip_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	if not visible or not get_window().has_focus():
+	if not visible:
+		return
+	_update_marker(delta)
+	if live or not get_window().has_focus():
 		return
 	var lt := 0.0
 	var rt := 0.0
@@ -516,7 +564,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
+	if not visible or live:
 		return
 	if event.is_action_pressed("ui_left"):
 		show_floor(_floor - 1)
@@ -638,3 +686,85 @@ func _title(s: String) -> String:
 ## Dla pada: czy celownik jest nad klikalnym pokojem (zwalnia celownik).
 func pad_on_target() -> bool:
 	return visible and _hover >= 0 and _hover_ok
+
+
+# ---------- mapa na żywo (korytarze) ----------
+
+## on = true: półprzezroczysta, bez przyciemnienia, klikanie przechodzi do gry.
+func set_live(on: bool) -> void:
+	live = on
+	_dim.color.a = 0.0 if on else 1.0
+	modulate.a = 0.72 if on else 1.0
+	var filt := Control.MOUSE_FILTER_IGNORE if on else Control.MOUSE_FILTER_STOP
+	_clip.mouse_filter = filt
+	for v in _views:
+		(v.tex as TextureRect).mouse_filter = filt
+	for t in _tabs:
+		t.mouse_filter = filt
+	_update_marker(0.0)
+
+
+func _update_marker(delta: float) -> void:
+	_blink += delta
+	var scene := get_tree().current_scene
+	if live and (scene == null or not scene.has_method("map_position")):
+		set_live(false)                # wyszliśmy z korytarza - zwykła mapa nie zostaje na ekranie
+		hide()
+		return
+	_marker_at = scene.call("map_position") if scene and scene.has_method("map_position") else {}
+	if live and Router.current_room_id != _live_room:
+		_live_room = Router.current_room_id     # przeszliśmy do innego korytarza: nowe podświetlenie
+		refresh()
+	if _marker_at.is_empty():
+		if _marker.get_parent():
+			_marker.get_parent().remove_child(_marker)
+		return
+	# piętro, na którym jest ten korytarz (i które ma przeliczenie świat -> mapa)
+	var fi := -1
+	for i in DATA.FLOORS.size():
+		var f: Dictionary = DATA.FLOORS[i]
+		if not f.has("world"):
+			continue
+		for r in f.rooms:
+			if r.id == _marker_at.room:
+				fi = i
+	if fi < 0:
+		if _marker.get_parent():
+			_marker.get_parent().remove_child(_marker)
+		return
+	var w: Dictionary = DATA.FLOORS[fi].world
+	var at: Vector2 = _marker_at.world
+	var look: Vector2 = _marker_at.dir
+	if w.has("places") and w.places.has(_marker_at.room):
+		# osobna scena (akademik): położona na planie za swoimi drzwiami
+		var pl: Dictionary = w.places[_marker_at.room]
+		var right := Vector2(-pl.f.y, pl.f.x)
+		at = pl.o + pl.f * (-at.y + float(pl.off)) + right * at.x
+		look = pl.f * -look.y + right * look.x
+	var map_pos: Vector2 = (at - w.origin) * float(w.px_per_m)
+	if live and fi != _floor:
+		show_floor(fi)
+	var view: TextureRect = _views[fi].tex
+	if _marker.get_parent() != view:
+		if _marker.get_parent():
+			_marker.get_parent().remove_child(_marker)
+		view.add_child(_marker)
+	_marker.position = map_pos
+	_marker.set_meta("dir", look)
+	_marker.queue_redraw()
+
+
+func _draw_marker() -> void:
+	if _marker_at.is_empty():
+		return
+	var d: Vector2 = _marker.get_meta("dir", _marker_at.dir)
+	if d == Vector2.ZERO:
+		d = Vector2.UP
+	var r := 9.0 + sin(_blink * 6.0) * 1.5
+	_marker.draw_circle(Vector2.ZERO, r + 7.0, Color(PINK, 0.25))
+	var side := Vector2(-d.y, d.x)
+	var tip := d * 14.0
+	var pts := PackedVector2Array([tip, -d * 7.0 + side * 9.0, -d * 2.0, -d * 7.0 - side * 9.0])
+	_marker.draw_colored_polygon(pts, PINK)
+	pts.append(tip)
+	_marker.draw_polyline(pts, INK, 2.5, true)

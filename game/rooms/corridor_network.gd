@@ -35,8 +35,8 @@ static func segments() -> Array:
 			"doors": [
 				{"label": "Entrance Hall", "side": "back", "z": 0.0, "target": "entrance"},
 				{"label": "Library", "side": "left", "z": -2.6, "target": "library"},
-				{"label": "Stairs to 2F", "side": "left", "z": -6.2, "target": "hall_2f", "style": "passage"},
-				{"label": "Dorms", "side": "left", "z": -11.0, "target": "dorms", "style": "passage"},
+				{"label": "Stairs to 2F", "side": "left", "z": -6.2, "target": "hall_2f", "style": "passage", "stairs": "up"},
+				{"label": "Dorms", "side": "left", "z": -11.0, "target": "dorms", "style": "dorms", "width": 3.2},
 				{"label": "History Class", "side": "right", "z": -11.0, "target": "projector_room"},
 				{"label": "Creepateria", "side": "right", "z": -30.0, "target": "creepateria"},
 			],
@@ -44,7 +44,7 @@ static func segments() -> Array:
 		{"id": "hall_north", "name": "North Hallway", "length": L_NORTH, "yaw": -90.0,
 			"pos": Vector3(-NORTH_JOIN, 0, zn),
 			"doors": [
-				{"label": "Toilets", "side": "back", "z": 0.0, "target": "toilets"},
+				{"label": "Toilets", "side": "back", "z": 0.0, "target": "toilets", "style": "plain"},
 				{"side": "right", "z": -NORTH_JOIN, "style": "opening", "width": GAP},
 				{"label": "Casketball Court", "side": "left", "z": -15.0, "target": "casketball_court"},
 				{"label": "Locker Room", "side": "left", "z": -21.5, "target": "locker_room"},
@@ -54,7 +54,7 @@ static func segments() -> Array:
 		{"id": "hall_east", "name": "East Hallway", "length": L_EAST, "yaw": 180.0,
 			"pos": Vector3(xe, 0, zn + W / 2.0), "open_back": true,
 			"doors": [
-				{"label": "Catacombs", "side": "left", "z": -24.0, "target": "catacombs", "double": true},
+				{"label": "Catacombs", "side": "left", "z": -24.0, "target": "catacombs", "style": "crypt", "width": 3.4},
 				{"label": "History Class", "side": "right", "z": -27.0, "target": "projector_room"},
 				{"side": "left", "z": -L_EAST + W / 2.0, "style": "opening", "width": GAP},
 			],
@@ -70,6 +70,11 @@ static func segments() -> Array:
 			"decorations": []},
 	]
 
+## Układ korytarzy tego piętra (corridor_network_2f.gd podaje własny).
+func _layout() -> Array:
+	return segments()
+
+
 ## którymi drzwiami gracz ostatnio wyszedł: {"room": dokąd, "seg": z którego korytarza}
 static var _last_exit := {}
 
@@ -77,9 +82,14 @@ var _segs: Array[Node3D] = []
 var _cur: Node3D
 
 
+## Ławki na pustych kawałkach ścian (parter tak, 2. piętro nie - corridor_network_2f.gd).
+func _init() -> void:
+	benches = true
+
+
 func _ready() -> void:
 	CorridorProps.water_materials.clear()
-	for s in segments():
+	for s in _layout():
 		var c: Node3D = CORRIDOR.new()
 		c.name = s.id
 		c.segment_mode = true
@@ -90,6 +100,10 @@ func _ready() -> void:
 		c.open_back = s.get("open_back", false)
 		c.open_end = s.get("open_end", false)
 		c.locked_timeline = locked_timeline
+		c.benches = benches
+		if floor_texture:
+			c.floor_texture = floor_texture
+			c.floor_shiny = floor_shiny
 		var ds: Array[Dictionary] = []
 		ds.assign(s.doors)
 		c.doors = ds
@@ -177,6 +191,11 @@ func _place_at_previous_door() -> void:
 
 
 ## local: pozycja w układzie korytarza c, yaw: 0 = twarzą w głąb korytarza.
+func map_position() -> Dictionary:
+	var c := _segment_at(_player.global_position) if _player else null
+	return _map_pos_in(c if c else _cur) if (c or _cur) else {}
+
+
 func _place_in(c: Node3D, local: Vector3, yaw: float) -> void:
 	local.y = 0.0
 	_player.global_position = c.to_global(local)

@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/corridor_network_2f.gd" id="1"]
+[ext_resource type="AudioStream" path="res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg" id="2"]
+
+; 2. piętro: jedna przestrzeń z czterech korytarzy (game/rooms/corridor_network_2f.gd).
+; Ta scena tylko mówi, w którym korytarzu zacząć (2F East Hallway).
+[node name="hall_2f_east" type="Node3D"]
+script = ExtResource("1")
+room_id = "hall_2f_east"
+display_name = "2F East Hallway"
+music = ExtResource("2")

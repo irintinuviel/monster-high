@@ -1,18 +1,21 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
 [ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
 [ext_resource type="Texture2D" path="res://art/rooms/biteology.png" id="bg"]
+[ext_resource type="Texture2D" path="res://art/rooms/biteology_empty.png" id="bg_empty"]
 
 [node name="biteology" type="Node2D"]
 script = ExtResource("room")
 room_id = "biteology"
 display_name = "Biteology"
 assemble_on_enter = false
+background_alt = ExtResource("bg_empty")
+background_alt_if = "ch1.zabki_zniknely"
 
 [node name="Background" type="Sprite2D" parent="."]
 texture_filter = 4
-scale = Vector2(0.697674, 0.697674)
+scale = Vector2(0.714286, 0.714286)
 texture = ExtResource("bg")
 centered = false
 
@@ -26,4 +29,110 @@ label = "Hallway"
 target_room = "hall_south"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorHallway"]
-polygon = PackedVector2Array(345, 950, 345, 620, 380, 545, 450, 505, 520, 545, 560, 620, 560, 950)
+polygon = PackedVector2Array(330, 1045, 330, 610, 375, 520, 465, 480, 555, 520, 600, 610, 600, 1045)
+
+[node name="FrogJar" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Frog Jar"
+timeline = "bite_frogs"
+show_if = "!ch1.zabki_zniknely"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/FrogJar"]
+polygon = PackedVector2Array(1664, 664, 1792, 664, 1800, 872, 1656, 872)
+
+[node name="FrogJarEmpty" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Empty Jar"
+timeline = "bite_frogs_empty"
+show_if = "ch1.zabki_zniknely"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/FrogJarEmpty"]
+polygon = PackedVector2Array(1664, 664, 1792, 664, 1800, 872, 1656, 872)
+
+[node name="Blackboard" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Blackboard"
+timeline = "bite_blackboard"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Blackboard"]
+polygon = PackedVector2Array(1304, 576, 1656, 576, 1656, 752, 1304, 752)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "bite_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1296, 272, 1680, 272, 1680, 552, 1296, 552)
+
+[node name="Desk" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Teacher's Desk"
+timeline = "bite_desk"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Desk"]
+polygon = PackedVector2Array(1090, 620, 1395, 620, 1395, 975, 1090, 975)
+
+[node name="Vine" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Giant Vine"
+timeline = "bite_vine"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Vine"]
+polygon = PackedVector2Array(965, 304, 1090, 304, 1090, 830, 965, 830)
+
+[node name="Plants" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Carnivorous Plants"
+timeline = "bite_plants"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Plants"]
+polygon = PackedVector2Array(2410, 885, 2700, 885, 2700, 1095, 2410, 1095)
+
+[node name="Terrarium" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Terrariums"
+timeline = "bite_terrarium"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Terrarium"]
+polygon = PackedVector2Array(2392, 630, 2560, 630, 2560, 750, 2392, 750)
+
+[node name="Terrarium2" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Terrariums"
+timeline = "bite_terrarium"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Terrarium2"]
+polygon = PackedVector2Array(2645, 790, 2800, 790, 2800, 915, 2645, 915)
+
+[node name="Shelf" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Potion Shelf"
+timeline = "bite_jar_shelf"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Shelf"]
+polygon = PackedVector2Array(2268, 940, 2400, 940, 2400, 1040, 2268, 1040)
+
+[node name="Textbook" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Biteology Textbook"
+timeline = "bite_textbook"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Textbook"]
+polygon = PackedVector2Array(380, 1230, 770, 1230, 770, 1445, 380, 1445)
+
+[node name="Books" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Book Tower"
+timeline = "bite_books"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Books"]
+polygon = PackedVector2Array(2528, 1100, 2820, 1100, 2820, 1435, 2528, 1435)
+
+[node name="Camera" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Camera"
+timeline = "bite_camera"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Camera"]
+polygon = PackedVector2Array(2544, 32, 2752, 32, 2752, 256, 2544, 256)

@@ -188,11 +188,14 @@ func show_tab(k: int) -> void:
 		c.queue_free()
 	var card: Dictionary = DATA.CARDS.get(current_id(), {})
 	if tab == 0:
-		var h := (_content.size.y - 3 * ROW_GAP) / 4.0
+		var h := (_content.size.y - 4 * ROW_GAP) / 5.0
 		var half := (LEFT_W - ROW_GAP) / 2.0
 		_row(Rect2(0, 0, half - 120, h), "Age", card.get("age", ""), 160)
 		_row(Rect2(half - 120 + ROW_GAP, 0, half + 120, h), "Monster Type", card.get("type", ""), 290)
 		var y := h + ROW_GAP
+		_row(Rect2(0, y, half, h), "Height", _unit(card.get("height", ""), "cm"), 200)
+		_row(Rect2(half + ROW_GAP, y, half, h), "Weight", _unit(card.get("weight", ""), "kg"), 200)
+		y += h + ROW_GAP
 		for f in [["Freaky Flaw", "flaw"], ["Likes", "likes"], ["Dislikes", "dislikes"]]:
 			_row(Rect2(0, y, LEFT_W, h), f[0], card.get(f[1], ""), 340)
 			y += h + ROW_GAP
@@ -211,6 +214,11 @@ func show_tab(k: int) -> void:
 		tl.size = body.size - Vector2(44, 32)
 		tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_child(tl)
+
+
+## "185" -> "185 cm"; puste zostaje puste ("???"), tekst z literami zostaje bez zmian.
+func _unit(v: String, unit: String) -> String:
+	return v + " " + unit if v.is_valid_float() else v
 
 
 func _row(r: Rect2, key: String, value: String, key_w: float) -> void:

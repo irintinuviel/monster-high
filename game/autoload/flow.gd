@@ -9,12 +9,15 @@ extends Node
 ##                                      będą true, sama startuje następna oś
 ##   free                               swobodne zwiedzanie bez celu
 ##   title <tytuł>|<podtytuł>           plansza rozdziału
+##   whos_left [Imię ...]               plansza "Who's left?" - sylwetki uczniów; wymienieni odpadają
+##                                      teraz (skreślenie), wcześniej zmarli są już szarzy
 ##   freetime [tury] [następna_oś]      plansza FREE TIME; z turami: wolny czas z uczniami w holu
 ##                                      (prezenty, przyjaźń - game/data/gifts.gd), po ostatniej turze
 ##                                      startuje następna oś, np. freetime 3 ch1_02
 ##   toast <tekst>                      krótki komunikat na ekranie
 ##   present <id> [ile]                 daje prezent (lista: game/data/presents.gd) i pokazuje komunikat
 ##   coins <ile>                        daje Skull Coins do automatu z prezentami w sklepie (ujemne zabiera)
+##   debate <id>                        Nonstop Debate (game/data/debates.gd); dialog czeka na właściwy strzał
 ##   trial mistake                      błąd na procesie (zła odpowiedź) - mniej monet na koniec
 ##   trial reward [ile]                 koniec procesu: monety za wynik (domyślnie 10, -2 za błąd, +5 bez błędów)
 ##   music <ścieżka.ogg> / music stop   muzyka w tle
@@ -165,6 +168,12 @@ func _on_signal(arg: Variant) -> void:
 			_go_room(parts[1])
 		"free":
 			explore_next = ""
+		"debate":
+			if parts.size() > 1:
+				Hud.nonstop_debate(parts[1])
+		"whos_left":
+			# plansza "Who's left?": wymienieni teraz odpadają (i trafiają do zmarłych na rozprawie)
+			Hud.whos_left(Array(parts.slice(1)))
 		"freetime":
 			if parts.size() > 1 and parts[1].is_valid_int():
 				GameState.free_time_left = int(parts[1])
@@ -293,6 +302,14 @@ func _owns_any_present() -> bool:
 		if GameState.present_count(p[0]) > 0:
 			return true
 	return false
+
+
+## Pytanie "Would you like to leave the room?" w oknie dialogowym z wyborem Yes / No
+## (jak pytanie o prezent). Oś czasu: dialogs/system/leave_room.dtl.
+func ask_leave() -> bool:
+	GameState.set_var("ft.answer", "")
+	await _play_and_wait("res://dialogs/system/leave_room.dtl", "")
+	return GameState.get_var("ft.answer") == "yes"
 
 
 func _play_and_wait(timeline: String, label: String) -> void:

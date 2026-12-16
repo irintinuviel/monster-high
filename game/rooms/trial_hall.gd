@@ -37,6 +37,7 @@ const TEX_BATS := preload("res://art/corridor/bats.png")
 const MON_SIT := "res://art/sprites/MON/MON_05_sit.png"
 const SKULETTES := "res://art/ui/skulettes/"
 const CREST := preload("res://art/trial/mh_crest.png")
+const SKULETTE := preload("res://art/ui/present_machine/skulette.png")
 
 ## Kolejność miejsc wokół kręgu, zgodnie z ruchem wskazówek zegara,
 ## zaczynając od miejsca po prawej ręce Monstromi.
@@ -955,7 +956,22 @@ func _build_banner(a: float) -> void:
 	back.position = Vector3(0, top - 2.6, -0.1)
 	var cloth := _csg(shape.call(0.86, 2.5), 0.02, _flat(Color(0.2, 0.08, 0.28), 0.0, 0.9), n)
 	cloth.position = Vector3(0, top - 2.55, -0.125)
-	_skull(Vector3(0, top - 1.0, -0.16), 0.17, n)
+	# skulette z obrazka (jak w logo), naszyta na chorągiew
+	var q := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	var sw := 0.62
+	qm.size = Vector2(sw, sw * SKULETTE.get_height() / SKULETTE.get_width())
+	q.mesh = qm
+	var sm := StandardMaterial3D.new()
+	sm.albedo_texture = SKULETTE
+	sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	sm.alpha_scissor_threshold = 0.4
+	sm.roughness = 0.8
+	sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	q.material_override = sm
+	q.position = Vector3(0, top - 1.0, -0.16)
+	q.rotation.y = PI
+	n.add_child(q)
 
 
 ## czaszka z kokardą (z prostych brył), patrzy w -Z

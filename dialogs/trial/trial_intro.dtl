@@ -6,23 +6,9 @@ Frankie (thinking): The body was found by the pool, and the floor around it was 
 [signal arg="trial shake"]
 [voice path="res://audio/voice/CLD/CLD_BE_CAREFUL.wav" volume="-5.0" bus="Voice"]
 Clawdeen (pointing): Hold it right there, Frankie!
-[signal arg="trial debate"]
-[voice path="res://audio/voice/CLD/CLD_ANGRY.wav" volume="2.0" bus="Voice"]
-Clawdeen (angry): We don't need a lecture. Somebody in this circle did it, and I say we start with whoever was near the pool!
-[voice path="res://audio/voice/DEU/DEU_WHOA_WHOA.wav" volume="-1.0" bus="Voice"]
-Deuce (defensive): Whoa, whoa! Why is everybody looking at me?!
-[voice path="res://audio/voice/CLE/CLE_OH_NO_SARCASTIC.wav" volume="2.0" bus="Voice"]
-Cleo (haughty): Because you practically live in the locker room next to it, Deuce.
-[voice path="res://audio/voice/DRA/DRA_PANIC.wav" bus="Voice"]
-Draculaura (nervous): Please, everyone... we have to stay calm!
-[voice path="res://audio/voice/TOR/TOR_THATS_FUN_TO_ME.wav" volume="6.0" bus="Voice"]
-Toralei (smirk): Calm? Purr-lease. This is the most fun I've had all week.
-[voice path="res://audio/voice/GHO/GHO_DONT_THINK_SO.wav" volume="-2.0" bus="Voice"]
-Ghoulia (thinking): Nobody has an alibi yet. Guessing won't change that.
-[voice path="res://audio/voice/LAG/LAG_AGREE.wav" volume="-4.0" bus="Voice"]
-Lagoona: Ghoulia's right, mates! We've got to look at the evidence first!
-[voice path="res://audio/voice/HEA/HEA_EMBARASSED.wav" volume="4.0" bus="Voice"]
-Heath: Uh... do we HAVE any evidence?
+[signal arg="debate ch1_intro"]
+Frankie (objection): We DO have evidence, Heath. Monstromi gave every one of us her report.
+Frankie (determined): It's right here in my iCoffin. Before anyone points fingers, we start with that.
 [voice path="res://audio/voice/MON/MON_PUHUHU_6.wav" volume="5.0" bus="Voice"]
 Monstromi (happy): Ooh, look at you all, squabbling like real detectives! Now THIS is a Class Trial!
 Frankie (objection): Then let's do this properly. One clue at a time!

@@ -29,6 +29,14 @@ target_room = "locker_room"
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/WalkwayLockerRoom"]
 polygon = PackedVector2Array(1698, 705, 1698, 635, 1712, 605, 1745, 588, 1778, 605, 1792, 635, 1792, 705)
 
+[node name="DoorBathrooms" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bathrooms"
+target_room = "bathrooms"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorBathrooms"]
+polygon = PackedVector2Array(1312, 700, 1312, 625, 1326, 597, 1350, 585, 1374, 597, 1388, 625, 1388, 700)
+
 [node name="PrologPool" type="Area2D" parent="Hotspots"]
 script = ExtResource("hot")
 label = "Pool"

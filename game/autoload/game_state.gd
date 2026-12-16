@@ -23,6 +23,11 @@ var presents := {}
 var coins := 0
 ## Błędy na trwającym procesie (zeruje je "trial reward").
 var trial_mistakes := 0
+## Zszyte serca Frankie na rozprawie (game/ui/trial_hearts.gd): TRIAL_HEARTS serc po 2 kawałki.
+## Każdy błąd w Nonstop Debate zabiera kawałek; "trial reward" znów je napełnia.
+const TRIAL_HEARTS := 5
+const TRIAL_HEART_PIECES := TRIAL_HEARTS * 2
+var trial_hp := TRIAL_HEART_PIECES
 const COINS_FIRST_LOOK := 1
 const TRIAL_COINS := 10            # za proces bez błędów (przed premią)
 const TRIAL_MISTAKE_COST := 2      # tyle mniej za każdy błąd
@@ -69,6 +74,7 @@ func trial_reward(base := TRIAL_COINS) -> void:
 	else:
 		add_coins(n, "trial: %d mistake%s" % [trial_mistakes, "" if trial_mistakes == 1 else "s"])
 	trial_mistakes = 0
+	trial_hp = TRIAL_HEART_PIECES
 
 
 func add_backlog(who: String, text: String) -> void:

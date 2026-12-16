@@ -133,6 +133,7 @@ func play(who: String, old_level: int, new_level: int) -> void:
 	t2.tween_property(self, "_glow", 0.0, 0.7)
 	t2.parallel().tween_property(self, "_pop", 1.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	t2.parallel().tween_property(_hint, "modulate:a", 1.0, 0.4).set_delay(0.3)
+	t2.parallel().tween_callback(Sfx.play.bind("report_card_updated")).set_delay(0.3)
 	await t2.finished
 	_can_close = true
 	await _closed

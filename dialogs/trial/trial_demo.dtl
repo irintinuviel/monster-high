@@ -20,3 +20,5 @@ Holt: Speak for yourself, dude! I saw plenty!
 [signal arg="trial overview"]
 [voice path="res://audio/voice/MON/MON_PUHUHU_10.wav" volume="3.0" bus="Voice"]
 Monstromi (scary): Heh-heh-heh... let the debate begin!
+[signal arg="debate demo_agree"]
+Frankie (determined): I agree with you, Ghoulia! Two of the six bottles of iron juice are missing.
