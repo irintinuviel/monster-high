@@ -392,7 +392,7 @@ func _scene_coffins() -> void:
 	var wall := _full_rect(load(COFFIN_DIR + "hall.png"))
 	var at := AtlasTexture.new()
 	at.atlas = wall.texture
-	at.region = Rect2(700, 0, 1560, 878)        # ściana nad szafkami (bez namalowanych trumien)
+	at.region = Rect2(2330, 380, 1040, 585)     # goła ściana między filarami (bez obrazu, żyrandola i trumien)
 	wall.texture = at
 	wall.modulate = Color(0.36, 0.3, 0.46)
 	_root.add_child(wall)
@@ -498,12 +498,25 @@ func _scene_coffins() -> void:
 		r.position.y = k * 1080.0
 		r.flip_v = k % 2 == 1
 		shaft.add_child(r)
+	# dno szybu: kamienna posadzka z holu przed salą rozpraw (catacombs.png), pod ostatnim odcinkiem
+	var fl_at := AtlasTexture.new()
+	fl_at.atlas = load("res://art/rooms/catacombs.png")
+	fl_at.region = Rect2(1000, 1850, 2080, 418)      # sama posadzka, bez urny i cokołów
+	var fl := TextureRect.new()
+	fl.texture = fl_at
+	fl.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fl.stretch_mode = TextureRect.STRETCH_SCALE
+	fl.size = Vector2(1920, 1920.0 * 418.0 / 2080.0)
+	fl.position.y = 3 * 1080.0
+	fl.modulate = Color(1.15, 1.08, 1.2)
+	fl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shaft.add_child(fl)
 	shaft.modulate = Color(0.78, 0.72, 0.86)
 	_root.add_child(shaft)
 	_root.move_child(shaft, rig.get_index())
 	var sc := 0.5
 	rig.scale = Vector2.ONE * sc
-	rig.position = Vector2(960.0 - fi * step * sc, 820.0)
+	rig.position = Vector2(960.0 - fi * step * sc, 740.0)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	for i in n:
@@ -523,7 +536,8 @@ func _scene_coffins() -> void:
 	scroll.kill()
 	var y0 := shaft.position.y
 	var stop := create_tween()
-	stop.tween_property(shaft, "position:y", y0 - 600.0, 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# zatrzymanie tak, by posadzka holu wjechała pod wiszące trumny (górna krawędź ok. y 880)
+	stop.tween_property(shaft, "position:y", 880.0 - 3 * 1080.0, 1.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await _wait(1.0)
 	Sfx.play("coffin_land")
 	for it in _idle:
