@@ -8,6 +8,7 @@
 script = ExtResource("room")
 room_id = "pool"
 display_name = "Pool"
+exit_room = "locker_room"
 assemble_on_enter = false
 
 [node name="Background" type="Sprite2D" parent="."]
@@ -46,3 +47,59 @@ show_if = "!ch1.zbrodnia"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/PrologPool"]
 polygon = PackedVector2Array(647, 842, 1439, 728, 2123, 755, 1583, 993)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "pool_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(960, 200, 1100, 200, 1100, 340, 960, 340)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "pool_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2460, 60, 2820, 60, 2820, 380, 2460, 380)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "pool_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(2020, 430, 2320, 430, 2320, 640, 2020, 640)
+
+[node name="Bleachers" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bleachers"
+timeline = "pool_bleachers"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Bleachers"]
+polygon = PackedVector2Array(820, 520, 1300, 520, 1300, 728, 820, 728)
+
+[node name="Banners" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Banners"
+timeline = "pool_banners"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Banners"]
+polygon = PackedVector2Array(1580, 220, 1900, 220, 1900, 580, 1580, 580)
+
+[node name="LifeRing" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Life Ring"
+timeline = "pool_life_ring"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/LifeRing"]
+polygon = PackedVector2Array(2680, 800, 2760, 800, 2760, 1000, 2680, 1000)
+
+[node name="Benches" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Benches"
+timeline = "pool_benches"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Benches"]
+polygon = PackedVector2Array(2500, 700, 2680, 700, 2680, 1100, 2500, 1100)

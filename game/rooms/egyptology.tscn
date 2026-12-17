@@ -28,3 +28,99 @@ target_room = "hall_2f"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Door"]
 polygon = PackedVector2Array(2459.3, 764.0, 2459.3, 390.7, 2497.7, 293.0, 2546.5, 230.2, 2595.3, 293.0, 2647.7, 390.7, 2647.7, 764.0)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "egyptology_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(100, 80, 440, 80, 440, 340, 100, 340)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "egyptology_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2460, 80, 2800, 80, 2800, 225, 2460, 225)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "egyptology_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1240, 350, 1680, 350, 1680, 650, 1240, 650)
+
+[node name="Sarcophagus" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Sarcophagus"
+timeline = "egyptology_sarcophagus"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Sarcophagus"]
+polygon = PackedVector2Array(440, 520, 820, 520, 820, 1120, 440, 1120)
+
+[node name="MummyCat" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Mummy Cat"
+timeline = "egyptology_mummy_cat"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/MummyCat"]
+polygon = PackedVector2Array(60, 750, 400, 750, 400, 1050, 60, 1050)
+
+[node name="ScarabCase" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Scarab Case"
+timeline = "egyptology_scarab_case"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/ScarabCase"]
+polygon = PackedVector2Array(1050, 760, 1260, 760, 1260, 960, 1050, 960)
+
+[node name="EyeOfHorus" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Eye of Horus"
+timeline = "egyptology_eye_of_horus"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/EyeOfHorus"]
+polygon = PackedVector2Array(1360, 690, 1580, 690, 1580, 830, 1360, 830)
+
+[node name="Blackboard" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Blackboard"
+timeline = "egyptology_blackboard"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Blackboard"]
+polygon = PackedVector2Array(1700, 500, 2340, 500, 2340, 800, 1700, 800)
+
+[node name="Podium" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Podium"
+timeline = "egyptology_podium"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Podium"]
+polygon = PackedVector2Array(1700, 810, 1960, 810, 1960, 1100, 1700, 1100)
+
+[node name="Bust" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Royal Bust"
+timeline = "egyptology_bust"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Bust"]
+polygon = PackedVector2Array(2450, 770, 2880, 770, 2880, 1240, 2450, 1240)
+
+[node name="Papyrus" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Papyrus"
+timeline = "egyptology_papyrus"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Papyrus"]
+polygon = PackedVector2Array(1000, 510, 1180, 510, 1180, 720, 1000, 720)
+
+[node name="Book" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Book"
+timeline = "egyptology_book"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Book"]
+polygon = PackedVector2Array(2040, 1300, 2320, 1300, 2320, 1460, 2040, 1460)

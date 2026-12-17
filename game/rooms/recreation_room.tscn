@@ -28,3 +28,123 @@ target_room = "hall_2f"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Door"]
 polygon = PackedVector2Array(862.5, 1076.6, 862.5, 733.6, 893.0, 652.0, 968.1, 565.6, 1041.9, 652.0, 1079.4, 733.6, 1079.4, 1076.6)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "recreation_room_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(60, 180, 320, 180, 320, 380, 60, 380)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "recreation_room_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2520, 160, 2858, 160, 2858, 400, 2520, 400)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "recreation_room_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1900, 390, 2320, 390, 2320, 720, 1900, 720)
+
+[node name="Stereo" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Stereo"
+timeline = "recreation_room_stereo"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Stereo"]
+polygon = PackedVector2Array(360, 620, 850, 620, 850, 1200, 360, 1200)
+
+[node name="PoolTable" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Pool Table"
+timeline = "recreation_room_pool_table"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/PoolTable"]
+polygon = PackedVector2Array(860, 1080, 1780, 1080, 1780, 1460, 860, 1460)
+
+[node name="AirHockey" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Air Hockey"
+timeline = "recreation_room_air_hockey"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/AirHockey"]
+polygon = PackedVector2Array(1290, 800, 1740, 800, 1740, 1040, 1290, 1040)
+
+[node name="Arcade" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Arcade Machine"
+timeline = "recreation_room_arcade"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Arcade"]
+polygon = PackedVector2Array(1780, 760, 2000, 760, 2000, 1160, 1780, 1160)
+
+[node name="Pinball" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Pinball Machine"
+timeline = "recreation_room_pinball"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Pinball"]
+polygon = PackedVector2Array(2000, 760, 2210, 760, 2210, 1200, 2000, 1200)
+
+[node name="Dartboard" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Dartboard"
+timeline = "recreation_room_dartboard"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Dartboard"]
+polygon = PackedVector2Array(2260, 720, 2500, 720, 2500, 880, 2260, 880)
+
+[node name="Snacks" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Snacks"
+timeline = "recreation_room_snacks"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Snacks"]
+polygon = PackedVector2Array(2220, 900, 2480, 900, 2480, 1200, 2220, 1200)
+
+[node name="Trophies" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Trophy Shelf"
+timeline = "recreation_room_trophies"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Trophies"]
+polygon = PackedVector2Array(2520, 740, 2800, 740, 2800, 1220, 2520, 1220)
+
+[node name="Sofa" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Sofa"
+timeline = "recreation_room_sofa"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Sofa"]
+polygon = PackedVector2Array(0, 960, 340, 960, 340, 1600, 0, 1600)
+
+[node name="CoffinTable" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Coffin Table"
+timeline = "recreation_room_coffin_table"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CoffinTable"]
+polygon = PackedVector2Array(360, 1300, 800, 1300, 800, 1560, 360, 1560)
+
+[node name="BoardGame" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Board Game"
+timeline = "recreation_room_board_game"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BoardGame"]
+polygon = PackedVector2Array(2180, 1280, 2600, 1280, 2600, 1440, 2180, 1440)
+
+[node name="Cues" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Cues"
+timeline = "recreation_room_cues"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Cues"]
+polygon = PackedVector2Array(1160, 760, 1260, 760, 1260, 1000, 1160, 1000)

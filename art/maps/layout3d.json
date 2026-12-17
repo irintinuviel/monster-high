@@ -82,7 +82,9 @@
             -0.0000000437113882867379
           ],
           "side": "right",
+          "style": "grand",
           "target": "creepateria",
+          "width": 3.2,
           "world": [
             3.5,
             -27.5

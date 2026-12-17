@@ -59,3 +59,35 @@ timeline = "cutscene_monstromi"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Stage"]
 polygon = PackedVector2Array(1150, 500, 1730, 500, 1730, 880, 1150, 880)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "aula_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(0, 0, 300, 0, 300, 260, 0, 260)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "aula_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2580, 0, 2880, 0, 2880, 260, 2580, 260)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "aula_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1270, 20, 1610, 20, 1610, 270, 1270, 270)
+
+[node name="Seats" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Seats"
+timeline = "aula_seats"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Seats"]
+polygon = PackedVector2Array(880, 1000, 1300, 1000, 1300, 1400, 880, 1400)

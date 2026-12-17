@@ -14,6 +14,7 @@ const PRESENT_PICKER := preload("res://game/ui/present_picker.gd")
 const FRAGMENT := preload("res://game/ui/friendship_fragment.gd")
 const WHOS_LEFT := preload("res://game/ui/whos_left.gd")
 const NONSTOP_DEBATE := preload("res://game/ui/nonstop_debate.gd")
+const ITEM_FRAME := preload("res://game/ui/item_frame.gd")
 const PICK_CANCEL := "#cancel"
 
 ## Pory dnia: identyfikator -> [ikona, napis na tabliczce].
@@ -92,12 +93,32 @@ var _machine: Control          # automat z prezentami w sklepie
 var _free_time: Control        # plansza FREE TIME (game/ui/free_time_banner.gd)
 var _picker: Control           # wybór prezentu dla ucznia (game/ui/present_picker.gd)
 var _fragment: Control         # plansza "Friendship Fragment obtained!"
+var _item_frame: Control       # okienko z przedmiotem i animacja zdobycia Kuli Prawdy
 var _whos_left: Control        # plansza "Who's left?" (game/ui/whos_left.gd)
 var _debate: Control           # Nonstop Debate na rozprawie (game/ui/nonstop_debate.gd)
 var _last_chapter := ""        # ostatnia plansza rozdziału (do "Who's left?")
 var _last_chapter_sub := ""
 var _icoffin_button: Button
 var _time_state := ["day", ""]
+## Tryb skanowania (Q / X na padzie): rzeczy do zbadania w pokoju świecą.
+signal scan_changed(on: bool)
+var scan_mode := false
+var _scan_badge: Control
+const FULL_NAMES := {
+	"Abbey": "Abbey Bominable", "Clawd": "Clawd Wolf", "Clawdeen": "Clawdeen Wolf", "Cleo": "Cleo de Nile",
+	"Deuce": "Deuce Gorgon", "Draculaura": "Draculaura", "Frankie": "Frankie Stein", "Ghoulia": "Ghoulia Yelps",
+	"Heath": "Heath Burns", "Jackson": "Jackson Jekyll", "Lagoona": "Lagoona Blue", "Operetta": "Operetta",
+	"Rochelle": "Rochelle Goyle", "Scarah": "Scarah Screams", "Spectra": "Spectra Vondergeist", "Toralei": "Toralei Stripe",
+}
+var _banner: Control           # pasek z nazwą rzeczy pod kursorem (dół ekranu, jak w Danganronpie)
+var _banner_text := ""
+var _banner_talk := false
+## Tryb auto (A w dialogu albo przycisk AUTO przy oknie dialogu): dialog przewija się sam.
+var auto_mode := false
+var _auto_button: Control       # napis AUTO w miejscu czaszki "dalej" (tylko gdy auto włączone)
+var _ui_hidden := false        # interfejs schowany w dialogu (H / środkowy przycisk myszy / R3)
+var _ui_hidden_nodes: Array = []
+var _ui_paused_before := false
 
 
 func _ready() -> void:
@@ -117,6 +138,11 @@ func _ready() -> void:
 	ft_layer.add_child(_whos_left)
 	_debate = NONSTOP_DEBATE.new()
 	ft_layer.add_child(_debate)
+	var item_layer := CanvasLayer.new()       # okienko z przedmiotem: nad pokojem, obok okna dialogu
+	item_layer.layer = 88
+	add_child(item_layer)
+	_item_frame = ITEM_FRAME.new()
+	item_layer.add_child(_item_frame)
 	var pick_layer := CanvasLayer.new()
 	pick_layer.layer = 89
 	add_child(pick_layer)
@@ -132,6 +158,33 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# TEST (F7): zjazd trumnami przed rozprawą; łapany tu, zanim przechwyci go pokój lub dialog
+	# (F12 na Windowsie bywa zarezerwowany dla debuggera)
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
+			and event.keycode == KEY_F7:
+		get_viewport().set_input_as_handled()
+		preview_coffin_scene()
+		return
+	if _ui_hidden:
+		# dowolny klawisz, klik albo przycisk pada przywraca interfejs (i nie przewija dialogu)
+		var any: bool = (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton) \
+				and event.is_pressed() and not event.is_echo()
+		if any:
+			get_viewport().set_input_as_handled()
+			show_ui()
+		elif event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton:
+			get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_A, KEY_Q] \
+			and _textbox_on and not _hotkeys_on and not overlay_open() and not menu_open():
+		get_viewport().set_input_as_handled()
+		toggle_auto()
+		return
+	if _hide_ui_pressed(event) and _textbox_on and not overlay_open() and not is_confirm_open() \
+			and not _icoffin.is_open() and not _machine.visible and not menu_open():
+		get_viewport().set_input_as_handled()
+		hide_ui()
+		return
 	# Truth Bullets otwarte klawiszem E (z iCoffina obsługuje je iCoffin)
 	if not _evidence.visible or is_confirm_open() or menu_open():
 		return
@@ -152,6 +205,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_map()
 	elif event.is_action_pressed("open_evidence") and _hotkeys_on:
 		toggle_evidence()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_Q \
+			and _hotkeys_on and not overlay_open() and _scan_room():
+		get_viewport().set_input_as_handled()
+		scan_pulse()
 	elif event.is_action_pressed("ui_cancel") and is_confirm_open():
 		get_viewport().set_input_as_handled()
 		_answer(false)
@@ -163,11 +220,16 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	_shake_step(delta)
 	_check_textbox()
+	if auto_mode and _auto_button and _auto_button.visible:      # AUTO miga, gdy jest włączone
+		_auto_button.modulate.a = 0.55 + 0.45 * absf(sin(Time.get_ticks_msec() / 1000.0 * 2.6))
+		for n in _next_indicators():
+			var tr: Control = n.get_node_or_null("Texture")
+			var r: Rect2 = tr.get_global_rect() if tr else n.get_global_rect()
+			_auto_button.position = Vector2(r.end.x - _auto_button.size.x + 4, r.get_center().y - _auto_button.size.y / 2)
+			n.modulate.a = 0.0
 	# przycisk iCoffin pojawia się dopiero po odblokowaniu w fabule
 	if _icoffin_button:
 		_icoffin_button.visible = ICOFFIN.unlocked()
-	if _tooltip.visible:
-		_tooltip.position = get_viewport().get_mouse_position() + Vector2(24, 12)
 
 
 # ---------- API dla reszty gry ----------
@@ -255,6 +317,7 @@ func set_free_roam(on: bool) -> void:
 		hide_tooltip()
 		_map.hide()
 		_evidence.hide()
+	_scan_badge.visible = false
 
 
 ## Czy kursor jest nad przyciskami HUD (wtedy pokój nie przewija się krawędzią ekranu).
@@ -365,19 +428,214 @@ func _confirm_button(parent: Control, text: String, yes: bool) -> Button:
 	return b
 
 
-func show_tooltip(text: String) -> void:
+## Pasek z nazwą na dole ekranu. talk = postać (ikonka rozmowy przed imieniem).
+func show_tooltip(text: String, talk := false) -> void:
 	if text == "":
 		return
+	if _banner_text != text or _banner_talk != talk or not _banner.visible:
+		Sfx.play("hover")
+	_banner_text = text
+	_banner_talk = talk
 	_tooltip.text = text
-	_tooltip.show()
+	_banner.show()
+	_banner.queue_redraw()
 
 
 func is_tooltip_visible() -> bool:
-	return _tooltip != null and _tooltip.visible
+	return _banner != null and _banner.visible
 
 
 func hide_tooltip() -> void:
 	_tooltip.hide()
+	if _banner:
+		_banner.hide()
+		_banner_text = ""
+
+
+## Imię postaci po najechaniu: pełne imię i nazwisko, jeśli Frankie już z nią rozmawiała.
+func student_name(first: String) -> String:
+	if not GameState.examined.has("met/" + first):
+		return "???"
+	return FULL_NAMES.get(first, first)
+
+
+func _scan_room() -> bool:
+	var r := get_tree().current_scene
+	if r == null:
+		return false
+	return r.has_method("_card_at") or r.find_children("*", "Hotspot", true, false).size() > 0
+
+
+## Skanowanie (Q / X): fala przechodzi przez pokój od lewej do prawej, a gdy minie rzecz do
+## zbadania, pojawia się na niej znacznik (z dźwiękiem). Po chwili znaczniki gasną.
+func scan_pulse() -> void:
+	scan_t0 = Time.get_ticks_msec() / 1000.0
+	scan_mode = true
+	scan_changed.emit(true)
+	Sfx.play("scan_on")
+	_scan_wave()
+	var room := get_tree().current_scene
+	var t0 := scan_t0
+	for x in _scan_screen_xs():
+		if x < 0.0 or x > 1920.0:
+			continue                     # poza ekranem: bez znacznika i bez dźwięku
+		get_tree().create_timer(_wave_delay(x)).timeout.connect(func():
+			if scan_t0 == t0 and get_tree().current_scene == room:
+				Sfx.play("scan_found", 0.0, 0.04))
+	get_tree().create_timer(SCAN_WAVE + SCAN_HOLD + SCAN_FADE).timeout.connect(func():
+		if scan_t0 == t0:
+			scan_mode = false
+			scan_changed.emit(false))
+
+
+const SCAN_WAVE := 0.9          # czas przejścia fali przez ekran
+const SCAN_HOLD := 2.6          # jak długo znaczniki zostają po przejściu fali
+const SCAN_FADE := 0.5
+var scan_t0 := -100.0
+
+
+func _wave_delay(screen_x: float) -> float:
+	return clampf(screen_x / 1920.0, 0.0, 1.0) * SCAN_WAVE
+
+
+## Położenia (x na ekranie) rzeczy do zbadania w bieżącym pokoju.
+func _scan_screen_xs() -> Array:
+	var r := get_tree().current_scene
+	if r == null:
+		return []
+	if r.has_method("scan_screen_points"):
+		return r.scan_screen_points().map(func(p): return p.x)
+	return scan_hotspots().map(func(h): return (h.get_global_transform_with_canvas() * h.scan_center()).x)
+
+
+## Różowa fala przesuwająca się przez ekran.
+func _scan_wave() -> void:
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.7, 0.93, 1.0])
+	g.colors = PackedColorArray([Color(1.0, 0.18, 0.6, 0.0), Color(1.0, 0.18, 0.6, 0.22), Color(1.0, 0.85, 0.95, 0.75), Color(1, 1, 1, 0.0)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 256
+	gt.height = 4
+	var wave := TextureRect.new()
+	wave.texture = gt
+	wave.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	wave.stretch_mode = TextureRect.STRETCH_SCALE
+	wave.size = Vector2(420, 1080)
+	wave.position = Vector2(-420, 0)
+	wave.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_banner.get_parent().add_child(wave)
+	_banner.get_parent().move_child(wave, 0)
+	var tw := create_tween()
+	tw.tween_property(wave, "position:x", 1920.0 - 420.0 * 0.07, SCAN_WAVE)
+	tw.tween_property(wave, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(wave.queue_free)
+
+
+## Widoczne hotspoty pokoju w kolejności pojawiania się znaczników (od lewej).
+func scan_hotspots() -> Array:
+	var r := get_tree().current_scene
+	if r == null:
+		return []
+	var hs := r.find_children("*", "Hotspot", true, false).filter(func(h): return h.visible)
+	hs.sort_custom(func(a, b): return a.global_position.x + a.scan_center().x < b.global_position.x + b.scan_center().x)
+	return hs
+
+
+func _draw_banner() -> void:
+	var font: Font = Fonts.NAME
+	var fs := 40
+	var tw: float = font.get_string_size(_banner_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var icon := 56.0 if _banner_talk else 0.0
+	var w: float = maxf(360.0, tw + icon + 110.0)
+	var h := 64.0
+	var x0 := 960.0 - w / 2.0
+	var x1 := 960.0 + w / 2.0
+	var y0 := 6.0
+	var ink := Color("#1d1024")
+	var c := _banner
+	# końce wstążki (ciemniejsze, niżej, z wcięciem w jaskółczy ogon)
+	for side in [-1, 1]:
+		var e: float = x0 if side < 0 else x1
+		var o: float = -side
+		var tail := PackedVector2Array([
+			Vector2(e + o * 22.0, y0 + 12), Vector2(e + side * 58.0, y0 + 12),
+			Vector2(e + side * 38.0, y0 + 12 + h / 2.0), Vector2(e + side * 58.0, y0 + 12 + h),
+			Vector2(e + o * 22.0, y0 + 12 + h)])
+		var tl := tail.duplicate(); tl.append(tail[0])
+		c.draw_colored_polygon(tail, Color("#b3135f"))
+		c.draw_polyline(tl, ink, 4.0, true)
+		# zagięcie wstążki
+		c.draw_colored_polygon(PackedVector2Array([Vector2(e, y0 + h), Vector2(e + side * 22.0, y0 + 12 + h), Vector2(e + side * 22.0, y0 + h)]), Color("#6d0b3a"))
+	# główny pas: cień, róż, połysk, obrys
+	c.draw_rect(Rect2(x0 + 6, y0 + 7, w, h), Color(0.05, 0.0, 0.08, 0.5))
+	c.draw_rect(Rect2(x0, y0, w, h), Color("#ff2e9a"))
+	c.draw_rect(Rect2(x0, y0, w, h * 0.38), Color(1, 0.75, 0.9, 0.28))
+	c.draw_rect(Rect2(x0, y0, w, h), ink, false, 4.0)
+	# białe przeszycie wzdłuż górnej i dolnej krawędzi
+	for yy in [y0 + 9.0, y0 + h - 9.0]:
+		var x := x0 + 12.0
+		while x < x1 - 12.0:
+			c.draw_line(Vector2(x, yy), Vector2(minf(x + 12.0, x1 - 12.0), yy), Color(1, 1, 1, 0.9), 2.5)
+			x += 20.0
+	var tx := 960.0 - (tw + icon) / 2.0 + icon
+	var base := Vector2(tx, y0 + h / 2.0 + fs * 0.34)
+	if _banner_talk:
+		_draw_talk_icon(c, Vector2(tx - icon + 20, y0 + h / 2.0))
+	c.draw_string_outline(font, base, _banner_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 9, ink)
+	c.draw_string(font, base, _banner_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+
+
+## Znacznik trybu skanowania (jak w Danganronpie): różowy romb z celownikiem, pulsuje.
+## Rysowany przez pokoje na rzeczach do zbadania.
+func draw_scan_marker(c: CanvasItem, at: Vector2, screen_x: float) -> void:
+	var t := Time.get_ticks_msec() / 1000.0
+	var age := t - scan_t0 - _wave_delay(screen_x)
+	if age < 0.0:
+		return                                   # fala jeszcze tu nie doszła
+	var life := t - scan_t0 - SCAN_WAVE - SCAN_HOLD
+	var out := clampf(1.0 - life / SCAN_FADE, 0.0, 1.0) if life > 0.0 else 1.0
+	if out <= 0.0:
+		return
+	var pop := clampf(age / 0.25, 0.0, 1.0)
+	pop = 1.0 + 0.35 * sin(pop * PI) if pop < 1.0 else 1.0     # wyskoczenie
+	var k := 1.45 * pop * (1.0 + 0.06 * sin(t * 4.0))
+	var fade := 0.6 * out                         # przezroczystość całego znacznika
+	var ink := Color(0.11, 0.06, 0.14, 0.7 * fade)
+	var r := 34.0 * k
+	var dia := PackedVector2Array([at + Vector2(0, -r), at + Vector2(r, 0), at + Vector2(0, r), at + Vector2(-r, 0)])
+	var halo := PackedVector2Array()
+	for p in dia:
+		halo.append(at + (p - at) * (1.35 + 0.15 * sin(t * 4.0)))
+	var white := Color(1, 1, 1, 0.85 * fade)
+	c.draw_colored_polygon(halo, Color(1.0, 0.18, 0.6, 0.12 * fade))
+	c.draw_colored_polygon(dia, Color(1.0, 0.18, 0.6, 0.3 * fade))
+	var ol := dia.duplicate(); ol.append(dia[0])
+	c.draw_polyline(ol, ink, 3.0 * k, true)
+	c.draw_polyline(ol, Color(1, 0.82, 0.92, 0.8 * fade), 1.5 * k, true)
+	c.draw_arc(at, 17.0 * k, 0, TAU, 32, ink, 5.0 * k, true)
+	c.draw_arc(at, 17.0 * k, 0, TAU, 32, white, 2.5 * k, true)
+	var sp := t * 1.6                       # obracające się łuki celownika
+	for i in 4:
+		var a0 := sp + i * TAU / 4.0
+		c.draw_arc(at, 25.0 * k, a0, a0 + 0.7, 8, white, 2.0 * k, true)
+	c.draw_circle(at, 3.5 * k, white)
+
+
+func _draw_talk_icon(c: CanvasItem, at: Vector2) -> void:
+	var r := 18.0
+	var pts := PackedVector2Array()
+	for i in 28:
+		var ang := TAU * i / 28.0
+		pts.append(at + Vector2(cos(ang) * r * 1.2, sin(ang) * r * 0.9))
+	var tail := PackedVector2Array([at + Vector2(-11, 10), at + Vector2(-1, 14), at + Vector2(-17, 25)])
+	var ol := pts.duplicate(); ol.append(pts[0])
+	c.draw_colored_polygon(tail, Color("#1d1024"))
+	c.draw_polyline(ol, Color("#1d1024"), 8.0, true)
+	c.draw_colored_polygon(pts, Color.WHITE)
+	c.draw_colored_polygon(PackedVector2Array([at + Vector2(-9, 9), at + Vector2(-2, 12), at + Vector2(-13, 20)]), Color.WHITE)
+	for i in 3:
+		c.draw_circle(at + Vector2(-9 + i * 9, 0), 3.2, Color("#ff2e9a"))
 
 
 func toast(text: String) -> void:
@@ -390,6 +648,88 @@ func toast(text: String) -> void:
 	tw.tween_interval(2.2)
 	tw.tween_property(_toast, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(_toast.hide)
+
+
+## Okienko z przedmiotem w prawym górnym rogu (oglądanie dowodu); znika po końcu dialogu.
+func show_item(tex: Texture2D) -> void:
+	_item_frame.show_item(tex)
+
+
+func hide_item() -> void:
+	_item_frame.hide_item()
+
+
+## Animacja „OBTAINED TRUTH BULLET!” z obrazkiem dowodu (albo tym, który jest w okienku).
+func obtain_bullet(tex: Texture2D, title: String) -> void:
+	_item_frame.obtain(tex, title)
+
+
+## Znaleziona moneta: srebrna Skull Coin wyskakuje na środku ekranu, obraca się i znika w górę.
+## Nie zatrzymuje gry ani dialogu.
+func coin_found(n := 1) -> void:
+	Sfx.play("coin_found")
+	var layer := CanvasLayer.new()
+	layer.layer = 96
+	add_child(layer)
+	var root := Control.new()
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.position = Vector2(960, 470)
+	layer.add_child(root)
+	var glow := TextureRect.new()                  # różowa poświata za monetą
+	glow.texture = _coin_glow()
+	glow.size = Vector2(360, 360)
+	glow.position = -glow.size / 2
+	glow.pivot_offset = glow.size / 2
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(glow)
+	var coin := TextureRect.new()
+	coin.texture = load("res://art/ui/present_machine/coin.png")
+	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	coin.size = Vector2(190, 190)
+	coin.position = -coin.size / 2
+	coin.pivot_offset = coin.size / 2
+	coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(coin)
+	var lbl := Label.new()
+	lbl.text = "+%d Skull Coin%s" % [n, "" if n == 1 else "s"]
+	lbl.add_theme_font_override("font", Fonts.HEADER)
+	lbl.add_theme_font_size_override("font_size", 46)
+	lbl.add_theme_color_override("font_color", Color("#ffe3f2"))
+	lbl.add_theme_color_override("font_outline_color", Color("#1d1024"))
+	lbl.add_theme_constant_override("outline_size", 12)
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.size = Vector2(600, 60)
+	lbl.position = Vector2(-300, 112)
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(lbl)
+	root.scale = Vector2(0.2, 0.2)
+	root.modulate.a = 0.0
+	var tw := create_tween()
+	tw.set_parallel()
+	tw.tween_property(root, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(root, "modulate:a", 1.0, 0.15)
+	# moneta obraca się jak rzucona (ściskanie w poziomie)
+	tw.tween_method(func(t: float): coin.scale = Vector2(absf(cos(t * TAU * 2.0)) * 0.9 + 0.1, 1.0), 0.0, 1.0, 0.9)
+	tw.tween_property(glow, "rotation", PI, 1.8)
+	tw.chain().tween_interval(0.55)
+	tw.chain().tween_property(root, "position:y", 380.0, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_property(root, "modulate:a", 0.0, 0.4)
+	tw.chain().tween_callback(layer.queue_free)
+
+
+func _coin_glow() -> Texture2D:
+	var g := Gradient.new()
+	g.set_color(0, Color(1.0, 0.45, 0.75, 0.75))
+	g.set_color(1, Color(1.0, 0.45, 0.75, 0.0))
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(0.5, 0.0)
+	t.width = 256
+	t.height = 256
+	return t
 
 
 ## Wybór prezentu dla ucznia: id prezentu, "" (bez prezentu) albo PICK_CANCEL.
@@ -436,9 +776,33 @@ func preview_whos_left() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
-			and event.keycode == KEY_F10:
+			and event.keycode in [KEY_F10, KEY_F11]:
 		get_viewport().set_input_as_handled()
-		preview_whos_left()
+		if event.keycode == KEY_F10:
+			preview_whos_left()
+		else:
+			preview_file_scene()
+
+
+
+## TEST (F11): basen i scena z Monstromi File z rozdziału 1 (od kwestii Monstromi).
+## F7 (test): ogłoszenie końca śledztwa, zjazd trumnami, hol katakumb i sala rozpraw.
+func preview_coffin_scene() -> void:
+	if Dialogic.current_timeline:
+		Dialogic.end_timeline()
+	if Router.current_room_id != "bathrooms":
+		await Router.go_to("bathrooms")
+		await get_tree().create_timer(0.5).timeout
+	Flow.play("ch1_03_narada")
+
+
+func preview_file_scene() -> void:
+	if Dialogic.current_timeline:
+		Dialogic.end_timeline()
+	if Router.current_room_id != "bathrooms":
+		await Router.go_to("bathrooms")
+		await get_tree().create_timer(0.5).timeout
+	Flow.play("ch1_02", "file_test")
 
 
 ## Plansza FREE TIME; dialog czeka, aż zniknie.
@@ -446,6 +810,14 @@ func free_time_banner() -> void:
 	var paused_before: bool = Dialogic.paused
 	Dialogic.paused = true
 	await _free_time.play()
+	Dialogic.paused = paused_before
+
+
+## Plansza INVESTIGATION START! (ten sam pas co FREE TIME); dialog czeka, aż zniknie.
+func investigation_banner() -> void:
+	var paused_before: bool = Dialogic.paused
+	Dialogic.paused = true
+	await _free_time.play("INVESTIGATION", "START!", "investigation_start")
 	Dialogic.paused = paused_before
 
 
@@ -622,6 +994,35 @@ func _build() -> void:
 	_tooltip.add_theme_color_override("font_outline_color", Color("#2b2f47"))
 	_tooltip.add_theme_constant_override("outline_size", 10)
 	_tooltip.hide()
+	_tooltip.visible = false
+	_banner = Control.new()
+	_banner.position = Vector2(0, 900)
+	_banner.size = Vector2(1920, 80)
+	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_banner.draw.connect(_draw_banner)
+	_banner.hide()
+	root.add_child(_banner)
+	_scan_badge = Label.new()
+	_scan_badge.text = "SCANNING"
+	_scan_badge.add_theme_font_override("font", Fonts.HEADER)
+	_scan_badge.add_theme_font_size_override("font_size", 34)
+	_scan_badge.add_theme_color_override("font_color", Color("#ffd1ea"))
+	_scan_badge.add_theme_color_override("font_outline_color", Color("#1d1024"))
+	_scan_badge.add_theme_constant_override("outline_size", 10)
+	_scan_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_scan_badge.size = Vector2(400, 50)
+	_scan_badge.position = Vector2(760, 26)
+	_scan_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_scan_badge.hide()
+	root.add_child(_scan_badge)
+	_auto_button = Control.new()
+	_auto_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_auto_button.size = Vector2(96, 34)
+	_auto_button.position = Vector2(1800, 1014)
+	_auto_button.draw.connect(_draw_auto_button)
+	_auto_button.hide()
+	root.add_child(_auto_button)
+	_update_auto_button()
 
 	_toast = _label(root, 34, Color.WHITE)
 	_toast.add_theme_font_override("font", Fonts.MARKER)
@@ -707,7 +1108,9 @@ func _build_frame(root: Control) -> void:
 	speaker.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	speaker.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	speaker.size = Vector2(96, 128)
-	speaker.position = Vector2(108, 66) - speaker.size / 2
+	speaker.position = Vector2(86, 66) - speaker.size / 2
+	speaker.pivot_offset = speaker.size / 2
+	speaker.rotation_degrees = -14.0          # głośnik lekko przechylony w lewo
 	var ribbon := _image(_corner, "res://art/ui/song_ribbon.png", Vector2(-4, 90))
 	ribbon.size = ribbon.texture.get_size()
 	ribbon.pivot_offset = ribbon.size / 2
@@ -735,6 +1138,111 @@ func _build_frame(root: Control) -> void:
 
 ## Sprawdzamy samo okienko, a nie sygnał Dialogic: animacje (cutscene) chowają je
 ## natychmiast i bez sygnału, a wtedy zostawał pasek ostatnio mówiącej postaci.
+func toggle_auto(on := not auto_mode) -> void:
+	auto_mode = on
+	Sfx.play("auto_on" if on else "auto_off")
+	var aa = Dialogic.Inputs.auto_advance
+	aa.per_character_delay = 0.035        # czas na przeczytanie: krótka linijka ~1,5 s, długa ~4 s
+	aa.fixed_delay = 1.0
+	aa.await_playing_voice = true          # i zawsze do końca kwestii mówionej
+	aa.enabled_forced = on
+	_update_auto_button()
+
+
+func _update_auto_button() -> void:
+	if _auto_button == null:
+		return
+	_auto_button.visible = auto_mode and _textbox_on and not _cg_on
+	_auto_button.modulate.a = 1.0
+	# czaszka "dalej" ustępuje miejsca napisowi AUTO
+	for n in _next_indicators():
+		n.modulate.a = 0.0 if auto_mode else 1.0
+	_auto_button.queue_redraw()
+
+
+## Przycisk AUTO jak plakietka z imieniem przy oknie dialogu: wydłużony sześciokąt ze szpicami.
+## Włączony: różowy, z białym napisem, miga. Wyłączony: ciemny z różowym obrysem.
+var _indicators: Array = []
+
+
+## Czaszki "dalej" z okna dialogu Dialogic (węzły DialogicNode_NextIndicator).
+func _next_indicators() -> Array:
+	_indicators = _indicators.filter(func(n): return is_instance_valid(n))
+	if _indicators.is_empty():
+		var stack: Array = [get_tree().root]
+		while not stack.is_empty():
+			var n: Node = stack.pop_back()
+			if n is DialogicNode_NextIndicator:
+				_indicators.append(n)
+			stack.append_array(n.get_children())
+	return _indicators
+
+
+func _draw_auto_button() -> void:
+	var c := _auto_button
+	var w := c.size.x
+	var h := c.size.y
+	var p := 12.0
+	var hex := PackedVector2Array([Vector2(p, 0), Vector2(w - p, 0), Vector2(w, h / 2), Vector2(w - p, h), Vector2(p, h), Vector2(0, h / 2)])
+	var ink := Color("#1d1024")
+	var ol := hex.duplicate(); ol.append(hex[0])
+	c.draw_colored_polygon(hex, Color("#ff2e9a") if auto_mode else Color("#2a1430"))
+	if auto_mode:
+		c.draw_colored_polygon(PackedVector2Array([Vector2(p, 0), Vector2(w - p, 0), Vector2(w - p * 0.6, h * 0.3), Vector2(p * 0.6, h * 0.3)]), Color(1, 0.8, 0.92, 0.35))
+	c.draw_polyline(ol, ink, 5.0, true)
+	c.draw_polyline(ol, Color("#ffd1ea") if auto_mode else Color(1.0, 0.18, 0.6, 0.85), 2.0, true)
+	var font: Font = Fonts.NAME
+	var fs := 22
+	var tw: float = font.get_string_size("AUTO", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var base := Vector2((w - tw) / 2.0, h / 2.0 + fs * 0.36)
+	c.draw_string_outline(font, base, "AUTO", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, ink)
+	c.draw_string(font, base, "AUTO", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE if auto_mode else Color(1.0, 0.55, 0.8, 0.8))
+
+
+func _hide_ui_pressed(event: InputEvent) -> bool:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_H:
+		return true
+	return event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_MIDDLE
+
+
+## Chowa okno dialogu i cały interfejs (zostają tło i postacie), żeby obejrzeć scenę.
+func hide_ui() -> void:
+	if _ui_hidden:
+		return
+	_ui_hidden = true
+	_ui_paused_before = Dialogic.paused
+	Dialogic.paused = true                  # dialog stoi, dopóki interfejs jest schowany
+	_ui_hidden_nodes.clear()
+	var layers := {}
+	for group in ["dialogic_dialog_text", "dialogic_choice_button"]:
+		for n in get_tree().get_nodes_in_group(group):
+			var l: Node = n
+			while l and not (l is DialogicLayoutLayer):
+				l = l.get_parent()
+			if l:
+				layers[l] = true
+	for l in layers:
+		if l.visible:
+			_ui_hidden_nodes.append(l)
+	_ui_hidden_nodes.append(self)
+	for c in get_children():
+		if c is CanvasLayer and c.visible and c != _fade.get_parent():
+			_ui_hidden_nodes.append(c)
+	for n in _ui_hidden_nodes:
+		n.visible = false
+
+
+func show_ui() -> void:
+	if not _ui_hidden:
+		return
+	_ui_hidden = false
+	for n in _ui_hidden_nodes:
+		if is_instance_valid(n):
+			n.visible = true
+	_ui_hidden_nodes.clear()
+	Dialogic.paused = _ui_paused_before
+
+
 func _check_textbox() -> void:
 	var on := false
 	for text in get_tree().get_nodes_in_group("dialogic_dialog_text"):
@@ -743,6 +1251,7 @@ func _check_textbox() -> void:
 	if on == _textbox_on:
 		return
 	_textbox_on = on
+	_update_auto_button()
 	if not on:
 		# bez wygaszania: okienko już zniknęło
 		if _bar_tween:

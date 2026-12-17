@@ -107,20 +107,52 @@ def aula(d):               # scena z kurtyną
     d.polygon([(450, 770), (574, 770), (512, 730)], fill=FG)
 
 
-def biteology(d):          # muchołówka z zębami w doniczce
-    d.polygon([(340, 720), (684, 720), (640, 930), (384, 930)], fill=FG)      # doniczka
-    d.rounded_rectangle([310, 690, 714, 750], 18, fill=FG)
-    d.line([(370, 800), (654, 800)], fill=BG, width=18)
-    d.line([(512, 690), (512, 560)], fill=FG, width=40)                       # łodyga
-    d.polygon(ellipse_poly(380, 640, 110, 40, -30), fill=FG)                  # liście
-    d.polygon(ellipse_poly(644, 640, 110, 40, 30), fill=FG)
-    d.pieslice([230, 120, 794, 520], 190, 350, fill=FG)                       # górna szczęka
-    d.pieslice([270, 330, 754, 600], 10, 170, fill=FG)                        # dolna szczęka
-    for k in range(6):
-        x = 300 + k * 78
-        d.polygon([(x, 300), (x + 46, 300), (x + 23, 375)], fill=FG)
-        d.polygon([(x + 30, 470), (x + 76, 470), (x + 53, 400)], fill=FG)
-    d.ellipse([390, 190, 450, 250], fill=BG)                                  # oko
+def biteology(d):          # muchołówka w doniczce: otwarta paszcza u góry, zamknięta niżej, liść
+    def shape(pts):                      # wypełniony kształt z ciemnym obrysem (oddziela części)
+        d.polygon(pts, fill=FG, outline=BG, width=14)
+
+    def half(cx, cy, rx, ry_top, ry_bot, ang, n=48):
+        pts = [(cx + rx * math.cos(math.pi + math.pi * k / n), cy - ry_top * math.sin(math.pi * k / n)) for k in range(n + 1)]
+        pts += [(cx + rx * math.cos(math.pi * k / n), cy + ry_bot * math.sin(math.pi * k / n)) for k in range(1, n)]
+        return rot_poly(pts, cx, cy, ang)
+
+    def teeth(cx, cy, rx, ry, ang, a0, a1, n, ln, w=15):
+        for k in range(n):
+            t = math.radians(a0 + (a1 - a0) * k / (n - 1))
+            x, y = cx + rx * math.cos(t), cy + ry * math.sin(t)
+            p0 = rot_poly([(x, y), (x + ln * math.cos(t), y + ln * math.sin(t))], cx, cy, ang)
+            thick_line(d, p0, w, FG)
+
+    # doniczka: rant, korpus zwężający się w dół, pas
+    d.polygon([(355, 700), (685, 700), (645, 950), (395, 950)], fill=FG)
+    d.line([(372, 820), (668, 820)], fill=BG, width=14)
+    d.rounded_rectangle([320, 640, 720, 718], 22, fill=FG, outline=BG, width=12)
+    d.ellipse([372, 650, 668, 690], fill=BG)                                   # ziemia
+    # dolna, zamknięta pułapka (z lewej)
+    teeth(370, 575, 150, 85, -14, 195, 345, 9, 42)
+    shape(half(370, 575, 150, 85, 42, -14))
+    thick_line(d, [(500, 600), (548, 556)], 32, FG)
+    # łodyga i liść
+    stem = [(515, 668), (528, 590), (565, 510), (618, 430), (645, 350), (628, 290), (612, 240)]
+    for i in range(len(stem) - 1):                                              # gładka łodyga z kółek
+        for k in range(12):
+            t = k / 12.0
+            x = stem[i][0] + (stem[i + 1][0] - stem[i][0]) * t
+            y = stem[i][1] + (stem[i + 1][1] - stem[i][1]) * t
+            d.ellipse([x - 20, y - 20, x + 20, y + 20], fill=FG)
+    shape(ellipse_poly(728, 448, 120, 46, -12))
+    d.line([(625, 468), (830, 426)], fill=BG, width=12)
+    # otwarta paszcza: dolna szczęka (miska z wnętrzem) i uniesiona górna kopuła
+    teeth(430, 330, 205, 82, -10, 100, 250, 8, 44)
+    shape(ellipse_poly(430, 330, 205, 82, -10))
+    d.polygon(ellipse_poly(435, 318, 150, 44, -10), fill=BG)
+    teeth(425, 205, 215, 0, -12, 165, 15, 9, 0)
+    for k in range(9):                                                          # zęby pod kopułą
+        x = 250 + k * 44
+        p0 = rot_poly([(x, 210), (x - 6, 262)], 425, 205, -12)
+        thick_line(d, p0, 14, FG)
+    shape(half(425, 205, 215, 125, 18, -12))
+    d.polygon(ellipse_poly(390, 140, 75, 24, -22), fill=BG)                     # połysk
 
 
 def school_shop(d):        # torba na zakupy

@@ -67,7 +67,9 @@ var _spot: SpotLight3D
 var _speaking: Sprite3D
 var _t := 0.0
 var _shake := 0.0
-var talk_bob := true          # false w Nonstop Debate: mówiący stoi nieruchomo
+var talk_bob := false         # true = mówiąca postać podskakuje (wyłączone: postacie stoją nieruchomo)
+var close_shot := false       # true w Nonstop Debate: kamera bliżej mówiącego
+var mid_shot := false         # true w pauzie debaty (błąd, koniec okrążenia): trochę dalej
 # kamera opisana we współrzędnych walcowych wokół środka sali
 var _cam_from := {}
 var _cam_to := {}
@@ -204,8 +206,15 @@ func focus(who: String, instant := false) -> void:
 	var a: float = s.angle
 	var sp: Sprite3D = s.sprite
 	_highlight(sp, sp.global_position)
-	_move_cam({"a": a + _sway * 0.13, "r": radius - 2.05, "h": 1.5,
-			"look": _ring(a, radius + SPRITE_BACK, figure_height * 0.7)}, instant)
+	if mid_shot:                  # pauza w debacie: trochę dalej niż zbliżenie
+		_move_cam({"a": a + _sway * 0.1, "r": radius - 1.55, "h": 1.56,
+				"look": _ring(a, radius + SPRITE_BACK, figure_height * 0.72)}, instant)
+	elif close_shot:
+		_move_cam({"a": a + _sway * 0.08, "r": radius - 1.05, "h": 1.62,
+				"look": _ring(a, radius + SPRITE_BACK, figure_height * 0.74)}, instant)
+	else:
+		_move_cam({"a": a + _sway * 0.13, "r": radius - 2.05, "h": 1.5,
+				"look": _ring(a, radius + SPRITE_BACK, figure_height * 0.7)}, instant)
 
 
 func _take_cut(instant: bool) -> bool:
@@ -245,6 +254,7 @@ func spin(seconds := 3.0, turns := 1.5, title := "", close_from := -1.0, close_s
 	var far_turns := close_from if close_from > 0.0 else turns
 	_spin_v_far = far_turns / seconds
 	_spin_v_close = 1.0 / close_seconds
+	var paused_before: bool = Dialogic.paused   # np. debata: po obrocie dialog ma dalej stać
 	Dialogic.paused = true
 	if Dialogic.has_subsystem("Text"):
 		Dialogic.Text.hide_textbox(true)
@@ -261,7 +271,7 @@ func spin(seconds := 3.0, turns := 1.5, title := "", close_from := -1.0, close_s
 	_cam_k = 1.0
 	_focus = ""
 	_cut_next = not lands          # gdy obrót dojechał do mówiącego, kamera tylko się do niego dosuwa
-	Dialogic.paused = false
+	Dialogic.paused = paused_before
 
 
 ## Kąt mównicy osoby, która mówi jako następna w dialogu (NAN, jeśli nie ma mównicy).

@@ -1,7 +1,7 @@
 Frankie: There are two empty bottles of beet juice in the trash can.
 set {ch1.butelki} = true
 if {ch1.lodowka} == true:
-	set {kule.ch1_butelki} = true
-	[signal arg="toast New Truth Bullet: Juice Bottles"]
+	[signal arg="bullet ch1_butelki"]
+	"[color=#ff9fd2]Juice Bottles[/color]" has been added to the Truth Bullets section of your iCoffin.
 else:
 	Frankie: I wonder how many bottles are left in the kitchen.

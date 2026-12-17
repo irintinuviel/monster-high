@@ -80,8 +80,31 @@ const THINK_LINES := [
 	"I missed it... Come on, Frankie, focus!",
 ]
 
+## Scena po utracie wszystkich serc: [kto, mina, nagranie, tekst] albo [kto, mina, nagranie, "vote", tekst].
+const DEFEAT_LINES := [
+	["Monstromi", "laugh", "res://audio/voice/MON/MON_PUHUHU_6.wav",
+		"Puhuhu... Would you look at that! Not a single monster in this room believes you anymore, Frankie!"],
+	["Monstromi", "amused", "res://audio/voice/MON/MON_NOW_THEN.wav",
+		"Everyone's already decided YOU did it. So why drag this out? Let's skip straight to the vote!"],
+	["Monstromi", "cheer", "", "vote",
+		"And the monster with the most votes is... Frankie Stein! Wasn't that easy?"],
+	["Monstromi", "scary", "res://audio/voice/MON/MON_BZZZZT.wav",
+		"Buuut... bzzzt! Wrong answer! You voted for the wrong monster!"],
+	["Monstromi", "threatening", "res://audio/voice/MON/MON_PUNISHMENT_IS_WAITING_FOR_YOU.wav",
+		"That means the real culprit graduates and goes home... and the rest of you get punished! Ahahaha!"],
+]
+## Odpowiedź Frankie po wybraniu "Yes" przy "Would you like to try again?".
+const NEVER_GIVE_UP := "We'll never give up!"
+const NEVER_GIVE_UP_VOICE := ""
+
 const FRANKIE_LINES := [
 	"Ugh... that came out all wrong.",
 	"Wait, no... that's not what I meant!",
 	"Okay... think, Frankie. Think!",
+]
+## Nagrania do kwestii z FRANKIE_LINES (ta sama kolejność).
+const FRANKIE_VOICES := [
+	"res://audio/voice/FRA/FRA_DISAPPOINTED.wav",
+	"res://audio/voice/FRA/FRA_SAD.wav",
+	"res://audio/voice/FRA/FRA_NEDD_TO_THINK.wav",
 ]

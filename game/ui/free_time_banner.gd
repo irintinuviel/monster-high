@@ -26,6 +26,47 @@ var _skip := false
 var _running := false
 var _t := 0.0
 var _settled := false              # wszystko już wskoczyło na miejsce: czaszka pulsuje
+var _dir := 1.0                    # 1: pas wjeżdża z prawej, -1: z lewej
+
+## Wariant planszy INVESTIGATION START!: pas pochylony w drugą stronę, wjeżdża z lewej,
+## różowe elementy pasa przebarwione na turkus, a niebieskie w argyle na fiolet.
+const HUE_SHADER := """shader_type canvas_item;
+uniform float shift = 0.0;
+uniform float sat = 1.0;
+vec3 rgb2hsv(vec3 c) {
+	vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+	vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+	vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+	float d = q.x - min(q.w, q.y);
+	return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + 1e-10)), d / (q.x + 1e-10), q.x);
+}
+vec3 hsv2rgb(vec3 c) {
+	vec3 p = abs(fract(c.xxx + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0);
+	return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y);
+}
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	vec3 h = rgb2hsv(c.rgb);
+	h.x = fract(h.x + shift);
+	h.y = clamp(h.y * sat, 0.0, 1.0);
+	COLOR = vec4(hsv2rgb(h), c.a) * COLOR;
+}"""
+var _hue: ShaderMaterial
+
+
+func _set_variant(investigation: bool) -> void:
+	if _hue == null:
+		_hue = ShaderMaterial.new()
+		var sh := Shader.new()
+		sh.code = HUE_SHADER
+		_hue.shader = sh
+	_hue.set_shader_parameter("shift", -0.40)
+	_band.material = _hue if investigation else null
+	_dir = -1.0 if investigation else 1.0
+	_rig.rotation_degrees = -TILT if investigation else TILT
+	for l in [_word_l, _word_r]:
+		l.add_theme_color_override("font_color", Color.WHITE if investigation else PINK)
+		l.add_theme_color_override("font_outline_color", Color("#16c7d6") if investigation else Color.WHITE)
 
 
 func _ready() -> void:
@@ -85,12 +126,18 @@ func _word(text: String) -> Label:
 
 
 ## Ułożenie napisu FREE [czaszka] TIME na środku pasa.
+## Długie napisy (np. INVESTIGATION START!) dostają mniejszy font, żeby zmieścić się na pasie.
 func _layout_title() -> void:
-	for l in [_word_l, _word_r]:
-		l.size = l.get_minimum_size()
-		l.pivot_offset = l.size / 2
-	var gap := -4.0
 	var sk := ST_SKULL.get_size()
+	var gap := -4.0
+	for fs in [215, 190, 165, 145, 125, 110]:
+		for l in [_word_l, _word_r]:
+			l.add_theme_font_size_override("font_size", fs)
+			l.size = Vector2.ZERO
+			l.size = l.get_minimum_size()
+			l.pivot_offset = l.size / 2
+		if _word_l.size.x + sk.x + _word_r.size.x + gap * 2 <= 1700.0:
+			break
 	var total := _word_l.size.x + gap + sk.x + gap + _word_r.size.x
 	var x := CENTER.x - total / 2
 	_word_l.position = Vector2(x, CENTER.y - _word_l.size.y / 2 - 6)
@@ -105,19 +152,23 @@ func is_running() -> bool:
 
 
 ## Pokazuje planszę i czeka, aż zniknie.
-func play() -> void:
+## Ten sam pas służy też innym planszom, np. play("INVESTIGATION", "START!", "investigation_start").
+func play(left := "FREE", right := "TIME", sfx_slot := "free_time") -> void:
 	if _running:
 		return
 	_running = true
 	_skip = false
 	_settled = false
+	_word_l.text = left
+	_word_r.text = right
+	_set_variant(sfx_slot == "investigation_start")
 	_layout_title()
 	show()
-	_play_sfx("free_time", "chapter_card")
+	_play_sfx(sfx_slot, "chapter_card")
 
 	# stan początkowy
 	_dim.modulate.a = 0.0
-	_rig.position = Vector2(2300, 0)
+	_rig.position = Vector2(2300.0 * _dir, 0)
 	var l_home := _word_l.position
 	var r_home := _word_r.position
 	_word_l.position.x = l_home.x - 1400
@@ -150,7 +201,7 @@ func play() -> void:
 	var out := create_tween()
 	_settled = false
 	_skull.scale = Vector2.ONE
-	out.tween_property(_rig, "position:x", -2400.0, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	out.tween_property(_rig, "position:x", -2400.0 * _dir, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	out.parallel().tween_property(_dim, "modulate:a", 0.0, 0.3).set_delay(0.12)
 	await out.finished
 	_word_l.position = l_home

@@ -5,5 +5,5 @@ extends Hotspot
 func activate() -> void:
 	_on_exit()
 	GameState.examined["%s/%s" % [Router.current_room_id, name]] = true
-	Sfx.play("examine")
+	Sfx.play_item_click()
 	Hud.open_present_machine()

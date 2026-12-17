@@ -27,3 +27,75 @@ target_room = "hall_west"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorHallway"]
 polygon = PackedVector2Array(245, 960, 245, 560, 280, 480, 330, 440, 380, 480, 410, 560, 410, 960)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "library_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(20, 40, 300, 40, 300, 260, 20, 260)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "library_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2580, 40, 2860, 40, 2860, 260, 2580, 260)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "library_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1680, 330, 2070, 330, 2070, 620, 1680, 620)
+
+[node name="ReadingTable" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Reading Table"
+timeline = "library_reading_table"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/ReadingTable"]
+polygon = PackedVector2Array(540, 980, 1700, 980, 1700, 1300, 540, 1300)
+
+[node name="Bookshelves" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bookshelves"
+timeline = "library_bookshelves"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Bookshelves"]
+polygon = PackedVector2Array(980, 400, 1450, 400, 1450, 900, 980, 900)
+
+[node name="TallShelves" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bookshelves"
+timeline = "library_tall_shelves"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/TallShelves"]
+polygon = PackedVector2Array(620, 280, 960, 280, 960, 960, 620, 960)
+
+[node name="RightShelves" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bookshelves"
+timeline = "library_right_shelves"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/RightShelves"]
+polygon = PackedVector2Array(1940, 620, 2500, 620, 2500, 1040, 1940, 1040)
+
+[node name="Desk" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Librarian's Desk"
+timeline = "library_desk"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Desk"]
+polygon = PackedVector2Array(2520, 920, 2880, 920, 2880, 1220, 2520, 1220)
+
+[node name="Computers" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Computers"
+timeline = "library_computers"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Computers"]
+polygon = PackedVector2Array(1500, 780, 1900, 780, 1900, 840, 1500, 840)

@@ -1,5 +1,5 @@
 Frankie: The fridge. Out of six bottles of iron juice, only four are left.
 set {ch1.lodowka} = true
 if {ch1.butelki} == true:
-	set {kule.ch1_butelki} = true
-	[signal arg="toast New Truth Bullet: Juice Bottles"]
+	[signal arg="bullet ch1_butelki"]
+	"[color=#ff9fd2]Juice Bottles[/color]" has been added to the Truth Bullets section of your iCoffin.

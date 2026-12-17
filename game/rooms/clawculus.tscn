@@ -28,3 +28,83 @@ target_room = "hall_2f"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Exit"]
 polygon = PackedVector2Array(864.0, 1502.8, 2016.0, 1502.8, 2016.0, 1604.7, 864.0, 1604.7)
+
+[node name="Camera" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "clawculus_camera"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Camera"]
+polygon = PackedVector2Array(2480, 80, 2820, 80, 2820, 400, 2480, 400)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "clawculus_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1830, 290, 2160, 290, 2160, 510, 1830, 510)
+
+[node name="Blackboard" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Blackboard"
+timeline = "clawculus_blackboard"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Blackboard"]
+polygon = PackedVector2Array(1110, 380, 1760, 380, 1760, 600, 1110, 600)
+
+[node name="Poster" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Poster"
+timeline = "clawculus_poster"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Poster"]
+polygon = PackedVector2Array(2580, 460, 2800, 460, 2800, 880, 2580, 880)
+
+[node name="Abacus" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Abacus"
+timeline = "clawculus_abacus"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Abacus"]
+polygon = PackedVector2Array(660, 550, 860, 550, 860, 740, 660, 740)
+
+[node name="Bookshelf" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bookshelf"
+timeline = "clawculus_bookshelf"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Bookshelf"]
+polygon = PackedVector2Array(860, 400, 1060, 400, 1060, 710, 860, 710)
+
+[node name="TeacherDesk" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Teacher's Desk"
+timeline = "clawculus_teacher_desk"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/TeacherDesk"]
+polygon = PackedVector2Array(1260, 610, 1500, 610, 1500, 760, 1260, 760)
+
+[node name="Laptop" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Laptop"
+timeline = "clawculus_laptop"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Laptop"]
+polygon = PackedVector2Array(1860, 1120, 2140, 1120, 2140, 1350, 1860, 1350)
+
+[node name="Textbooks" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Textbooks"
+timeline = "clawculus_textbooks"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Textbooks"]
+polygon = PackedVector2Array(320, 1150, 960, 1150, 960, 1290, 320, 1290)
+
+[node name="Windows" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Boarded Windows"
+timeline = "clawculus_windows"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Windows"]
+polygon = PackedVector2Array(0, 0, 520, 0, 520, 680, 0, 680)

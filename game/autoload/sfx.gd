@@ -19,9 +19,11 @@ const SLOTS := {
 	"icoffin_open": "iCoffin slides in",
 	"map_open": "map opened",
 	"evidence_open": "Truth Bullets opened",
+	"bullet_obtained": "investigation: OBTAINED TRUTH BULLET! (bullet flies through the item frame)",
 	"toast": "short on-screen notice",
 	"chapter_card": "chapter title card",
 	"free_time": "FREE TIME banner",
+	"investigation_start": "INVESTIGATION START! banner",
 	"friendship_up": "friendship fragment obtained",
 	"whos_left": "WHO'S LEFT? screen appears",
 	"whos_left_mark": "WHO'S LEFT?: a student's silhouette flashes red",
@@ -31,7 +33,19 @@ const SLOTS := {
 	"door": "walking into another room",
 	"door_locked": "trying a locked door",
 	"examine": "clicking a hotspot to examine it",
+	"item_click": "clicking a thing to examine (if empty, \"examine\" plays)",
 	"machine_coin": "present machine: coin drops into the slot",
+	"hover": "cursor lands on something to examine - the name bar pops up at the bottom",
+	"scan_on": "scan (Q / X): a wave sweeps across the room",
+	"body_announce": "A BODY HAS BEEN DISCOVERED! banner on the monitor announcement",
+	"body_found": "a body is discovered (scream sting / alarm)",
+	"file_get": "Monstromi File arrives on the iCoffin (iCoffin pops up in the item frame)",
+	"file_page": "Monstromi File scrolls to the Situation page",
+	"file_open": "Monstromi File unlocks (swipe on the iCoffin screen)",
+	"auto_on": "auto mode on (dialogue advances by itself)",
+	"auto_off": "auto mode off",
+	"scan_found": "scan wave passes a thing to examine and its marker pops up (one sound per thing)",
+	"coin_found": "a Skull Coin found (every 5 new things examined) - coin pops up in the middle of the screen",
 	"machine_crank": "present machine: turning the crank (capsules rattle)",
 	"machine_drop": "present machine: capsule falls out and bounces",
 	"machine_open": "present machine: capsule pops open",
@@ -44,10 +58,16 @@ const SLOTS := {
 	"debate_load": "nonstop debate: a Truth Bullet loads into the cylinder (start of the debate)",
 	"debate_fast": "nonstop debate: fast-forward starts",
 	"debate_timeout": "nonstop debate: time ran out",
-	"debate_bullet_switch": "nonstop debate: switching to another Truth Bullet",
-	"debate_break": "nonstop debate: the right weak spot shatters",
+	"debate_bullet_switch": "nonstop debate: choosing a Truth Bullet (Q / E / wheel / LB / RB)",
+	"debate_break": "nonstop debate: shooting the right answer (the right weak spot shatters)",
 	"debate_counter": "nonstop debate: NO, THAT'S WRONG! cut-in",
 	"debate_agree": "nonstop debate: I AGREE! cut-in",
+	"debate_crack": "nonstop debate hit: the screen cracks",
+	"debate_shatter": "nonstop debate hit: the screen shatters into shards",
+	"debate_break_word": "nonstop debate hit: BREAK! (glowing word on black)",
+	"trial_defeat": "trial: Frankie lost all her hearts (Monstromi takes over)",
+	"trial_vote": "trial: voting (Monstromi announces the vote result)",
+	"trial_game_over": "trial: GAME OVER screen appears",
 	"debate_wrong_hit": "nonstop debate: bullet hits a decoy / wrong bullet",
 	"heart_lose": "trial: Frankie loses a piece of her stitched heart",
 	# --- efekty dialogowe w stylu Danganronpy (w osi czasu: [signal=sfx <slot>] w tekście) ---
@@ -68,6 +88,9 @@ const SLOTS := {
 	"blackout": "losing consciousness / short circuit",
 	"announce_chime": "school announcement ding-dong",
 	"monitor_on": "monitor switches on",
+	"coffin_close": "trip to the trial: a coffin-locker lid slams shut",
+	"coffin_descend": "trip to the trial: coffins rattle down on chains",
+	"coffin_land": "trip to the trial: coffins jolt to a stop at the bottom of the shaft (chains creak)",
 	"monitor_off": "monitor switches off",
 	"monstromi_appear": "Monstromi pops in",
 	"monstromi_leave": "Monstromi disappears",
@@ -137,6 +160,11 @@ func load_file(file: String) -> AudioStream:
 
 ## Odtwórz slot. pitch_jitter lekko zmienia wysokość, żeby powtarzane kliknięcia nie męczyły.
 ## Zwraca odtwarzacz (albo null, gdy slot milczy), np. dla fade_out().
+## Kliknięcie w rzecz do zbadania: slot "item_click", a gdy pusty - "examine".
+func play_item_click() -> void:
+	play("item_click" if stream_for("item_click") != null else "examine")
+
+
 func play(slot: String, volume_db := 0.0, pitch_jitter := 0.0) -> AudioStreamPlayer:
 	return play_stream(stream_for(slot), volume_db, pitch_jitter)
 

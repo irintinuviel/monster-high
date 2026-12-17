@@ -28,3 +28,91 @@ target_room = "hall_2f"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Exit"]
 polygon = PackedVector2Array(857.3, 1501.1, 2000.4, 1501.1, 2000.4, 1604.6, 857.3, 1604.6)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "greenhouse_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(100, 250, 360, 250, 360, 470, 100, 470)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "greenhouse_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2550, 250, 2800, 250, 2800, 470, 2550, 470)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "greenhouse_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1590, 570, 1910, 570, 1910, 830, 1590, 830)
+
+[node name="Flytraps" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Flytraps"
+timeline = "greenhouse_flytraps"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Flytraps"]
+polygon = PackedVector2Array(680, 1000, 1340, 1000, 1340, 1320, 680, 1320)
+
+[node name="GiantFlytrap" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Giant Flytrap"
+timeline = "greenhouse_giant_flytrap"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/GiantFlytrap"]
+polygon = PackedVector2Array(2300, 580, 2720, 580, 2720, 1280, 2300, 1280)
+
+[node name="EyeFlowers" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Eyeball Flowers"
+timeline = "greenhouse_eye_flowers"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/EyeFlowers"]
+polygon = PackedVector2Array(1200, 720, 1580, 720, 1580, 995, 1200, 995)
+
+[node name="PitcherPlants" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Pitcher Plants"
+timeline = "greenhouse_pitcher_plants"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/PitcherPlants"]
+polygon = PackedVector2Array(1940, 1000, 2240, 1000, 2240, 1300, 1940, 1300)
+
+[node name="SpecimenJars" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Specimen Jars"
+timeline = "greenhouse_specimen_jars"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/SpecimenJars"]
+polygon = PackedVector2Array(860, 850, 1180, 850, 1180, 995, 860, 995)
+
+[node name="PottingBench" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Potting Bench"
+timeline = "greenhouse_potting_bench"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/PottingBench"]
+polygon = PackedVector2Array(0, 580, 540, 580, 540, 1380, 0, 1380)
+
+[node name="Wheelbarrow" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Wheelbarrow"
+timeline = "greenhouse_wheelbarrow"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Wheelbarrow"]
+polygon = PackedVector2Array(2100, 880, 2290, 880, 2290, 990, 2100, 990)
+
+[node name="Hose" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Garden Hose"
+timeline = "greenhouse_hose"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Hose"]
+polygon = PackedVector2Array(560, 860, 670, 860, 670, 1150, 560, 1150)

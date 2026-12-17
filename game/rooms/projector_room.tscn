@@ -27,3 +27,107 @@ target_room = "hall_west"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorHallway"]
 polygon = PackedVector2Array(320, 770, 320, 330, 360, 250, 430, 210, 500, 250, 560, 330, 560, 770)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "projector_room_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(20, 20, 280, 20, 280, 220, 20, 220)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "projector_room_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2600, 20, 2860, 20, 2860, 220, 2600, 220)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "projector_room_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1840, 160, 2200, 160, 2200, 400, 1840, 400)
+
+[node name="Screen" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Projector Screen"
+timeline = "projector_room_screen"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Screen"]
+polygon = PackedVector2Array(1220, 110, 1760, 110, 1760, 500, 1220, 500)
+
+[node name="Projector" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Projector"
+timeline = "projector_room_projector"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Projector"]
+polygon = PackedVector2Array(1940, 640, 2200, 640, 2200, 920, 1940, 920)
+
+[node name="Globe" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Globe"
+timeline = "projector_room_globe"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Globe"]
+polygon = PackedVector2Array(2580, 640, 2740, 640, 2740, 820, 2580, 820)
+
+[node name="Map" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Map"
+timeline = "projector_room_map"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Map"]
+polygon = PackedVector2Array(2600, 380, 2780, 380, 2780, 560, 2600, 560)
+
+[node name="Book" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Book"
+timeline = "projector_room_book"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Book"]
+polygon = PackedVector2Array(180, 1020, 660, 1020, 660, 1260, 180, 1260)
+
+[node name="Notebook" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Notebook"
+timeline = "projector_room_notebook"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Notebook"]
+polygon = PackedVector2Array(2180, 1120, 2520, 1120, 2520, 1320, 2180, 1320)
+
+[node name="Maps" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Old Maps"
+timeline = "projector_room_maps"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Maps"]
+polygon = PackedVector2Array(1660, 925, 2160, 925, 2160, 1040, 1660, 1040)
+
+[node name="Bookshelf" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bookshelf"
+timeline = "projector_room_bookshelf"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Bookshelf"]
+polygon = PackedVector2Array(700, 260, 980, 260, 980, 680, 700, 680)
+
+[node name="BookPile" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Book Pile"
+timeline = "projector_room_book_pile"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BookPile"]
+polygon = PackedVector2Array(2560, 840, 2840, 840, 2840, 1220, 2560, 1220)
+
+[node name="Desk" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Desk"
+timeline = "projector_room_desk"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Desk"]
+polygon = PackedVector2Array(1100, 540, 1400, 540, 1400, 700, 1100, 700)

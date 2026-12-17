@@ -21,6 +21,8 @@ var presents := {}
 ## Skąd się biorą: pierwsze obejrzenie rzeczy w pokoju (COINS_FIRST_LOOK) i wynik procesu
 ## (sygnały "trial mistake" / "trial reward"), a także sygnał "coins <ile>".
 var coins := 0
+## Nowo obejrzane rzeczy od ostatniej monety (0..LOOKS_PER_COIN-1).
+var looks_toward_coin := 0
 ## Błędy na trwającym procesie (zeruje je "trial reward").
 var trial_mistakes := 0
 ## Zszyte serca Frankie na rozprawie (game/ui/trial_hearts.gd): TRIAL_HEARTS serc po 2 kawałki.
@@ -29,6 +31,7 @@ const TRIAL_HEARTS := 5
 const TRIAL_HEART_PIECES := TRIAL_HEARTS * 2
 var trial_hp := TRIAL_HEART_PIECES
 const COINS_FIRST_LOOK := 1
+const LOOKS_PER_COIN := 5          # co tyle nowo obejrzanych rzeczy jedna moneta
 const TRIAL_COINS := 10            # za proces bez błędów (przed premią)
 const TRIAL_MISTAKE_COST := 2      # tyle mniej za każdy błąd
 const TRIAL_MIN_COINS := 2         # nawet przy wielu błędach
@@ -62,7 +65,11 @@ func first_look(key: String, has_timeline: bool) -> bool:
 	var first := not examined.has(key)
 	examined[key] = true
 	if first and has_timeline:
-		add_coins(COINS_FIRST_LOOK)
+		looks_toward_coin += 1
+		if looks_toward_coin >= LOOKS_PER_COIN:
+			looks_toward_coin = 0
+			coins += COINS_FIRST_LOOK
+			Hud.coin_found(COINS_FIRST_LOOK)        # moneta na środku ekranu i dźwięk
 	return first
 
 

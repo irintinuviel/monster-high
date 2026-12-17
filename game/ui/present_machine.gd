@@ -24,7 +24,7 @@ const CAPSULE_TOPS: Array[Texture2D] = [preload(ART + "capsule_top_pink.png"), p
 const ART_ORIGIN := Vector2(250, 90)       # lewy górny róg obrazków automatu
 const CRANK_AXIS := Vector2(150, 64)       # oś korby w crank.png
 const CAPSULE_FILE_R := 128.0              # promień kapsuły w plikach (plik ma 2R+16 px)
-const COIN_FILE_R := 64.0                  # promień monety w coin.png (plik 2R+8 px)
+const COIN_FILE_R := 128.0                 # promień monety w coin.png (plik 2R+8 px)
 const GLINT := preload("res://game/rooms/machine_glint.gdshader")
 
 const COST := 1

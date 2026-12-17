@@ -47,6 +47,7 @@ var _sel := 0
 var _idx := -1
 var _t := 0.0
 var _state := "off"           # off | play | busy | talk | over
+var _paused_ui := false       # pauza po błędzie / po okrążeniu: bez bębna z Kulami, kamera dalej
 var _scene: Node
 var _hearts: Control
 var _reticle := Vector2(960, 540)
@@ -58,6 +59,12 @@ var _box_name: Label
 var _box_text: Label
 var _cut: Control
 var _over: Control
+var _layout: Node                # warstwy Dialogic (chowane na czas debaty)
+var _layout_was := true
+var _quit_to_title := false
+var _choice: Control             # wybór Yes / No po przegranej
+var _choice_sel := 0
+signal _chosen(yes: bool)
 var _hint: Label
 var _time_left := 300.0
 var _time_total := 300.0
@@ -134,14 +141,20 @@ func play(id: String) -> void:
 	if _stmts.is_empty():
 		return
 	Dialogic.paused = true
-	if Dialogic.has_subsystem("Text"):
-		Dialogic.Text.hide_textbox(true)
+	if Dialogic.has_subsystem("Voice"):
+		Dialogic.Voice.stop_audio()            # kwestia sprzed debaty nie może wrócić po wznowieniu
+	# okno dialogu Dialogic (np. z ostatnią kwestią Frankie) nie może prześwitywać pod okienkiem debaty
+	_layout = get_tree().get_meta("dialogic_layout_node") if get_tree().has_meta("dialogic_layout_node") else null
+	if is_instance_valid(_layout):
+		_layout_was = _layout.visible
+		_layout.visible = false
 	_scene = get_tree().current_scene
 	if _scene != null and not _scene.has_method("focus"):
 		_scene = null
 	if _scene != null:
 		_scene_bob = _scene.get("talk_bob")
 		_scene.set("talk_bob", false)            # mówiący nie podskakuje w czasie debaty
+		_scene.set("close_shot", true)           # kamera bliżej mówiącego
 	_frame_was = Hud._frame.visible
 	Hud.set_frame_visible(false)
 	if GameState.trial_hp <= 0:
@@ -164,6 +177,8 @@ func play(id: String) -> void:
 	Hud.set_frame_visible(_frame_was)
 	if is_instance_valid(_scene) and _scene_bob != null:
 		_scene.set("talk_bob", _scene_bob)
+		_scene.set("close_shot", false)
+		_scene.set("mid_shot", false)
 	_tint.color.a = 0.0
 	for s in _stmts:
 		if is_instance_valid(s.node):
@@ -171,6 +186,13 @@ func play(id: String) -> void:
 	_stmts.clear()
 	visible = false
 	_state = "off"
+	if is_instance_valid(_layout):
+		_layout.visible = _layout_was
+	if _quit_to_title:
+		_quit_to_title = false
+		Flow.mode = Flow.Mode.MENU
+		Dialogic.end_timeline()
+		Router.go_to_menu()
 
 
 func _load_bullets(ids: Array) -> void:
@@ -201,7 +223,20 @@ func _load_statements(list: Array) -> void:
 		})
 
 
+## Pauza w debacie (błąd, koniec okrążenia): chowa bęben z Kulami i odsuwa kamerę od mówiącego.
+func _enter_pause() -> void:
+	_paused_ui = true
+	if _scene != null:
+		_scene.set("mid_shot", true)
+	queue_redraw()
+
+
 func _restart() -> void:
+	if _paused_ui:
+		_paused_ui = false
+		if _scene != null:
+			_scene.set("mid_shot", false)
+			_scene.trial_command(PackedStringArray(["pose", "Frankie", "neutral"]))
 	_idx = -1
 	_state = "play"
 	_next()
@@ -233,8 +268,10 @@ func _loop_pause() -> void:
 	var tw := create_tween()
 	tw.tween_property(node, "modulate:a", 0.0, 0.25)
 	await tw.finished
+	_enter_pause()
 	if _scene != null:
 		_scene.focus("Frankie")
+		_scene.trial_command(PackedStringArray(["pose", "Frankie", "thinking"]))
 	await _say("", DATA.THINK_LINES[randi() % DATA.THINK_LINES.size()], true)
 	_restart()
 
@@ -394,6 +431,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_reticle = get_global_mouse_position()
 		_pad = false
+		if _state == "choice":
+			for i in _choice.get_child_count():
+				if _choice.get_child(i).get_global_rect().has_point(event.position) and i != _choice_sel:
+					_choice_pick(i)
 		return
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		_pad = true
@@ -432,6 +473,26 @@ func _input(event: InputEvent) -> void:
 					or (event is InputEventKey and event.pressed and not event.echo
 						and event.physical_keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]) or pad_a:
 				_state = "busy"
+		"choice":
+			if event is InputEventMouseMotion:
+				pass
+			elif event is InputEventKey and event.pressed and not event.echo:
+				match event.physical_keycode:
+					KEY_UP, KEY_W, KEY_DOWN, KEY_S:
+						_choice_pick(1 - _choice_sel)
+					KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+						_chosen.emit(_choice_sel == 0)
+			elif event is InputEventJoypadButton and event.pressed:
+				match event.button_index:
+					JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN:
+						_choice_pick(1 - _choice_sel)
+					JOY_BUTTON_A:
+						_chosen.emit(_choice_sel == 0)
+			elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+				for i in _choice.get_child_count():
+					if _choice.get_child(i).get_global_rect().has_point(event.position):
+						_choice_pick(i)
+						_chosen.emit(i == 0)
 		"talk", "over":
 			if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
 					or (event is InputEventKey and event.pressed and not event.echo
@@ -498,54 +559,254 @@ func _success(kind: String, node: Statement, hit: int) -> void:
 	_done.emit()
 
 
+## Trafienie (jak "Counter" / "Break" w Danganronpie V3, ale z Frankie):
+## 1) ukośny panel z hasłem i krzyczącą twarzą Frankie, 2) ekran pęka,
+## 3) rozpada się na odłamki, 4) na czarnym tle świeci napis BREAK!
 func _cut_in(text: String, col: Color, kind: String) -> void:
 	Sfx.play("debate_agree" if kind == "agree" else "debate_counter")
-	var voice := "res://audio/voice/FRA/FRA_YOURE_RIGHT.wav" if kind == "agree" else "res://audio/voice/FRA/FRA_WRONG!.wav"
-	if ResourceLoader.exists(voice):
-		var p := Sfx.play_stream(load(voice), 2.0)
-		if p:
-			p.bus = "Voice"
-	var band := ColorRect.new()
-	band.color = Color(0.06, 0.0, 0.09, 0.9)
-	band.size = Vector2(2600, 230)
-	band.position = Vector2(-340, 425)
-	band.pivot_offset = band.size / 2.0
-	band.rotation_degrees = -6.0
-	band.scale.y = 0.0
-	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(band)
-	for k in 2:                                    # kolorowe paski na brzegach pasa
-		var edge := ColorRect.new()
-		edge.color = col
-		edge.size = Vector2(2600, 12)
-		edge.position = Vector2(0, 0 if k == 0 else 218)
-		band.add_child(edge)
+	_voice("res://audio/voice/FRA/FRA_YOURE_RIGHT.wav" if kind == "agree" else "res://audio/voice/FRA/FRA_WRONG!.wav")
+	var panel_col := C_AGREE if kind == "agree" else PINK
+	await _counter_panel(text, panel_col)
+	await RenderingServer.frame_post_draw                # zrzut sceny już bez panelu
+	await RenderingServer.frame_post_draw
+	var shot := ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+	await _crack_screen(shot)
+	await _shatter(shot)
+	await _break_word(panel_col)
+
+
+## 1) Ukośny panel w paski prędkości: hasło po lewej, twarz Frankie po prawej, plamy tuszu.
+func _counter_panel(text: String, col: Color) -> void:
+	var rig := Control.new()
+	rig.size = Vector2(1920, 1080)
+	rig.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(rig)
+	var panel := Control.new()
+	panel.size = Vector2(1920, 1080)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rig.add_child(panel)
+	var t0 := Time.get_ticks_msec() / 1000.0
+	var shape := PackedVector2Array([Vector2(-80, 150), Vector2(2000, 20), Vector2(2000, 860), Vector2(-80, 1010)])
+	panel.draw.connect(func():
+		var t := Time.get_ticks_msec() / 1000.0 - t0
+		panel.draw_colored_polygon(PackedVector2Array([shape[0] + Vector2(14, 22), shape[1] + Vector2(14, 22), shape[2] + Vector2(14, 22), shape[3] + Vector2(14, 22)]), Color(0, 0, 0, 0.55))
+		panel.draw_colored_polygon(shape, col.darkened(0.15))
+		# paski prędkości przesuwające się w lewo
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 7
+		for i in 70:
+			var y := rng.randf_range(60, 1000)
+			var ln := rng.randf_range(160, 620)
+			var x := fposmod(rng.randf_range(0, 2400) - t * rng.randf_range(900, 1600), 2600) - 300
+			var slope := -0.0625
+			var a := Vector2(x, y + x * slope)
+			panel.draw_line(a, a + Vector2(ln, ln * slope), Color(1, 1, 1, rng.randf_range(0.12, 0.35)), rng.randf_range(2, 6))
+		panel.draw_polyline(PackedVector2Array([shape[0], shape[1]]), Color.WHITE, 8)
+		panel.draw_polyline(PackedVector2Array([shape[3], shape[2]]), Color.WHITE, 8)
+		# plamy tuszu na brzegach
+		rng.seed = 11
+		for i in 26:
+			var p := Vector2(rng.randf_range(-40, 1960), rng.randf_range(0, 1080))
+			if p.y > 200 and p.y < 840:
+				continue
+			panel.draw_circle(p, rng.randf_range(8, 46), Color(0.05, 0.0, 0.08)))
+	# twarz Frankie (zbliżenie z pozy "objection"), przycięta do kształtu panelu
+	var mask := Polygon2D.new()
+	mask.polygon = shape
+	mask.color = Color.WHITE                       # sam kształt nie jest rysowany (CLIP_CHILDREN_ONLY)
+	mask.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	rig.add_child(mask)
+	var face := Sprite2D.new()
+	face.texture = load("res://art/sprites/FRA/FRA_02_objection.png")
+	face.region_enabled = true
+	face.region_rect = Rect2(30, 30, 738, 600)
+	face.centered = false
+	face.scale = Vector2.ONE * 1.7
+	face.position = Vector2(860, 70)
+	mask.add_child(face)
+	# hasło
 	var lbl := Label.new()
-	lbl.text = text
+	lbl.text = text.replace(", ", ",\n")
 	lbl.add_theme_font_override("font", Fonts.STAMP)
-	lbl.add_theme_font_size_override("font_size", 150)
-	lbl.add_theme_color_override("font_color", col)
+	lbl.add_theme_font_size_override("font_size", 170)
+	lbl.add_theme_color_override("font_color", Color(0.06, 0.0, 0.09))
 	lbl.add_theme_color_override("font_outline_color", Color.WHITE)
-	lbl.add_theme_constant_override("outline_size", 18)
+	lbl.add_theme_constant_override("outline_size", 22)
+	lbl.add_theme_constant_override("line_spacing", -30)
+	lbl.position = Vector2(70, 250)
+	lbl.size = Vector2(1100, 600)
+	lbl.rotation_degrees = -4.0
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rig.add_child(lbl)
+	rig.position = Vector2(1900, 0)
+	face.position.x += 500
+	var tw := create_tween()
+	tw.tween_property(rig, "position:x", 0.0, 0.16).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(face, "position:x", face.position.x - 500, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(rig, "position:x", -40.0, 1.35)                      # powolny dryf
+	tw.parallel().tween_property(face, "position:x", face.position.x - 540, 1.35)
+	tw.parallel().tween_method(func(_v): panel.queue_redraw(), 0.0, 1.0, 1.35)
+	await tw.finished
+	rig.queue_free()
+
+
+## 2) Ekran ciemnieje i pęka: białoniebieskie rysy rozchodzą się od środka.
+func _crack_screen(shot: Texture2D) -> void:
+	var bg := TextureRect.new()
+	bg.texture = shot
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_SCALE
+	bg.size = Vector2(1920, 1080)
+	bg.modulate = Color(0.45, 0.42, 0.7)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	Sfx.play("debate_crack")
+	var cracks := Control.new()
+	cracks.size = Vector2(1920, 1080)
+	cracks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(cracks)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 21
+	var lines := []                                     # [punkt, punkt, opóźnienie]
+	for i in 14:
+		var ang := TAU * i / 14.0 + rng.randf_range(-0.2, 0.2)
+		var p := Vector2(960, 540) + Vector2(rng.randf_range(-60, 60), rng.randf_range(-40, 40))
+		var d := 0.0
+		for j in 6:
+			var q := p + Vector2.from_angle(ang + rng.randf_range(-0.5, 0.5)) * rng.randf_range(90, 220)
+			lines.append([p, q, d])
+			if rng.randf() < 0.45:                  # odgałęzienie
+				var b := q + Vector2.from_angle(ang + rng.randf_range(-1.4, 1.4)) * rng.randf_range(60, 160)
+				lines.append([q, b, d + 0.06])
+			p = q
+			d += 0.07
+	var t0 := Time.get_ticks_msec() / 1000.0
+	cracks.draw.connect(func():
+		var t := Time.get_ticks_msec() / 1000.0 - t0
+		for l in lines:
+			var k := clampf((t - l[2]) / 0.08, 0.0, 1.0)
+			if k <= 0.0:
+				continue
+			var e: Vector2 = l[0].lerp(l[1], k)
+			cracks.draw_line(l[0], e, Color(0.45, 0.55, 1.0, 0.55), 12)
+			cracks.draw_line(l[0], e, Color(0.85, 0.92, 1.0), 4))
+	var tw := create_tween()
+	tw.tween_method(func(_v): cracks.queue_redraw(), 0.0, 1.0, 0.75)
+	await tw.finished
+	cracks.queue_free()
+	bg.queue_free()
+
+
+## 3) Ekran rozpada się na trójkątne odłamki, które odlatują od środka.
+func _shatter(shot: Texture2D) -> void:
+	Sfx.play("debate_shatter")
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.size = Vector2(1920, 1080)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(black)
+	var holder := Node2D.new()
+	add_child(holder)
+	var k := Vector2(shot.get_width(), shot.get_height()) / Vector2(1920, 1080)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var cols := 10
+	var rows := 6
+	var pts := []
+	for y in rows + 1:
+		var row := []
+		for x in cols + 1:
+			var p := Vector2(1920.0 * x / cols, 1080.0 * y / rows)
+			if x > 0 and x < cols and y > 0 and y < rows:
+				p += Vector2(rng.randf_range(-60, 60), rng.randf_range(-40, 40))
+			row.append(p)
+		pts.append(row)
+	var tw := create_tween().set_parallel()
+	for y in rows:
+		for x in cols:
+			var a: Vector2 = pts[y][x]
+			var b: Vector2 = pts[y][x + 1]
+			var c: Vector2 = pts[y + 1][x + 1]
+			var d: Vector2 = pts[y + 1][x]
+			for tri in [[a, b, c], [a, c, d]]:
+				var cen: Vector2 = (tri[0] + tri[1] + tri[2]) / 3.0
+				var poly := Polygon2D.new()
+				poly.texture = shot
+				poly.polygon = PackedVector2Array([tri[0] - cen, tri[1] - cen, tri[2] - cen])
+				poly.uv = PackedVector2Array([tri[0] * k, tri[1] * k, tri[2] * k])
+				poly.position = cen
+				holder.add_child(poly)
+				var out: Vector2 = (cen - Vector2(960, 540)).normalized() * rng.randf_range(500, 1300)
+				var dur := rng.randf_range(0.55, 0.95)
+				tw.tween_property(poly, "position", cen + out, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+				tw.tween_property(poly, "rotation", rng.randf_range(-4.0, 4.0), dur)
+				tw.tween_property(poly, "scale", Vector2.ONE * rng.randf_range(0.2, 0.7), dur)
+				tw.tween_property(poly, "modulate", Color(0.7, 0.75, 1.0, 0.0), dur).set_delay(dur * 0.4)
+	await tw.finished
+	holder.queue_free()
+	_shatter_black = black
+
+
+var _shatter_black: ColorRect
+
+
+## 4) Na czarnym tle świeci napis BREAK! ze smugami światła, potem gaśnie.
+func _break_word(col: Color) -> void:
+	Sfx.play("debate_break_word")
+	var glow := TextureRect.new()                      # smuga światła za napisem
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	g.colors = PackedColorArray([Color(col, 0.0), Color(col, 0.55), Color(col, 0.0)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 256
+	gt.height = 4
+	glow.texture = gt
+	glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	glow.stretch_mode = TextureRect.STRETCH_SCALE
+	glow.size = Vector2(1900, 150)
+	glow.position = Vector2(10, 465)
+	glow.pivot_offset = glow.size / 2
+	glow.scale = Vector2(0.2, 1.0)
+	glow.modulate.a = 0.0
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(glow)
+	var lbl := Label.new()
+	lbl.text = "BREAK!"
+	lbl.add_theme_font_override("font", Fonts.NAME)
+	lbl.add_theme_font_size_override("font_size", 230)
+	lbl.add_theme_color_override("font_color", col.lightened(0.45))
+	lbl.add_theme_color_override("font_outline_color", col)
+	lbl.add_theme_constant_override("outline_size", 26)
+	lbl.add_theme_color_override("font_shadow_color", Color(col, 0.6))
+	lbl.add_theme_constant_override("shadow_outline_size", 60)
+	lbl.add_theme_constant_override("shadow_offset_x", 0)
+	lbl.add_theme_constant_override("shadow_offset_y", 0)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl.size = Vector2(1920, 230)
-	lbl.position = Vector2(2200, 425)
-	lbl.pivot_offset = lbl.size / 2.0
-	lbl.rotation_degrees = -6.0
+	lbl.size = Vector2(1920, 400)
+	lbl.position = Vector2(0, 340)
+	lbl.pivot_offset = lbl.size / 2
+	lbl.scale = Vector2.ONE * 1.6
+	lbl.modulate.a = 0.0
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(lbl)
 	var tw := create_tween()
-	tw.tween_property(band, "scale:y", 1.0, 0.12)
-	tw.parallel().tween_property(lbl, "position:x", 0.0, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(lbl, "scale", Vector2(1.06, 1.06), 0.08)
-	tw.tween_property(lbl, "scale", Vector2.ONE, 0.1)
-	tw.tween_interval(1.1)
-	tw.tween_property(lbl, "position:x", -2200.0, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	tw.parallel().tween_property(band, "scale:y", 0.0, 0.2).set_delay(0.08)
+	tw.tween_property(lbl, "modulate:a", 1.0, 0.12)
+	tw.parallel().tween_property(lbl, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(glow, "modulate:a", 1.0, 0.15)
+	tw.parallel().tween_property(glow, "scale:x", 1.0, 0.35).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.7)
+	tw.tween_property(lbl, "scale", Vector2(1.08, 1.0), 0.35)
+	tw.parallel().tween_property(lbl, "modulate:a", 0.0, 0.35)
+	tw.parallel().tween_property(glow, "modulate:a", 0.0, 0.3)
 	await tw.finished
-	band.queue_free()
 	lbl.queue_free()
+	glow.queue_free()
+	if is_instance_valid(_shatter_black):
+		var b := _shatter_black
+		_shatter_black = null
+		get_tree().create_timer(0.35).timeout.connect(b.queue_free)
 
 
 # ---------------------------------------------------------------- błąd
@@ -558,6 +819,7 @@ func _wrong(node: Statement, hit: int) -> void:
 	var tw := create_tween()
 	tw.tween_property(node, "modulate:a", 0.0, 0.3)
 	await tw.finished
+	_enter_pause()
 	var s: Dictionary = _stmts[_idx]
 	var who: String = s.wrong_who if s.wrong_who != "" else s.who
 	var line: String = s.wrong if s.wrong != "" else DATA.WRONG_LINES[randi() % DATA.WRONG_LINES.size()]
@@ -567,12 +829,161 @@ func _wrong(node: Statement, hit: int) -> void:
 	if _scene != null:
 		_scene.focus("Frankie")
 		_scene.trial_command(PackedStringArray(["shake"]))
+		_scene.trial_command(PackedStringArray(["pose", "Frankie", "troubled"]))
 	_hearts.lose_piece()
 	GameState.trial_mistakes += 1
-	await _say("Frankie", DATA.FRANKIE_LINES[randi() % DATA.FRANKIE_LINES.size()])
+	var k := randi() % DATA.FRANKIE_LINES.size()
+	_voice(DATA.FRANKIE_VOICES[k % DATA.FRANKIE_VOICES.size()])
+	await _say("Frankie", DATA.FRANKIE_LINES[k])
 	if GameState.trial_hp <= 0:
-		await _game_over()
+		if not await _defeat():
+			_quit_to_title = true
+			_done.emit()
+			return
 	_restart()
+
+
+## Wszystkie serca stracone: Monstromi ogłasza, że wszyscy podejrzewają Frankie, jest głosowanie,
+## głos jest zły - prawdziwy sprawca "graduates", reszta zostaje ukarana. Potem "Try again?".
+## Zwraca true (Yes: Frankie się nie poddaje, debata od nowa) albo false (No: ekran tytułowy).
+func _defeat() -> bool:
+	for s in _stmts:
+		s.node.visible = false
+	Sfx.play("trial_defeat")
+	for line in DATA.DEFEAT_LINES:
+		if _scene != null:
+			_scene.trial_command(PackedStringArray(["pose", line[0], line[1]]))
+			_scene.focus(line[0])
+		if line.size() > 3 and line[3] == "vote":
+			Sfx.play("trial_vote")
+		_voice(line[2] if line.size() > 2 else "")
+		await _say(line[0], line[4] if line.size() > 4 else line[3])
+	# ekran końca z pytaniem
+	_over = Control.new()
+	_over.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_over)
+	_over.size = Vector2(1920, 1080)
+	move_child(_over, _box.get_index())          # przyciemnienie pod okienkiem z pytaniem
+	var dim := ColorRect.new()
+	dim.color = Color(0.03, 0.0, 0.05, 0.0)
+	dim.size = Vector2(1920, 1080)
+	_over.add_child(dim)
+	var title := Label.new()
+	title.text = "GAME OVER"
+	title.add_theme_font_override("font", Fonts.STAMP)
+	title.add_theme_font_size_override("font_size", 150)
+	title.add_theme_color_override("font_color", Color("ff4fae"))
+	title.add_theme_color_override("font_outline_color", Color.WHITE)
+	title.add_theme_constant_override("outline_size", 14)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.position = Vector2(0, 250)
+	title.size = Vector2(1920, 200)
+	title.modulate.a = 0.0
+	_over.add_child(title)
+	Sfx.play("trial_game_over")
+	var tw := create_tween().set_parallel()
+	tw.tween_property(dim, "color:a", 0.8, 0.6)
+	tw.tween_property(title, "modulate:a", 1.0, 0.6)
+	await tw.finished
+	var yes := await _ask("Would you like to try again?")
+	_over.queue_free()
+	_over = null
+	if not yes:
+		return false
+	if _scene != null:
+		_scene.trial_command(PackedStringArray(["pose", "Frankie", "determined"]))
+		_scene.focus("Frankie")
+	_voice(DATA.NEVER_GIVE_UP_VOICE)
+	await _say("Frankie", DATA.NEVER_GIVE_UP)
+	GameState.trial_hp = GameState.TRIAL_HEART_PIECES
+	_hearts.queue_redraw()
+	_time_left = _time_total
+	return true
+
+
+## Pytanie w okienku debaty z wyborem Yes / No po prawej (jak wybory w dialogach).
+func _ask(question: String) -> bool:
+	_box_name.visible = false
+	_box_text.text = question
+	_box_text.add_theme_color_override("font_color", Color.WHITE)
+	_box_text.visible_ratio = 1.0
+	_box.visible = true
+	if _choice == null:
+		_choice = VBoxContainer.new()
+		_choice.add_theme_constant_override("separation", 14)
+		_choice.position = Vector2(1300, 560)
+		_choice.size = Vector2(620, 180)
+		add_child(_choice)
+		for t in ["Yes", "No"]:
+			var b := ChoiceBar.new()
+			b.text = t
+			_choice.add_child(b)
+	_choice.visible = true
+	_choice_pick(0)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_state = "choice"
+	var yes: bool = await _chosen
+	Sfx.play("ui_click" if yes else "ui_back")
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	_choice.visible = false
+	_box.visible = false
+	_state = "busy"
+	return yes
+
+
+func _choice_pick(i: int) -> void:
+	if i != _choice_sel:
+		Sfx.play("ui_move")
+	_choice_sel = i
+	for k in _choice.get_child_count():
+		var b: ChoiceBar = _choice.get_child(k)
+		b.on = k == i
+		b.queue_redraw()
+
+
+## Pasek wyboru jak w dialogach (game/ui/dialog/mh_choice_button.gd): romb i różowy pas do prawej krawędzi.
+class ChoiceBar extends Control:
+	const PINK := Color("#ff2e8b")
+	const INK := Color("#1d1024")
+	var text := ""
+	var on := false
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(620, 74)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var c := Vector2(44, size.y / 2)
+		var sk := 0.35 * size.y            # pełny pasek: różowy wybrany, ciemny pozostałe
+		draw_colored_polygon(PackedVector2Array([Vector2(44 + sk, 4), Vector2(size.x + 40, 4),
+				Vector2(size.x + 40, size.y - 4), Vector2(44, size.y - 4)]), PINK if on else Color("#2a1430"))
+		draw_line(Vector2(44 + sk, 4), Vector2(size.x + 40, 4), INK, 3.0)
+		draw_line(Vector2(44, size.y - 4), Vector2(size.x + 40, size.y - 4), INK, 3.0)
+		var r := 22.0 * (1.15 if on else 1.0)
+		var pts := PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)])
+		var outer := PackedVector2Array()
+		for p in pts:
+			outer.append(c + (p - c) * 1.3)
+		draw_colored_polygon(outer, Color.WHITE if on else PINK)
+		draw_colored_polygon(pts, INK)
+		if on:
+			var inner := PackedVector2Array()
+			for p in pts:
+				inner.append(c + (p - c) * 0.42)
+			draw_colored_polygon(inner, PINK)
+		var font: Font = Fonts.BOLD
+		var base := Vector2(44 + 22 + 40, size.y / 2 + 36 * 0.36)
+		draw_string_outline(font, base, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 36, 9, INK)
+		draw_string(font, base, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 36, Color.WHITE)
+
+
+## Nagrana kwestia (szyna Voice).
+func _voice(path: String) -> void:
+	if path != "" and ResourceLoader.exists(path):
+		var p := Sfx.play_stream(load(path), 2.0)
+		if p:
+			p.bus = "Voice"
 
 
 ## Kwestia w okienku na dole ekranu; czeka na klik / Enter.
@@ -698,23 +1109,22 @@ func _draw_showcase() -> void:
 		_bullet_pill(Vector2(x, top + k * 92.0), _bullets[k].title, e, 1.25, true)
 	var title_a := clampf((_intro_t - 0.1) / 0.3, 0.0, 1.0)
 	var font: Font = Fonts.STAMP
-	draw_string_outline(font, Vector2(0, 250), "LOADING TRUTH BULLETS", HORIZONTAL_ALIGNMENT_CENTER, 1920, 70, 16, Color(0.12, 0.0, 0.16, title_a))
-	draw_string(font, Vector2(0, 250), "LOADING TRUTH BULLETS", HORIZONTAL_ALIGNMENT_CENTER, 1920, 70, Color(PINK_HI, title_a))
 
 
 ## Interfejs w czasie debaty (jak w Danganronpie, ale różowy).
 func _draw_hud() -> void:
 	var font: Font = Fonts.BOLD
-	# --- bęben i aktualna Kula (lewy dół)
-	_draw_cylinder(Vector2(-20, 1000), 170.0, _cyl_rot, 1.0)
-	if not _bullets.is_empty():
-		_bullet_pill(Vector2(150, 992), _bullets[_sel].title, 1.0, 1.0, true)
-		if _bullets.size() > 1:
-			var nx: Dictionary = _bullets[(_sel + 1) % _bullets.size()]
-			_bullet_pill(Vector2(120, 920), nx.title, 0.4, 0.8, false)
-	# --- przyciski z boku: Skupienie i przyspieszenie
-	_side_button(Vector2(0, 300), "LT" if _pad else "SHIFT", _focusing, "focus")
-	_side_button(Vector2(0, 400), "RT" if _pad else "SPACE", _fast, "fast")
+	if not _paused_ui:              # w pauzie (błąd, koniec okrążenia) bez Kul i przycisków
+		# --- bęben i aktualna Kula (lewy dół)
+		_draw_cylinder(Vector2(-20, 1000), 170.0, _cyl_rot, 1.0)
+		if not _bullets.is_empty():
+			_bullet_pill(Vector2(150, 992), _bullets[_sel].title, 1.0, 1.0, true)
+			if _bullets.size() > 1:
+				var nx: Dictionary = _bullets[(_sel + 1) % _bullets.size()]
+				_bullet_pill(Vector2(120, 920), nx.title, 0.4, 0.8, false)
+		# --- przyciski z boku: Skupienie i przyspieszenie
+		_side_button(Vector2(0, 300), "LT" if _pad else "SHIFT", _focusing, "focus")
+		_side_button(Vector2(0, 400), "RT" if _pad else "SPACE", _fast, "fast")
 	# --- zegar (Label) + pasek skupienia pod nim (prawy górny róg)
 	var bar := Rect2(Vector2(1500, 162), Vector2(300, 22))
 	draw_rect(bar.grow(4), DARK)
@@ -993,10 +1403,6 @@ class Statement extends Control:
 	func _draw() -> void:
 		var font: Font = Fonts.BOLD
 		var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 160.0)
-		for pr in _rects:
-			var c: Color = Color("3fc4ff") if points[pr.point].type == "agree" else Color("ff9a1f")
-			draw_rect(pr.rect.grow(4), Color(c, 0.16 + 0.14 * pulse))
-			draw_rect(pr.rect.grow(4), Color(c, 0.7), false, 3)
 		for wd in words:
 			var base: Vector2 = wd.pos + Vector2(0, FS * 0.95)
 			var fill := Color.WHITE

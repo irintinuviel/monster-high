@@ -12,4 +12,5 @@ const POS := {
 	"table": Vector2(3209, 1543),
 	"door": Vector2(2506, 1094),
 	"shower": Vector2(2108, 1092),
+	"closet": Vector2(3122, 1086),
 }

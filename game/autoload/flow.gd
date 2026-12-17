@@ -92,6 +92,7 @@ func new_game() -> void:
 	GameState.trial_absent.clear()
 	GameState.presents.clear()
 	GameState.coins = 0
+	GameState.looks_toward_coin = 0
 	GameState.trial_mistakes = 0
 	GameState.free_time_left = 0
 	GameState.free_time_next = ""
@@ -179,11 +180,37 @@ func _on_signal(arg: Variant) -> void:
 				GameState.free_time_left = int(parts[1])
 				GameState.free_time_next = parts[2] if parts.size() > 2 else ""
 			Hud.free_time_banner()
+		"investigation":
+			Hud.investigation_banner()
 		"title":
 			var t := rest.split("|")
 			Hud.chapter_card(t[0], t[1] if t.size() > 1 else "")
 		"toast":
 			Hud.toast(rest)
+		"item":
+			# okienko z przedmiotem: id Kuli Prawdy, ścieżka obrazka albo "off"
+			if rest == "off" or rest == "":
+				Hud.hide_item()
+			else:
+				Hud.show_item(_item_texture(rest))
+		"file":
+			# Monstromi File o ofierze:  file <numer> <Imię>  albo  file off
+			if rest == "situation":
+				if is_instance_valid(_file_node):
+					_file_node.show_situation()
+			elif rest == "off":
+				if is_instance_valid(_file_node):
+					var f := _file_node
+					_file_node = null
+					f.close()
+			elif parts.size() > 2:
+				_open_file(int(parts[1]), parts[2], parts[3] if parts.size() > 3 else "")
+		"bullet":
+			# zdobycie Kuli Prawdy: ustawia kule.<id> i odpala animację
+			if parts.size() > 1:
+				var ev := _evidence(parts[1])
+				Dialogic.VAR.set_variable("kule." + parts[1], true)
+				Hud.obtain_bullet(ev.image if ev else null, ev.title if ev else parts[1])
 		"coins":
 			GameState.add_coins(int(parts[1]) if parts.size() > 1 else 1)
 		"present":
@@ -207,6 +234,11 @@ func _on_signal(arg: Variant) -> void:
 			if parts.size() > 2 and parts[1] == "pose":
 				if is_instance_valid(_cutscene_node):
 					_cutscene_node.call("set_pose", parts[2])
+			elif parts.size() > 2 and parts[1] == "banner":
+				if is_instance_valid(_cutscene_node):
+					Dialogic.paused = true
+					await _cutscene_node.call("show_banner", parts[2])
+					Dialogic.paused = false
 			else:
 				_cutscene(parts[1] if parts.size() > 1 else "end")
 		"trial":
@@ -354,6 +386,30 @@ func _show_intro(character_id: String) -> void:
 
 
 var _cutscene_node: CanvasLayer
+var _file_node: CanvasLayer
+
+
+func _open_file(num: int, victim: String, evidence_id := "") -> void:
+	if is_instance_valid(_file_node):
+		_file_node.queue_free()
+	var f: CanvasLayer = preload("res://game/ui/monstromi_file.gd").new()
+	_file_node = f
+	get_tree().root.add_child(f)
+	# pod oknem dialogu, jak przerywniki
+	var layout = get_tree().get_meta("dialogic_layout_node", null)
+	if is_instance_valid(layout) and layout.get_parent() == f.get_parent():
+		f.layer = layout.get("layer") if layout.get("layer") != null else 1
+		f.get_parent().move_child(f, layout.get_index())
+	if not Dialogic.timeline_ended.is_connected(_close_file):
+		Dialogic.timeline_ended.connect(_close_file)
+	f.open(num, victim, evidence_id)
+
+
+func _close_file() -> void:
+	if is_instance_valid(_file_node):
+		var f := _file_node
+		_file_node = null
+		f.close()
 
 
 func _cutscene(scene_name: String) -> void:
@@ -469,3 +525,15 @@ func _stage_alone(ch: DialogicCharacter, portrait: String) -> void:
 func _leave_instant(ch: DialogicCharacter) -> void:
 	if Dialogic.Portraits.is_character_joined(ch):
 		Dialogic.Portraits.leave_character(ch, "Instant Out", 0.0, false)
+
+
+func _evidence(id: String) -> EvidenceItem:
+	var path := GameState.EVIDENCE_DIR + id + ".tres"
+	return load(path) as EvidenceItem if ResourceLoader.exists(path) else null
+
+
+func _item_texture(what: String) -> Texture2D:
+	if what.begins_with("res://"):
+		return load(what) as Texture2D if ResourceLoader.exists(what) else null
+	var ev := _evidence(what)
+	return ev.image if ev else null

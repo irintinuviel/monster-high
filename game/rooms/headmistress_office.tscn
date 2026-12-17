@@ -28,3 +28,123 @@ target_room = "hall_2f"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Exit"]
 polygon = PackedVector2Array(857.3, 1501.1, 2000.4, 1501.1, 2000.4, 1604.6, 857.3, 1604.6)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "headmistress_office_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(40, 20, 280, 20, 280, 200, 40, 200)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "headmistress_office_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2580, 20, 2800, 20, 2800, 200, 2580, 200)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "headmistress_office_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1240, 440, 1620, 440, 1620, 720, 1240, 720)
+
+[node name="Desk" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Desk"
+timeline = "headmistress_office_desk"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Desk"]
+polygon = PackedVector2Array(960, 1070, 1560, 1070, 1560, 1420, 960, 1420)
+
+[node name="CrystalBall" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Crystal Ball"
+timeline = "headmistress_office_crystal_ball"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CrystalBall"]
+polygon = PackedVector2Array(820, 980, 940, 980, 940, 1120, 820, 1120)
+
+[node name="Phone" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Phone"
+timeline = "headmistress_office_phone"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Phone"]
+polygon = PackedVector2Array(1310, 990, 1410, 990, 1410, 1060, 1310, 1060)
+
+[node name="Cabinet" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Display Cabinet"
+timeline = "headmistress_office_cabinet"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Cabinet"]
+polygon = PackedVector2Array(1760, 520, 2140, 520, 2140, 960, 1760, 960)
+
+[node name="Clock" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Grandfather Clock"
+timeline = "headmistress_office_clock"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Clock"]
+polygon = PackedVector2Array(2600, 620, 2800, 620, 2800, 1340, 2600, 1340)
+
+[node name="Armchair" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Armchair"
+timeline = "headmistress_office_armchair"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Armchair"]
+polygon = PackedVector2Array(1890, 970, 2280, 970, 2280, 1400, 1890, 1400)
+
+[node name="Bookshelf" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bookshelf"
+timeline = "headmistress_office_bookshelf"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Bookshelf"]
+polygon = PackedVector2Array(580, 520, 940, 520, 940, 960, 580, 960)
+
+[node name="Portraits" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Portraits"
+timeline = "headmistress_office_portraits"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Portraits"]
+polygon = PackedVector2Array(980, 560, 1180, 560, 1180, 730, 980, 730)
+
+[node name="CoatRack" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Coat Rack"
+timeline = "headmistress_office_coat_rack"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CoatRack"]
+polygon = PackedVector2Array(60, 640, 260, 640, 260, 1360, 60, 1360)
+
+[node name="Boxes" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Boxes"
+timeline = "headmistress_office_boxes"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Boxes"]
+polygon = PackedVector2Array(280, 1040, 560, 1040, 560, 1270, 280, 1270)
+
+[node name="TeaSet" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Tea Set"
+timeline = "headmistress_office_tea_set"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/TeaSet"]
+polygon = PackedVector2Array(2300, 880, 2480, 880, 2480, 1000, 2300, 1000)
+
+[node name="Globe" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Globe"
+timeline = "headmistress_office_globe"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Globe"]
+polygon = PackedVector2Array(2480, 840, 2600, 840, 2600, 980, 2480, 980)

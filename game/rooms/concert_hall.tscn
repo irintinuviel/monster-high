@@ -37,3 +37,75 @@ target_room = "storage"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorStorage"]
 polygon = PackedVector2Array(2564.0, 1311.6, 2564.0, 1025.6, 2595.3, 955.8, 2658.1, 900.0, 2720.9, 955.8, 2752.3, 1025.6, 2752.3, 1311.6)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "concert_hall_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(60, 140, 340, 140, 340, 400, 60, 400)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "concert_hall_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2540, 140, 2800, 140, 2800, 400, 2540, 400)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "concert_hall_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(2120, 290, 2500, 290, 2500, 580, 2120, 580)
+
+[node name="Organ" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Pipe Organ"
+timeline = "concert_hall_organ"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Organ"]
+polygon = PackedVector2Array(1080, 340, 1800, 340, 1800, 800, 1080, 800)
+
+[node name="Keyboard" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Organ Console"
+timeline = "concert_hall_keyboard"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Keyboard"]
+polygon = PackedVector2Array(1320, 1140, 1560, 1140, 1560, 1380, 1320, 1380)
+
+[node name="Piano" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Grand Piano"
+timeline = "concert_hall_piano"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Piano"]
+polygon = PackedVector2Array(1740, 920, 1960, 920, 1960, 1120, 1740, 1120)
+
+[node name="Drums" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Drum Kit"
+timeline = "concert_hall_drums"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Drums"]
+polygon = PackedVector2Array(1340, 980, 1520, 980, 1520, 1110, 1340, 1110)
+
+[node name="Guitars" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Guitars"
+timeline = "concert_hall_guitars"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Guitars"]
+polygon = PackedVector2Array(1560, 980, 1700, 980, 1700, 1110, 1560, 1110)
+
+[node name="Amps" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Amplifiers"
+timeline = "concert_hall_amps"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Amps"]
+polygon = PackedVector2Array(2030, 980, 2260, 980, 2260, 1150, 2030, 1150)

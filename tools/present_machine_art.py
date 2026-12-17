@@ -332,35 +332,86 @@ def capsule():
         top.resize((n // S, n // S), Image.LANCZOS).save(OUT + "capsule_top_%s.png" % name)
 
 
+def silver_skull(px):
+    """Cała skulette (z kokardą) w srebrze: odcienie z jasności oryginału, kokarda nieco ciemniejsza."""
+    s = Image.open(SKULL).convert("RGBA")
+    k = px / max(s.size)                                     # także powiększa (thumbnail tylko zmniejsza)
+    s = s.resize((max(1, int(s.width * k)), max(1, int(s.height * k))), Image.LANCZOS)
+    a = np.array(s).astype(np.float32)
+    lum = a[..., :3].mean(2)
+    pink = (a[..., 0] > 150) & (a[..., 0] > a[..., 1] + 50)
+    t = np.clip(lum / 255.0, 0, 1)
+    t = np.where(pink, 0.38 + t * 0.35, t)                  # kokarda: średnie srebro
+    lo, hi = np.array([50, 47, 66], np.float32), np.array([232, 232, 242], np.float32)
+    a[..., :3] = lo + (hi - lo) * t[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+
+
 def coin():
-    R = 64
-    S = 4
+    """Srebrna Skull Coin: fazowany rant z ząbkami, pierścień z perełkami, wypukła srebrna skulette."""
+    R = 128
+    S = 3
     n = (2 * R + 8) * S
     c = n / 2
     r = R * S
     img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    disc = Image.new("L", (n, n), 0)
-    ImageDraw.Draw(disc).ellipse((c - r, c - r, c + r, c + r), 255)
-    img.paste(Image.new("RGBA", (n, n), INK), (0, 0), disc.filter(ImageFilter.MaxFilter(5 * S // 2 * 2 + 1)))
-    img.paste(grad((n, n), [(0, rgba("#ffffff")), (0.45, rgba("#c9c8d4")), (1, rgba("#73718a"))], (0.6, 1)), (0, 0), disc)
-    # ząbkowany rant
+
+    def disc(k):
+        m = Image.new("L", (n, n), 0)
+        ImageDraw.Draw(m).ellipse((c - r * k, c - r * k, c + r * k, c + r * k), 255)
+        return m
+
+    full = disc(1.0)
+    img.paste(Image.new("RGBA", (n, n), INK), (0, 0), full.filter(ImageFilter.MaxFilter(4 * S // 2 * 2 + 1)))
+    # rant: fazowanie (jasny lewy górny brzeg, ciemny prawy dolny)
+    img.paste(grad((n, n), [(0, rgba("#ffffff")), (0.4, rgba("#d4d3df")), (0.75, rgba("#8c8aa0")), (1, rgba("#55526a"))], (0.7, 1)), (0, 0), full)
+    # ząbkowanie na rancie
     d = ImageDraw.Draw(img)
-    for i in range(72):
-        a = 2 * np.pi * i / 72
-        d.line([(c + np.cos(a) * r * 0.9, c + np.sin(a) * r * 0.9), (c + np.cos(a) * r * 0.99, c + np.sin(a) * r * 0.99)], (95, 92, 112, 200), S)
-    field = Image.new("L", (n, n), 0)
-    ImageDraw.Draw(field).ellipse((c - r * 0.8, c - r * 0.8, c + r * 0.8, c + r * 0.8), 255)
-    img.paste(Image.new("RGBA", (n, n), (70, 66, 86, 255)), (0, 0), ImageChops.subtract(field.filter(ImageFilter.MaxFilter(3 * S // 2 * 2 + 1)), field))
-    img.paste(grad((n, n), [(0, rgba("#8e8ca2")), (0.5, rgba("#d8d7e2")), (1, rgba("#f7f7fb"))], (0.6, 1)), (0, 0), field)
-    sk = skull_img(int(r * 1.15), silver=True)
+    for i in range(132):
+        ang = 2 * np.pi * i / 132
+        d.line([(c + np.cos(ang) * r * 0.9, c + np.sin(ang) * r * 0.9),
+                (c + np.cos(ang) * r * 0.985, c + np.sin(ang) * r * 0.985)], (72, 68, 90, 190), max(2, S))
+    # wewnętrzny, odwrotnie fazowany pierścień (wgłębienie)
+    ring_in = disc(0.885)
+    img.paste(Image.new("RGBA", (n, n), (52, 48, 68, 255)), (0, 0), ring_in)
+    img.paste(grad((n, n), [(0, rgba("#6f6c84")), (0.5, rgba("#b9b8c8")), (1, rgba("#f2f2f8"))], (0.7, 1)), (0, 0), disc(0.865))
+    # pole: szczotkowane srebro (delikatne koncentryczne prążki)
+    field = disc(0.79)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    rad = np.hypot(xx - c, yy - c) / r
+    base = np.array(grad((n, n), [(0, rgba("#f9f9fd")), (0.55, rgba("#d6d5e1")), (1, rgba("#9896ad"))], (0.6, 1))).astype(np.float32)
+    rng = np.random.default_rng(3)
+    brush = (np.sin(rad * 260.0) * 3.0 + rng.normal(0, 2.2, (n, n)))[..., None]
+    base[..., :3] = np.clip(base[..., :3] + brush, 0, 255)
+    img.paste(Image.fromarray(base.astype(np.uint8), "RGBA"), (0, 0), field)
+    img.paste(Image.new("RGBA", (n, n), (70, 66, 88, 255)), (0, 0),
+              ImageChops.subtract(field.filter(ImageFilter.MaxFilter(2 * S + 1)), field))
+    # perełki wokół pola
+    for i in range(48):
+        ang = 2 * np.pi * i / 48
+        px, py = c + np.cos(ang) * r * 0.827, c + np.sin(ang) * r * 0.827
+        br = r * 0.018
+        d.ellipse((px - br + S, py - br + S, px + br + S, py + br + S), (60, 56, 78, 200))
+        d.ellipse((px - br, py - br, px + br, py + br), (236, 236, 244, 255))
+    # skulette: duża, srebrna, wytłoczona (cień w prawo-dół, światło w lewo-górę)
+    sk = silver_skull(int(r * 1.2))
     sx, sy = int(c - sk.width / 2), int(c - sk.height / 2 + r * 0.02)
     al = sk.split()[3]
-    img.paste(Image.new("RGBA", sk.size, (255, 255, 255, 255)), (sx - S, sy - S), al.point(lambda v: v * 0.8))
-    img.paste(Image.new("RGBA", sk.size, (40, 36, 56, 255)), (sx + S, sy + S), al.point(lambda v: v * 0.6))
+    sh = Image.new("L", (n, n), 0); sh.paste(al, (sx + 3 * S, sy + 4 * S))
+    img.paste(Image.new("RGBA", (n, n), (36, 32, 50, 255)), (0, 0),
+              ImageChops.multiply(sh.filter(ImageFilter.GaussianBlur(2 * S)).point(lambda v: v * 0.75), field))
+    hl = Image.new("L", (n, n), 0); hl.paste(al, (sx - 2 * S, sy - 2 * S))
+    img.paste(Image.new("RGBA", (n, n), (255, 255, 255, 255)), (0, 0), hl.point(lambda v: v * 0.85))
     img.alpha_composite(sk, (sx, sy))
+    # połysk i iskra na rancie
     g = Image.new("L", (n, n), 0)
-    ImageDraw.Draw(g).ellipse((c - r * 0.75, c - r * 0.85, c - r * 0.05, c - r * 0.35), 120)
-    img.paste(Image.new("RGBA", (n, n), (255, 255, 255, 255)), (0, 0), ImageChops.multiply(g.filter(ImageFilter.GaussianBlur(r * 0.08)), disc))
+    ImageDraw.Draw(g).ellipse((c - r * 0.78, c - r * 0.9, c - r * 0.05, c - r * 0.42), 95)
+    img.paste(Image.new("RGBA", (n, n), (255, 255, 255, 255)), (0, 0),
+              ImageChops.multiply(g.filter(ImageFilter.GaussianBlur(r * 0.07)), full))
+    gx, gy = c - r * 0.6, c - r * 0.6
+    for (dx, dy, w) in [(1, 0, 0.16), (0, 1, 0.16)]:
+        d.line([(gx - dx * r * w, gy - dy * r * w), (gx + dx * r * w, gy + dy * r * w)], (255, 255, 255, 230), max(2, S))
+    d.ellipse((gx - S * 2, gy - S * 2, gx + S * 2, gy + S * 2), (255, 255, 255, 255))
     img.resize((n // S, n // S), Image.LANCZOS).save(OUT + "coin.png")
 
 

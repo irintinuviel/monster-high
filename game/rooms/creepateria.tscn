@@ -31,7 +31,8 @@ polygon = PackedVector2Array(1450, 745, 1450, 470, 1490, 420, 1550, 385, 1610, 4
 [node name="VendingMachine" type="Area2D" parent="Hotspots"]
 script = ExtResource("hot")
 label = "Vending Machine"
-timeline = "ch1_kitchen_fridge"
+timeline = "test_vending_bullet"
+frame = true
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/VendingMachine"]
 polygon = PackedVector2Array(615, 545, 760, 545, 760, 770, 615, 770)
@@ -43,3 +44,67 @@ target_room = "kitchen"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorKitchen"]
 polygon = PackedVector2Array(295, 800, 295, 520, 320, 440, 360, 405, 400, 440, 425, 520, 425, 800)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "creepateria_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(40, 100, 260, 100, 260, 320, 40, 320)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "creepateria_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2620, 80, 2860, 80, 2860, 320, 2620, 320)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "creepateria_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(2440, 320, 2800, 320, 2800, 630, 2440, 630)
+
+[node name="Crest" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monster High Crest"
+timeline = "creepateria_crest"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Crest"]
+polygon = PackedVector2Array(480, 300, 700, 300, 700, 540, 480, 540)
+
+[node name="Poster" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Poster"
+timeline = "creepateria_poster"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Poster"]
+polygon = PackedVector2Array(100, 490, 240, 490, 240, 640, 100, 640)
+
+[node name="Sign" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Sign"
+timeline = "creepateria_sign"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Sign"]
+polygon = PackedVector2Array(1360, 260, 1760, 260, 1760, 370, 1360, 370)
+
+[node name="TrashCans" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Trash Cans"
+timeline = "creepateria_trash_cans"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/TrashCans"]
+polygon = PackedVector2Array(1760, 640, 1910, 640, 1910, 760, 1760, 760)
+
+[node name="Table" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Table"
+timeline = "creepateria_table"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Table"]
+polygon = PackedVector2Array(180, 960, 1160, 960, 1160, 1500, 180, 1500)

@@ -30,3 +30,75 @@ show_if = "!ch1.zbrodnia"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/PrologPantry"]
 polygon = PackedVector2Array(1448, 617, 1706, 617, 1706, 872, 1448, 872)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "kitchen_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(20, 40, 300, 40, 300, 260, 20, 260)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "kitchen_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2580, 40, 2860, 40, 2860, 260, 2580, 260)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "kitchen_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(2280, 280, 2660, 280, 2660, 700, 2280, 700)
+
+[node name="Pots" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Pots and Pans"
+timeline = "kitchen_pots"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Pots"]
+polygon = PackedVector2Array(1180, 900, 1700, 900, 1700, 1060, 1180, 1060)
+
+[node name="TrashCan" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Trash Can"
+timeline = "kitchen_trash_can"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/TrashCan"]
+polygon = PackedVector2Array(1140, 1200, 1380, 1200, 1380, 1480, 1140, 1480)
+
+[node name="Extinguisher" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Fire Extinguisher"
+timeline = "kitchen_extinguisher"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Extinguisher"]
+polygon = PackedVector2Array(1540, 1120, 1660, 1120, 1660, 1350, 1540, 1350)
+
+[node name="Stove" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Stove"
+timeline = "kitchen_stove"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Stove"]
+polygon = PackedVector2Array(340, 900, 680, 900, 680, 1220, 340, 1220)
+
+[node name="Microwaves" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Microwaves"
+timeline = "kitchen_microwaves"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Microwaves"]
+polygon = PackedVector2Array(1240, 730, 1440, 730, 1440, 790, 1240, 790)
+
+[node name="Poster" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Poster"
+timeline = "kitchen_poster"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Poster"]
+polygon = PackedVector2Array(1820, 540, 1930, 540, 1930, 670, 1820, 670)

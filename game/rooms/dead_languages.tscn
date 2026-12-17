@@ -28,3 +28,75 @@ target_room = "hall_2f"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Exit"]
 polygon = PackedVector2Array(864.0, 1502.8, 2016.0, 1502.8, 2016.0, 1604.7, 864.0, 1604.7)
+
+[node name="Camera" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "dead_languages_camera"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Camera"]
+polygon = PackedVector2Array(2520, 160, 2780, 160, 2780, 340, 2520, 340)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "dead_languages_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(2080, 360, 2420, 360, 2420, 600, 2080, 600)
+
+[node name="Blackboard" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Blackboard"
+timeline = "dead_languages_blackboard"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Blackboard"]
+polygon = PackedVector2Array(1300, 440, 2020, 440, 2020, 700, 1300, 700)
+
+[node name="Globe" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Globe"
+timeline = "dead_languages_globe"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Globe"]
+polygon = PackedVector2Array(1580, 705, 1700, 705, 1700, 800, 1580, 800)
+
+[node name="CoffinShelves" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Coffin Bookshelves"
+timeline = "dead_languages_coffin_shelves"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CoffinShelves"]
+polygon = PackedVector2Array(980, 600, 1270, 600, 1270, 830, 980, 830)
+
+[node name="Window" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Boarded Window"
+timeline = "dead_languages_window"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Window"]
+polygon = PackedVector2Array(0, 0, 500, 0, 500, 780, 0, 780)
+
+[node name="Posters" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Posters"
+timeline = "dead_languages_posters"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Posters"]
+polygon = PackedVector2Array(560, 440, 820, 440, 820, 650, 560, 650)
+
+[node name="OpenBooks" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Open Books"
+timeline = "dead_languages_open_books"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/OpenBooks"]
+polygon = PackedVector2Array(2000, 1020, 2600, 1020, 2600, 1120, 2000, 1120)
+
+[node name="FallenChair" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Fallen Chair"
+timeline = "dead_languages_fallen_chair"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/FallenChair"]
+polygon = PackedVector2Array(2320, 1260, 2700, 1260, 2700, 1600, 2320, 1600)

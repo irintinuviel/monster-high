@@ -46,12 +46,21 @@ CRESTS = {
     ],
     "creepateria": [
         {"c": (858, 616), "w": 340, "cover": [(775, 412), (975, 430), (975, 680), (1012, 720), (1012, 790),
-                                             (800, 822), (690, 760), (690, 650), (775, 640)], "fill": "clone",
-         # osobno: kawałki ściany do odtworzenia; avoid: przedmioty, których nie wolno kopiować
-         "parts": [[680, 400, 860, 560], [680, 560, 860, 700], [680, 700, 860, 830],
-                   [860, 400, 1020, 560], [860, 560, 1020, 700], [860, 700, 1020, 830]],
-         "avoid": [[1080, 650, 1180, 870], [1290, 200, 1380, 1100], [1560, 250, 1760, 900], [880, 760, 1110, 1100],
-                   [280, 380, 640, 1100], [0, 0, 420, 420]]},
+                                             (800, 822), (690, 760), (690, 650), (775, 640)], "fill": "blocks",
+         # "blocks": kolejne prostokąty maski wypełniane jednym dużym, ostrym kawałkiem czystej ściany;
+         # dx / dy: zakres przesunięcia źródła (wybierane najlepsze dopasowanie brzegów)
+         "blocks": [
+             {"rect": [680, 400, 850, 700], "dx": (330, 420), "dy": (-70, 70)},       # ściana: kopia z prawej
+             {"rect": [850, 400, 1020, 700], "dx": (170, 250), "dy": (-70, 70)},
+             {"rect": [680, 700, 880, 840], "dx": (-30, 30), "dy": (-260, -90),       # niżej: kopia z góry
+              "below": [(820, 800), (880, 786), (1020, 786)]},                          # (bez automatu)
+             {"rect": [880, 700, 1020, 800], "dx": (-30, 30), "dy": (-260, -90),
+              "below": [(820, 800), (880, 786), (1020, 786)]},
+             {"rect": [815, 780, 880, 840], "dx": (0, 0), "dy": (30, 60),             # bok automatu (z dołu)
+              "above": [(820, 800), (880, 786), (1020, 786)]},
+             {"rect": [880, 780, 1020, 840], "dx": (70, 120), "dy": (-4, 4),          # górna rama automatu
+              "above": [(820, 800), (880, 786), (1020, 786)]},                          # (z prawej)
+         ]},
         {"c": (1661, 553), "w": 130, "cover": [1594, 460, 1730, 642], "fill": "fabric"},
         {"c": (2831, 548), "w": 145, "cover": [2754, 450, 2908, 642], "fill": "fabric"},
     ],
@@ -169,6 +178,56 @@ def fill_clone(img, m, forbid, search=420, step=2, dy_max=60):
     return (img * (1 - a) + src * a).clip(0, 255).astype(np.uint8)
 
 
+def fill_blocks(img, m, blocks, forbid):
+    """Maska wypełniana po kawałku: każdy prostokąt to jedna ostra kopia ściany z przesunięciem
+    (dx, dy) w podanym zakresie, które najlepiej łączy się z otoczeniem."""
+    H, W = img.shape[:2]
+    for bl in blocks:
+        x0, y0, x1, y1 = bl['rect']
+        part = np.zeros_like(m)
+        part[y0:y1, x0:x1] = m[y0:y1, x0:x1]
+        for key, keep_below in (('below', False), ('above', True)):
+            if key in bl:            # linia łamana: 'below' = tylko nad nią, 'above' = tylko pod nią
+                line = bl[key]
+                yy = np.full(W, 1e9 if keep_below else -1e9, np.float32)
+                xs_l = np.array([q[0] for q in line], np.float32); ys_l = np.array([q[1] for q in line], np.float32)
+                xr = np.arange(W, dtype=np.float32)
+                yy = np.interp(xr, xs_l, ys_l)
+                grid = np.arange(H, dtype=np.float32)[:, None]
+                part[(grid >= yy[None, :]) if not keep_below else (grid < yy[None, :])] = 0
+        if part.sum() == 0:
+            continue
+        ys, xs = np.where(part > 0)
+        ring = (cv2.dilate(part, np.ones((15, 15), np.uint8)) > 0) & (part == 0) & (m == 0)
+        g = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32)
+        ry, rx = np.where(ring)
+        best = None
+        for dy in range(bl['dy'][0], bl['dy'][1] + 1, 2):
+            for dx in range(bl['dx'][0], bl['dx'][1] + 1, 2):
+                if (ys + dy).min() < 0 or (ys + dy).max() >= H or (xs + dx).min() < 0 or (xs + dx).max() >= W:
+                    continue
+                if forbid[ys + dy, xs + dx].any():
+                    continue
+                ok = (ry + dy >= 0) & (ry + dy < H) & (rx + dx >= 0) & (rx + dx < W)
+                e = np.abs(g[ry[ok] + dy, rx[ok] + dx] - g[ry[ok], rx[ok]]).mean() if ok.any() else 0.0
+                if best is None or e < best[0]:
+                    best = (e, dx, dy)
+        if best is None:
+            print('   blok', bl['rect'], 'brak źródła')
+            continue
+        e, dx, dy = best
+        print('   blok', bl['rect'], 'przesunięcie', dx, dy, 'błąd', round(float(e), 1))
+        src = np.roll(np.roll(img, -dy, 0), -dx, 1)
+        # wyrównanie jasności do otoczenia i ostra krawędź (1 px)
+        if ring.any():
+            sh = img[ry, rx].astype(np.float32).mean(0) - src[ry, rx].astype(np.float32).mean(0)
+            src = (src.astype(np.float32) + sh * 0.6).clip(0, 255)
+        a = cv2.GaussianBlur((part > 0).astype(np.float32), (0, 0), 1.0)[..., None]
+        img = (img * (1 - a) + src * a).clip(0, 255).astype(np.uint8)
+        forbid = forbid.copy()
+    return img
+
+
 def fill_columns(img, m, band=14, top_only=False):
     """Każda kolumna: interpolacja koloru tkaniny z pasa nad i pod obszarem (bez jasnych napisów)."""
     out = img.astype(np.float32).copy()
@@ -255,6 +314,17 @@ def process(room, items, crest):
                 if part.sum() / 255 < 30:
                     continue
                 img = fill_clone(img, part, forbid)
+        elif it.get('fill') == 'blocks':
+            forbid = np.zeros(img.shape[:2], bool)
+            forbid[m > 0] = True
+            forbid[700:880, 1100:1190] = True          # plakat z pizzą
+            forbid[:300, :] = True                     # sufit i belki
+            forbid[:, 1270:] = True                    # filar
+            done = np.zeros_like(m)
+            for bl in it['blocks']:
+                img = fill_blocks(img, m, [bl], forbid & ~(done > 0))
+                x0, y0, x1, y1 = bl['rect']
+                done[y0:y1, x0:x1] = np.maximum(done[y0:y1, x0:x1], m[y0:y1, x0:x1])
         elif it.get('fill') == 'flat':
             img = fill_fabric(img, m)
         elif it.get('fill') == 'fabric':

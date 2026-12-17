@@ -28,3 +28,91 @@ target_room = "hall_2f"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Door"]
 polygon = PackedVector2Array(510.0, 948.8, 510.0, 627.9, 537.2, 540.7, 566.5, 627.9, 566.5, 948.8)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "art_class_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(80, 20, 300, 20, 300, 220, 80, 220)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "art_class_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2580, 20, 2860, 20, 2860, 260, 2580, 260)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "art_class_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1040, 370, 1280, 370, 1280, 540, 1040, 540)
+
+[node name="Blackboard" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Blackboard"
+timeline = "art_class_blackboard"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Blackboard"]
+polygon = PackedVector2Array(870, 560, 1410, 560, 1410, 770, 870, 770)
+
+[node name="Easel" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Easel"
+timeline = "art_class_easel"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Easel"]
+polygon = PackedVector2Array(1190, 775, 1400, 775, 1400, 1150, 1190, 1150)
+
+[node name="PaintSupplies" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Paint Supplies"
+timeline = "art_class_paint_supplies"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/PaintSupplies"]
+polygon = PackedVector2Array(1000, 1260, 2000, 1260, 2000, 1520, 1000, 1520)
+
+[node name="Sketchbook" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Sketchbook"
+timeline = "art_class_sketchbook"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Sketchbook"]
+polygon = PackedVector2Array(2000, 1280, 2460, 1280, 2460, 1440, 2000, 1440)
+
+[node name="Brushes" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Brushes"
+timeline = "art_class_brushes"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Brushes"]
+polygon = PackedVector2Array(1480, 1060, 1700, 1060, 1700, 1255, 1480, 1255)
+
+[node name="Windows" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Boarded Windows"
+timeline = "art_class_windows"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Windows"]
+polygon = PackedVector2Array(1780, 380, 2450, 380, 2450, 820, 1780, 820)
+
+[node name="Shelf" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Shelf"
+timeline = "art_class_shelf"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Shelf"]
+polygon = PackedVector2Array(240, 580, 480, 580, 480, 1080, 240, 1080)
+
+[node name="Sink" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Sink"
+timeline = "art_class_sink"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Sink"]
+polygon = PackedVector2Array(2660, 820, 2880, 820, 2880, 1000, 2660, 1000)

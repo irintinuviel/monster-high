@@ -28,3 +28,107 @@ target_room = "hall_2f"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Door"]
 polygon = PackedVector2Array(273.5, 488.4, 314.0, 383.7, 385.8, 319.5, 467.4, 376.7, 512.8, 488.4, 572.1, 907.0, 390.7, 879.1, 327.9, 739.5)
+
+[node name="Camera" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "mad_science_camera"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Camera"]
+polygon = PackedVector2Array(2440, 160, 2720, 160, 2720, 300, 2440, 300)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "mad_science_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1640, 160, 1940, 160, 1940, 340, 1640, 340)
+
+[node name="Blackboard" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Blackboard"
+timeline = "mad_science_blackboard"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Blackboard"]
+polygon = PackedVector2Array(1260, 180, 1640, 180, 1640, 560, 1260, 560)
+
+[node name="Machinery" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Machinery"
+timeline = "mad_science_machinery"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Machinery"]
+polygon = PackedVector2Array(1040, 380, 1240, 380, 1240, 660, 1040, 660)
+
+[node name="Generators" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Generators"
+timeline = "mad_science_generators"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Generators"]
+polygon = PackedVector2Array(1640, 380, 2080, 380, 2080, 840, 1640, 840)
+
+[node name="GreenTube" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Glowing Tube"
+timeline = "mad_science_green_tube"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/GreenTube"]
+polygon = PackedVector2Array(940, 440, 1040, 440, 1040, 700, 940, 700)
+
+[node name="LabTable" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Lab Table"
+timeline = "mad_science_lab_table"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/LabTable"]
+polygon = PackedVector2Array(820, 860, 2000, 860, 2000, 1000, 820, 1000)
+
+[node name="Microscope" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Microscope"
+timeline = "mad_science_microscope"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Microscope"]
+polygon = PackedVector2Array(560, 1060, 780, 1060, 780, 1370, 560, 1370)
+
+[node name="SpecimenJar" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Specimen Jar"
+timeline = "mad_science_specimen_jar"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/SpecimenJar"]
+polygon = PackedVector2Array(2640, 1060, 2820, 1060, 2820, 1350, 2640, 1350)
+
+[node name="Flask" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Flask"
+timeline = "mad_science_flask"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Flask"]
+polygon = PackedVector2Array(2480, 1100, 2600, 1100, 2600, 1280, 2480, 1280)
+
+[node name="Generator" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Generator"
+timeline = "mad_science_generator"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Generator"]
+polygon = PackedVector2Array(2240, 780, 2640, 780, 2640, 1080, 2240, 1080)
+
+[node name="Notebook" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Notebook"
+timeline = "mad_science_notebook"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Notebook"]
+polygon = PackedVector2Array(240, 1130, 480, 1130, 480, 1290, 240, 1290)
+
+[node name="Bookshelves" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bookshelves"
+timeline = "mad_science_bookshelves"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Bookshelves"]
+polygon = PackedVector2Array(600, 0, 940, 0, 940, 780, 600, 780)

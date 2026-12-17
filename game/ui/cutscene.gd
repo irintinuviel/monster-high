@@ -7,7 +7,8 @@ extends CanvasLayer
 ##   [signal arg="cutscene end"]               scena znika
 ##
 ## Nowa scena = nowa funkcja _scene_<nazwa>() zwracająca po zakończeniu animacji.
-## Sceny: monstromi_drop (Monstromi spada na scenę auli),
+## Sceny: coffins (żywi uczniowie zjeżdżają w szafkach-trumnach do katakumb; art/cutscenes/coffins/),
+##        monstromi_drop (Monstromi spada na scenę auli),
 ##        monitor (zbliżenie na monitor w holu, Monstromi mówi z ekranu;
 ##        miny: [signal arg="cutscene pose scary"] - neutral/amused/cheer/happy/scary)
 ## Uczniowie widziani od tyłu: art/cutscenes/backs/<Imię>.png
@@ -247,6 +248,329 @@ func _scene_monstromi_drop() -> void:
 	await _wait(0.6)
 
 
+# ---------- zjazd do sali rozpraw ----------
+
+const COFFIN_DIR := "res://art/cutscenes/coffins/"
+const COFFIN_ROSTER := ["Abbey", "Clawd", "Clawdeen", "Cleo", "Deuce", "Draculaura", "Frankie", "Ghoulia",
+		"Heath", "Jackson", "Lagoona", "Operetta", "Rochelle", "Scarah", "Spectra", "Toralei"]
+const COFFIN_CODES := {"Abbey": "ABB", "Clawd": "CWD", "Clawdeen": "CLD", "Cleo": "CLE", "Deuce": "DEU",
+		"Draculaura": "DRA", "Frankie": "FRA", "Ghoulia": "GHO", "Heath": "HEA", "Jackson": "JAC",
+		"Lagoona": "LAG", "Operetta": "OPE", "Rochelle": "ROC", "Scarah": "SCA", "Spectra": "SPE",
+		"Toralei": "TOR"}
+## Wnętrze otwartej trumny (piksele locker_open.png), tabliczka na zamkniętej, środek korpusu.
+const COFFIN_INSIDE := [Vector2(92, 66), Vector2(228, 66), Vector2(272, 270), Vector2(236, 690), Vector2(86, 690), Vector2(46, 270)]
+const COFFIN_PLAQUE := Vector2(159, 209)
+## Miny w trumnach: niepokój zamiast uśmiechu (nazwa pozy z art/sprites/<KOD>/<KOD>_NN_<poza>.png).
+const COFFIN_POSES := {"Abbey": "surprised", "Clawd": "worried", "Clawdeen": "serious", "Cleo": "annoyed",
+		"Deuce": "serious", "Draculaura": "scared", "Frankie": "troubled", "Ghoulia": "thinking",
+		"Heath": "scared", "Jackson": "nervous", "Lagoona": "neutral", "Operetta": "scared",
+		"Rochelle": "worried", "Scarah": "worried", "Spectra": "scared", "Toralei": "scared"}
+const COFFIN_BODY_X := 160.0
+const COFFIN_HINGE_X := 316.0
+
+
+## Jedna szafka-trumna (punkt zaczepienia: środek korpusu u dołu).
+func _coffin(who: String) -> Dictionary:
+	var c := Node2D.new()
+	var open_tex: Texture2D = load(COFFIN_DIR + "locker_open.png")
+	var closed_tex: Texture2D = load(COFFIN_DIR + "locker_closed.png")
+	var origin := Vector2(-COFFIN_BODY_X, -730)
+	# łańcuch nad trumną (kilka odcinków w górę)
+	var chain_tex: Texture2D = load(COFFIN_DIR + "chain.png")
+	var chain := Node2D.new()
+	for k in 4:
+		var ch := Sprite2D.new()
+		ch.texture = chain_tex
+		ch.centered = false
+		ch.position = Vector2(-chain_tex.get_width() / 2.0, -730 + 30 - chain_tex.get_height() * (k + 1))
+		chain.add_child(ch)
+	chain.modulate.a = 0.0
+	c.add_child(chain)
+	var open := Sprite2D.new()
+	open.texture = open_tex
+	open.centered = false
+	open.position = origin
+	c.add_child(open)
+	# uczeń w środku, przycięty do wnętrza trumny
+	var clip := Polygon2D.new()
+	var pts := PackedVector2Array()
+	for p in COFFIN_INSIDE:
+		pts.append(p + origin)
+	clip.polygon = pts
+	clip.color = Color.WHITE
+	clip.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	c.add_child(clip)
+	var code: String = COFFIN_CODES.get(who, "")
+	var path := _pose_path(code, COFFIN_POSES.get(who, "neutral"))
+	if ResourceLoader.exists(path):
+		var tex: Texture2D = load(path)
+		var img := tex.get_image()
+		var bb := img.get_used_rect()
+		var sp := Sprite2D.new()
+		sp.texture = tex
+		sp.centered = false
+		var sc := 640.0 / bb.size.y
+		sp.scale = Vector2.ONE * sc
+		sp.position = Vector2(-(bb.position.x + bb.size.x / 2.0) * sc, -42.0 - bb.end.y * sc)
+		sp.modulate = Color(0.86, 0.78, 0.92)
+		clip.add_child(sp)
+	# zamknięte wieko na zawiasie przy prawej krawędzi korpusu (zamykanie = skala X od 0 do 1)
+	var hinge := Node2D.new()
+	hinge.position = origin + Vector2(COFFIN_HINGE_X, 0)
+	hinge.scale.x = 0.0
+	hinge.visible = false
+	var closed := Sprite2D.new()
+	closed.texture = closed_tex
+	closed.centered = false
+	closed.position = Vector2(-COFFIN_HINGE_X, 0)
+	hinge.add_child(closed)
+	var sk_path := "res://art/ui/skulettes/%s.png" % who
+	if ResourceLoader.exists(sk_path):
+		var sk_tex: Texture2D = load(sk_path)
+		var sk := Sprite2D.new()
+		sk.texture = sk_tex
+		sk.scale = Vector2.ONE * 46.0 / maxf(sk_tex.get_width(), sk_tex.get_height())
+		sk.position = COFFIN_PLAQUE
+		closed.add_child(sk)
+	c.add_child(hinge)
+	return {"node": c, "open": open, "clip": clip, "closed": hinge, "chain": chain}
+
+
+## Ścieżka sprite'a postaci w danej pozie (gdy brak - neutral).
+func _pose_path(code: String, pose: String) -> String:
+	var dir := "res://art/sprites/%s/" % code
+	for f in DirAccess.get_files_at(dir):
+		var name := f.trim_suffix(".import")
+		if name.ends_with("_%s.png" % pose):
+			return dir + name
+	return dir + "%s_00_neutral.png" % code
+
+
+func _full_rect(tex: Texture2D) -> TextureRect:
+	var r := TextureRect.new()
+	r.texture = tex
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_SCALE
+	r.size = Vector2(1920, 1080)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
+
+
+## Monstromi wezwała wszystkich do holu: każdy żywy uczeń wchodzi do swojej szafki-trumny,
+## wieka się zatrzaskują, trumny zjeżdżają szybem na łańcuchach do katakumb.
+## Trumien jest tyle, ilu żywych (GameState.trial_absent), więc z każdą rozprawą mniej.
+func _scene_coffins() -> void:
+	var alive: Array = []
+	for who in COFFIN_ROSTER:
+		if not GameState.trial_absent.get(who, false):
+			alive.append(who)
+	alive.erase("Frankie")
+	alive.insert(alive.size() / 2, "Frankie")
+	var n := alive.size()
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	# --- 1. hol z szafkami: ujęcie ogólne z wolnym najazdem ---
+	var hall := _full_rect(load(COFFIN_DIR + "hall.png"))
+	hall.pivot_offset = Vector2(960, 640)
+	_root.add_child(hall)
+	_root.add_child(black)
+	var t := create_tween()
+	t.tween_property(black, "color:a", 0.0, 0.6)
+	t.parallel().tween_property(hall, "scale", Vector2.ONE * 1.12, 2.6).set_trans(Tween.TRANS_SINE)
+	await _wait(2.2)
+	t = create_tween()
+	t.tween_property(black, "color:a", 1.0, 0.35)
+	await t.finished
+
+	# --- 2. rząd szafek w półmroku; kamera sunie wzdłuż, wieka trzaskają jedno po drugim,
+	#        na końcu zatrzymuje się na Frankie i jej wieko zamyka się powoli (ekran gaśnie) ---
+	var wall := _full_rect(load(COFFIN_DIR + "hall.png"))
+	var at := AtlasTexture.new()
+	at.atlas = wall.texture
+	at.region = Rect2(700, 0, 1560, 878)        # ściana nad szafkami (bez namalowanych trumien)
+	wall.texture = at
+	wall.modulate = Color(0.36, 0.3, 0.46)
+	_root.add_child(wall)
+	var rig := Node2D.new()
+	_root.add_child(rig)
+	var vignette := TextureRect.new()           # ciemne brzegi kadru
+	var g := Gradient.new()
+	g.set_color(0, Color(0, 0, 0, 0))
+	g.set_color(1, Color(0.02, 0.0, 0.04, 0.88))
+	g.set_offset(0, 0.42)
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.5)
+	gt.fill_to = Vector2(1.05, 1.05)
+	vignette.texture = gt
+	vignette.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	vignette.size = Vector2(1920, 1080)
+	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(vignette)
+	var glow := ColorRect.new()                  # migotanie świec na ścianie
+	glow.color = Color(1.0, 0.55, 0.75, 0.0)
+	glow.size = Vector2(1920, 1080)
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.material = add
+	_root.add_child(glow)
+	_root.move_child(glow, rig.get_index())
+	var flick := create_tween().set_loops()
+	for k in 6:
+		flick.tween_property(glow, "color:a", randf_range(0.02, 0.09), randf_range(0.08, 0.22))
+	_root.move_child(black, -1)
+	var step := 440.0
+	var items: Array = []
+	var fi := alive.find("Frankie")
+	for i in n:
+		var d := _coffin(alive[i])
+		var node: Node2D = d.node
+		node.position = Vector2(i * step, 0)
+		rig.add_child(node)
+		items.append(d)
+	var y_floor := 1080.0 + 40.0
+	var start_x := 360.0
+	var end_x := 960.0 - fi * step               # Frankie na środku ekranu
+	rig.position = Vector2(start_x, y_floor)
+	t = create_tween()
+	t.tween_property(black, "color:a", 0.0, 0.6)
+	await t.finished
+	var pan_time := maxf(3.0, fi * 0.55)
+	var pan := create_tween()
+	pan.tween_property(rig, "position:x", end_x, pan_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# kolejność trzaśnięć: najpierw ci przed Frankie (gdy mijają środek), potem ci za nią (poza kadrem, słychać)
+	var order: Array = []
+	for i in n:
+		if i != fi:
+			order.append(i)
+	var t0 := Time.get_ticks_msec() / 1000.0
+	for i in order:
+		var when: float
+		if i < fi:
+			when = 0.4 + (float(i) / maxf(fi, 1)) * (pan_time - 0.6)
+		else:
+			when = pan_time + 0.35 * (i - fi)
+		var now := Time.get_ticks_msec() / 1000.0 - t0
+		if when > now:
+			await _wait(when - now)
+		_slam(items[i], rig)  # bez await: kolejne wieka nie czekają na siebie
+	await _wait(0.9)
+	# Frankie: powolny najazd i wolne zamknięcie wieka, potem ciemność
+	var fn: Node2D = items[fi].node
+	var focus := Vector2(960, 640)
+	var zoom_sc := 1.6
+	var push := create_tween().set_parallel()
+	push.tween_property(rig, "scale", Vector2.ONE * zoom_sc, 1.6).set_trans(Tween.TRANS_SINE)
+	push.tween_property(rig, "position", Vector2(focus.x - fn.position.x * zoom_sc, focus.y + 380.0 * zoom_sc), 1.6).set_trans(Tween.TRANS_SINE)
+	push.tween_property(wall, "modulate", Color(0.22, 0.18, 0.3), 1.6)
+	await push.finished
+	_lid_start(items[fi])
+	var hinge: Node2D = items[fi].closed
+	var slow := create_tween()
+	slow.tween_property(hinge, "scale:x", 1.0, 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	slow.parallel().tween_property(black, "color:a", 0.7, 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await slow.finished
+	(items[fi].clip as Node2D).visible = false
+	(items[fi].open as Sprite2D).visible = false
+	Sfx.play("coffin_close")
+	_shake = 0.35
+	black.color.a = 1.0
+	flick.kill()
+	await _wait(1.0)
+
+	# --- 3. szyb: trumny na łańcuchach zjeżdżają na różnych wysokościach ---
+	wall.visible = false
+	glow.visible = false
+	var shaft := Control.new()
+	shaft.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var shaft_tex: Texture2D = load(COFFIN_DIR + "shaft.png")
+	for k in 3:
+		var r := _full_rect(shaft_tex)
+		r.position.y = k * 1080.0
+		r.flip_v = k % 2 == 1
+		shaft.add_child(r)
+	shaft.modulate = Color(0.78, 0.72, 0.86)
+	_root.add_child(shaft)
+	_root.move_child(shaft, rig.get_index())
+	var sc := 0.5
+	rig.scale = Vector2.ONE * sc
+	rig.position = Vector2(960.0 - fi * step * sc, 820.0)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for i in n:
+		var d: Dictionary = items[i]
+		var node: Node2D = d.node
+		node.position.y = 0.0 if i == fi else rng.randf_range(-300.0, 240.0)
+		(d.chain as Node2D).modulate.a = 1.0
+		_idle.append([node, node.position, rng.randf() * TAU, rng.randf_range(4.0, 9.0)])
+	Sfx.play("coffin_descend")
+	var scroll := create_tween().set_loops()
+	scroll.tween_property(shaft, "position:y", -2160.0, 1.1)
+	scroll.tween_callback(func(): shaft.position.y = 0.0)
+	t = create_tween()
+	t.tween_property(black, "color:a", 0.0, 0.8)
+	await _wait(3.2)
+	# hamowanie: szyb zwalnia, trumny bujają się na łańcuchach i stają (bez podłogi, bez uderzenia)
+	scroll.kill()
+	var y0 := shaft.position.y
+	var stop := create_tween()
+	stop.tween_property(shaft, "position:y", y0 - 600.0, 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await _wait(1.0)
+	Sfx.play("coffin_land")
+	for it in _idle:
+		if it[0] is Node2D and (it[0] as Node2D).get_parent() == rig:
+			it[3] = float(it[3]) * 2.2          # szarpnięcie przy zatrzymaniu
+	await _wait(0.3)
+	var calm := create_tween()
+	calm.tween_method(func(v: float):
+		for it in _idle:
+			if it[0] is Node2D and (it[0] as Node2D).get_parent() == rig:
+				it[3] = v, 14.0, 2.0, 1.4)
+	await _wait(1.2)
+	var out := ColorRect.new()
+	out.color = Color(0, 0, 0, 0)
+	out.set_anchors_preset(Control.PRESET_FULL_RECT)
+	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(out)
+	var f := create_tween()
+	f.tween_property(out, "color:a", 1.0, 0.7)
+	await f.finished
+
+
+## Początek zamykania: otwarte wieko znika (zostaje sam korpus), zamknięte wieko rusza z zawiasu.
+func _lid_start(d: Dictionary) -> void:
+	var op: Sprite2D = d.open
+	op.region_enabled = true
+	op.region_rect = Rect2(0, 0, COFFIN_HINGE_X - 6.0, op.texture.get_height())
+	var hinge: Node2D = d.closed
+	hinge.visible = true
+	hinge.scale.x = 0.0
+
+
+## Trzaśnięcie wieka jednej szafki.
+func _slam(d: Dictionary, rig: Node2D) -> void:
+	_lid_start(d)
+	var hinge: Node2D = d.closed
+	var sw := create_tween()
+	sw.tween_property(hinge, "scale:x", 1.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await sw.finished
+	(d.clip as Node2D).visible = false
+	(d.open as Sprite2D).visible = false
+	var sq := create_tween()
+	sq.tween_property(hinge, "scale", Vector2(1.03, 0.98), 0.05)
+	sq.tween_property(hinge, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	Sfx.play("coffin_close")
+	_shake = maxf(_shake, 0.12)
+	var p := rig.position + (d.node as Node2D).position * rig.scale.x + Vector2(0, -20)
+	if p.x > -100.0 and p.x < 2020.0:
+		_dust(p)
+
+
 # ---------- Monstromi na monitorze w holu ----------
 
 const MON_POSES := {
@@ -287,9 +611,37 @@ func _bust(path: String) -> AtlasTexture:
 
 
 func _scene_monitor() -> void:
-	# hol na cały ekran, potem kamera jedzie do monitora
+	await _monitor("res://art/rooms/entrance.png", MONITOR_SCREEN, MONITOR_VIEW)
+
+
+## Monitor na basenie (piksele pool.png): ogłoszenie o znalezieniu ciała w rozdziale 1.
+func _scene_monitor_pool() -> void:
+	await _monitor("res://art/rooms/pool.png", Rect2(2942, 694, 322, 172), Rect2(2823, 623, 560, 315))
+
+
+## Pokój na cały ekran, kamera jedzie do monitora, ekran się włącza i pokazuje Monstromi.
+## Uniwersalny monitor do cutscenek, widziany od przodu (nie widać, w jakim pokoju):
+## art/cutscenes/monitor_frame.png (rama z czaszką i skrzydłami nietoperza).
+const MONITOR_FRAME := "res://art/cutscenes/monitor_frame.png"
+const MONITOR_FRAME_SCREEN := Rect2(256, 156, 832, 472)
+const MONITOR_FRAME_VIEW := Rect2(182, 116, 980, 551)
+
+
+func _scene_monitor_wall() -> void:
+	var back := TextureRect.new()    # rama ma przezroczyste tło: za nią ceglana ściana zamiast pokoju
+	back.texture = load("res://art/corridor/wall_bricks.png")
+	back.stretch_mode = TextureRect.STRETCH_TILE
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.size = Vector2(1920, 1080)
+	back.modulate = Color(0.55, 0.45, 0.65)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(back)
+	await _monitor(MONITOR_FRAME, MONITOR_FRAME_SCREEN, MONITOR_FRAME_VIEW, 8.0)
+
+
+func _monitor(room_png: String, screen_rect: Rect2, view_rect: Rect2, corner := 0.0) -> void:
 	var tex := AtlasTexture.new()
-	tex.atlas = load("res://art/rooms/entrance.png")
+	tex.atlas = load(room_png)
 	tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
 	var bg := TextureRect.new()
 	bg.texture = tex
@@ -305,17 +657,27 @@ func _scene_monitor() -> void:
 	var tw := create_tween()
 	tw.tween_property(black, "color:a", 0.0, 0.4)
 	tw.tween_interval(0.3)
-	tw.tween_property(tex, "region", MONITOR_VIEW, 1.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(tex, "region", view_rect, 1.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	tw.parallel().tween_property(bg, "modulate", Color(0.82, 0.78, 0.92), 1.7)
 	await tw.finished
 	black.queue_free()
 
 	# ekran monitora w zbliżeniu
-	var k := 1920.0 / MONITOR_VIEW.size.x
-	var screen := Control.new()
-	screen.position = (MONITOR_SCREEN.position - MONITOR_VIEW.position) * k
-	screen.size = MONITOR_SCREEN.size * k
-	screen.clip_contents = true
+	var k := 1920.0 / view_rect.size.x
+	var screen: Control
+	if corner > 0.0:            # zaokrąglony ekran (kineskop): dzieci przycięte do kształtu panelu
+		screen = Panel.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color.WHITE
+		sb.set_corner_radius_all(int(corner * k))
+		sb.corner_detail = 12
+		screen.add_theme_stylebox_override("panel", sb)
+		screen.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	else:
+		screen = Control.new()
+		screen.clip_contents = true
+	screen.position = (screen_rect.position - view_rect.position) * k
+	screen.size = screen_rect.size * k
 	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(screen)
 	var glow_bg := ColorRect.new()
@@ -367,6 +729,48 @@ void fragment() {
 		Dialogic.Text.text_started.connect(_on_text_started)
 		Dialogic.Text.text_finished.connect(_on_text_finished)
 	await _wait(0.3)
+
+
+## Wielki napis jak w Danganronpie ("A BODY HAS BEEN DISCOVERED!"): różowy pas wjeżdża
+## na skos przez ekran, napis w środku, po chwili pas wyjeżdża. [signal arg="cutscene banner body"]
+const BANNERS := {"body": "A BODY HAS BEEN DISCOVERED!"}
+
+
+func show_banner(key: String) -> void:
+	var text: String = BANNERS.get(key, key)
+	Sfx.play("body_announce")
+	var band := Control.new()
+	band.size = Vector2(2600, 230)
+	band.pivot_offset = band.size / 2
+	band.position = Vector2(960, 470) - band.size / 2
+	band.rotation_degrees = -8.0
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(band)
+	var ink := Color("#1d1024")
+	band.draw.connect(func():
+		band.draw_rect(Rect2(0, 0, band.size.x, band.size.y), ink)
+		band.draw_rect(Rect2(0, 14, band.size.x, band.size.y - 28), Color("#ff2e9a"))
+		var x := 0.0
+		while x < band.size.x:                  # białe przeszycie
+			band.draw_line(Vector2(x, 26), Vector2(x + 22, 26), Color(1, 1, 1, 0.9), 3.0)
+			band.draw_line(Vector2(x, band.size.y - 26), Vector2(x + 22, band.size.y - 26), Color(1, 1, 1, 0.9), 3.0)
+			x += 36.0
+		var font: Font = Fonts.STAMP
+		var fs := 112
+		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var base := Vector2((band.size.x - tw) / 2.0, band.size.y / 2.0 + fs * 0.36)
+		band.draw_string_outline(font, base, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 18, ink)
+		band.draw_string(font, base, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE))
+	band.scale = Vector2(1.0, 0.0)
+	_flash(0.5)
+	_shake = 0.6
+	var tw := create_tween()
+	tw.tween_property(band, "scale", Vector2(1.0, 1.15), 0.14).set_trans(Tween.TRANS_BACK)
+	tw.tween_property(band, "scale", Vector2.ONE, 0.1)
+	tw.tween_interval(1.6)
+	tw.tween_property(band, "scale", Vector2(1.0, 0.0), 0.18)
+	tw.tween_callback(band.queue_free)
+	await tw.finished
 
 
 func _on_text_started(info: Dictionary) -> void:

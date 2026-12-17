@@ -28,3 +28,99 @@ target_room = "hall_2f"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Exit"]
 polygon = PackedVector2Array(864.0, 1502.8, 2016.0, 1502.8, 2016.0, 1604.7, 864.0, 1604.7)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "teachers_lounge_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(0, 20, 260, 20, 260, 240, 0, 240)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "teachers_lounge_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2620, 40, 2860, 40, 2860, 240, 2620, 240)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "teachers_lounge_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(100, 480, 430, 480, 430, 790, 100, 790)
+
+[node name="MeetingTable" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Meeting Table"
+timeline = "teachers_lounge_meeting_table"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/MeetingTable"]
+polygon = PackedVector2Array(980, 760, 1880, 760, 1880, 1260, 980, 1260)
+
+[node name="NoticeBoard" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Notice Board"
+timeline = "teachers_lounge_notice_board"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/NoticeBoard"]
+polygon = PackedVector2Array(2340, 280, 2720, 280, 2720, 660, 2340, 660)
+
+[node name="CoffinFridge" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Coffin Fridge"
+timeline = "teachers_lounge_coffin_fridge"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CoffinFridge"]
+polygon = PackedVector2Array(2380, 700, 2500, 700, 2500, 960, 2380, 960)
+
+[node name="Fridge" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Fridge"
+timeline = "teachers_lounge_fridge"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Fridge"]
+polygon = PackedVector2Array(2020, 720, 2200, 720, 2200, 880, 2020, 880)
+
+[node name="Snacks" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Snacks"
+timeline = "teachers_lounge_snacks"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Snacks"]
+polygon = PackedVector2Array(1880, 780, 2010, 780, 2010, 960, 1880, 960)
+
+[node name="Bookshelf" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bookshelf"
+timeline = "teachers_lounge_bookshelf"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Bookshelf"]
+polygon = PackedVector2Array(520, 580, 740, 580, 740, 900, 520, 900)
+
+[node name="Plant" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Plant"
+timeline = "teachers_lounge_plant"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Plant"]
+polygon = PackedVector2Array(800, 620, 960, 620, 960, 900, 800, 900)
+
+[node name="Windows" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Windows"
+timeline = "teachers_lounge_windows"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Windows"]
+polygon = PackedVector2Array(1120, 520, 1760, 520, 1760, 740, 1120, 740)
+
+[node name="CoffeeTable" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Coffee Table"
+timeline = "teachers_lounge_coffee_table"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CoffeeTable"]
+polygon = PackedVector2Array(2420, 960, 2700, 960, 2700, 1060, 2420, 1060)

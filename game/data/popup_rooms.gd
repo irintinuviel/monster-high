@@ -31,6 +31,8 @@ const ROOMS := {
 				"depth": [[2122, 6.3], [2212, 6.85]]},      # na razie zamknięte; potem dodaj "target"
 			{"file": "monitor", "label": "Monitor", "kind": "wall", "timeline": "frankie_room_monitor",
 				"depth": [[3126, 4.9], [3822, 4.25]]},
+			{"file": "closet", "label": "Closet", "kind": "wall", "timeline": "frankie_room_closet",
+				"timeline_repeat": "frankie_room_closet_again", "depth": [[3136, 5.0], [3714, 4.95]]},
 			{"file": "camera", "label": "Security Camera", "kind": "wall", "timeline": "frankie_room_camera",
 				"depth": [[3510, 4.0], [3952, 4.2]]},
 			{"file": "bed", "label": "Bed", "kind": "floor", "timeline": "frankie_room_bed",

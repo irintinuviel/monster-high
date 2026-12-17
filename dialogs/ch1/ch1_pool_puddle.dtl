@@ -1,4 +1,4 @@
 Frankie: A red puddle under post number 4. But Lagoona's blood is green...
 set {ch1.kaluza} = true
-set {kule.ch1_sok} = true
-[signal arg="toast New Truth Bullet: Red Puddle"]
+[signal arg="bullet ch1_sok"]
+"[color=#ff9fd2]Red Puddle[/color]" has been added to the Truth Bullets section of your iCoffin.

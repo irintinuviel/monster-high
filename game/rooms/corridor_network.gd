@@ -38,7 +38,7 @@ static func segments() -> Array:
 				{"label": "Stairs to 2F", "side": "left", "z": -6.2, "target": "hall_2f", "style": "passage", "stairs": "up"},
 				{"label": "Dorms", "side": "left", "z": -11.0, "target": "dorms", "style": "dorms", "width": 3.2},
 				{"label": "History Class", "side": "right", "z": -11.0, "target": "projector_room"},
-				{"label": "Creepateria", "side": "right", "z": -30.0, "target": "creepateria"},
+				{"label": "Creepateria", "side": "right", "z": -30.0, "target": "creepateria", "style": "grand", "width": 3.2},
 			],
 			"decorations": [{"type": "trophies", "side": "right", "z": -20.0}, {"type": "fountain", "side": "left", "z": -22.0}]},
 		{"id": "hall_north", "name": "North Hallway", "length": L_NORTH, "yaw": -90.0,

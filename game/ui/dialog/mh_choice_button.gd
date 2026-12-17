@@ -21,8 +21,12 @@ func _ready() -> void:
 	add_theme_color_override("font_pressed_color", Color.WHITE)
 	add_theme_color_override("font_outline_color", INK)
 	add_theme_constant_override("outline_size", 9)
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.07, 0.03, 0.09, 0.0)
+	var normal := StyleBoxFlat.new()          # niewybrany: pełny ciemny pasek (bez przezroczystości)
+	normal.bg_color = Color("#2a1430")
+	normal.border_color = INK
+	normal.border_width_top = 3
+	normal.border_width_bottom = 3
+	normal.skew = Vector2(0.35, 0)
 	var on := StyleBoxFlat.new()
 	on.bg_color = PINK
 	on.border_color = INK

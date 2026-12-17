@@ -441,6 +441,55 @@ func _process(delta: float) -> void:
 		_look = _look.lerp(want, 1.0 - exp(-4.0 * delta))
 		_update_camera(_look)
 	_set_hover(_card_at(mouse) if _active() and not Hud.mouse_over_ui() else null)
+	# tryb skanowania: znaczniki na przedmiotach (postacie nie)
+	if _scan_marks == null:
+		var layer := CanvasLayer.new()
+		layer.layer = 4
+		add_child(layer)
+		_scan_marks = Control.new()
+		_scan_marks.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_scan_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_scan_marks.draw.connect(_draw_scan_marks)
+		layer.add_child(_scan_marks)
+	_scan_marks.visible = Hud.scan_mode and _active()
+	if _scan_marks.visible:
+		_scan_marks.queue_redraw()
+
+
+var _scan_marks: Control
+
+
+## Przedmioty z trybu skanowania, od lewej (postacie nie mają znaczników).
+func scan_items() -> Array:
+	var out := _cards.filter(func(c): return not c.npc and c.root.visible and not c.tris.is_empty())
+	out.sort_custom(func(a, b): return _card_mid(a).x < _card_mid(b).x)
+	return out
+
+
+func _card_mid(c: Card) -> Vector3:
+	var mid := Vector3.ZERO
+	for p in c.tris:
+		mid += p
+	return mid / c.tris.size() + c.root.position
+
+
+## Położenia znaczników na ekranie (dla fali skanowania).
+func scan_screen_points() -> Array:
+	var view := get_viewport().get_visible_rect().size
+	var out := []
+	for c in scan_items():
+		var mid := _card_mid(c)
+		if mid.z >= _cam.position.z:
+			continue
+		var s := _cam.unproject_position(mid)
+		if Rect2(Vector2.ZERO, view).grow(-20).has_point(s):
+			out.append(s)
+	return out
+
+
+func _draw_scan_marks() -> void:
+	for s in scan_screen_points():
+		Hud.draw_scan_marker(_scan_marks, s, s.x)
 
 
 ## Widok przesuwa się po obrazie, a kamera jednocześnie lekko krąży, co daje głębię.
@@ -481,14 +530,14 @@ func _set_hover(c: Card) -> void:
 	if c == _hover:
 		return
 	if _hover:
-		_hover.mat.set_shader_parameter("hover", 0.0)
 		Hud.hide_tooltip()
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 	_hover = c
 	if c:
-		c.mat.set_shader_parameter("hover", 1.0)
 		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
-		if c.label != "":                   # imion postaci nie pokazujemy
+		if c.npc:                           # postać: ikonka rozmowy i imię (??? dopóki nieznana)
+			Hud.show_tooltip(Hud.student_name(c.npc.label), true)
+		elif c.label != "":
 			Hud.show_tooltip(c.label)
 
 
@@ -513,8 +562,40 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif exit_room != "" and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_set_hover(null)
+		# zamknięte drzwi są zamknięte także dla Esc: wyjście innymi otwartymi drzwiami,
+		# a jeśli wszystkie są zamknięte - to samo co kliknięcie drzwi (szarpnięcie i kwestia)
+		var way := _open_exit()
+		if way == "":
+			var door := _exit_door()
+			if door:
+				_click(door)
+			return
 		if await Flow.ask_leave():
-			Router.go_to(exit_room)
+			Router.go_to(way)
+
+
+## Dokąd można wyjść przez Esc: exit_room, jeśli jego drzwi są otwarte, inaczej inne otwarte drzwi.
+func _open_exit() -> String:
+	var open_targets := []
+	var exit_locked := false
+	for c in _cards:
+		if c.target == "" or c.kind != "door":
+			continue
+		var locked := c.locked_if != "" and GameState.check(c.locked_if)
+		if c.target == exit_room and locked:
+			exit_locked = true
+		elif not locked:
+			open_targets.append(c.target)
+	if not exit_locked:
+		return exit_room
+	return open_targets[0] if not open_targets.is_empty() else ""
+
+
+func _exit_door() -> Card:
+	for c in _cards:
+		if c.target == exit_room and c.kind == "door":
+			return c
+	return null
 
 
 func _click(c: Card) -> void:
@@ -530,6 +611,7 @@ func _click(c: Card) -> void:
 		for a in [0.02, -0.02, 0.015, 0.0]:
 			tw.tween_property(c.root, "position:x", x + a, 0.05)
 	else:
+		Sfx.play_item_click()
 		for a in [0.06, -0.04, 0.0]:
 			tw.tween_property(c.root, "rotation:z", a, 0.07).set_trans(Tween.TRANS_SINE)
 	await tw.finished
@@ -571,6 +653,8 @@ func _shoot(c: Card, screen: Vector2) -> void:
 	_busy = false
 	var key := "%s/%s" % [room_id, c.id]
 	var again := GameState.examined.has(key) and c.repeat_label != ""
+	if c.npc:
+		GameState.examined["met/" + c.npc.label] = true   # od teraz pełne imię po najechaniu
 	if c.npc and Flow.is_hangout_target(c.npc.label):
 		Flow.hang_out(c.npc.label)          # wolny czas: spędzanie czasu i prezent
 		return

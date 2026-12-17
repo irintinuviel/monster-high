@@ -35,3 +35,91 @@ target_room = "locker_room"
 
 [node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorLockerRoom"]
 polygon = PackedVector2Array(1700, 790, 1700, 670, 1720, 635, 1750, 622, 1780, 635, 1800, 670, 1800, 790)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "casketball_court_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(40, 20, 330, 20, 330, 280, 40, 280)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "casketball_court_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2520, 20, 2800, 20, 2800, 280, 2520, 280)
+
+[node name="Monitor" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor"
+timeline = "casketball_court_monitor"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
+polygon = PackedVector2Array(1280, 250, 1700, 250, 1700, 550, 1280, 550)
+
+[node name="Bleachers" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Bleachers"
+timeline = "casketball_court_bleachers"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Bleachers"]
+polygon = PackedVector2Array(720, 580, 1420, 580, 1420, 900, 720, 900)
+
+[node name="Hoop" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Hoop"
+timeline = "casketball_court_hoop"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Hoop"]
+polygon = PackedVector2Array(2200, 370, 2440, 370, 2440, 710, 2200, 710)
+
+[node name="BallCartLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Ball Cart"
+timeline = "casketball_court_ball_cart_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BallCartLeft"]
+polygon = PackedVector2Array(340, 1150, 680, 1150, 680, 1500, 340, 1500)
+
+[node name="BallCartRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Ball Cart"
+timeline = "casketball_court_ball_cart_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BallCartRight"]
+polygon = PackedVector2Array(1890, 1140, 2280, 1140, 2280, 1440, 1890, 1440)
+
+[node name="PommelHorse" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Pommel Horse"
+timeline = "casketball_court_pommel_horse"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/PommelHorse"]
+polygon = PackedVector2Array(520, 770, 720, 770, 720, 990, 520, 990)
+
+[node name="EquipmentLocker" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Equipment Locker"
+timeline = "casketball_court_equipment_locker"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/EquipmentLocker"]
+polygon = PackedVector2Array(1920, 720, 2080, 720, 2080, 880, 1920, 880)
+
+[node name="Cones" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Cones"
+timeline = "casketball_court_cones"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Cones"]
+polygon = PackedVector2Array(0, 1220, 320, 1220, 320, 1500, 0, 1500)
+
+[node name="CourtLogo" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Court Logo"
+timeline = "casketball_court_court_logo"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CourtLogo"]
+polygon = PackedVector2Array(1240, 960, 1740, 960, 1740, 1140, 1240, 1140)
