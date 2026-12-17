@@ -304,6 +304,8 @@ func _coffin(who: String) -> Dictionary:
 	var path := _pose_path(code, COFFIN_POSES.get(who, "neutral"))
 	if ResourceLoader.exists(path):
 		var tex: Texture2D = load(path)
+		if tex == null:
+			tex = load("res://art/sprites/%s/%s_00_neutral.png" % [code, code])
 		var img := tex.get_image()
 		var bb := img.get_used_rect()
 		var sp := Sprite2D.new()
@@ -433,14 +435,16 @@ func _scene_coffins() -> void:
 		node.position = Vector2(i * step, 0)
 		rig.add_child(node)
 		items.append(d)
-	var y_floor := 1080.0 + 40.0
-	var start_x := 360.0
-	var end_x := 960.0 - fi * step               # Frankie na środku ekranu
+	var row_sc := 2.7                            # blisko: widać twarze i tułowie, nogi poza kadrem
+	var y_floor := 60.0 + 700.0 * row_sc        # góra trumien tuż pod krawędzią kadru
+	var start_x := 480.0
+	var end_x := 960.0 - fi * step * row_sc      # Frankie na środku ekranu
+	rig.scale = Vector2.ONE * row_sc
 	rig.position = Vector2(start_x, y_floor)
 	t = create_tween()
 	t.tween_property(black, "color:a", 0.0, 0.6)
 	await t.finished
-	var pan_time := maxf(3.0, fi * 0.55)
+	var pan_time := maxf(3.0, fi * 0.75)
 	var pan := create_tween()
 	pan.tween_property(rig, "position:x", end_x, pan_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	# kolejność trzaśnięć: najpierw ci przed Frankie (gdy mijają środek), potem ci za nią (poza kadrem, słychać)
@@ -463,10 +467,10 @@ func _scene_coffins() -> void:
 	# Frankie: powolny najazd i wolne zamknięcie wieka, potem ciemność
 	var fn: Node2D = items[fi].node
 	var focus := Vector2(960, 640)
-	var zoom_sc := 1.6
+	var zoom_sc := 3.3
 	var push := create_tween().set_parallel()
 	push.tween_property(rig, "scale", Vector2.ONE * zoom_sc, 1.6).set_trans(Tween.TRANS_SINE)
-	push.tween_property(rig, "position", Vector2(focus.x - fn.position.x * zoom_sc, focus.y + 380.0 * zoom_sc), 1.6).set_trans(Tween.TRANS_SINE)
+	push.tween_property(rig, "position", Vector2(focus.x - fn.position.x * zoom_sc, 20.0 + 700.0 * zoom_sc), 1.6).set_trans(Tween.TRANS_SINE)
 	push.tween_property(wall, "modulate", Color(0.22, 0.18, 0.3), 1.6)
 	await push.finished
 	_lid_start(items[fi])
