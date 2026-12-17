@@ -306,8 +306,9 @@ func _coffin(who: String) -> Dictionary:
 		var tex: Texture2D = load(path)
 		if tex == null:
 			tex = load("res://art/sprites/%s/%s_00_neutral.png" % [code, code])
-		var img := tex.get_image()
-		var bb := img.get_used_rect()
+		if not _bbox_cache.has(path):
+			_bbox_cache[path] = tex.get_image().get_used_rect()
+		var bb: Rect2i = _bbox_cache[path]
 		var sp := Sprite2D.new()
 		sp.texture = tex
 		sp.centered = false
@@ -339,6 +340,9 @@ func _coffin(who: String) -> Dictionary:
 
 
 ## Ścieżka sprite'a postaci w danej pozie (gdy brak - neutral).
+static var _bbox_cache := {}     # ścieżka sprite'a -> obszar bez przezroczystości (get_image jest wolne)
+
+
 func _pose_path(code: String, pose: String) -> String:
 	var dir := "res://art/sprites/%s/" % code
 	for f in DirAccess.get_files_at(dir):
@@ -373,12 +377,25 @@ func _scene_coffins() -> void:
 	black.color = Color.BLACK
 	black.set_anchors_preset(Control.PRESET_FULL_RECT)
 	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(black)
+	# wszystko ciężkie wczytujemy od razu, na czarnym ekranie - potem scena już się nie zacina
+	var wall_tex: Texture2D = load(COFFIN_DIR + "wall.png")
+	var shaft_tex: Texture2D = load(COFFIN_DIR + "shaft.png")
+	var floor_tex: Texture2D = load(COFFIN_DIR + "floor.png")
+	var step := 440.0
+	var items: Array = []
+	var fi := alive.find("Frankie")
+	for i in n:
+		var d := _coffin(alive[i])
+		(d.node as Node2D).position = Vector2(i * step, 0)
+		items.append(d)
+	await get_tree().process_frame
 
 	# --- 1. hol z szafkami: ujęcie ogólne z wolnym najazdem ---
 	var hall := _full_rect(load(COFFIN_DIR + "hall.png"))
 	hall.pivot_offset = Vector2(960, 640)
 	_root.add_child(hall)
-	_root.add_child(black)
+	_root.move_child(black, -1)
 	var t := create_tween()
 	t.tween_property(black, "color:a", 0.0, 0.6)
 	t.parallel().tween_property(hall, "scale", Vector2.ONE * 1.12, 2.6).set_trans(Tween.TRANS_SINE)
@@ -389,11 +406,7 @@ func _scene_coffins() -> void:
 
 	# --- 2. rząd szafek w półmroku; kamera sunie wzdłuż, wieka trzaskają jedno po drugim,
 	#        na końcu zatrzymuje się na Frankie i jej wieko zamyka się powoli (ekran gaśnie) ---
-	var wall := _full_rect(load(COFFIN_DIR + "hall.png"))
-	var at := AtlasTexture.new()
-	at.atlas = wall.texture
-	at.region = Rect2(2330, 380, 1040, 585)     # goła ściana między filarami (bez obrazu, żyrandola i trumien)
-	wall.texture = at
+	var wall := _full_rect(wall_tex)            # goła ściana holu (bez obrazu, żyrandola i trumien)
 	wall.modulate = Color(0.36, 0.3, 0.46)
 	_root.add_child(wall)
 	var rig := Node2D.new()
@@ -426,15 +439,8 @@ func _scene_coffins() -> void:
 	for k in 6:
 		flick.tween_property(glow, "color:a", randf_range(0.02, 0.09), randf_range(0.08, 0.22))
 	_root.move_child(black, -1)
-	var step := 440.0
-	var items: Array = []
-	var fi := alive.find("Frankie")
-	for i in n:
-		var d := _coffin(alive[i])
-		var node: Node2D = d.node
-		node.position = Vector2(i * step, 0)
-		rig.add_child(node)
-		items.append(d)
+	for d in items:
+		rig.add_child(d.node)
 	var row_sc := 2.7                            # blisko: widać twarze i tułowie, nogi poza kadrem
 	var y_floor := 60.0 + 700.0 * row_sc        # góra trumien tuż pod krawędzią kadru
 	var start_x := 480.0
@@ -492,21 +498,17 @@ func _scene_coffins() -> void:
 	glow.visible = false
 	var shaft := Control.new()
 	shaft.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var shaft_tex: Texture2D = load(COFFIN_DIR + "shaft.png")
 	for k in 3:
 		var r := _full_rect(shaft_tex)
 		r.position.y = k * 1080.0
 		r.flip_v = k % 2 == 1
 		shaft.add_child(r)
 	# dno szybu: kamienna posadzka z holu przed salą rozpraw (catacombs.png), pod ostatnim odcinkiem
-	var fl_at := AtlasTexture.new()
-	fl_at.atlas = load("res://art/rooms/catacombs.png")
-	fl_at.region = Rect2(1000, 1850, 2080, 418)      # sama posadzka, bez urny i cokołów
 	var fl := TextureRect.new()
-	fl.texture = fl_at
+	fl.texture = floor_tex                       # wycinek posadzki z catacombs.png (bez urny i cokołów)
 	fl.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	fl.stretch_mode = TextureRect.STRETCH_SCALE
-	fl.size = Vector2(1920, 1920.0 * 418.0 / 2080.0)
+	fl.size = Vector2(1920, floor_tex.get_height())
 	fl.position.y = 3 * 1080.0
 	fl.modulate = Color(1.15, 1.08, 1.2)
 	fl.mouse_filter = Control.MOUSE_FILTER_IGNORE
