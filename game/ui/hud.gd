@@ -59,6 +59,8 @@ var _song_clip: TextureRect
 var _song_label: Label
 var _song_tween: Tween
 var _bubble: TextureRect
+var _badge: TextureRect         # tabliczka CHAPTER + pora dnia
+var _trial_badge: Control       # mała tabliczka na rozprawie: CHAPTER 1 TRIAL
 var _chapter_num: Label
 var _time_label: Label
 var _time_icon: TextureRect
@@ -254,6 +256,35 @@ func fade_frame_in(time := 0.6) -> void:
 ## Numer rozdziału na tabliczce, np. "01" albo "05".
 func set_chapter(number: String) -> void:
 	_chapter_num.text = number
+	_trial_badge.queue_redraw()
+
+
+## Rozprawa: zamiast dużej tabliczki z porą dnia mała "CHAPTER 1 TRIAL" (włącza ją trial_hall.gd).
+func set_trial_mode(on: bool) -> void:
+	_badge.visible = not on
+	_trial_badge.visible = on
+
+
+func _draw_trial_badge() -> void:
+	var c := _trial_badge
+	var w := c.size.x
+	var h := c.size.y
+	var ink := Color("#120a12")
+	# skośny lewy brzeg jak w dużej tabliczce, prawy wychodzi za ekran
+	var shape := PackedVector2Array([Vector2(0, 0), Vector2(w + 6, 0), Vector2(w + 6, h), Vector2(28, h)])
+	c.draw_colored_polygon(shape, Color("#ff2e8b"))
+	shape.append(shape[0])
+	c.draw_polyline(shape, ink, 4.0, true)
+	c.draw_dashed_line(Vector2(40, h - 7), Vector2(w, h - 7), Color("#ffd1ea"), 2.0, 8.0)
+	var fs := 34
+	var parts := [["CHAPTER ", ink], [str(int(_chapter_num.text)), Color.WHITE], [" TRIAL", ink]]
+	var total := 0.0
+	for p in parts:
+		total += TITLE_FONT.get_string_size(p[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var x := 14.0 + (w - 14.0 - total) / 2.0
+	for p in parts:
+		c.draw_string(TITLE_FONT, Vector2(x, 34), p[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, p[1])
+		x += TITLE_FONT.get_string_size(p[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 
 
 ## Pora dnia: "day", "evening", "night" albo własny napis (np. set_time("night", "TRIAL")).
@@ -1125,7 +1156,8 @@ func _build_frame(root: Control) -> void:
 	_set_bar_pattern("default", false)
 	_bar.hide()
 	_bar.modulate.a = 0.0
-	var badge := _image(_frame, "res://art/ui/chapter_badge.png", Vector2(1280, 0))
+	_badge = _image(_frame, "res://art/ui/chapter_badge.png", Vector2(1280, 0))
+	var badge := _badge
 	var word := _title_label(badge, "CHAPTER", 52, Color("#120a12"))
 	word.position = Vector2(62, 30)
 	_chapter_num = _title_label(badge, "01", 52, Color.WHITE)
@@ -1133,6 +1165,13 @@ func _build_frame(root: Control) -> void:
 	_time_label = _title_label(badge, "DAYTIME", 46, Color("#ff2e8b"))
 	_time_label.position = Vector2(150, 94)
 	_time_icon = _image(badge, "res://art/ui/time_day.png", Vector2(488, 42))
+	_trial_badge = Control.new()
+	_trial_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_trial_badge.size = Vector2(310, 50)
+	_trial_badge.position = Vector2(1920 - 310, 24)
+	_trial_badge.draw.connect(_draw_trial_badge)
+	_trial_badge.hide()
+	_frame.add_child(_trial_badge)
 	_frame.hide()
 
 
