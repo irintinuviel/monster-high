@@ -113,7 +113,7 @@ func _style_tiles(tiles: Array[Control], current: int) -> void:
 		sb.border_color = Color.WHITE if on else Color("#6a2c95")
 		sb.set_border_width_all(6 if on else 2)
 		tiles[k].add_theme_stylebox_override("panel", sb)
-		tiles[k].scale = Vector2.ONE * (1.22 if on else 1.0)
+		tiles[k].scale = Vector2.ONE * (1.08 if on else 1.0)      # mieści się między liniami paska
 		tiles[k].z_index = 1 if on else 0
 		tiles[k].modulate = Color.WHITE if on else Color(0.82, 0.78, 0.88)
 

@@ -4,7 +4,7 @@ extends CanvasLayer
 ## W osi czasu:  [signal arg="file 1 Lagoona"]   - numer pliku i imię ofiary (klucz z report_cards.gd)
 ##               [signal arg="file off"]          - chowa plik (chowa się też sam na końcu osi czasu)
 ## Przebieg: iCoffin w okienku przedmiotu -> ściemnienie -> zbliżenie na przechylony iCoffin,
-## ekran rozmazany z napisem MONSTROMI FILE, przesunięcie "odblokowania" -> karta ofiary.
+## ekran rozmazany z napisem MONSTROMI FILE -> karta ofiary.
 ## Dialog leci dalej nad plikiem (plik jest pod oknem dialogu).
 
 const DIR := "res://art/ui/icoffin/v2/"          # ten sam iCoffin co w grze (icoffin.gd)
@@ -26,7 +26,6 @@ void fragment() {
 
 var _device: Control
 var _cover: Control
-var _sweep: ColorRect
 var _bg: ColorRect
 var _pages: Control          # strona Victim i strona Situation obok siebie (przewijane w bok)
 var _tab1: Label
@@ -159,11 +158,6 @@ func _build(num: int, victim: String) -> void:
 	title.position = Vector2(30, 140)
 	title.size = Vector2(SCREEN.size.x - 60, 150)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_sweep = ColorRect.new()                     # pasek "odblokowania" przesuwany palcem
-	_sweep.color = Color(1, 1, 1, 0.95)
-	_sweep.size = Vector2(16, 120)
-	_sweep.position = Vector2(SCREEN.size.x - 40, 60)
-	_cover.add_child(_sweep)
 
 
 ## Karta ofiary na ekranie iCoffina.
@@ -293,12 +287,9 @@ func _situation_page(at: Vector2) -> void:
 	txt.text = _situation if _situation != "" else "???"
 
 
-## Palec przesuwa pasek w dół, rozmyty ekran znika i pokazuje się karta.
+## Chwila na tytuł, potem rozmyty ekran znika i pokazuje się karta.
 func _unlock() -> void:
-	var tw := create_tween()
-	tw.tween_property(_sweep, "position:y", SCREEN.size.y - 200, 0.6).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_sweep, "size:y", 200.0, 0.6)
-	await tw.finished
+	await get_tree().create_timer(0.8).timeout
 	Sfx.play("file_open")
 	var t2 := create_tween()
 	t2.tween_property(_cover, "modulate:a", 0.0, 0.35)

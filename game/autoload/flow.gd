@@ -145,9 +145,11 @@ func enter_free() -> void:
 func _on_text(info: Dictionary) -> void:
 	var ch = info.get("character")
 	var who := ""
+	var id := ""
 	if ch:
-		who = ch.display_name if ch.display_name != "" else String(ch.resource_path).get_file().get_basename()
-	GameState.add_backlog(who, String(info.get("text", "")))
+		id = String(ch.resource_path).get_file().get_basename()
+		who = ch.display_name if ch.display_name != "" else id
+	GameState.add_backlog(who, String(info.get("text", "")), id)
 
 
 func _on_timeline_started() -> void:

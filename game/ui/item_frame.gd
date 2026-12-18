@@ -12,6 +12,7 @@ extends Control
 ##   [signal arg="item off"]                – schowaj
 ##   [signal arg="bullet ch1_sok"]          – zdobycie Kuli Prawdy (ustawia też kule.<id> = true)
 
+const BULLET := preload("res://game/ui/bullet_shape.gd")
 const PINK := Color("#ff4fae")
 const PINK_HI := Color("#ffc2e4")
 const INK := Color("#1d1024")
@@ -146,44 +147,8 @@ func _draw_streak(y: float) -> void:
 			draw_circle(Vector2(bx + 120, y), rr, Color(PINK.r, PINK.g, PINK.b, 0.05 * s))
 
 
-## Różowa kula (pocisk) z napisem, jak w menu Kul Prawdy.
+## Kula Prawdy z napisem, taka sama jak w debacie (bullet_shape.gd), ale leci poziomo.
 func _draw_bullet(p: Vector2) -> void:
-	var a := _bullet_a
-	var w := 470.0
-	var h := 64.0
-	var body := Rect2(p - Vector2(w / 2.0, h / 2.0), Vector2(w, h))
-	# zaokrąglony czubek z prawej (pół elipsy, jak czubek naboju)
-	var tip := PackedVector2Array()
-	var tc := body.position + Vector2(w - 10, h / 2.0)
-	for i in 25:
-		var ang := -PI / 2.0 + PI * i / 24.0
-		tip.append(tc + Vector2(cos(ang) * 34.0, sin(ang) * h / 2.0))
-	draw_colored_polygon(_grow_poly(tip, 4.0), Color(INK, a))
-	draw_colored_polygon(tip, Color(PINK_HI, a))
-	# łuska
-	_round_rect(body.grow(4), 22.0, Color(INK, a))
-	_round_rect(body, 20.0, Color(PINK, a))
-	_round_rect(Rect2(body.position + Vector2(10, 6), Vector2(w - 20, h * 0.32)), 10.0, Color(1, 1, 1, 0.35 * a))
-	draw_rect(Rect2(body.position + Vector2(18, 0), Vector2(10, h)), Color(INK, 0.55 * a))
-	draw_rect(Rect2(body.position + Vector2(34, 0), Vector2(5, h)), Color(INK, 0.35 * a))
-	var font: Font = Fonts.BOLD
 	var txt := "OBTAINED TRUTH BULLET!"
-	var fs := 30
-	var tw := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	var tp := Vector2(body.position.x + 52 + (w - 70 - tw) / 2.0, p.y + fs * 0.36)
-	draw_string_outline(font, tp, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 8, Color(INK, a))
-	draw_string(font, tp, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, a))
-
-
-func _round_rect(r: Rect2, rad: float, col: Color) -> void:
-	rad = minf(rad, minf(r.size.x, r.size.y) / 2.0)
-	draw_rect(Rect2(r.position + Vector2(rad, 0), Vector2(r.size.x - rad * 2, r.size.y)), col)
-	draw_rect(Rect2(r.position + Vector2(0, rad), Vector2(r.size.x, r.size.y - rad * 2)), col)
-	for cp in [r.position + Vector2(rad, rad), r.position + Vector2(r.size.x - rad, rad),
-			r.position + Vector2(rad, r.size.y - rad), r.end - Vector2(rad, rad)]:
-		draw_circle(cp, rad, col)
-
-
-func _grow_poly(pts: PackedVector2Array, d: float) -> PackedVector2Array:
-	var g := Geometry2D.offset_polygon(pts, d)
-	return g[0] if not g.is_empty() else pts
+	var w := BULLET.width(txt, Fonts.BOLD, 32, 70.0)
+	BULLET.draw(self, p - Vector2(w / 2.0, 0), 70.0, w, txt, Fonts.BOLD, 32, _bullet_a, 1.0, 0.0)

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bq3t88crm3w4d" path="res://game/ui/main_menu.gd" id="1"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=879360118]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxw6g15blqdoy"
-path="res://.godot/imported/trial_hall.png-0b85b09a1b5985b4dff7c84c1f5f86e0.ctex"
+uid="uid://dmpah8cd7dvsy"
+path="res://.godot/imported/plan_1f.png-f70fd431383110efc30608167257f4d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/rooms/trial_hall.png"
-dest_files=["res://.godot/imported/trial_hall.png-0b85b09a1b5985b4dff7c84c1f5f86e0.ctex"]
+source_file="res://art/maps/plan_1f.png"
+dest_files=["res://.godot/imported/plan_1f.png-f70fd431383110efc30608167257f4d7.ctex"]
 
 [params]
 

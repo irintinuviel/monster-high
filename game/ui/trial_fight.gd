@@ -153,14 +153,11 @@ func play(id: String) -> void:
 			i += 1
 			continue
 		_arena_show(false)
-		if kind == "dead":
-			if not await _defeat():
-				_quit_to_title = true
-				break
-		else:
-			Sfx.play("debate_timeout")
-			await _game_over("TIME'S UP", "The clash went on too long...\nClick to fight again.")
-			_time_left = _time_total
+		if kind == "time":
+			await _time_up_title()
+		if not await _defeat():                    # serca albo czas: przegrana wygląda tak samo
+			_quit_to_title = true
+			break
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		_seams = SEAMS
 		_volt = 0.0

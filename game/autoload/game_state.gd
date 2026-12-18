@@ -48,7 +48,7 @@ const TRIAL_FLAWLESS_BONUS := 5    # premia za proces bez ani jednego błędu
 ## Wolny czas (Free Time, game/data/gifts.gd): ile tur zostało i oś czasu po ostatniej.
 var free_time_left := 0
 var free_time_next := ""
-## Historia dialogów do Backlogu: [[imię, tekst], ...] (najnowsze na końcu).
+## Historia dialogów do Backlogu: [[imię, tekst, nazwa postaci], ...] (najnowsze na końcu).
 var backlog: Array = []
 const BACKLOG_MAX := 400
 
@@ -137,8 +137,8 @@ func fragments_left() -> int:
 	return maxi(n, 0)
 
 
-func add_backlog(who: String, text: String) -> void:
-	backlog.append([who, text])
+func add_backlog(who: String, text: String, id := "") -> void:
+	backlog.append([who, text, id])
 	if backlog.size() > BACKLOG_MAX:
 		backlog = backlog.slice(backlog.size() - BACKLOG_MAX)
 

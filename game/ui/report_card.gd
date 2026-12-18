@@ -22,6 +22,14 @@ const CODES := {"Abbey": "ABB", "Clawd": "CWD", "Clawdeen": "CLD", "Cleo": "CLE"
 ## fryzurami/uszami, które inaczej dotykają górnej krawędzi
 const PORTRAIT_HEADROOM := {"Clawdeen": 0.09, "Draculaura": 0.08, "Ghoulia": 0.07}
 
+## Krążek w pliku skulette (256 px): środek x, y i promień. Po nim ikona jest równana w kafelku,
+## bo w każdym pliku krążek ma trochę inną wielkość i miejsce.
+const DISCS := {"Abbey": [128, 128, 97], "Clawd": [127, 127, 95], "Clawdeen": [132, 131, 93], "Cleo": [130, 131, 91],
+		"Deuce": [128, 131, 90], "Draculaura": [128, 129, 89], "Frankie": [128, 127, 89], "Ghoulia": [131, 127, 91],
+		"Heath": [128, 129, 91], "Jackson": [128, 127, 95], "Lagoona": [129, 130, 91], "Operetta": [127, 126, 97],
+		"Rochelle": [128, 128, 100], "Scarah": [128, 128, 100], "Spectra": [128, 128, 100], "Toralei": [128, 128, 96]}
+const DISC_R := 33.0              # promień krążka w kafelku (kafelek ma 92 px)
+
 const LEFT_W := 1252.0
 const ROW_GAP := 9.0
 
@@ -76,7 +84,7 @@ func _build() -> void:
 	_name.add_theme_constant_override("shadow_offset_y", 4)
 	banner.add_child(_name)
 	_heart = Control.new()
-	_heart.position = Vector2(LEFT_W - 100, 68)
+	_heart.position = Vector2(LEFT_W - 100, 78)                # środek paska z imieniem
 	_heart.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_heart.draw.connect(_draw_heart)
 	banner.add_child(_heart)
@@ -108,7 +116,7 @@ func _build() -> void:
 	_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_content)
 
-	# portret w kratce pikseli
+	# portret na tle z pikseli
 	var frame := _pixel_frame(Vector2(1290, 286), Vector2(610, 758))
 	_portrait = TextureRect.new()
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -118,14 +126,12 @@ func _build() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = Shader.new()
 	mat.shader.code = """shader_type canvas_item;
-// lekki fioletowy odcień i kratka jak na ekranie
+// lekki fioletowy odcień
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	float l = dot(c.rgb, vec3(0.3, 0.55, 0.15));
 	vec3 duo = mix(vec3(0.16, 0.08, 0.3), vec3(1.0, 0.86, 0.98), l);
 	c.rgb = mix(c.rgb, duo, 0.4);
-	vec2 g = fract(FRAGCOORD.xy / 9.0);
-	if (g.x < 0.12 || g.y < 0.12) c.rgb *= 0.86;
 	COLOR = c;
 }"""
 	_portrait.material = mat
@@ -137,10 +143,10 @@ func _build_strip() -> void:
 		c.queue_free()
 	_tiles = _build_tiles(_strip, students.size(), show_student)
 	for i in students.size():
-		var skull := AtlasTexture.new()             # bez pustego marginesu wokół krążka
-		skull.atlas = load(SKULETTES + "%s.png" % students[i][0])
-		skull.region = Rect2(20, 10, 216, 216)
-		_picture(_tiles[i], skull, Vector2(5, 5), _tiles[i].size - Vector2(10, 10))
+		var disc: Array = DISCS.get(students[i][0], [128, 128, 100])
+		var k: float = DISC_R / disc[2]
+		_picture(_tiles[i], load(SKULETTES + "%s.png" % students[i][0]),
+				_tiles[i].size / 2.0 - Vector2(disc[0], disc[1]) * k, Vector2(256, 256) * k)
 
 
 # ---------- zawartość ----------
@@ -190,11 +196,11 @@ func show_tab(k: int) -> void:
 	if tab == 0:
 		var h := (_content.size.y - 4 * ROW_GAP) / 5.0
 		var half := (LEFT_W - ROW_GAP) / 2.0
-		_row(Rect2(0, 0, half - 120, h), "Age", card.get("age", ""), 160)
+		_row(Rect2(0, 0, half - 120, h), "Age", card.get("age", ""), 170)
 		_row(Rect2(half - 120 + ROW_GAP, 0, half + 120, h), "Monster Type", card.get("type", ""), 290)
 		var y := h + ROW_GAP
-		_row(Rect2(0, y, half, h), "Height", _unit(card.get("height", ""), "cm"), 200)
-		_row(Rect2(half + ROW_GAP, y, half, h), "Weight", _unit(card.get("weight", ""), "kg"), 200)
+		_row(Rect2(0, y, half - 120, h), "Height", _unit(card.get("height", ""), "cm"), 170)
+		_row(Rect2(half - 120 + ROW_GAP, y, half + 120, h), "Weight", _unit(card.get("weight", ""), "kg"), 290)
 		y += h + ROW_GAP
 		for f in [["Freaky Flaw", "flaw"], ["Likes", "likes"], ["Dislikes", "dislikes"]]:
 			_row(Rect2(0, y, LEFT_W, h), f[0], card.get(f[1], ""), 340)
@@ -289,7 +295,10 @@ func _process(delta: float) -> void:
 func _draw_heart() -> void:
 	var lv := level()
 	var pulse := 1.0 + 0.03 * sin(_t * 3.0) * (1.0 if lv > 0 else 0.0)
-	HEART.paint(_heart, lv, 4.1 * pulse)
+	var s := 3.9 * pulse
+	# kształt serca sięga od -10 do 19 (w skali s), więc jego środek jest 4.5 niżej od zera
+	_heart.draw_set_transform(Vector2(0, -4.5 * s))
+	HEART.paint(_heart, lv, s)
 
 
 # ---------- sterowanie (wywoływane z iCoffina) ----------

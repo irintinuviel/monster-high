@@ -12,7 +12,7 @@ extends Control
 ##
 ## W korytarzu 3D mapa jest półprzezroczysta i nie zatrzymuje gracza ("na żywo", set_live):
 ## można dalej chodzić, a różowa strzałka pokazuje, gdzie stoi i dokąd patrzy
-## (mapa parteru i 2F jest rysowana z korytarzy 3D: tools/map3d/bake_map3d.py,
+## (mapa parteru i 2F jest rysowana z korytarzy 3D: tools/map3d/bake_map_1f.py i bake_map3d.py,
 ## pozycja w świecie przeliczana przez "world" w map_data.gd).
 ##
 ## W czasie wolnym (Flow.Mode.FREE) na planie widać skulette uczniów w pokojach, w których

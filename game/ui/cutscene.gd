@@ -405,9 +405,12 @@ func _scene_coffins() -> void:
 	await t.finished
 
 	# --- 2. rząd szafek w półmroku; kamera sunie wzdłuż, wieka trzaskają jedno po drugim,
-	#        na końcu zatrzymuje się na Frankie i jej wieko zamyka się powoli (ekran gaśnie) ---
+	#        na końcu zatrzymuje się na Frankie i jej wieko zatrzaskuje się jako ostatnie, potem ekran gaśnie ---
 	var wall := _full_rect(wall_tex)            # goła ściana holu (bez obrazu, żyrandola i trumien)
 	wall.modulate = Color(0.36, 0.3, 0.46)
+	wall.pivot_offset = Vector2(960, 540)
+	wall.scale = Vector2.ONE * 1.05             # zapas na wstrząsy: brzeg kadru nie odsłania poprzedniego ujęcia
+	hall.visible = false
 	_root.add_child(wall)
 	var rig := Node2D.new()
 	_root.add_child(rig)
@@ -470,7 +473,7 @@ func _scene_coffins() -> void:
 			await _wait(when - now)
 		_slam(items[i], rig)  # bez await: kolejne wieka nie czekają na siebie
 	await _wait(0.9)
-	# Frankie: powolny najazd i wolne zamknięcie wieka, potem ciemność
+	# Frankie: powolny najazd, szybkie trzaśnięcie wieka, potem ciemność
 	var fn: Node2D = items[fi].node
 	var focus := Vector2(960, 640)
 	var zoom_sc := 3.3
@@ -479,17 +482,14 @@ func _scene_coffins() -> void:
 	push.tween_property(rig, "position", Vector2(focus.x - fn.position.x * zoom_sc, 20.0 + 700.0 * zoom_sc), 1.6).set_trans(Tween.TRANS_SINE)
 	push.tween_property(wall, "modulate", Color(0.22, 0.18, 0.3), 1.6)
 	await push.finished
-	_lid_start(items[fi])
-	var hinge: Node2D = items[fi].closed
-	var slow := create_tween()
-	slow.tween_property(hinge, "scale:x", 1.0, 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	slow.parallel().tween_property(black, "color:a", 0.7, 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await slow.finished
-	(items[fi].clip as Node2D).visible = false
-	(items[fi].open as Sprite2D).visible = false
-	Sfx.play("coffin_close")
+	await _wait(0.25)
+	_slam(items[fi], rig)
+	await _wait(0.16)                            # tyle zamyka się wieko
 	_shake = 0.35
-	black.color.a = 1.0
+	await _wait(0.45)
+	var dark := create_tween()
+	dark.tween_property(black, "color:a", 1.0, 0.25)
+	await dark.finished
 	flick.kill()
 	await _wait(1.0)
 

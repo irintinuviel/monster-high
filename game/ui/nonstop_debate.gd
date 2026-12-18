@@ -16,6 +16,9 @@ extends Control
 signal _advance
 signal _done
 
+const BULLET := preload("res://game/ui/bullet_shape.gd")
+const Statement := preload("res://game/ui/debate_statement.gd")
+const SHOT_FX := preload("res://game/ui/debate_shot.gd")
 const DATA := preload("res://game/data/debates.gd")
 const HEARTS := preload("res://game/ui/trial_hearts.gd")
 const AGREE := preload("res://game/ui/agree_cutin.gd")
@@ -23,7 +26,9 @@ const C_COUNTER := Color("ff9a1f")
 const C_AGREE := Color("3fc4ff")
 const ENTER := 0.35
 const EXIT := 0.3
-const SHOT_TIME := 0.4            # ile sekund Kula leci do tekstu
+const STREAK_TIME := 0.16        # ile sekund leci błysk (szum albo pudło)
+const ALERT_TIME := 0.75         # od strzału w słaby punkt do wystrzelenia liter Kuli
+const NOISE_BONUS := 2.0         # sekundy za uciszenie szumu
 const SHOT_COOLDOWN := 1.2       # przerwa między strzałami (s, liczona od wystrzału)
 const FOCUS_SCALE := 0.35        # tempo debaty w Skupieniu
 const FAST_SCALE := 3.2          # tempo przy przyspieszeniu
@@ -44,7 +49,7 @@ const PAD_DEAD := 0.18
 const SWAY := Vector2(34, 26)    # jak daleko celownik sam odpływa, gdy nikt nim nie rusza (px)
 const SWAY_SPEED := 1.0          # tempo tego pływania
 const SWAY_DELAY := 0.12         # po ilu sekundach bez ruchu zaczyna pływać
-const CENTERS := [Vector2(960, 430), Vector2(900, 560), Vector2(1010, 390), Vector2(950, 600)]
+const CENTERS := [Vector2(960, 700), Vector2(900, 720), Vector2(1010, 690), Vector2(950, 730)]      # pod twarzą mówiącego
 
 var _type := "counter"
 var _stmts: Array = []        # [{who, pose, text, wrong, wrong_who, node, life, preset, center}]
@@ -62,9 +67,14 @@ var _sway_t := 0.0
 var _sway_k := 0.0                  # siła pływania 0..1
 var _still := 0.0                   # ile sekund celownik nie był ruszany
 var _hover := -1
-var _shot := {}               # lecąca Kula: {from, to, t, bullet}
+var _shot := {}               # błysk w szum albo w puste miejsce: {to, t, noise}
+var _fx: Control                 # efekty strzału (debate_shot.gd)
+var _fired := -1.0               # s od wystrzelenia Kuli z bębna, -1 = Kula siedzi w bębnie
+var _hud_on := true              # po dobrym trafieniu interfejs znika
+var _aim_layer: Control          # celownik, nad słowami
+var _aim_k := 0.0                # 0 = mały, 0.6 = nad słowem, 1 = nad słabym punktem
+var _aim_rot := 0.0
 var _cooldown := 0.0          # ile sekund do następnego strzału
-var _shards: Array = []
 var _box: Control
 var _after := ""                 # kto odezwie się w dialogu zaraz po tej próbie
 var _mood := ""                  # muzyka tej próby (game/data/trial_music.gd)
@@ -107,6 +117,10 @@ func _ready() -> void:
 	add_child(_hearts)
 	_hearts.scale = Vector2(0.6, 0.6)               # małe serca nad paskiem skupienia (prawy górny róg)
 	_hearts.position = Vector2(1800 - _hearts.size.x * 0.6, 96)
+	_aim_layer = Control.new()
+	_aim_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_aim_layer.draw.connect(_draw_reticle)
+	add_child(_aim_layer)
 	_build_box()
 	_hint = Label.new()
 	_hint.text = "Mouse - aim     Click - shoot     Q / E / wheel - change Truth Bullet"
@@ -176,7 +190,7 @@ func play(id: String) -> void:
 	if _scene != null:
 		_scene_bob = _scene.get("talk_bob")
 		_scene.set("talk_bob", false)            # mówiący nie podskakuje w czasie debaty
-		_scene.set("close_shot", true)           # kamera bliżej mówiącego
+		_scene.set("debate_shot", true)          # przechylone, szersze ujęcia
 	_frame_was = Hud._frame.visible
 	Hud.set_frame_visible(false)
 	if GameState.trial_hp <= 0:
@@ -190,7 +204,7 @@ func play(id: String) -> void:
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.25)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	_aim = get_global_mouse_position()
+	_aim = get_viewport().get_mouse_position()
 	_reticle = _aim
 	_sway_k = 0.0
 	_still = 0.0
@@ -201,12 +215,14 @@ func play(id: String) -> void:
 	Hud.set_frame_visible(_frame_was)
 	if is_instance_valid(_scene) and _scene_bob != null:
 		_scene.set("talk_bob", _scene_bob)
-		_scene.set("close_shot", false)
+		_scene.set("debate_shot", false)
 		_scene.set("mid_shot", false)
+	_clear_fx()
 	_tint.color.a = 0.0
 	for s in _stmts:
-		if is_instance_valid(s.node):
-			s.node.queue_free()
+		for n in [s.node, s.noise]:
+			if is_instance_valid(n):
+				n.queue_free()
 	_stmts.clear()
 	visible = false
 	_state = "off"
@@ -242,10 +258,17 @@ func _load_statements(list: Array) -> void:
 		add_child(node)
 		move_child(node, 0)
 		var chars := String(d.get("text", "")).length()
+		var noise: Statement = null
+		if d.get("noise", "") != "":
+			noise = Statement.new()
+			noise.setup(d.noise, _type, true)
+			noise.visible = false
+			add_child(noise)
+			move_child(noise, 1)                     # szept zasłania wypowiedź
 		_stmts.append({
 			"who": d.get("who", ""), "pose": d.get("pose", ""),
 			"wrong": d.get("wrong", ""), "wrong_who": d.get("wrong_who", ""),
-			"node": node, "life": clampf(2.2 + chars * 0.045, 3.2, 7.0),
+			"node": node, "life": clampf(2.8 + chars * 0.05, 3.8, 8.0), "noise": noise,
 			"preset": i % 4, "center": CENTERS[(i * 3) % CENTERS.size()],
 		})
 
@@ -267,6 +290,12 @@ func _restart() -> void:
 	_idx = -1
 	_shot = {}
 	_cooldown = 0.0
+	_clear_fx()
+	for s in _stmts:
+		s.node.broken = false
+		s.node.flash = 0.0
+		if s.noise != null:
+			s.noise.broken = false
 	_state = "play"
 	_next()
 
@@ -305,14 +334,19 @@ func _loop_pause() -> void:
 	_restart()
 
 
-## Skończył się czas: jak przy pękniętym sercu - ekran końca i debata od nowa z pełnym zegarem.
+## Skończył się czas: tak samo jak po utracie wszystkich serc winną zostaje Frankie (_defeat).
 func _time_up() -> void:
 	_state = "busy"
-	Sfx.play("debate_timeout")
 	for s in _stmts:
 		s.node.visible = false
-	await _game_over("TIME'S UP", "The debate went on too long...\nClick to try the debate again.")
-	_time_left = _time_total
+		if s.noise != null:
+			s.noise.visible = false
+	_enter_pause()                               # bez bębna z Kulami, kamera jak po utracie serc
+	await _time_up_title()
+	if not await _defeat():
+		_quit_to_title = true
+		_done.emit()
+		return
 	_restart()
 
 
@@ -320,6 +354,8 @@ func _next() -> void:
 	_idx = (_idx + 1) % _stmts.size()
 	for j in _stmts.size():
 		_stmts[j].node.visible = j == _idx
+		if _stmts[j].noise != null:
+			_stmts[j].noise.visible = j == _idx
 	_t = 0.0
 	var s: Dictionary = _stmts[_idx]
 	s.node.visible = true
@@ -375,20 +411,24 @@ func _process(delta: float) -> void:
 		_place(_stmts[_idx])
 	_hover = -1
 	if _state == "play" and _idx >= 0:
-		_hover = _point_at(_reticle)
+		_hover = -1 if _noise_alive() else _point_at(_reticle)
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	if not _shot.is_empty():
-		_shot.t += delta / SHOT_TIME
+		_shot.t += delta / STREAK_TIME
 		if _shot.t >= 1.0:
 			var landed := _shot
 			_shot = {}
-			_on_impact(landed.to, landed.bullet)
-	for sh in _shards:
-		sh.pos += sh.vel * delta
-		sh.vel.y += 900.0 * delta
-		sh.rot += sh.vrot * delta
-		sh.life -= delta
-	_shards = _shards.filter(func(sh): return sh.life > 0.0)
+			_streak_hit(landed.to, landed.noise, landed.blocked)
+	if _fired >= 0.0:
+		_fired += delta
+	var over := 0.0                          # celownik rośnie nad słowami, najmocniej nad słabym punktem
+	if _hover >= 0:
+		over = 1.0
+	elif _state == "play" and _idx >= 0 and _over_word(_reticle):
+		over = 0.6
+	_aim_k = lerpf(_aim_k, over, 1.0 - exp(-16.0 * delta))
+	_aim_rot += delta * (0.7 + 2.2 * _aim_k)
+	_aim_layer.queue_redraw()
 	queue_redraw()
 
 
@@ -427,39 +467,37 @@ func _update_speed(delta: float) -> void:
 	# przyspieszenie wchodzi od razu, zwolnienie i powrót płynnie
 	_ts = target if _fast and target > _ts else lerpf(_ts, target, 1.0 - exp(-12.0 * delta))
 	_tint.color.a = lerpf(_tint.color.a, 0.22 if _focusing else 0.0, 1.0 - exp(-10.0 * delta))
-	_clock.visible = _state not in ["off", "intro"]
+	_clock.visible = _state not in ["off", "intro"] and _hud_on
 	_hint.visible = false                    # bez podpowiedzi sterowania
 
 
 func _place(s: Dictionary) -> void:
-	var node: Control = s.node
+	var node: Statement = s.node
 	var life: float = s.life
 	var k := clampf(_t / life, 0.0, 1.0)
-	var e := ease(clampf(_t / ENTER, 0.0, 1.0), 0.4)
-	var x := clampf((life - _t) / EXIT, 0.0, 1.0)
-	var pos: Vector2 = s.center
-	var rot := 0.0
-	var sc := 1.0
-	match s.preset:
-		0:
-			pos += Vector2(lerpf(240, -140, k) + (1.0 - e) * 420.0, 0)
-			rot = -4.0
-		1:
-			pos += Vector2(lerpf(-240, 140, k) - (1.0 - e) * 420.0, 0)
-			rot = 5.0
-		2:
-			sc = lerpf(1.8, 1.0, e) + 0.06 * k
-			pos += Vector2(0, -40.0 * k)
-			rot = -2.0
-		3:
-			pos += Vector2(0, lerpf(110, -70, k) + (1.0 - e) * 260.0)
-			rot = -7.0
+	var out := clampf((life - _t) / EXIT, 0.0, 1.0)
+	var drift: Vector2 = [Vector2(-70, -14), Vector2(64, -22), Vector2(-50, 26), Vector2(58, 18)][s.preset]
+	var rot: float = [-0.11, 0.13, -0.15, 0.09][s.preset]
 	node.pivot_offset = node.size / 2.0
-	node.position = pos - node.size / 2.0
-	node.rotation_degrees = rot
-	node.scale = Vector2(sc, sc)
+	node.rotation = rot + 0.02 * k
+	node.scale = Vector2.ONE * minf(1500.0 / maxf(node.size.x, 1.0), 1.0) * lerpf(0.97, 1.05, k)
+	node.position = s.center + drift * (k * 2.0 - 1.0) - node.size / 2.0
 	if _state == "play":
-		node.modulate.a = minf(e, x)
+		node.time = _t
+		node.modulate.a = out
+	var n: Statement = s.noise
+	if n == null:
+		return
+	var point := Vector2.ZERO                         # szept snuje się po słabym punkcie
+	for p in node.points.size():
+		for r in node.point_rects(p):
+			point = node.get_transform() * r.get_center()
+	n.pivot_offset = n.size / 2.0
+	n.rotation = -rot * 0.7
+	n.position = point + Vector2(lerpf(230.0, -150.0, k), -8.0 + 26.0 * sin(_t * 1.7)) - n.size / 2.0
+	if _state == "play":
+		n.time = _t - 0.35
+		n.modulate.a = out
 
 
 func _point_at(p: Vector2) -> int:
@@ -475,7 +513,7 @@ func _input(event: InputEvent) -> void:
 	if not visible:
 		return
 	if event is InputEventMouseMotion:
-		_aim = get_global_mouse_position()
+		_aim = get_viewport().get_mouse_position()
 		_still = 0.0
 		_pad = false
 		if _state == "choice":
@@ -561,55 +599,129 @@ func _reload_time() -> float:
 	return SHOT_COOLDOWN * (0.5 if GameState.has_skill("reload") else 1.0)
 
 
+const SHOT_SHAKE := 1.2          # siła wstrząsu ekranu przy strzale (0 = brak)
+
+
+## Strzał w słaby punkt zatrzymuje czas i wypuszcza wybraną Kulę (_fire). Szum i puste miejsca
+## dostają tylko szybki błysk: szum pęka, oddaje kilka sekund i odsłania słaby punkt; pudło nic nie kosztuje.
 func _shoot() -> void:
-	if _cooldown > 0.0 or not _shot.is_empty() or _bullets.is_empty():
+	if _cooldown > 0.0 or not _shot.is_empty() or _bullets.is_empty() or _idx < 0:
 		return
-	_cooldown = _reload_time()
-	_shot = {"from": Vector2(250, 990), "to": _reticle, "t": 0.0, "bullet": _bullets[_sel].id}
-	Sfx.play("debate_shoot")
+	var noise: bool = _over_noise(_reticle)
+	var hit := -1 if noise else _point_at(_reticle)
+	Hud.screen_shake(SHOT_SHAKE, 0.28, true, true)
+	if hit >= 0 and not _noise_alive():
+		_fire(hit, _reticle)
+		return
+	_cooldown = _reload_time() * 0.45
+	_shot = {"to": _reticle, "t": 0.0, "noise": noise, "blocked": hit >= 0}
+	Sfx.play("debate_noise_shot")
 
 
-## Kula doleciała w miejsce, w które celowano przy strzale. Tekst przez ten czas płynął dalej,
-## więc trzeba celować z wyprzedzeniem.
-func _on_impact(at: Vector2, bid: String) -> void:
+## Dopóki różowy szept wisi, słaby punkt tej wypowiedzi jest osłonięty.
+func _noise_alive() -> bool:
+	var n: Statement = _stmts[_idx].noise
+	return n != null and not n.broken
+
+
+func _over_noise(p: Vector2) -> bool:
+	var n: Statement = _stmts[_idx].noise
+	return _noise_alive() and n.visible and n.modulate.a > 0.4 and n.word_at(n.get_global_transform().affine_inverse() * p)
+
+
+func _over_word(p: Vector2) -> bool:
+	var n: Statement = _stmts[_idx].node
+	return _over_noise(p) or (n.visible and n.word_at(n.get_global_transform().affine_inverse() * p))
+
+
+func _streak_hit(at: Vector2, noise: bool, blocked := false) -> void:
 	if _state != "play":
 		return
-	var hit := _point_at(at)
-	if hit < 0:
-		_burst(at, Color(1, 1, 1, 0.8), 6)
+	_make_fx()
+	if not noise:
+		_fx.shield(at, 0.5 if blocked else 0.22)          # osłonięty punkt: tarcza, bez kary
+		if blocked:
+			Sfx.play("debate_noise_block")
 		return
+	var n: Statement = _stmts[_idx].noise
+	if n == null or n.broken:
+		return
+	_fx.burst(n.glyphs(), at, false)
+	n.broken = true
+	_time_left = minf(_time_left + NOISE_BONUS, _time_total)
+	_fx.bonus(at, "+%d sec." % int(NOISE_BONUS))
+	Sfx.play("debate_noise_break")
+
+
+func _make_fx() -> void:
+	if not is_instance_valid(_fx):
+		_fx = SHOT_FX.new()
+		add_child(_fx)
+
+
+func _clear_fx(keep_hidden := false) -> void:
+	if is_instance_valid(_fx):
+		_fx.alert_off()
+		_fx.queue_free()
+	_fx = null
+	_fired = -1.0
+	if not keep_hidden:
+		_hud_on = true
+		_hearts.visible = true
+
+
+## Trafiony słaby punkt: czas staje, alarm, Kula wyskakuje z bębna, jej litery wlatują z prawej.
+func _fire(hit: int, at: Vector2) -> void:
+	_state = "busy"
+	_cooldown = _reload_time()
 	var node: Statement = _stmts[_idx].node
 	var p: Dictionary = node.points[hit]
-	if bid in p.answers:
-		_success(p.type, node, hit, at, bid)
+	var bullet: Dictionary = _bullets[_sel]
+	var good: bool = bullet.id in p.answers
+	node.time = 99.0                                     # reszta zdania od razu widoczna
+	if good and p.type == "agree":                       # zgoda ma własną scenę (agree_cutin.gd)
+		await _success("agree", node, at, bullet.id)
+		return
+	_make_fx()
+	Sfx.play("debate_alert")
+	_fx.alert(self, at)
+	await get_tree().create_timer(ALERT_TIME).timeout
+	_fired = 0.0
+	Sfx.play("debate_shoot")
+	Hud.screen_shake(SHOT_SHAKE, 0.28, true, true)
+	await get_tree().create_timer(0.22).timeout
+	var when: Vector2 = _fx.letters(bullet.title, at, not good)
+	await get_tree().create_timer(when.x).timeout
+	if good:
+		await _success(p.type, node, at, bullet.id)
 	else:
-		_wrong(node, hit)
+		await _wrong(node, at)
 
 
 # ---------------------------------------------------------------- trafienie
 
-func _success(kind: String, node: Statement, hit: int, at := Vector2(960, 540), bid := "") -> void:
+func _success(kind: String, node: Statement, at := Vector2(960, 540), bid := "") -> void:
 	_state = "busy"
 	Hud.trial_music("stop", 0.25)                # trafienie: muzyka milknie aż do końca BREAK!
 	GameState.trial_mend()
 	if kind == "agree":
 		await _agree(node, at, bid)
 		return
-	var col := C_AGREE if kind == "agree" else C_COUNTER
-	for r in node.point_rects(hit):
-		var c: Vector2 = node.get_global_transform() * r.get_center()
-		_burst(c, col, 26)
+	_make_fx()
+	_fx.alert_off()
+	_hud_on = false
+	_hearts.visible = false
+	_fx.blast(at)
+	_fx.burst(node.glyphs(), at, true)                # całe zdanie pęka na kawałki liter
+	node.broken = true
+	if _stmts[_idx].noise != null:
+		_stmts[_idx].noise.visible = false
 	Sfx.play("debate_break")
-	var flash := ColorRect.new()
-	flash.color = Color(1, 1, 1, 0.85)
-	flash.size = Vector2(1920, 1080)
-	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(flash)
-	create_tween().tween_property(flash, "color:a", 0.0, 0.35).finished.connect(flash.queue_free)
-	var tw := create_tween()
-	tw.tween_property(node, "scale", node.scale * 1.25, 0.3)
-	tw.parallel().tween_property(node, "modulate:a", 0.0, 0.3)
-	await get_tree().create_timer(0.35).timeout
+	Hud.screen_shake(3.0, 0.45, true, true)
+	if _scene != null and _scene.has_method("debate_cut"):
+		_scene.debate_cut("hit", _stmts[_idx].who)
+	await get_tree().create_timer(1.35).timeout
+	var col := C_AGREE if kind == "agree" else C_COUNTER
 	await _cut_in("I AGREE!" if kind == "agree" else "NO, THAT'S WRONG!", col, kind)
 	await _leave_black()
 	_done.emit()
@@ -620,7 +732,7 @@ func _success(kind: String, node: Statement, hit: int, at := Vector2(960, 540), 
 ## Hud._wide_shot; inaczej ekran po prostu się rozjaśnia.
 func _leave_black() -> void:
 	if _scene != null:
-		_scene.set("close_shot", false)
+		_scene.set("debate_shot", false)
 		_scene.set("mid_shot", false)
 		_scene.focus(_after if _after != "" else "Frankie", true)
 	if _after != "":
@@ -660,7 +772,10 @@ func _cut_in(text: String, col: Color, kind: String) -> void:
 	Sfx.play("debate_agree" if kind == "agree" else "debate_counter")
 	_voice("res://audio/voice/FRA/FRA_YOURE_RIGHT.wav" if kind == "agree" else "res://audio/voice/FRA/FRA_WRONG!.wav")
 	var panel_col := C_AGREE if kind == "agree" else PINK
+	if _scene != null and _scene.has_method("debate_cut"):
+		_scene.debate_cut("after", _stmts[_idx].who)      # pod panelem kamera staje krzywo i dalej
 	await _counter_panel(text, panel_col)
+	_clear_fx(true)
 	await RenderingServer.frame_post_draw                # zrzut sceny już bez panelu
 	await RenderingServer.frame_post_draw
 	var shot := ImageTexture.create_from_image(get_viewport().get_texture().get_image())
@@ -905,20 +1020,26 @@ func _break_word(col: Color, text := "BREAK!") -> void:
 
 # ---------------------------------------------------------------- błąd
 
-func _wrong(node: Statement, hit: int) -> void:
-	_state = "busy"
+## Kula odbija się od tarczy, słowa błyskają na czerwono i gasną, potem ktoś zwraca Frankie uwagę.
+func _wrong(node: Statement, at: Vector2) -> void:
 	Sfx.play("debate_wrong_hit")
-	for r in node.point_rects(hit):
-		_burst(node.get_global_transform() * r.get_center(), Color(0.7, 0.7, 0.75), 10)
+	_fx.alert_off()
+	_fx.shield(at)
+	Hud.screen_shake(2.0, 0.35, true, true)
+	node.flash = 1.0
+	create_tween().tween_property(node, "flash", 0.0, 0.5)
+	await get_tree().create_timer(0.85).timeout
 	var tw := create_tween()
 	tw.tween_property(node, "modulate:a", 0.0, 0.3)
+	if _stmts[_idx].noise != null:
+		tw.parallel().tween_property(_stmts[_idx].noise, "modulate:a", 0.0, 0.3)
 	await tw.finished
 	_enter_pause()
 	var s: Dictionary = _stmts[_idx]
 	var who: String = s.wrong_who if s.wrong_who != "" else s.who
 	var line: String = s.wrong if s.wrong != "" else DATA.WRONG_LINES[randi() % DATA.WRONG_LINES.size()]
 	if _scene != null:
-		_scene.focus(who)
+		_scene.focus(who, true)
 	await _say(who, line)
 	if _scene != null:
 		_scene.focus("Frankie")
@@ -937,12 +1058,14 @@ func _wrong(node: Statement, hit: int) -> void:
 	_restart()
 
 
-## Wszystkie serca stracone: Monstromi ogłasza, że wszyscy podejrzewają Frankie, jest głosowanie,
+## Wszystkie serca stracone albo koniec czasu: Monstromi ogłasza, że wszyscy podejrzewają Frankie, jest głosowanie,
 ## głos jest zły - prawdziwy sprawca "graduates", reszta zostaje ukarana. Potem "Try again?".
 ## Zwraca true (Yes: Frankie się nie poddaje, debata od nowa) albo false (No: ekran tytułowy).
 func _defeat() -> bool:
 	for s in _stmts:
 		s.node.visible = false
+		if s.noise != null:
+			s.noise.visible = false
 	Sfx.play("trial_defeat")
 	Hud.trial_music("despair", 0.5)
 	for line in DATA.DEFEAT_LINES:
@@ -1110,97 +1233,85 @@ func _say(who: String, text: String, thought := false) -> void:
 	_state = "busy"
 
 
-func _game_over(head := "HEARTBROKEN", body := "Frankie's stitches came apart...\nClick to try the debate again.") -> void:
-	_over = Control.new()
-	_over.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_over)
+## Napis TIME'S UP na chwilę przed sceną przegranej (_defeat).
+func _time_up_title() -> void:
+	Sfx.play("debate_timeout")
+	var root := Control.new()
+	root.size = Vector2(1920, 1080)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
 	var dim := ColorRect.new()
 	dim.color = Color(0.03, 0.0, 0.05, 0.85)
 	dim.size = Vector2(1920, 1080)
-	_over.add_child(dim)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(dim)
 	var title := Label.new()
-	title.text = head
+	title.text = "TIME'S UP"
 	title.add_theme_font_override("font", Fonts.STAMP)
-	title.add_theme_font_size_override("font_size", 140)
+	title.add_theme_font_size_override("font_size", 170)
 	title.add_theme_color_override("font_color", Color("ff4fae"))
 	title.add_theme_color_override("font_outline_color", Color.WHITE)
 	title.add_theme_constant_override("outline_size", 14)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.position = Vector2(0, 360)
-	title.size = Vector2(1920, 180)
-	_over.add_child(title)
-	var sub := Label.new()
-	sub.text = body
-	sub.add_theme_font_override("font", Fonts.BOLD)
-	sub.add_theme_font_size_override("font_size", 40)
-	sub.add_theme_color_override("font_color", Color.WHITE)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.position = Vector2(0, 560)
-	sub.size = Vector2(1920, 120)
-	_over.add_child(sub)
-	_state = "over"
-	await _advance
-	GameState.trial_hp = GameState.trial_hp_max()
-	_over.queue_free()
-	_over = null
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.size = Vector2(1920, 1080)
+	title.pivot_offset = title.size / 2.0
+	title.scale = Vector2.ONE * 1.5
+	root.add_child(title)
+	root.modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_property(root, "modulate:a", 1.0, 0.15)
+	tw.parallel().tween_property(title, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(1.3)
+	tw.tween_property(root, "modulate:a", 0.0, 0.3)
+	await tw.finished
+	root.queue_free()
 
 
 # ---------------------------------------------------------------- rysowanie
 
-func _burst(at: Vector2, col: Color, n: int) -> void:
-	for i in n:
-		var a := randf() * TAU
-		var v := randf_range(220, 760)
-		_shards.append({"pos": at, "vel": Vector2(cos(a), sin(a)) * v - Vector2(0, 220),
-				"rot": randf() * TAU, "vrot": randf_range(-12, 12), "col": col,
-				"size": randf_range(10, 26), "life": randf_range(0.45, 0.9)})
-
-
 func _draw() -> void:
-	var col := C_AGREE if _type == "agree" else C_COUNTER
+	# ta kontrolka ma rozmiar 0, więc przy wstrząsie (przesunięcie w lewo / w górę) silnik pomijał cały interfejs
+	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true, Rect2(-300, -300, 2520, 1680))
 	if _state == "intro":
 		_draw_showcase()
-	elif _state != "off":
+	elif _state != "off" and _hud_on:
 		_draw_hud()
-	# lecąca Kula
+	# błysk w szum albo w puste miejsce
 	if not _shot.is_empty():
-		var p: Vector2 = _shot.from.lerp(_shot.to, _shot.t)
-		var dir: Vector2 = (_shot.to - _shot.from).normalized()
-		draw_line(p - dir * 90, p, Color(PINK, 0.5), 10)
-		draw_circle(p, 16, Color.WHITE)
-		draw_circle(p, 11, PINK)
-	for sh in _shards:
-		var sz: float = sh.size
-		var pts := PackedVector2Array()
-		for j in 3:
-			var a: float = sh.rot + j * TAU / 3.0 + (0.4 if j == 1 else 0.0)
-			pts.append(sh.pos + Vector2(cos(a), sin(a)) * sz)
-		var c: Color = sh.col
-		c.a = clampf(sh.life * 2.0, 0.0, 1.0)
-		draw_colored_polygon(pts, c)
-	# celownik
-	if _state == "play":
-		var rc := Color.WHITE
-		var rad := 40.0
-		if _hover >= 0:
-			var hp: Dictionary = _stmts[_idx].node.points[_hover]
-			rc = C_AGREE if hp.type == "agree" else col
-			rad = 48.0 + 4.0 * sin(Time.get_ticks_msec() / 90.0)
-		var wait := _cooldown / _reload_time()
-		if wait > 0.0:                       # przeładowanie: celownik przygasa, pierścień się wypełnia
-			rc.a = 0.35
-			draw_arc(_reticle, rad + 22.0, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - wait), 48, PINK, 6)
-		draw_arc(_reticle, rad, 0, TAU, 48, Color(0, 0, 0, 0.6), 7)
-		draw_arc(_reticle, rad, 0, TAU, 48, rc, 4)
-		for j in 4:
-			var a := j * PI / 2.0 + PI / 4.0
-			var d := Vector2(cos(a), sin(a))
-			draw_line(_reticle + d * (rad - 14), _reticle + d * (rad + 14), rc, 4)
-		draw_circle(_reticle, 5, rc)
+		var from := Vector2(2050, _shot.to.y - 60.0)
+		var head: Vector2 = from.lerp(_shot.to, _shot.t)
+		var tail: Vector2 = from.lerp(_shot.to, maxf(_shot.t - 0.45, 0.0))
+		for l in [[46.0, Color(PINK, 0.25)], [26.0, Color(0.7, 0.9, 1.0, 0.6)], [12.0, Color.WHITE]]:
+			var n: Vector2 = (head - tail).normalized().orthogonal() * l[0]
+			draw_colored_polygon(PackedVector2Array([tail, head + n, head + (head - tail).normalized() * l[0] * 1.6, head - n]), l[1])
 
 
-## Pokaz na starcie: duży bęben po lewej i lista Kul wjeżdżających jedna po drugiej.
+## Celownik: małe kółko z wirującym rombem; nad słowami rośnie, nad słabym punktem najbardziej.
+func _draw_reticle() -> void:
+	var c := _aim_layer
+	RenderingServer.canvas_item_set_custom_rect(c.get_canvas_item(), true, Rect2(-300, -300, 2520, 1680))
+	if _state != "play":
+		return
+	var rc := Color.WHITE.lerp(PINK_HI, 0.6)
+	if _hover >= 0:
+		rc = C_AGREE if _stmts[_idx].node.points[_hover].type == "agree" else C_COUNTER
+	var rad := lerpf(24.0, 50.0, _aim_k) + 2.5 * _aim_k * sin(Time.get_ticks_msec() / 90.0)
+	var wait := clampf(_cooldown / _reload_time(), 0.0, 1.0)
+	if wait > 0.0:                           # przeładowanie: celownik przygasa, pierścień się wypełnia
+		rc.a = 0.4
+		c.draw_arc(_reticle, rad + 20.0, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - wait), 48, PINK, 6)
+	for l in [[Color(0.05, 0.0, 0.1, 0.7 * rc.a), 4.0], [rc, 0.0]]:
+		c.draw_arc(_reticle, rad * 0.62, 0, TAU, 40, l[0], 4.0 + l[1], true)
+		var box := PackedVector2Array()
+		for i in 5:
+			box.append(_reticle + Vector2.from_angle(_aim_rot + i * PI / 2.0) * rad * 1.45)
+		for i in 4:                          # romb z przerwami na bokach
+			c.draw_line(box[i], box[i].lerp(box[i + 1], 0.34), l[0], 4.0 + l[1], true)
+			c.draw_line(box[i + 1], box[i + 1].lerp(box[i], 0.34), l[0], 4.0 + l[1], true)
+	c.draw_circle(_reticle, 5, rc)
+
+
 func _draw_showcase() -> void:
 	var fade := clampf(_intro_t / 0.3, 0.0, 1.0)
 	draw_rect(Rect2(Vector2.ZERO, Vector2(1920, 1080)), Color(0.05, 0.0, 0.08, 0.45 * fade))
@@ -1225,8 +1336,15 @@ func _draw_hud() -> void:
 	if not _paused_ui:              # w pauzie (błąd, koniec okrążenia) bez Kul i przycisków
 		# --- bęben i aktualna Kula (lewy dół)
 		_draw_cylinder(Vector2(-20, 1000), 170.0, _cyl_rot, 1.0)
+		if _fired >= 0.0 and _fired < 0.3:                # Kula wyskakuje z bębna białym błyskiem
+			var k := _fired / 0.3
+			draw_circle(Vector2(-20, 1000), 175.0, Color(1, 1, 1, 0.75 * (1.0 - k)))
+			var x := 150.0 + 2100.0 * k * k
+			draw_line(Vector2(120, 995), Vector2(x + 420.0, 978), Color(1, 1, 1, 0.5 * (1.0 - k)), 18)
+			BULLET.draw(self, Vector2(x, 992), 62.0, 460.0, "", Fonts.BOLD, 10, 1.0 - k * 0.5, 1.0, -0.03, Color.WHITE)
 		if not _bullets.is_empty():
-			_bullet_pill(Vector2(150, 992), _bullets[_sel].title, 1.0, 1.0, true)
+			if _fired < 0.0:
+				_bullet_pill(Vector2(150, 992), _bullets[_sel].title, 1.0, 1.0, true)
 			if _bullets.size() > 1:
 				var nx: Dictionary = _bullets[(_sel + 1) % _bullets.size()]
 				_bullet_pill(Vector2(120, 920), nx.title, 0.4, 0.8, false)
@@ -1304,43 +1422,12 @@ func _draw_cylinder(c: Vector2, r: float, rot: float, a: float) -> void:
 				Color(0.45, 0.4, 0.5, a), 4)
 
 
-## Kula Prawdy jak w Danganronpie: podłużna łuska z zaokrąglonym czubkiem, różowa.
+## Kula Prawdy z napisem (kształt: bullet_shape.gd).
 func _bullet_pill(left: Vector2, title: String, a: float, sc: float, glow: bool) -> void:
 	var font: Font = Fonts.BOLD
-	var fs := int(30 * sc)
-	var h := 56.0 * sc
-	var w := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 70.0 * sc
-	var body := Rect2(left - Vector2(0, h / 2.0), Vector2(w, h))
-	if glow:
-		var g := StyleBoxFlat.new()
-		g.bg_color = Color(PINK, 0.0)
-		g.shadow_color = Color(PINK, 0.55 * a)
-		g.shadow_size = int(16 * sc)
-		g.set_corner_radius_all(int(h / 2.0))
-		draw_style_box(g, body)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.86, 0.22, 0.56, a)
-	sb.border_color = Color(1, 0.86, 0.94, a)
-	sb.set_border_width_all(int(maxf(3.0 * sc, 2.0)))
-	sb.corner_radius_top_left = int(10 * sc)
-	sb.corner_radius_bottom_left = int(10 * sc)
-	sb.corner_radius_top_right = int(h / 2.0)
-	sb.corner_radius_bottom_right = int(h / 2.0)
-	draw_style_box(sb, body)
-	# jaśniejszy pas u góry (połysk) i czubek łuski
-	draw_rect(Rect2(body.position + Vector2(10 * sc, 6 * sc), Vector2(w - 50 * sc, h * 0.22)), Color(1, 1, 1, 0.22 * a))
-	var tip := Rect2(Vector2(body.end.x - h * 0.9, body.position.y), Vector2(h * 0.9, h))
-	var ts := StyleBoxFlat.new()
-	ts.bg_color = Color(1, 0.62, 0.82, a)
-	ts.border_color = Color(1, 0.86, 0.94, a)
-	ts.set_border_width_all(int(maxf(3.0 * sc, 2.0)))
-	ts.corner_radius_top_right = int(h / 2.0)
-	ts.corner_radius_bottom_right = int(h / 2.0)
-	draw_style_box(ts, tip)
-	draw_rect(Rect2(Vector2(body.position.x + 8 * sc, body.position.y + 8 * sc), Vector2(6 * sc, h - 16 * sc)), Color(1, 0.86, 0.94, a))
-	var base := body.position + Vector2(26 * sc, h / 2.0 + fs * 0.36)
-	draw_string_outline(font, base, title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(8 * sc), Color(0.3, 0.0, 0.18, a))
-	draw_string(font, base, title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, a))
+	var fs := int(31 * sc)
+	var h := 58.0 * sc
+	BULLET.draw(self, left, h, BULLET.width(title, font, fs, h), title, font, fs, a, 1.0 if glow else 0.0)
 
 
 ## Przycisk przy lewej krawędzi (Skupienie / przyspieszenie); różowy, gdy trzymany.
@@ -1419,111 +1506,3 @@ func _build_box() -> void:
 
 ## Jedna wypowiedź: słowa ułożone w linie, punkty zaznaczone kolorem. Punkty trafia się
 ## w lokalnych współrzędnych (point_at).
-class Statement extends Control:
-	const FS := 52
-	const MAX_W := 980.0
-	const LINE_H := 66.0
-	var words: Array = []          # {text, pos, point}
-	var points: Array = []         # {type, answers}
-	var _rects: Array = []         # {rect, point}
-
-	func setup(text: String, kind: String) -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var segs := _parse(text, kind)
-		var font: Font = Fonts.BOLD
-		var space := font.get_string_size(" ", HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-		var x := 0.0
-		var line := 0
-		var widest := 0.0
-		var open_end := true                       # poprzedni kawałek kończył się spacją
-		for seg in segs:
-			var txt := String(seg.text)
-			var first := true
-			for w in txt.split(" ", false):
-				var ww := font.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-				if first and not open_end and not txt.begins_with(" ") and not words.is_empty():
-					x -= space                         # doklejone bez spacji, np. "?" po punkcie
-				elif x > 0.0 and x + ww > MAX_W:
-					x = 0.0
-					line += 1
-				first = false
-				words.append({"text": w, "pos": Vector2(x, line * LINE_H), "w": ww, "point": seg.point})
-				x += ww + space
-				widest = maxf(widest, x - space)
-			open_end = txt.ends_with(" ")
-		for wd in words:
-			if wd.point < 0:
-				continue
-			var r := Rect2(wd.pos + Vector2(-8, -6), Vector2(wd.w + 16, LINE_H))
-			var merged := false
-			for pr in _rects:
-				if pr.point == wd.point and absf(pr.rect.position.y - r.position.y) < 1.0 \
-						and r.position.x - pr.rect.end.x < space + 20.0:
-					pr.rect = pr.rect.merge(r)
-					merged = true
-					break
-			if not merged:
-				_rects.append({"rect": r, "point": wd.point})
-		size = Vector2(widest, (line + 1) * LINE_H)
-
-	func _parse(text: String, kind: String) -> Array:
-		var out: Array = []
-		var i := 0
-		while i < text.length():
-			var a := text.find("<", i)
-			if a < 0:
-				out.append({"text": text.substr(i), "point": -1})
-				break
-			if a > i:
-				out.append({"text": text.substr(i, a - i), "point": -1})
-			var b := text.find(">", a)
-			if b < 0:
-				b = text.length()
-			var inner := text.substr(a + 1, b - a - 1)
-			var ptype := kind
-			if inner.begins_with("a:"):
-				ptype = "agree"
-				inner = inner.substr(2)
-			elif inner.begins_with("c:"):
-				ptype = "counter"
-				inner = inner.substr(2)
-			var answers := PackedStringArray()
-			var bar := inner.find("|")
-			if bar >= 0:
-				answers = inner.substr(bar + 1).split(",", false)
-				inner = inner.substr(0, bar)
-			points.append({"type": ptype, "answers": answers})
-			out.append({"text": inner, "point": points.size() - 1})
-			i = b + 1
-		return out
-
-	func point_at(local: Vector2) -> int:
-		for pr in _rects:
-			if pr.rect.has_point(local):
-				return pr.point
-		return -1
-
-	func point_rects(p: int) -> Array:
-		var out: Array = []
-		for pr in _rects:
-			if pr.point == p:
-				out.append(pr.rect)
-		return out
-
-	func _process(_d: float) -> void:
-		if visible:
-			queue_redraw()
-
-	func _draw() -> void:
-		var font: Font = Fonts.BOLD
-		var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 160.0)
-		for wd in words:
-			var base: Vector2 = wd.pos + Vector2(0, FS * 0.95)
-			var fill := Color.WHITE
-			var edge := Color(0.12, 0.02, 0.16)
-			if wd.point >= 0:
-				var c: Color = Color("3fc4ff") if points[wd.point].type == "agree" else Color("ff9a1f")
-				fill = c.lerp(Color.WHITE, 0.25 * pulse)
-				edge = c.darkened(0.65)
-			draw_string_outline(font, base, wd.text, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 12, edge)
-			draw_string(font, base, wd.text, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, fill)

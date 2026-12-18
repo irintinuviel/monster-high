@@ -80,6 +80,7 @@ var _t := 0.0
 var _shake := 0.0
 var talk_bob := false         # true = mówiąca postać podskakuje (wyłączone: postacie stoją nieruchomo)
 var close_shot := false       # true w Nonstop Debate: kamera bliżej mówiącego
+var debate_shot := false      # true w Nonstop Debate: bliskie, przechylone ujęcia (DEBATE_SHOTS)
 var mid_shot := false         # true w pauzie debaty (błąd, koniec okrążenia): trochę dalej
 # kamera opisana we współrzędnych walcowych wokół środka sali
 var _cam_from := {}
@@ -123,8 +124,15 @@ const SHOTS := {
 	# ujęcia pytań (game/ui/trial_question.gd), poza losowaniem; roll = przechył znikający z czasem
 	"question": {"from": {"d": 3.7, "side": 0.75, "look": 0.2, "up": -0.45}, "to": {"d": 1.9, "side": 0.1, "up": -0.3}, "slow": 16.0, "roll": 0.12},
 	"evidence": {"from": {"d": 1.6, "up": -0.12}, "to": {"d": 1.25, "up": -0.12}, "slow": 14.0, "roll": 0.05},
+	# ujęcia Nonstop Debate; roll z hold = przechył zostaje, w stronę zależną od _sway
+	"debate_a": {"from": {"d": 1.6, "side": 0.16, "look": 0.04}, "to": {"d": 1.38, "side": 0.12, "look": 0.02}, "slow": 8.0, "roll": 0.13, "hold": true},
+	"debate_b": {"from": {"d": 1.35, "side": -0.16, "look": -0.03}, "to": {"d": 1.5, "side": -0.1, "look": -0.02}, "slow": 8.0, "roll": -0.15, "hold": true},
+	"debate_c": {"from": {"d": 1.75, "side": 0.24, "look": 0.06}, "to": {"d": 1.5, "side": 0.18, "look": 0.04}, "slow": 8.0, "roll": 0.1, "hold": true},
+	"hit": {"from": {"d": 0.95, "side": 0.06, "look": 0.06}, "mid": {"d": 1.2, "side": 0.1, "look": 0.1}, "to": {"d": 1.35, "side": 0.12, "look": 0.12}, "fast": 0.4, "slow": 3.0, "roll": 0.05, "hold": true},
+	"after": {"from": {"d": 4.6, "side": -0.9, "look": -0.3, "up": 0.15}, "to": {"d": 4.4, "side": -0.8, "look": -0.25, "up": 0.15}, "slow": 4.0, "roll": -0.3, "hold": true},
 	"answer": {"from": {"d": 1.75}, "to": {"d": 1.5}, "slow": 5.0},
 }
+const DEBATE_SHOTS := ["debate_a", "debate_b", "debate_c"]
 const SHOTS_LOUD := ["rush", "rush", "slide", "rise"]
 const SHOTS_CALM := ["pull", "pull", "push", "side", "slide"]
 const LOUD_POSES := ["objection", "pointing", "angry", "shocked", "defensive", "scary", "furious"]
@@ -413,6 +421,8 @@ func _focus_shot(who: String) -> void:
 	var kinds: Array = (SHOTS_LOUD if _loud else SHOTS_CALM).filter(func(k): return k != _shot_kind)
 	if throne:                                            # tron nie ma sąsiadów obok siebie
 		kinds = kinds.filter(func(k): return k != "slide" and k != "side")
+	if debate_shot:
+		kinds = DEBATE_SHOTS.filter(func(k): return k != _shot_kind)
 	var kind: String = _shot_next if _shot_next != "" else String(kinds.pick_random())
 	_shot_next = ""
 	_cut_next = false
@@ -421,7 +431,9 @@ func _focus_shot(who: String) -> void:
 	_sway = -_sway
 	var step := TAU / SEATS.size() * _sway
 	var sh: Dictionary = SHOTS[kind]
-	var shot := {"fast": sh.get("fast", 0.0), "slow": sh.slow, "roll": sh.get("roll", 0.0)}
+	var shot := {"fast": sh.get("fast", 0.0), "slow": sh.slow, "roll": sh.get("roll", 0.0), "hold": 0.0}
+	if sh.get("hold", false):
+		shot.hold = _sway
 	if throne:
 		_highlight(_throne_sprite, _throne_pos, true)
 		shot.merge({"a": 0.0, "R": -_throne_pos.z, "eye": 1.9, "top": _throne_pos.y + 1.45, "k": 1.25})
@@ -442,6 +454,12 @@ func _focus_shot(who: String) -> void:
 	_shot_t = 0.0
 	if shot.fast > 0.0:
 		Sfx.play("trial_focus", -3.0, 0.06)
+
+
+## Cięcie na wybrane ujęcie w debacie (trafienie, panel), także gdy ta osoba już jest w kadrze.
+func debate_cut(kind: String, who: String) -> void:
+	_shot_next = kind
+	_focus_shot(who)
 
 
 ## Położenie kamery w trwającym ujęciu, w tym samym opisie co _cam_state.
@@ -707,7 +725,7 @@ func _process(delta: float) -> void:
 		_cam.position = _ring(s.a, s.r, s.h) + (drift if _focus == "" else Vector3.ZERO)
 		_cam.look_at(s.look)
 		if not _shot.is_empty() and _shot.roll != 0.0:
-			_cam.rotate_object_local(Vector3.FORWARD, _shot.roll * (1.0 - minf(_shot_t / _shot.slow, 1.0)))
+			_cam.rotate_object_local(Vector3.FORWARD, _shot.roll * (_shot.hold if _shot.hold != 0.0 else 1.0 - minf(_shot_t / _shot.slow, 1.0)))
 	_spot.look_at(_spot_aim, Vector3.FORWARD)
 	_animate_lights()
 	if _shake > 0.0:

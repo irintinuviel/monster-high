@@ -10,29 +10,20 @@ leave Monstromi
 The lids creaked open. We were somewhere deep under the school... right in front of the trial room doors.
 [signal arg="trial_prep"]
 [signal arg="room trial_hall"]
-join Frankie (determined) center
 Frankie (determined): Let's begin.
-leave Frankie
 label rozprawa
-join Cleo (haughty) center
 [voice path="res://audio/voice/CLE/CLE_ALL_IS_AS_I_FORSEEN_IT.wav" volume="2.0" bus="Voice"]
 Cleo (haughty): It's obvious. Someone beat her up. Her blood is everywhere.
 - Red Puddle | [if {kule.ch1_sok} == true]
-	leave Cleo
-	join Frankie (objection) center
 	[voice path="res://audio/voice/FRA/FRA_WRONG!.wav" volume="1.0" bus="Voice"]
 	Frankie (objection): No, that's wrong! Lagoona's blood is green, and this puddle is red!
 	jump koniec
 - Monstromi's Report
-	leave Cleo
-	join Frankie (troubled) center
 	[voice path="res://audio/voice/FRA/FRA_NEDD_TO_THINK.wav" volume="5.0" bus="Voice"]
 	Frankie (troubled): The report says nothing about blood... Let me try again.
-	leave Frankie
 	jump rozprawa
 label koniec
 [voice path="res://audio/voice/FRA/FRA_THAT_FILPPED_A_SWITCH.wav" bus="Voice"]
 Frankie (determined): Someone staged a bloody crime scene. The rest of the trial goes here.
-leave --All--
 [signal arg="toast End of the sample chapter"]
 [signal arg="menu"]

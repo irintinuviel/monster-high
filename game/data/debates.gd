@@ -5,7 +5,7 @@ extends RefCounted
 ## (kolejne kwestie w osi czasu to reakcja Frankie na trafienie).
 ##
 ## Pola debaty:
-##   "time"        sekundy na całą debatę (domyślnie 300); gdy się skończą - Time's up
+##   "time"        sekundy na całą debatę (domyślnie 300); gdy się skończą, winną zostaje Frankie
 ##   "type"        "counter" = pomarańczowe słabe punkty (No, that's wrong!)
 ##                 "agree"   = niebieskie punkty zgody (I agree!)
 ##   "music"       (opcjonalnie) muzyka: heat (domyślnie), break, hope... (game/data/trial_music.gd)
@@ -18,6 +18,7 @@ extends RefCounted
 ##   "text"        tekst; <słowa> = punkt do strzelania (wabik - każda Kula to błąd)
 ##                 <słowa|id_kuli> = właściwy punkt i właściwa Kula (kilka Kul: <słowa|a,b>)
 ##                 <a:słowa> / <c:słowa> = punkt zgody / sprzeciwu wbrew typowi debaty
+##   "noise"       (opcjonalnie) różowy szept, który osłania słaby punkt: najpierw trzeba go zestrzelić (+2 s)
 ##   "wrong"       (opcjonalnie) co mówi ta osoba, gdy Frankie strzeli tu źle
 ##   "wrong_who"   (opcjonalnie) kto inny ma to powiedzieć
 ##
@@ -30,7 +31,8 @@ const DEBATES := {
 		"bullets": ["ch1_raport", "ch1_sok", "ch1_butelki"],
 		"statements": [
 			{"who": "Clawdeen", "pose": "angry",
-				"text": "Somebody in this circle did it, and I say we start with <whoever was near the pool>!"},
+				"text": "Somebody in this circle did it, and I say we start with <whoever was near the pool>!",
+				"noise": "It wasn't me!"},
 			{"who": "Deuce", "pose": "defensive",
 				"text": "Whoa, whoa! Why is everybody looking at me?!"},
 			{"who": "Cleo", "pose": "haughty",
@@ -40,11 +42,13 @@ const DEBATES := {
 			{"who": "Toralei", "pose": "smirk",
 				"text": "Calm? Purr-lease. This is the most fun I've had all week."},
 			{"who": "Ghoulia", "pose": "thinking",
-				"text": "<Nobody has an alibi yet>. Guessing won't change that."},
+				"text": "<Nobody has an alibi yet>. Guessing won't change that.",
+				"noise": "Is she right...?"},
 			{"who": "Lagoona",
 				"text": "Ghoulia's right, mates! We've got to look at the evidence first!"},
 			{"who": "Heath",
 				"text": "Uh... <do we even HAVE any evidence|ch1_raport>?",
+				"noise": "Seriously, Heath?",
 				"wrong": "Huh? I asked if we have evidence, Frankie. That's not an answer."},
 		],
 	},
@@ -62,7 +66,8 @@ const DEBATES := {
 			{"who": "Draculaura", "pose": "nervous",
 				"text": "Don't talk about her like that..."},
 			{"who": "Ghoulia", "pose": "thinking",
-				"text": "She did not drown. <The cause of death was a head injury|ch1_raport>."},
+				"text": "She did not drown. <The cause of death was a head injury|ch1_raport>.",
+				"noise": "That's awful..."},
 			{"who": "Clawdeen", "pose": "serious",
 				"text": "Then <somebody must have seen something>. Start talking!"},
 		],
@@ -100,7 +105,7 @@ const THINK_LINES := [
 	"I missed it... Come on, Frankie, focus!",
 ]
 
-## Scena po utracie wszystkich serc: [kto, mina, nagranie, tekst] albo [kto, mina, nagranie, "vote", tekst].
+## Scena po utracie wszystkich serc albo po końcu czasu: [kto, mina, nagranie, tekst] albo [kto, mina, nagranie, "vote", tekst].
 const DEFEAT_LINES := [
 	["Monstromi", "laugh", "res://audio/voice/MON/MON_PUHUHU_6.wav",
 		"Puhuhu... Would you look at that! Not a single monster in this room believes you anymore, Frankie!"],

@@ -51,7 +51,8 @@ const THOUGHT_COLOR := Color("#7fdcff")
 
 ## Okienko dialogu: zwykłe (obok paska z suwakiem) i na całą szerokość (gdy paska nie widać).
 const BOX := preload("res://game/ui/dialog/box_panel.tres")
-const BOX_WIDE := preload("res://game/ui/dialog/box_panel_wide.tres")
+## Bez bocznego paska (myśli, cała rozprawa): suwak biegnie przez całą górę i lewym bokiem do dołu ekranu.
+const BOX_ZIP := preload("res://game/ui/dialog/box_panel_zip.tres")
 const SONG_SCROLL_SPEED := 70.0  # px/s
 
 ## Celownik zamiast kursora w swobodnym zwiedzaniu (zwykły i „namierzony” nad postacią).
@@ -98,6 +99,7 @@ var _flash: ColorRect
 var _shake_t := 0.0
 var _shake_total := 1.0
 var _shake_amp := 0.0
+var _shake_front := false
 var _shake_applied := {}       # obiekt -> przesunięcie dodane w tej klatce
 var _map: Control
 var _evidence: Control
@@ -1039,8 +1041,11 @@ func chapter_card(title: String, subtitle := "") -> void:
 
 
 ## Wstrząs całego ekranu: kamera pokoju (2D albo 3D) i warstwy z dialogiem.
-func screen_shake(strength := 1.0, time := 0.45) -> void:
-	Sfx.play("screen_shake")
+## quiet: bez dźwięku; front: trzęsą się też plansze rozprawy (debata), normalnie stoją w miejscu.
+func screen_shake(strength := 1.0, time := 0.45, quiet := false, front := false) -> void:
+	if not quiet:
+		Sfx.play("screen_shake")
+	_shake_front = front
 	_shake_amp = 18.0 * strength
 	_shake_total = maxf(time, 0.05)
 	_shake_t = _shake_total
@@ -1077,7 +1082,7 @@ func _shake_step(delta: float) -> void:
 	if vp.get_camera_3d():
 		targets.append(vp.get_camera_3d())
 	for layer in get_tree().root.find_children("*", "CanvasLayer", true, false):
-		if layer.layer < 90 and layer.visible:
+		if (layer.layer < 90 or (_shake_front and layer == _ft_layer)) and layer.visible:
 			targets.append(layer)
 	for obj in targets:
 		var d: Vector2 = off * (0.004 if obj is Camera3D else 1.0)
@@ -1572,7 +1577,7 @@ func _show_name_plate(on: bool) -> void:
 func _update_box() -> void:
 	if not _textbox_on:
 		return          # okienko właśnie znika - nie zmieniaj go w trakcie
-	var box: StyleBox = BOX if _bar_shown and _frame.visible else BOX_WIDE
+	var box: StyleBox = BOX if _bar_shown and _frame.visible else BOX_ZIP
 	for text in get_tree().get_nodes_in_group("dialogic_dialog_text"):
 		var panel := text.get_parent() as PanelContainer
 		if panel and panel.get_theme_stylebox("panel") != box:

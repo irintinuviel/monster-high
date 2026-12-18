@@ -67,11 +67,11 @@ scene = ExtResource("8_tc6v1")
 overrides = {
 "boxes_fill_width": "true",
 "boxes_min_size": "Vector2(720, 64)",
-"choices_custom_button": "res://game/ui/dialog/mh_choice_button.tscn",
 "boxes_stylebox_focused": "res://game/ui/dialog/choice_focus.tres",
 "boxes_stylebox_hovered": "res://game/ui/dialog/choice_hover.tres",
 "boxes_stylebox_normal": "res://game/ui/dialog/choice_normal.tres",
 "boxes_v_separation": "6",
+"choices_custom_button": "res://game/ui/dialog/mh_choice_button.tscn",
 "text_color_focused": "Color(0.07, 0.04, 0.07, 1)",
 "text_color_hovered": "Color(0.07, 0.04, 0.07, 1)"
 }

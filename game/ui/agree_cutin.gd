@@ -82,6 +82,10 @@ func play(shot: Texture2D, at: Vector2, bullet: String, who: String, stmt: Canva
 	alarm.queue_free()
 	_shards(at)
 	if is_instance_valid(stmt):
+		var burst := preload("res://game/ui/letter_burst.gd").new()      # zdanie pęka na kawałki liter
+		add_child(burst)
+		burst.setup(stmt.glyphs(), at)
+		stmt.broken = true
 		create_tween().tween_property(stmt, "modulate:a", 0.0, 0.2)
 	await _wait(maxf(total - float(letters.get_meta("first")) - 0.12, 0.1))
 
