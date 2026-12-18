@@ -93,6 +93,7 @@ signal spin_finished
 
 func _ready() -> void:
 	Hud.set_room_name(display_name)
+	Hud.set_trial_mode(true)
 	Router.play_room_music(music)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_build_environment()
@@ -117,6 +118,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	Hud.set_trial_mode(false)
 	if Dialogic.has_subsystem("Text") and Dialogic.Text.about_to_show_text.is_connected(_on_text):
 		Dialogic.Text.about_to_show_text.disconnect(_on_text)
 		Dialogic.Text.text_finished.disconnect(_on_text_finished)
