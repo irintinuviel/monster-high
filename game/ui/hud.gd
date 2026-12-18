@@ -14,6 +14,9 @@ const PRESENT_PICKER := preload("res://game/ui/present_picker.gd")
 const FRAGMENT := preload("res://game/ui/friendship_fragment.gd")
 const WHOS_LEFT := preload("res://game/ui/whos_left.gd")
 const NONSTOP_DEBATE := preload("res://game/ui/nonstop_debate.gd")
+const TALK_BLUR_SHADER := preload("res://game/ui/talk_blur.gdshader")
+const TALK_BLUR := 4.5          # rozmycie tła podczas rozmowy (px przy 1080p; 0 = wyłączone)
+const TALK_BLUR_TIME := 0.25    # jak szybko się pojawia i znika (s)
 const ITEM_FRAME := preload("res://game/ui/item_frame.gd")
 const PICK_CANCEL := "#cancel"
 
@@ -126,6 +129,7 @@ var _ui_paused_before := false
 func _ready() -> void:
 	layer = 5
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_build_talk_blur()
 	_build()
 	_icoffin = ICOFFIN.new()
 	add_child(_icoffin)
@@ -222,6 +226,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	_shake_step(delta)
 	_check_textbox()
+	_update_talk_blur(delta)
 	if auto_mode and _auto_button and _auto_button.visible:      # AUTO miga, gdy jest włączone
 		_auto_button.modulate.a = 0.55 + 0.45 * absf(sin(Time.get_ticks_msec() / 1000.0 * 2.6))
 		for n in _next_indicators():
@@ -232,6 +237,46 @@ func _process(delta: float) -> void:
 	# przycisk iCoffin pojawia się dopiero po odblokowaniu w fabule
 	if _icoffin_button:
 		_icoffin_button.visible = ICOFFIN.unlocked()
+
+
+# ---------- rozmycie tła podczas rozmowy ----------
+
+var _talk_blur: ColorRect
+var _talk_blur_k := 0.0
+
+
+func _build_talk_blur() -> void:
+	var blur_layer := CanvasLayer.new()
+	blur_layer.layer = 1        # nad pokojem, pod postaciami i oknem Dialogic (ta sama warstwa, później w drzewie)
+	add_child(blur_layer)
+	_talk_blur = ColorRect.new()
+	_talk_blur.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side in [SIDE_LEFT, SIDE_TOP]:      # zapas na wstrząsy ekranu, które przesuwają warstwy
+		_talk_blur.set_offset(side, -80)
+	for side in [SIDE_RIGHT, SIDE_BOTTOM]:
+		_talk_blur.set_offset(side, 80)
+	_talk_blur.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_talk_blur.material = ShaderMaterial.new()
+	_talk_blur.material.shader = TALK_BLUR_SHADER
+	_talk_blur.hide()
+	blur_layer.add_child(_talk_blur)
+
+
+## Rozmowa = na ekranie stoi portret postaci. Same myśli Frankie nie rozmywają tła,
+## a w sali rozpraw postacie są częścią sceny 3D, więc tam rozmycia nie ma.
+func _is_talking() -> bool:
+	if Dialogic.current_timeline == null or not Dialogic.has_subsystem("Portraits"):
+		return false
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("trial_command"):
+		return false
+	return not Dialogic.Portraits.portraits.is_empty()
+
+
+func _update_talk_blur(delta: float) -> void:
+	_talk_blur_k = move_toward(_talk_blur_k, 1.0 if _is_talking() else 0.0, delta / TALK_BLUR_TIME)
+	_talk_blur.visible = _talk_blur_k > 0.0 and TALK_BLUR > 0.0
+	_talk_blur.material.set_shader_parameter("radius", TALK_BLUR * smoothstep(0.0, 1.0, _talk_blur_k))
 
 
 # ---------- API dla reszty gry ----------
