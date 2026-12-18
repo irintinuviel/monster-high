@@ -30,6 +30,13 @@ var trial_mistakes := 0
 const TRIAL_HEARTS := 5
 const TRIAL_HEART_PIECES := TRIAL_HEARTS * 2
 var trial_hp := TRIAL_HEART_PIECES
+## Umiejętności na rozprawę (game/data/skills.gd): kupione i założone, id -> true.
+const SKILLS := preload("res://game/data/skills.gd")
+const REPORT_CARDS := preload("res://game/data/report_cards.gd")
+const GIFTS := preload("res://game/data/gifts.gd")
+var skills_owned := {}
+var skills_set := {}
+var lucky_used := false            # Lucky Bolt zadziałał już na tej rozprawie
 const COINS_FIRST_LOOK := 1
 const LOOKS_PER_COIN := 5          # co tyle nowo obejrzanych rzeczy jedna moneta
 const TRIAL_COINS := 10            # za proces bez błędów (przed premią)
@@ -80,8 +87,51 @@ func trial_reward(base := TRIAL_COINS) -> void:
 		add_coins(n + TRIAL_FLAWLESS_BONUS, "flawless trial!")
 	else:
 		add_coins(n, "trial: %d mistake%s" % [trial_mistakes, "" if trial_mistakes == 1 else "s"])
+	start_trial()
+
+
+## Świeży początek rozprawy: pełne serca i bez błędów.
+func start_trial() -> void:
 	trial_mistakes = 0
-	trial_hp = TRIAL_HEART_PIECES
+	lucky_used = false
+	trial_hp = trial_hp_max()
+
+
+func has_skill(id: String) -> bool:
+	return skills_set.has(id)
+
+
+func trial_hp_max() -> int:
+	return TRIAL_HEART_PIECES + (2 if has_skill("extra_heart") else 0)
+
+
+## Umiejętność Sew It Up: dobra odpowiedź zszywa pół serca.
+func trial_mend() -> void:
+	if has_skill("mend"):
+		trial_hp = mini(trial_hp + 1, trial_hp_max())
+
+
+## Mnożnik czasu na zegarach rozprawy.
+func trial_time_scale() -> float:
+	return 1.3 if has_skill("time") else 1.0
+
+
+func skill_slots_used() -> int:
+	var n := 0
+	for id in skills_set:
+		n += int(SKILLS.find(id).get("cost", 0))
+	return n
+
+
+## Friendship Fragments: po jednym za każdy poziom przyjaźni, minus wydane na umiejętności.
+func fragments_left() -> int:
+	var n := 0
+	for who in GIFTS.CAST:
+		var v = get_var("friendship." + who)
+		n += clampi(int(v) if (v is int or v is float) else 0, 0, REPORT_CARDS.MAX_LEVEL)
+	for id in skills_owned:
+		n -= int(SKILLS.find(id).get("cost", 0))
+	return maxi(n, 0)
 
 
 func add_backlog(who: String, text: String) -> void:

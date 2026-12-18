@@ -1,7 +1,8 @@
 extends Node
 ## Zapis i wczytanie gry: 6 slotów w user://saves/.
 ##
-## Zapisywać można tylko w swobodnym zwiedzaniu (iCoffin > System > Save Game).
+## Zapisywać można w swobodnym zwiedzaniu (iCoffin > System > Save Game) i na ekranie przed
+## rozprawą (game/ui/trial_prep.gd); po wczytaniu takiego zapisu wraca ten ekran.
 ## Slot = slot_N.save (stan gry), slot_N_dialogic.tres (zmienne i stan Dialogic),
 ## slot_N.png (miniatura - kadr sprzed otwarcia iCoffina).
 ## Pokój może dodać własne dane: get_save_state() -> Dictionary i apply_save_state(d)
@@ -64,7 +65,7 @@ func capture_scene() -> void:
 
 
 func can_save() -> bool:
-	return Flow.mode == Flow.Mode.FREE and Router.current_room_id != ""
+	return (Flow.mode == Flow.Mode.FREE or Hud.prep_open()) and Router.current_room_id != ""
 
 
 func save(slot: int) -> bool:
@@ -79,10 +80,15 @@ func save(slot: int) -> bool:
 		"room": Router.current_room_id,
 		"room_name": String(scene.get("display_name")) if scene and scene.get("display_name") != null else Router.current_room_id,
 	}
+	var prep := ""                       # oś czasu z ekranem przed rozprawą
+	if Hud.prep_open() and Dialogic.current_timeline:
+		prep = Dialogic.current_timeline.resource_path
+		info.room_name = "Trial Preparation"
 	var music: AudioStream = Hud.current_music()
 	var data := {
 		"version": VERSION,
 		"info": info,
+		"prep": prep,
 		"game": {
 			"examined": GameState.examined.duplicate(),
 			"trial_absent": GameState.trial_absent.duplicate(),
@@ -91,6 +97,8 @@ func save(slot: int) -> bool:
 			"looks_toward_coin": GameState.looks_toward_coin,
 			"trial_mistakes": GameState.trial_mistakes,
 			"trial_hp": GameState.trial_hp,
+			"skills_owned": GameState.skills_owned.duplicate(),
+			"skills_set": GameState.skills_set.duplicate(),
 			"free_time_left": GameState.free_time_left,
 			"free_time_next": GameState.free_time_next,
 			"backlog": GameState.backlog.duplicate(),
@@ -102,7 +110,11 @@ func save(slot: int) -> bool:
 		},
 		"room_state": scene.call("get_save_state") if scene and scene.has_method("get_save_state") else {},
 	}
-	if ResourceSaver.save(Dialogic.get_full_state(), _path(slot, "_dialogic.tres")) != OK:
+	var state: DialogicSaveState = Dialogic.get_full_state()
+	if prep != "":                       # oś czasu ruszy dopiero po wczytaniu pokoju (load_slot)
+		state.timeline = ""
+		state.event_index = -1
+	if ResourceSaver.save(state, _path(slot, "_dialogic.tres")) != OK:
 		return false
 	var f := FileAccess.open(_path(slot, ".save"), FileAccess.WRITE)
 	if f == null:
@@ -136,6 +148,8 @@ func load_slot(slot: int) -> bool:
 	GameState.coins = int(game.get("coins", 0))
 	GameState.looks_toward_coin = int(game.get("looks_toward_coin", 0))
 	GameState.trial_mistakes = int(game.get("trial_mistakes", 0))
+	GameState.skills_owned = game.get("skills_owned", {}).duplicate()
+	GameState.skills_set = game.get("skills_set", {}).duplicate()
 	GameState.trial_hp = int(game.get("trial_hp", GameState.TRIAL_HEART_PIECES))
 	GameState.free_time_left = int(game.get("free_time_left", 0))
 	GameState.free_time_next = String(game.get("free_time_next", ""))
@@ -153,8 +167,9 @@ func load_slot(slot: int) -> bool:
 	var music_path: String = game.get("music", "")
 	if music_path != "" and ResourceLoader.exists(music_path):
 		Hud.play_music(load(music_path))
-	Flow.enter_free()
 	loading = false
+	if data.get("prep", "") == "" or not Flow.resume_trial_prep(data.prep):
+		Flow.enter_free()
 	return true
 
 

@@ -13,6 +13,12 @@ const FREE_TIME := preload("res://game/ui/free_time_banner.gd")
 const PRESENT_PICKER := preload("res://game/ui/present_picker.gd")
 const FRAGMENT := preload("res://game/ui/friendship_fragment.gd")
 const WHOS_LEFT := preload("res://game/ui/whos_left.gd")
+const SESSION := preload("res://game/ui/session_splash.gd")
+const TRIAL_PREP := preload("res://game/ui/trial_prep.gd")
+const TRIAL_ANAGRAM := preload("res://game/ui/trial_anagram.gd")
+const TRIAL_SPOT := preload("res://game/ui/trial_spot.gd")
+const TRIAL_EVIDENCE := preload("res://game/ui/trial_evidence.gd")
+const TRIAL_QUESTION := preload("res://game/ui/trial_question.gd")
 const NONSTOP_DEBATE := preload("res://game/ui/nonstop_debate.gd")
 const TALK_BLUR_SHADER := preload("res://game/ui/talk_blur.gdshader")
 const TALK_BLUR := 4.5          # rozmycie tła podczas rozmowy (px przy 1080p; 0 = wyłączone)
@@ -53,6 +59,9 @@ const CROSSHAIR_LOCK := preload("res://art/ui/crosshair_lock.png")
 var _frame: Control
 var _bar: Control
 var _bar_pattern: TextureRect
+var _profile: TrialProfile      # na rozprawie zamiast paska: twarz i imię mówiącego
+var _trial_on := false
+var _speaker_key := ""
 var _bar_key := ""
 var _bar_shown := false
 var _textbox_on := false
@@ -75,7 +84,7 @@ var _confirm_yes: Button
 signal _confirm_answer(yes: bool)
 var _buttons: HBoxContainer
 var _hotkeys_on := false     # skróty Tab / M / E działają tylko w swobodnym zwiedzaniu
-var _corner: Control         # różowy róg z głośnikiem i tytułem piosenki (zawsze widoczny w grze)
+var _corner: Control         # różowy róg z głośnikiem i tytułem piosenki (widoczny w grze, oprócz rozprawy)
 var _tooltip: Label
 var _toast: Label
 var _card: Control
@@ -100,6 +109,12 @@ var _picker: Control           # wybór prezentu dla ucznia (game/ui/present_pic
 var _fragment: Control         # plansza "Friendship Fragment obtained!"
 var _item_frame: Control       # okienko z przedmiotem i animacja zdobycia Kuli Prawdy
 var _whos_left: Control        # plansza "Who's left?" (game/ui/whos_left.gd)
+var _question: Control         # pytanie z odpowiedziami na czas (game/ui/trial_question.gd)
+var _evidence_pick: Control    # pytanie, na które odpowiada się dowodem (game/ui/trial_evidence.gd)
+var _anagram: Control          # litery słowa ukryte na naszywkach (game/ui/trial_anagram.gd)
+var _spot_pick: Control        # wskazywanie miejsca na obrazku pokoju (game/ui/trial_spot.gd)
+var _prep: CanvasLayer         # ekran przed rozprawą (game/ui/trial_prep.gd)
+var _ft_layer: CanvasLayer     # pełnoekranowe plansze
 var _debate: Control           # Nonstop Debate na rozprawie (game/ui/nonstop_debate.gd)
 var _last_chapter := ""        # ostatnia plansza rozdziału (do "Who's left?")
 var _last_chapter_sub := ""
@@ -137,6 +152,7 @@ func _ready() -> void:
 	add_child(_machine)
 	var ft_layer := CanvasLayer.new()          # nad dialogami, pod ściemnianiem ekranu
 	ft_layer.layer = 95
+	_ft_layer = ft_layer
 	add_child(ft_layer)
 	_free_time = FREE_TIME.new()
 	ft_layer.add_child(_free_time)
@@ -144,6 +160,14 @@ func _ready() -> void:
 	ft_layer.add_child(_whos_left)
 	_debate = NONSTOP_DEBATE.new()
 	ft_layer.add_child(_debate)
+	_question = TRIAL_QUESTION.new()
+	ft_layer.add_child(_question)
+	_evidence_pick = TRIAL_EVIDENCE.new()
+	ft_layer.add_child(_evidence_pick)
+	_spot_pick = TRIAL_SPOT.new()
+	ft_layer.add_child(_spot_pick)
+	_anagram = TRIAL_ANAGRAM.new()
+	ft_layer.add_child(_anagram)
 	var item_layer := CanvasLayer.new()       # okienko z przedmiotem: nad pokojem, obok okna dialogu
 	item_layer.layer = 88
 	add_child(item_layer)
@@ -308,6 +332,11 @@ func set_chapter(number: String) -> void:
 func set_trial_mode(on: bool) -> void:
 	_badge.visible = not on
 	_trial_badge.visible = on
+	_trial_on = on
+	if not on:
+		_profile.dismiss(true)
+		_show_name_plate(true)
+	_corner.visible = not on          # na rozprawie bez głośnika z tytułem piosenki
 
 
 func _draw_trial_badge() -> void:
@@ -407,7 +436,10 @@ func overlay_open() -> bool:
 			or (_icoffin != null and _icoffin.is_open()) or (_machine != null and _machine.visible) \
 			or (_free_time != null and _free_time.visible) or (_picker != null and _picker.visible) \
 			or (_fragment != null and _fragment.visible) or (_whos_left != null and _whos_left.visible) \
-			or (_debate != null and _debate.is_running())
+			or (_debate != null and _debate.is_running()) or (_question != null and _question.is_running()) \
+			or (_evidence_pick != null and _evidence_pick.is_running()) \
+			or (_spot_pick != null and _spot_pick.is_running()) \
+			or (_anagram != null and _anagram.is_running()) or prep_open()
 
 
 ## Ekran automatu z prezentami (hotspot w sklepie: game/rooms/machine_hotspot.gd).
@@ -827,6 +859,43 @@ func nonstop_debate(id: String) -> void:
 	Dialogic.paused = false
 
 
+## Ekran przed rozprawą; dialog czeka na Begin Class Trial.
+func trial_prep() -> void:
+	if prep_open():
+		return
+	Dialogic.paused = true
+	_prep = TRIAL_PREP.new()
+	add_child(_prep)
+	await _prep.begun
+	Dialogic.paused = false
+
+
+## Plansza CLASS TRIAL IN SESSION bez ekranu przygotowań (np. druga część rozprawy).
+func trial_session() -> void:
+	var paused_before: bool = Dialogic.paused
+	Dialogic.paused = true
+	var splash := SESSION.new()
+	_ft_layer.add_child(splash)
+	await splash.play()
+	Dialogic.paused = paused_before
+	splash.leave()
+
+
+func prep_open() -> bool:
+	return is_instance_valid(_prep) and not _prep.is_queued_for_deletion()
+
+
+## Pytanie na rozprawie (dane: game/data/questions.gd). Dialog czeka na dobrą odpowiedź.
+func trial_question(id: String) -> void:
+	if _question.is_running() or _evidence_pick.is_running() or _spot_pick.is_running() or _anagram.is_running():
+		return
+	var q: Dictionary = TRIAL_QUESTION.QDATA.QUESTIONS.get(id, {})
+	Dialogic.paused = true
+	var screen := _anagram if q.has("word") else _spot_pick if q.has("spot") else _evidence_pick if q.has("evidence") else _question
+	await screen.play(id)
+	Dialogic.paused = false
+
+
 ## Plansza "Who's left?"; newly = kto odpada teraz. Dialog czeka, aż gracz ją zamknie.
 func whos_left(newly: Array) -> void:
 	var paused_before: bool = Dialogic.paused
@@ -1198,6 +1267,8 @@ func _build_frame(root: Control) -> void:
 	_song_label.add_theme_font_override("font", Fonts.HEADER)
 	_song_label.add_theme_font_size_override("font_size", 26)
 	_song_label.add_theme_constant_override("outline_size", 0)
+	_profile = TrialProfile.new()
+	_frame.add_child(_profile)
 	_set_bar_pattern("default", false)
 	_bar.hide()
 	_bar.modulate.a = 0.0
@@ -1343,6 +1414,7 @@ func _check_textbox() -> void:
 		_bar_shown = false
 		_bar.modulate.a = 0.0
 		_bar.hide()
+		_profile.dismiss(true)
 	_update_bar()
 
 
@@ -1355,6 +1427,13 @@ func _on_background_changed(info: Dictionary) -> void:
 
 func _update_bar() -> void:
 	var want := _textbox_on and not _cg_on and not _thinking
+	if _trial_on:                                # rozprawa: profil mówiącego, okienko zawsze szerokie
+		_show_name_plate(false)
+		if want:
+			_profile.present(_speaker_key)
+		else:
+			_profile.dismiss()
+		want = false
 	if want != _bar_shown:
 		_bar_shown = want
 		_bar.show()
@@ -1365,6 +1444,15 @@ func _update_bar() -> void:
 		if not want:
 			_bar_tween.tween_callback(_bar.hide)
 	_update_box()
+
+
+## Plakietka z imieniem przy okienku; na rozprawie imię jest w profilu.
+func _show_name_plate(on: bool) -> void:
+	for label in get_tree().get_nodes_in_group("dialogic_name_label"):
+		var plate := label.get_parent() as CanvasItem
+		if plate:
+			plate.self_modulate.a = 1.0 if on else 0.0
+			label.self_modulate.a = 1.0 if on else 0.0
 
 
 ## Gdy paska nie widać, okienko dialogu zajmuje całą szerokość ekranu.
@@ -1410,6 +1498,8 @@ func _song_title(stream: AudioStream) -> String:
 
 func _on_speaker(character: DialogicCharacter) -> void:
 	_thinking = character == null
+	if character:
+		_speaker_key = character.resource_path.get_file().get_basename()
 	if character:       # przy myślach zostaje stary wzór, pasek i tak właśnie znika
 		_set_bar_pattern(character.resource_path.get_file().get_basename(), _bar_shown)
 	_update_bar()

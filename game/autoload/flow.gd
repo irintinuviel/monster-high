@@ -18,6 +18,11 @@ extends Node
 ##   present <id> [ile]                 daje prezent (lista: game/data/presents.gd) i pokazuje komunikat
 ##   coins <ile>                        daje Skull Coins do automatu z prezentami w sklepie (ujemne zabiera)
 ##   debate <id>                        Nonstop Debate (game/data/debates.gd); dialog czeka na właściwy strzał
+##   trial shot <rodzaj>                 ujęcie następnej kwestii: pull push rush slide rise side (trial_hall.gd)
+##   trial_prep                         ekran przed rozprawą (game/ui/trial_prep.gd); daj go przed "room trial_hall"
+##   trial_session                      sama plansza CLASS TRIAL IN SESSION (trial_prep pokazuje ją na końcu)
+##   trial insight [Imię]               ważne odkrycie: przejście na Frankie przed jej kwestią (trial_hall.gd)
+##   question <id>                      pytanie na rozprawie, odpowiedzi na czas, wybór dowodu, miejsca na obrazku albo anagram (game/data/questions.gd); dialog czeka
 ##   trial mistake                      błąd na procesie (zła odpowiedź) - mniej monet na koniec
 ##   trial reward [ile]                 koniec procesu: monety za wynik (domyślnie 10, -2 za błąd, +5 bez błędów)
 ##   music <ścieżka.ogg> / music stop   muzyka w tle
@@ -93,7 +98,9 @@ func new_game() -> void:
 	GameState.presents.clear()
 	GameState.coins = 0
 	GameState.looks_toward_coin = 0
-	GameState.trial_mistakes = 0
+	GameState.skills_owned.clear()
+	GameState.skills_set.clear()
+	GameState.start_trial()
 	GameState.free_time_left = 0
 	GameState.free_time_next = ""
 	GameState.backlog.clear()
@@ -109,6 +116,20 @@ func play(timeline: String, label := "") -> void:
 func can_interact() -> bool:
 	return (mode == Mode.FREE and not Hud.overlay_open()
 			and Time.get_ticks_msec() - _free_since_ms > 250)
+
+
+## Wznawia oś czasu od sygnału trial_prep (gra zapisana na ekranie przed rozprawą).
+func resume_trial_prep(path: String) -> bool:
+	var tl: DialogicTimeline = load(path) if ResourceLoader.exists(path) else null
+	if tl == null:
+		return false
+	tl.process()
+	for i in tl.events.size():
+		if tl.events[i] is DialogicSignalEvent and str(tl.events[i].argument) == "trial_prep":
+			Dialogic.paused = false
+			Dialogic.start(path, i)
+			return true
+	return false
 
 
 ## Przejście w swobodne zwiedzanie (np. po wczytaniu gry).
@@ -172,6 +193,13 @@ func _on_signal(arg: Variant) -> void:
 		"debate":
 			if parts.size() > 1:
 				Hud.nonstop_debate(parts[1])
+		"question":
+			if parts.size() > 1:
+				Hud.trial_question(parts[1])
+		"trial_prep":
+			Hud.trial_prep()
+		"trial_session":
+			Hud.trial_session()
 		"whos_left":
 			# plansza "Who's left?": wymienieni teraz odpadają (i trafiają do zmarłych na rozprawie)
 			Hud.whos_left(Array(parts.slice(1)))

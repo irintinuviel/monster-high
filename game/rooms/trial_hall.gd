@@ -18,12 +18,19 @@ extends Node3D
 ##   trial alive <Imię>       cofnięcie powyższego
 ##   trial shake              wstrząs kamery (np. przy "Objection!")
 ##   trial cut <Imię>         cięcie (bez przelotu) prosto na postać
+##   trial shot <rodzaj>      narzuca ujęcie następnej kwestii: pull (odjazd), push (powolny najazd),
+##                            rush (gwałtowny najazd z daleka), slide (przejazd od sąsiada),
+##                            rise (zjazd znad głowy), side (z boku, sąsiad na pierwszym planie)
+##   trial insight [Imię]     ważne odkrycie (domyślnie Frankie), wstaw tuż przed kwestią: cięcie na
+##                            przechylony kadr, szybki najazd z powidokami i błyskiem, kolczaste okno
+##                            dialogu; kończy się, gdy odezwie się ktoś inny (albo: trial insight off)
 ##   trial debate             start dyskusji (Nonstop Debate): szybki obrót kamery po sali
 ##                            z napisem NONSTOP DEBATE, potem cięcie na pierwszego mówiącego
 ##   trial spin [s] [obroty]  sam obrót bez napisu (dialog czeka), np. trial spin 3.6 2
 ##   trial mistake            zła odpowiedź gracza (liczy się do wyniku)
 ##   trial reward [ile]       koniec procesu: Skull Coins za wynik (GameState.trial_reward)
-## Gdy ktoś mówi, kamera stoi spokojnie; między mówiącymi robi tylko krótki zwrot.
+## Każda kwestia dostaje nowe ujęcie (SHOTS): cięcie na mówiącego, czasem szybki ruch, potem
+## powolny dryf. Głośne kwestie (wykrzyknik, ostra mina) mają ujęcia gwałtowne, reszta spokojne.
 ## Po wejściu do sali bez trwającego dialogu odpala się scena pokazowa `intro_timeline`.
 ## Lista zmarłych jest w GameState.trial_absent i zostaje na kolejne rozprawy.
 
@@ -64,6 +71,7 @@ var _throne_sprite: Sprite3D
 var _throne_pos := Vector3.ZERO
 var _cam: Camera3D
 var _spot: SpotLight3D
+var _spot_tween: Tween
 var _speaking: Sprite3D
 var _t := 0.0
 var _shake := 0.0
@@ -89,6 +97,36 @@ var _spin_time := 0.0
 var _spin_v_far := 0.5         # okrążenia na sekundę
 var _spin_v_close := 0.2
 signal spin_finished
+# ważne odkrycie (trial insight)
+const INSIGHT_FX := preload("res://game/ui/insight_fx.gd")
+const INSIGHT_TILT := 0.17     # przechył kadru (rad)
+const INSIGHT_TIME := 0.75     # czas najazdu (s)
+# ujęcia mówiących: from -> mid szybko (fast s), potem -> to powoli (slow s)
+# d = odległość kamery od postaci (m), side = kąt kamery w bok, look = kąt patrzenia w bok
+# (w odstępach między mównicami), up = o ile wyżej patrzy kamera (m)
+const SHOTS := {
+	"pull": {"from": {"d": 1.3}, "to": {"d": 2.35}, "slow": 4.6},
+	"push": {"from": {"d": 2.9}, "to": {"d": 2.45}, "slow": 6.0},
+	"rush": {"from": {"d": 3.7}, "mid": {"d": 1.75}, "to": {"d": 1.45}, "fast": 0.55, "slow": 5.0},
+	"slide": {"from": {"d": 1.6, "side": 1.0, "look": 1.0}, "mid": {"d": 1.6}, "to": {"d": 1.48}, "fast": 0.45, "slow": 5.0},
+	"rise": {"from": {"d": 1.8, "up": 1.5}, "mid": {"d": 1.75}, "to": {"d": 1.6}, "fast": 0.6, "slow": 5.0},
+	"side": {"from": {"d": 1.9, "side": 1.15, "look": 0.22}, "to": {"d": 2.15, "side": 0.75, "look": 0.12}, "slow": 5.0},
+	# ujęcia pytań (game/ui/trial_question.gd), poza losowaniem; roll = przechył znikający z czasem
+	"question": {"from": {"d": 3.7, "side": 0.75, "look": 0.2, "up": -0.45}, "to": {"d": 1.9, "side": 0.1, "up": -0.3}, "slow": 16.0, "roll": 0.12},
+	"evidence": {"from": {"d": 1.6, "up": -0.12}, "to": {"d": 1.25, "up": -0.12}, "slow": 14.0, "roll": 0.05},
+	"answer": {"from": {"d": 1.75}, "to": {"d": 1.5}, "slow": 5.0},
+}
+const SHOTS_LOUD := ["rush", "rush", "slide", "rise"]
+const SHOTS_CALM := ["pull", "pull", "push", "side", "slide"]
+const LOUD_POSES := ["objection", "pointing", "angry", "shocked", "defensive", "scary", "furious"]
+var _shot := {}                # trwające ujęcie (puste = kamera porusza się jak w _cam_state)
+var _shot_kind := ""
+var _shot_next := ""           # narzucone przez "trial shot"
+var _shot_t := 0.0
+var _loud := false             # czy bieżąca kwestia jest głośna
+var _insight := ""             # kto ma teraz swoją chwilę
+var _insight_k := 0.0
+var _insight_fx: Node
 
 
 func _ready() -> void:
@@ -163,6 +201,16 @@ func trial_command(args: PackedStringArray) -> void:
 			Sfx.play("trial_shake")
 		"cut":
 			focus(who, true)
+		"shot":
+			if SHOTS.has(who):
+				_shot_next = who
+			else:
+				push_warning("trial shot: unknown shot \"%s\"" % who)
+		"insight":
+			if who == "off":
+				_end_insight()
+			else:
+				insight(who if who != "" else "Frankie")
 		"debate":
 			if who != "off":                   # "debate off" zostaje dla zgodności, nic nie robi
 				if debate_music:
@@ -177,7 +225,45 @@ func trial_command(args: PackedStringArray) -> void:
 			spin(float(who) if who.is_valid_float() else 3.0, turns)
 
 
+## Ważne odkrycie: kamera tnie na szeroki, przechylony kadr i gwałtownie najeżdża na postać.
+func insight(who := "Frankie") -> void:
+	var seat_name: String = SHARED.get(who, who)
+	if not _seats.has(seat_name):
+		return
+	_end_insight()
+	var s: Dictionary = _seats[seat_name]
+	var a: float = s.angle
+	_focus = seat_name
+	_cut_next = false
+	_cam.fov = 52.0
+	_highlight(s.sprite, s.sprite.global_position, true)
+	_insight = seat_name
+	_insight_k = 0.0
+	_move_cam({"a": a, "r": radius - 1.6, "h": 1.5, "look": _ring(a, radius + SPRITE_BACK, figure_height * 0.68)}, true)
+	if _insight_fx == null:
+		_insight_fx = INSIGHT_FX.new()
+		add_child(_insight_fx)
+	_insight_fx.start()
+	Sfx.play("trial_insight")
+
+
+func _end_insight() -> void:
+	if _insight == "":
+		return
+	_insight = ""
+	_insight_fx.stop()
+
+
+func _insight_camera(delta: float) -> void:
+	_insight_k = minf(_insight_k + delta / INSIGHT_TIME, 1.0)
+	var e := 1.0 - pow(1.0 - _insight_k, 3.2)         # gwałtowny start, długie hamowanie
+	_cam.position = _ring(_cam_to.a, lerpf(-0.2, _cam_to.r, e), lerpf(1.75, _cam_to.h, e))
+	_cam.look_at(_cam_to.look + Vector3(0, lerpf(-0.12, 0.0, e), 0))
+	_cam.rotate_object_local(Vector3.FORWARD, INSIGHT_TILT)
+
+
 func overview(instant := false) -> void:
+	_end_insight()
 	_focus = ""
 	_speaking = null
 	if _spot:
@@ -188,6 +274,14 @@ func overview(instant := false) -> void:
 
 
 func focus(who: String, instant := false) -> void:
+	if _insight != "":
+		if SHARED.get(who, who) == _insight and not instant:
+			return                                    # ta sama osoba mówi dalej: kadr zostaje
+		_end_insight()
+		instant = true                                # z przechyłu wychodzimy cięciem
+	if not close_shot and not mid_shot:                   # poza debatą: ujęcia
+		_focus_shot(who)
+		return
 	if who == "Monstromi":
 		_focus = who
 		_highlight(_throne_sprite, _throne_pos)
@@ -219,6 +313,61 @@ func focus(who: String, instant := false) -> void:
 				"look": _ring(a, radius + SPRITE_BACK, figure_height * 0.7)}, instant)
 
 
+## Nowe ujęcie mówiącego (także gdy ta sama osoba mówi kolejną kwestię).
+func _focus_shot(who: String) -> void:
+	var seat_name: String = SHARED.get(who, who)
+	var throne := who == "Monstromi"
+	if not throne and not _seats.has(seat_name):
+		return
+	# kamera dopiero co tu przeskoczyła (np. "trial cut" tuż przed kwestią): bez drugiego cięcia
+	if _focus == seat_name and not _shot.is_empty() and _shot_t < 0.5 and _shot_next == "":
+		return
+	var kinds: Array = (SHOTS_LOUD if _loud else SHOTS_CALM).filter(func(k): return k != _shot_kind)
+	if throne:                                            # tron nie ma sąsiadów obok siebie
+		kinds = kinds.filter(func(k): return k != "slide" and k != "side")
+	var kind: String = _shot_next if _shot_next != "" else String(kinds.pick_random())
+	_shot_next = ""
+	_cut_next = false
+	_cam.fov = 52.0
+	_focus = seat_name
+	_sway = -_sway
+	var step := TAU / SEATS.size() * _sway
+	var sh: Dictionary = SHOTS[kind]
+	var shot := {"fast": sh.get("fast", 0.0), "slow": sh.slow, "roll": sh.get("roll", 0.0)}
+	if throne:
+		_highlight(_throne_sprite, _throne_pos, true)
+		shot.merge({"a": 0.0, "R": -_throne_pos.z, "eye": 1.9, "top": _throne_pos.y + 1.45, "k": 1.25})
+	else:
+		var s: Dictionary = _seats[seat_name]
+		# po tej stronie musi stać sąsiad (między pierwszym a ostatnim miejscem jest tron)
+		var i := SEATS.find(seat_name)
+		if (i == 0 and step < 0.0) or (i == SEATS.size() - 1 and step > 0.0):
+			step = -step
+		_highlight(s.sprite, s.sprite.global_position, true)
+		shot.merge({"a": s.angle, "R": radius + SPRITE_BACK, "eye": 1.55, "top": figure_height, "k": 1.0})
+	var first: Dictionary = sh.from
+	for part in ["from", "mid", "to"]:
+		var v: Dictionary = sh.get(part, first)
+		shot[part] = Vector4(v.d * shot.k, v.get("side", 0.0) * step, v.get("look", 0.0) * step, v.get("up", 0.0))
+	_shot = shot
+	_shot_kind = kind
+	_shot_t = 0.0
+	if shot.fast > 0.0:
+		Sfx.play("trial_focus", -3.0, 0.06)
+
+
+## Położenie kamery w trwającym ujęciu, w tym samym opisie co _cam_state.
+func _shot_state() -> Dictionary:
+	var v: Vector4 = _shot.from
+	if _shot.fast > 0.0:
+		v = v.lerp(_shot.mid, 1.0 - pow(1.0 - minf(_shot_t / _shot.fast, 1.0), 3.0))
+	var e := 1.0 - pow(1.0 - minf(_shot_t / _shot.slow, 1.0), 1.8)
+	v += (_shot.to - _shot.mid) * e
+	# im bliżej, tym wyżej patrzy kamera: głowa ma zawsze trochę miejsca nad sobą
+	var look_y: float = _shot.top - 0.3 * v.x / _shot.k + v.w
+	return {"a": _shot.a + v.y, "r": _shot.R - v.x, "h": _shot.eye, "look": _ring(_shot.a + v.z, _shot.R, look_y)}
+
+
 func _take_cut(instant: bool) -> bool:
 	if _cut_next:
 		_cut_next = false
@@ -234,6 +383,8 @@ func spin(seconds := 3.0, turns := 1.5, title := "", close_from := -1.0, close_s
 		end_angle := NAN) -> void:
 	if _spinning:
 		return
+	_end_insight()
+	_shot = {}
 	_spinning = true
 	Sfx.play("trial_spin")
 	_spin_from = atan2(_cam.position.x, -_cam.position.z) + PI
@@ -345,6 +496,9 @@ func _on_text(info: Dictionary) -> void:
 		return
 	var who := String(ch.resource_path).get_file().get_basename()
 	var portrait: String = info.get("portrait", "")
+	_loud = portrait in LOUD_POSES or "!" in String(info.get("text", ""))
+	if info.get("append", false) and _focus == SHARED.get(who, who):
+		return                                            # dalszy ciąg tej samej kwestii
 	if who == "Monstromi":
 		if portrait != "":
 			_set_texture(_throne_sprite, _portrait_path(ch, portrait), 1.45)
@@ -390,12 +544,19 @@ func _set_texture(sp: Sprite3D, path: String, height: float) -> void:
 	sp.offset = Vector2(0, tex.get_height() / 2.0)      # stopy w punkcie węzła
 
 
-func _highlight(sp: Sprite3D, pos: Vector3) -> void:
+func _highlight(sp: Sprite3D, pos: Vector3, instant := false) -> void:
 	_speaking = sp
 	_spot.light_energy = 6.0
-	var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tw.tween_property(_spot, "position", Vector3(pos.x * 0.94, 6.8, pos.z * 0.94), 0.45)
-	tw.parallel().tween_property(self, "_spot_aim", pos + Vector3(0, 1.0, 0), 0.45)
+	if _spot_tween:
+		_spot_tween.kill()
+	var at := Vector3(pos.x * 0.94, 6.8, pos.z * 0.94)
+	if instant:                                           # cięcie: światło od razu na miejscu
+		_spot.position = at
+		_spot_aim = pos + Vector3(0, 1.0, 0)
+		return
+	_spot_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_spot_tween.tween_property(_spot, "position", at, 0.45)
+	_spot_tween.parallel().tween_property(self, "_spot_aim", pos + Vector3(0, 1.0, 0), 0.45)
 
 
 # ---------- kamera ----------
@@ -404,6 +565,9 @@ func _move_cam(to: Dictionary, instant := false, time := 0.34) -> void:
 	_cam_from = _cam_to.duplicate() if not _cam_to.is_empty() else to.duplicate()
 	if _cam_k < 1.0 and not _cam_to.is_empty():          # przerwany ruch: start z miejsca, gdzie jest
 		_cam_from = _cam_state(_cam_k)
+	if not _shot.is_empty():                             # koniec ujęcia: ruszamy z jego miejsca
+		_cam_from = _shot_state()
+		_shot = {}
 	_cam_to = to
 	_cam_k = 1.0 if instant else 0.0
 	_cam_time = time
@@ -442,11 +606,17 @@ func _process(delta: float) -> void:
 		_cam.position = _ring(a, lerpf(-0.5, radius - 1.2, w), lerpf(far_h, 1.62, w))
 		_cam.look_at(_ring(a, radius, lerpf(1.35, figure_height * 0.78, w)))
 		_cam.fov = lerpf(_cam.fov, lerpf(62.0, 46.0, w), 1.0 - exp(-10.0 * delta))
+	elif _insight != "":
+		_insight_camera(delta)
 	else:
-		var s := _cam_state(_cam_k)
+		if not _shot.is_empty():
+			_shot_t += delta
+		var s := _cam_state(_cam_k) if _shot.is_empty() else _shot_state()
 		# lekki dryf tylko w ujęciu całej sali; przy mówiącym kamera stoi
 		_cam.position = _ring(s.a, s.r, s.h) + (drift if _focus == "" else Vector3.ZERO)
 		_cam.look_at(s.look)
+		if not _shot.is_empty() and _shot.roll != 0.0:
+			_cam.rotate_object_local(Vector3.FORWARD, _shot.roll * (1.0 - minf(_shot_t / _shot.slow, 1.0)))
 	_spot.look_at(_spot_aim, Vector3.FORWARD)
 	_animate_lights()
 	if _shake > 0.0:

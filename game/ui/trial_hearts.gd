@@ -1,7 +1,7 @@
 extends Control
 ## Zszyte serca Frankie na rozprawie (GameState.trial_hp kawałków, po 2 na serce).
 ## Pełny kawałek jest różowy, stracony ciemny. Grafika: art/ui/trial/heart_*.png
-## (tools/trial_heart.py).
+## (tools/trial_heart.py). Umiejętności z game/data/skills.gd dodają serce albo ratują przed pierwszą stratą.
 
 const OUTLINE := preload("res://art/ui/trial/heart_outline.png")
 const PIECE_A := preload("res://art/ui/trial/heart_a.png")
@@ -14,17 +14,24 @@ const GAP := 10.0
 var _lost_anim := -1.0        # 0..1 animacja tracenia kawałka
 var _lost_piece := -1
 var _drop := Vector2.ZERO
+var _count := 0
+var _lucky := 0.0             # s, napis LUCKY BOLT!
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var n := GameState.TRIAL_HEARTS
-	size = Vector2(n * SIDE + (n - 1) * GAP, SIDE)
+	_count = GameState.TRIAL_HEARTS
+	size = Vector2(_count * SIDE + (_count - 1) * GAP, SIDE)
 
 
 ## Traci jeden kawałek z animacją (błysk i odpadający kawałek).
 func lose_piece() -> void:
 	if GameState.trial_hp <= 0:
+		return
+	if GameState.has_skill("lucky") and not GameState.lucky_used:
+		GameState.lucky_used = true
+		_lucky = 2.2
+		Sfx.play("lucky_bolt")
 		return
 	GameState.trial_hp -= 1
 	_lost_piece = GameState.trial_hp
@@ -34,6 +41,12 @@ func lose_piece() -> void:
 
 
 func _process(delta: float) -> void:
+	_lucky = maxf(_lucky - delta, 0.0)
+	var n := GameState.trial_hp_max() / 2
+	if n != _count:                               # dodatkowe serce: rząd rośnie w lewo
+		position.x -= (n - _count) * (SIDE + GAP) * scale.x
+		size.x += (n - _count) * (SIDE + GAP)
+		_count = n
 	if _lost_anim >= 0.0:
 		_lost_anim += delta / 0.9
 		if _lost_anim >= 1.0:
@@ -44,7 +57,12 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var t := Time.get_ticks_msec() / 1000.0
-	for i in GameState.TRIAL_HEARTS:
+	if _lucky > 0.0:
+		var a := minf(_lucky * 3.0, 1.0)
+		var at := Vector2(0, SIDE + 66 - 14.0 * minf((2.2 - _lucky) * 6.0, 1.0))
+		draw_string_outline(Fonts.CREEPY, at, "LUCKY BOLT!", HORIZONTAL_ALIGNMENT_RIGHT, size.x, 62, 14, Color(0.08, 0.03, 0.12, a))
+		draw_string(Fonts.CREEPY, at, "LUCKY BOLT!", HORIZONTAL_ALIGNMENT_RIGHT, size.x, 62, Color("ffd23c", a))
+	for i in _count:
 		var pos := Vector2(i * (SIDE + GAP), 0)
 		var low := GameState.trial_hp <= 2 and i * 2 < GameState.trial_hp
 		if low:                                   # ostatnie kawałki: serce bije

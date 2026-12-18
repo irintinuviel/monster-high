@@ -8,6 +8,7 @@ leave Monstromi
 [signal arg="room catacombs"]
 [signal arg="cutscene end"]
 The lids creaked open. We were somewhere deep under the school... right in front of the trial room doors.
+[signal arg="trial_prep"]
 [signal arg="room trial_hall"]
 join Frankie (determined) center
 Frankie (determined): Let's begin.

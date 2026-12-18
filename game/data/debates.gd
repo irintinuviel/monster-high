@@ -47,6 +47,24 @@ const DEBATES := {
 				"wrong": "Huh? I asked if we have evidence, Frankie. That's not an answer."},
 		],
 	},
+	# druga debata rozdziału 1: niebieskie punkty zgody
+	"ch1_agree": {
+		"type": "agree",
+		"bullets": ["ch1_raport", "ch1_sok", "ch1_butelki"],
+		"statements": [
+			{"who": "Heath",
+				"text": "Okay, so what happened to her? <Maybe she drowned>?",
+				"wrong": "Wait, you're agreeing with me? Even I don't think that makes sense."},
+			{"who": "Toralei", "pose": "smirk",
+				"text": "Please. <She slipped and fell>. Case closed, can we go now?"},
+			{"who": "Draculaura", "pose": "nervous",
+				"text": "Don't talk about her like that..."},
+			{"who": "Ghoulia", "pose": "thinking",
+				"text": "She did not drown. <The cause of death was a head injury|ch1_raport>."},
+			{"who": "Clawdeen", "pose": "serious",
+				"text": "Then <somebody must have seen something>. Start talking!"},
+		],
+	},
 	# przykład debaty z niebieskimi punktami zgody (oś czasu dialogs/trial/trial_demo.dtl)
 	"demo_agree": {
 		"type": "agree",

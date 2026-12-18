@@ -18,6 +18,7 @@ signal _done
 
 const DATA := preload("res://game/data/debates.gd")
 const HEARTS := preload("res://game/ui/trial_hearts.gd")
+const AGREE := preload("res://game/ui/agree_cutin.gd")
 const C_COUNTER := Color("ff9a1f")
 const C_AGREE := Color("3fc4ff")
 const ENTER := 0.35
@@ -65,6 +66,7 @@ var _cooldown := 0.0          # ile sekund do następnego strzału
 var _shards: Array = []
 var _box: Control
 var _box_name: Label
+var _profile: TrialProfile       # twarz i imię mówiącego, jak w zwykłym dialogu rozprawy
 var _box_text: Label
 var _cut: Control
 var _over: Control
@@ -142,18 +144,24 @@ func play(id: String) -> void:
 		push_warning("Nie ma debaty '%s' w game/data/debates.gd" % id)
 		return
 	_type = data.get("type", "counter")
-	_time_total = float(data.get("time", 300.0))
+	_time_total = float(data.get("time", 300.0)) * GameState.trial_time_scale()
 	_time_left = _time_total
 	_focus = 1.0
 	_load_bullets(data.get("bullets", []))
 	_load_statements(data.get("statements", []))
 	if _stmts.is_empty():
 		return
+	for s in _stmts:                                     # miny do sceny zgody wczytane przed debatą
+		for p in s.node.points:
+			if p.type == "agree" and not p.answers.is_empty():
+				AGREE.preload_pose("Frankie")
+				AGREE.preload_pose(s.who)
 	Dialogic.paused = true
 	if Dialogic.has_subsystem("Voice"):
 		Dialogic.Voice.stop_audio()            # kwestia sprzed debaty nie może wrócić po wznowieniu
 	# okno dialogu Dialogic (np. z ostatnią kwestią Frankie) nie może prześwitywać pod okienkiem debaty
-	_layout = get_tree().get_meta("dialogic_layout_node") if get_tree().has_meta("dialogic_layout_node") else null
+	var layout = get_tree().get_meta("dialogic_layout_node", null)
+	_layout = layout if is_instance_valid(layout) else null
 	if is_instance_valid(_layout):
 		_layout_was = _layout.visible
 		_layout.visible = false
@@ -167,7 +175,7 @@ func play(id: String) -> void:
 	_frame_was = Hud._frame.visible
 	Hud.set_frame_visible(false)
 	if GameState.trial_hp <= 0:
-		GameState.trial_hp = GameState.TRIAL_HEART_PIECES
+		GameState.trial_hp = GameState.trial_hp_max()
 	if _scene != null:
 		var music = _scene.get("debate_music")
 		if music:
@@ -387,7 +395,7 @@ func _update_sway(delta: float) -> void:
 	var off := Vector2(
 			sin(_sway_t * 1.7) * 0.65 + sin(_sway_t * 2.9 + 1.3) * 0.35,
 			sin(_sway_t * 2.1 + 0.8) * 0.65 + sin(_sway_t * 3.7 + 2.1) * 0.35)
-	_reticle = (_aim + off * SWAY * _sway_k).clamp(Vector2(20, 20), Vector2(1900, 1060))
+	_reticle = (_aim + off * SWAY * _sway_k * (0.3 if GameState.has_skill("steady") else 1.0)).clamp(Vector2(20, 20), Vector2(1900, 1060))
 
 
 ## Skupienie (Shift / prawy przycisk) i przyspieszenie (Spacja) - tylko w trakcie debaty.
@@ -401,10 +409,10 @@ func _update_speed(delta: float) -> void:
 		if not _focusing:
 			Sfx.play("debate_focus")
 		_focusing = true
-		_focus = maxf(_focus - FOCUS_DRAIN * delta, 0.0)
+		_focus = maxf(_focus - FOCUS_DRAIN * (0.6 if GameState.has_skill("focus_long") else 1.0) * delta, 0.0)
 	else:
 		_focusing = false
-		_focus = minf(_focus + FOCUS_REGEN * delta, 1.0)
+		_focus = minf(_focus + FOCUS_REGEN * (2.0 if GameState.has_skill("focus_fast") else 1.0) * delta, 1.0)
 	if want_fast and not _fast:
 		Sfx.play("debate_fast")
 	_fast = want_fast
@@ -542,10 +550,14 @@ func _switch(dir: int) -> void:
 	Sfx.play("debate_bullet_switch")
 
 
+func _reload_time() -> float:
+	return SHOT_COOLDOWN * (0.5 if GameState.has_skill("reload") else 1.0)
+
+
 func _shoot() -> void:
 	if _cooldown > 0.0 or not _shot.is_empty() or _bullets.is_empty():
 		return
-	_cooldown = SHOT_COOLDOWN
+	_cooldown = _reload_time()
 	_shot = {"from": Vector2(250, 990), "to": _reticle, "t": 0.0, "bullet": _bullets[_sel].id}
 	Sfx.play("debate_shoot")
 
@@ -562,15 +574,19 @@ func _on_impact(at: Vector2, bid: String) -> void:
 	var node: Statement = _stmts[_idx].node
 	var p: Dictionary = node.points[hit]
 	if bid in p.answers:
-		_success(p.type, node, hit)
+		_success(p.type, node, hit, at, bid)
 	else:
 		_wrong(node, hit)
 
 
 # ---------------------------------------------------------------- trafienie
 
-func _success(kind: String, node: Statement, hit: int) -> void:
+func _success(kind: String, node: Statement, hit: int, at := Vector2(960, 540), bid := "") -> void:
 	_state = "busy"
+	GameState.trial_mend()
+	if kind == "agree":
+		await _agree(node, at, bid)
+		return
 	var col := C_AGREE if kind == "agree" else C_COUNTER
 	for r in node.point_rects(hit):
 		var c: Vector2 = node.get_global_transform() * r.get_center()
@@ -587,6 +603,31 @@ func _success(kind: String, node: Statement, hit: int) -> void:
 	tw.parallel().tween_property(node, "modulate:a", 0.0, 0.3)
 	await get_tree().create_timer(0.35).timeout
 	await _cut_in("I AGREE!" if kind == "agree" else "NO, THAT'S WRONG!", col, kind)
+	var out := create_tween()
+	out.tween_property(self, "modulate:a", 0.0, 0.3)
+	await out.finished
+	_done.emit()
+
+
+## Zgoda (niebieski punkt): scena z Frankie i osobą, której przyznaje rację, potem rozbicie szyby i BREAK!
+func _agree(node: Statement, at: Vector2, bid: String) -> void:
+	visible = false                                      # czysty kadr sali, bez interfejsu debaty
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var shot := ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+	visible = true
+	var title := bid
+	for b in _bullets:
+		if b.id == bid:
+			title = b.title
+	var cut := AGREE.new()
+	add_child(cut)
+	await cut.play(shot, at, title, _stmts[_idx].who, node)
+	await RenderingServer.frame_post_draw
+	var last := ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+	cut.queue_free()
+	await _shatter(last)
+	await _break_word(PINK)
 	var out := create_tween()
 	out.tween_property(self, "modulate:a", 0.0, 0.3)
 	await out.finished
@@ -785,7 +826,7 @@ var _shatter_black: ColorRect
 
 
 ## 4) Na czarnym tle świeci napis BREAK! ze smugami światła, potem gaśnie.
-func _break_word(col: Color) -> void:
+func _break_word(col: Color, text := "BREAK!") -> void:
 	Sfx.play("debate_break_word")
 	var glow := TextureRect.new()                      # smuga światła za napisem
 	var g := Gradient.new()
@@ -806,7 +847,7 @@ func _break_word(col: Color) -> void:
 	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(glow)
 	var lbl := Label.new()
-	lbl.text = "BREAK!"
+	lbl.text = text
 	lbl.add_theme_font_override("font", Fonts.NAME)
 	lbl.add_theme_font_size_override("font_size", 230)
 	lbl.add_theme_color_override("font_color", col.lightened(0.45))
@@ -930,7 +971,7 @@ func _defeat() -> bool:
 		_scene.focus("Frankie")
 	_voice(DATA.NEVER_GIVE_UP_VOICE)
 	await _say("Frankie", DATA.NEVER_GIVE_UP)
-	GameState.trial_hp = GameState.TRIAL_HEART_PIECES
+	GameState.trial_hp = GameState.trial_hp_max()
 	_hearts.queue_redraw()
 	_time_left = _time_total
 	return true
@@ -1023,7 +1064,11 @@ func _voice(path: String) -> void:
 ## Kwestia w okienku na dole ekranu; czeka na klik / Enter.
 func _say(who: String, text: String, thought := false) -> void:
 	_box_name.text = who
-	_box_name.visible = who != ""
+	_box_name.visible = false                     # imię jest w profilu
+	if who != "" and not thought:
+		_profile.present(who)
+	else:
+		_profile.dismiss()
 	_box_text.text = text
 	_box_text.add_theme_color_override("font_color", THOUGHT if thought else Color.WHITE)
 	_box_text.visible_ratio = 0.0
@@ -1037,6 +1082,7 @@ func _say(who: String, text: String, thought := false) -> void:
 		_box_text.visible_ratio = 1.0
 		await _advance
 	_box.visible = false
+	_profile.dismiss()
 	_state = "busy"
 
 
@@ -1071,7 +1117,7 @@ func _game_over(head := "HEARTBROKEN", body := "Frankie's stitches came apart...
 	_over.add_child(sub)
 	_state = "over"
 	await _advance
-	GameState.trial_hp = GameState.TRIAL_HEART_PIECES
+	GameState.trial_hp = GameState.trial_hp_max()
 	_over.queue_free()
 	_over = null
 
@@ -1117,7 +1163,7 @@ func _draw() -> void:
 			var hp: Dictionary = _stmts[_idx].node.points[_hover]
 			rc = C_AGREE if hp.type == "agree" else col
 			rad = 48.0 + 4.0 * sin(Time.get_ticks_msec() / 90.0)
-		var wait := _cooldown / SHOT_COOLDOWN
+		var wait := _cooldown / _reload_time()
 		if wait > 0.0:                       # przeładowanie: celownik przygasa, pierścień się wypełnia
 			rc.a = 0.35
 			draw_arc(_reticle, rad + 22.0, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - wait), 48, PINK, 6)
@@ -1339,6 +1385,8 @@ func _build_box() -> void:
 	_box_text.position = Vector2(48, 50)
 	_box_text.size = Vector2(1500, 160)
 	_box.add_child(_box_text)
+	_profile = TrialProfile.new()
+	add_child(_profile)
 
 
 ## Jedna wypowiedź: słowa ułożone w linie, punkty zaznaczone kolorem. Punkty trafia się

@@ -21,6 +21,10 @@ func room_exists(room_id: String) -> bool:
 	return ResourceLoader.exists(room_path(room_id))
 
 
+func is_busy() -> bool:
+	return _busy
+
+
 ## force: wczytaj pokój ponownie, nawet gdy już w nim jesteśmy (wczytanie gry).
 func go_to(room_id: String, force := false) -> void:
 	if _busy or (room_id == current_room_id and not force):
