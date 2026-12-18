@@ -22,7 +22,8 @@ const C_COUNTER := Color("ff9a1f")
 const C_AGREE := Color("3fc4ff")
 const ENTER := 0.35
 const EXIT := 0.3
-const SHOT_TIME := 0.16
+const SHOT_TIME := 0.4            # ile sekund Kula leci do tekstu
+const SHOT_COOLDOWN := 1.2       # przerwa między strzałami (s, liczona od wystrzału)
 const FOCUS_SCALE := 0.35        # tempo debaty w Skupieniu
 const FAST_SCALE := 3.2          # tempo przy przyspieszeniu
 const FOCUS_DRAIN := 0.25        # zużycie paska na sekundę
@@ -59,7 +60,8 @@ var _sway_t := 0.0
 var _sway_k := 0.0                  # siła pływania 0..1
 var _still := 0.0                   # ile sekund celownik nie był ruszany
 var _hover := -1
-var _shot := {}               # lecąca Kula: {from, to, t}
+var _shot := {}               # lecąca Kula: {from, to, t, bullet}
+var _cooldown := 0.0          # ile sekund do następnego strzału
 var _shards: Array = []
 var _box: Control
 var _box_name: Label
@@ -248,6 +250,8 @@ func _restart() -> void:
 			_scene.set("mid_shot", false)
 			_scene.trial_command(PackedStringArray(["pose", "Frankie", "neutral"]))
 	_idx = -1
+	_shot = {}
+	_cooldown = 0.0
 	_state = "play"
 	_next()
 
@@ -357,11 +361,13 @@ func _process(delta: float) -> void:
 	_hover = -1
 	if _state == "play" and _idx >= 0:
 		_hover = _point_at(_reticle)
+	_cooldown = maxf(_cooldown - delta, 0.0)
 	if not _shot.is_empty():
 		_shot.t += delta / SHOT_TIME
 		if _shot.t >= 1.0:
+			var landed := _shot
 			_shot = {}
-			_on_impact()
+			_on_impact(landed.to, landed.bullet)
 	for sh in _shards:
 		sh.pos += sh.vel * delta
 		sh.vel.y += 900.0 * delta
@@ -372,10 +378,8 @@ func _process(delta: float) -> void:
 
 
 ## Celownik nieruszany myszką ani gałką sam delikatnie pływa, żeby trudniej było trafić.
-## Ruch szybko (ale płynnie) go uspokaja, w Skupieniu pływa wolniej, a lecąca Kula go zatrzymuje.
+## Ruch szybko (ale płynnie) go uspokaja, w Skupieniu pływa wolniej.
 func _update_sway(delta: float) -> void:
-	if not _shot.is_empty():
-		return                               # Kula trafia tam, gdzie był celownik przy strzale
 	_still += delta
 	var on := _state == "play" and _still > SWAY_DELAY
 	_sway_k = lerpf(_sway_k, 1.0 if on else 0.0, 1.0 - exp((-2.5 if on else -14.0) * delta))
@@ -539,22 +543,24 @@ func _switch(dir: int) -> void:
 
 
 func _shoot() -> void:
-	if not _shot.is_empty() or _bullets.is_empty():
+	if _cooldown > 0.0 or not _shot.is_empty() or _bullets.is_empty():
 		return
-	_shot = {"from": Vector2(250, 990), "to": _reticle, "t": 0.0}
+	_cooldown = SHOT_COOLDOWN
+	_shot = {"from": Vector2(250, 990), "to": _reticle, "t": 0.0, "bullet": _bullets[_sel].id}
 	Sfx.play("debate_shoot")
 
 
-func _on_impact() -> void:
+## Kula doleciała w miejsce, w które celowano przy strzale. Tekst przez ten czas płynął dalej,
+## więc trzeba celować z wyprzedzeniem.
+func _on_impact(at: Vector2, bid: String) -> void:
 	if _state != "play":
 		return
-	var hit := _point_at(_reticle)
+	var hit := _point_at(at)
 	if hit < 0:
-		_burst(_reticle, Color(1, 1, 1, 0.8), 6)
+		_burst(at, Color(1, 1, 1, 0.8), 6)
 		return
 	var node: Statement = _stmts[_idx].node
 	var p: Dictionary = node.points[hit]
-	var bid: String = _bullets[_sel].id
 	if bid in p.answers:
 		_success(p.type, node, hit)
 	else:
@@ -1111,6 +1117,10 @@ func _draw() -> void:
 			var hp: Dictionary = _stmts[_idx].node.points[_hover]
 			rc = C_AGREE if hp.type == "agree" else col
 			rad = 48.0 + 4.0 * sin(Time.get_ticks_msec() / 90.0)
+		var wait := _cooldown / SHOT_COOLDOWN
+		if wait > 0.0:                       # przeładowanie: celownik przygasa, pierścień się wypełnia
+			rc.a = 0.35
+			draw_arc(_reticle, rad + 22.0, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - wait), 48, PINK, 6)
 		draw_arc(_reticle, rad, 0, TAU, 48, Color(0, 0, 0, 0.6), 7)
 		draw_arc(_reticle, rad, 0, TAU, 48, rc, 4)
 		for j in 4:
