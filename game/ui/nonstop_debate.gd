@@ -38,6 +38,9 @@ const INTRO_HOLD := 1.5          # ile pokaz stoi po załadowaniu ostatniej kuli
 const SKUL_DIR := "res://art/ui/skulettes/"
 const PAD_AIM := 1250.0          # prędkość celownika na gałce (px/s)
 const PAD_DEAD := 0.18
+const SWAY := Vector2(34, 26)    # jak daleko celownik sam odpływa, gdy nikt nim nie rusza (px)
+const SWAY_SPEED := 1.0          # tempo tego pływania
+const SWAY_DELAY := 0.12         # po ilu sekundach bez ruchu zaczyna pływać
 const CENTERS := [Vector2(960, 430), Vector2(900, 560), Vector2(1010, 390), Vector2(950, 600)]
 
 var _type := "counter"
@@ -50,7 +53,11 @@ var _state := "off"           # off | play | busy | talk | over
 var _paused_ui := false       # pauza po błędzie / po okrążeniu: bez bębna z Kulami, kamera dalej
 var _scene: Node
 var _hearts: Control
-var _reticle := Vector2(960, 540)
+var _reticle := Vector2(960, 540)   # gdzie naprawdę jest celownik (_aim + pływanie)
+var _aim := Vector2(960, 540)       # gdzie celuje mysz / gałka
+var _sway_t := 0.0
+var _sway_k := 0.0                  # siła pływania 0..1
+var _still := 0.0                   # ile sekund celownik nie był ruszany
 var _hover := -1
 var _shot := {}               # lecąca Kula: {from, to, t}
 var _shards: Array = []
@@ -169,7 +176,10 @@ func play(id: String) -> void:
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.25)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	_reticle = get_global_mouse_position()
+	_aim = get_global_mouse_position()
+	_reticle = _aim
+	_sway_k = 0.0
+	_still = 0.0
 	await _bullet_showcase()
 	_restart()
 	await _done
@@ -323,9 +333,11 @@ func _process(delta: float) -> void:
 	if stick.length() > PAD_DEAD:
 		_pad = true
 		var k := (stick.length() - PAD_DEAD) / (1.0 - PAD_DEAD)
-		_reticle += stick.normalized() * k * k * PAD_AIM * delta
-		_reticle = _reticle.clamp(Vector2(20, 20), Vector2(1900, 1060))
+		_aim += stick.normalized() * k * k * PAD_AIM * delta
+		_aim = _aim.clamp(Vector2(20, 20), Vector2(1900, 1060))
+		_still = 0.0
 	_update_speed(delta)
+	_update_sway(delta)
 	if _state == "play":
 		_t += delta * _ts
 		_time_left = maxf(_time_left - delta, 0.0)
@@ -357,6 +369,21 @@ func _process(delta: float) -> void:
 		sh.life -= delta
 	_shards = _shards.filter(func(sh): return sh.life > 0.0)
 	queue_redraw()
+
+
+## Celownik nieruszany myszką ani gałką sam delikatnie pływa, żeby trudniej było trafić.
+## Ruch szybko (ale płynnie) go uspokaja, w Skupieniu pływa wolniej, a lecąca Kula go zatrzymuje.
+func _update_sway(delta: float) -> void:
+	if not _shot.is_empty():
+		return                               # Kula trafia tam, gdzie był celownik przy strzale
+	_still += delta
+	var on := _state == "play" and _still > SWAY_DELAY
+	_sway_k = lerpf(_sway_k, 1.0 if on else 0.0, 1.0 - exp((-2.5 if on else -14.0) * delta))
+	_sway_t += delta * SWAY_SPEED * minf(_ts, 1.0)
+	var off := Vector2(
+			sin(_sway_t * 1.7) * 0.65 + sin(_sway_t * 2.9 + 1.3) * 0.35,
+			sin(_sway_t * 2.1 + 0.8) * 0.65 + sin(_sway_t * 3.7 + 2.1) * 0.35)
+	_reticle = (_aim + off * SWAY * _sway_k).clamp(Vector2(20, 20), Vector2(1900, 1060))
 
 
 ## Skupienie (Shift / prawy przycisk) i przyspieszenie (Spacja) - tylko w trakcie debaty.
@@ -429,7 +456,8 @@ func _input(event: InputEvent) -> void:
 	if not visible:
 		return
 	if event is InputEventMouseMotion:
-		_reticle = get_global_mouse_position()
+		_aim = get_global_mouse_position()
+		_still = 0.0
 		_pad = false
 		if _state == "choice":
 			for i in _choice.get_child_count():
