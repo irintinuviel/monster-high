@@ -30,6 +30,8 @@ var trial_mistakes := 0
 const TRIAL_HEARTS := 5
 const TRIAL_HEART_PIECES := TRIAL_HEARTS * 2
 var trial_hp := TRIAL_HEART_PIECES
+## Temat rozmowy na rozprawie (game/data/trial_music.gd), wraca po debatach: dawn, sun, resurrection.
+var trial_mood := "dawn"
 ## Umiejętności na rozprawę (game/data/skills.gd): kupione i założone, id -> true.
 const SKILLS := preload("res://game/data/skills.gd")
 const REPORT_CARDS := preload("res://game/data/report_cards.gd")
@@ -93,6 +95,7 @@ func trial_reward(base := TRIAL_COINS) -> void:
 ## Świeży początek rozprawy: pełne serca i bez błędów.
 func start_trial() -> void:
 	trial_mistakes = 0
+	trial_mood = "dawn"
 	lucky_used = false
 	trial_hp = trial_hp_max()
 

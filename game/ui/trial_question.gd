@@ -36,6 +36,7 @@ var _asking := false             # pytanie pokazane ponownie (Show question)
 
 func _ready() -> void:
 	super()
+	_use_profile = true
 	_hint.visible = false
 	_clock.visible = false
 	_hearts.position = Vector2(1890 - _hearts.size.x * 0.6, 112)
@@ -82,6 +83,9 @@ func play(id: String) -> void:
 		GameState.trial_hp = GameState.trial_hp_max()
 	_q_total = float(_q.get("time", _default_time())) * GameState.trial_time_scale()
 	_state = "busy"
+	_mood = _q.get("music", "")
+	if _mood != "":
+		Hud.trial_music(_mood)
 	visible = true
 	modulate.a = 1.0
 	while true:
@@ -96,6 +100,9 @@ func play(id: String) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	visible = false
 	_state = "off"
+	if not _quit_to_title and _mood != "":
+		Hud.trial_music_back()
+	_mood = ""
 	if is_instance_valid(_layout):
 		_layout.visible = _layout_was
 	if _quit_to_title:

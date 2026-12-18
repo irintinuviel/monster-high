@@ -7,6 +7,7 @@ extends RefCounted
 ##   "text"       pytanie (myśl Frankie, błękitny tekst w okienku)
 ##   "time"       (opcjonalnie) sekundy na odpowiedź, domyślnie 20
 ##   "wrong_who"  (opcjonalnie) kto komentuje pomyłki, domyślnie Ghoulia
+##   "music"      (opcjonalnie) inna muzyka na czas pytania (game/data/trial_music.gd)
 ##   "answers"    2-5 odpowiedzi, każda:
 ##       "text"       treść
 ##       "right"      true przy dobrej odpowiedzi (może być kilka)

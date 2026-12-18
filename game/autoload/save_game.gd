@@ -97,6 +97,7 @@ func save(slot: int) -> bool:
 			"looks_toward_coin": GameState.looks_toward_coin,
 			"trial_mistakes": GameState.trial_mistakes,
 			"trial_hp": GameState.trial_hp,
+			"trial_mood": GameState.trial_mood,
 			"skills_owned": GameState.skills_owned.duplicate(),
 			"skills_set": GameState.skills_set.duplicate(),
 			"free_time_left": GameState.free_time_left,
@@ -150,6 +151,7 @@ func load_slot(slot: int) -> bool:
 	GameState.trial_mistakes = int(game.get("trial_mistakes", 0))
 	GameState.skills_owned = game.get("skills_owned", {}).duplicate()
 	GameState.skills_set = game.get("skills_set", {}).duplicate()
+	GameState.trial_mood = str(game.get("trial_mood", "dawn"))
 	GameState.trial_hp = int(game.get("trial_hp", GameState.TRIAL_HEART_PIECES))
 	GameState.free_time_left = int(game.get("free_time_left", 0))
 	GameState.free_time_next = String(game.get("free_time_next", ""))

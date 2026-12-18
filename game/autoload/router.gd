@@ -33,7 +33,8 @@ func go_to(room_id: String, force := false) -> void:
 		Hud.toast("Room \"%s\" does not exist yet (%s)" % [room_id, room_path(room_id)])
 		return
 	_busy = true
-	Sfx.play("door")
+	if not Hud.in_cutscene():                  # np. zjazd trumnami: nikt nie przechodzi przez drzwi
+		Sfx.play("door")
 	await Hud.fade_out()
 	previous_room_id = current_room_id
 	get_tree().change_scene_to_file(room_path(room_id))

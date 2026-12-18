@@ -14,7 +14,9 @@ const PRESENT_PICKER := preload("res://game/ui/present_picker.gd")
 const FRAGMENT := preload("res://game/ui/friendship_fragment.gd")
 const WHOS_LEFT := preload("res://game/ui/whos_left.gd")
 const SESSION := preload("res://game/ui/session_splash.gd")
+const TRIAL_MUSIC := preload("res://game/data/trial_music.gd")
 const TRIAL_PREP := preload("res://game/ui/trial_prep.gd")
+const TRIAL_FIGHT := preload("res://game/ui/trial_fight.gd")
 const TRIAL_ANAGRAM := preload("res://game/ui/trial_anagram.gd")
 const TRIAL_SPOT := preload("res://game/ui/trial_spot.gd")
 const TRIAL_EVIDENCE := preload("res://game/ui/trial_evidence.gd")
@@ -61,6 +63,7 @@ var _bar: Control
 var _bar_pattern: TextureRect
 var _profile: TrialProfile      # na rozprawie zamiast paska: twarz i imię mówiącego
 var _trial_on := false
+var _cutscene_on := false
 var _speaker_key := ""
 var _bar_key := ""
 var _bar_shown := false
@@ -99,6 +102,11 @@ var _shake_applied := {}       # obiekt -> przesunięcie dodane w tej klatce
 var _map: Control
 var _evidence: Control
 var _music: AudioStreamPlayer
+var _music_old: AudioStreamPlayer   # poprzedni utwór, który właśnie cichnie
+var _music_old_tween: Tween
+var _ducked := false            # muzyka przyciszona (duck_music)
+var _music_in_tween: Tween
+var _music_end := 0.0           # sekunda, w której utwór przechodzi w swój początek (0 = zwykła pętla)
 var _duck_tween: Tween
 var _frame_tween: Tween
 var _bar_tween: Tween
@@ -111,6 +119,7 @@ var _item_frame: Control       # okienko z przedmiotem i animacja zdobycia Kuli 
 var _whos_left: Control        # plansza "Who's left?" (game/ui/whos_left.gd)
 var _question: Control         # pytanie z odpowiedziami na czas (game/ui/trial_question.gd)
 var _evidence_pick: Control    # pytanie, na które odpowiada się dowodem (game/ui/trial_evidence.gd)
+var _fight: Control            # walka z culpritem w rytm muzyki (game/ui/trial_fight.gd)
 var _anagram: Control          # litery słowa ukryte na naszywkach (game/ui/trial_anagram.gd)
 var _spot_pick: Control        # wskazywanie miejsca na obrazku pokoju (game/ui/trial_spot.gd)
 var _prep: CanvasLayer         # ekran przed rozprawą (game/ui/trial_prep.gd)
@@ -168,6 +177,8 @@ func _ready() -> void:
 	ft_layer.add_child(_spot_pick)
 	_anagram = TRIAL_ANAGRAM.new()
 	ft_layer.add_child(_anagram)
+	_fight = TRIAL_FIGHT.new()
+	ft_layer.add_child(_fight)
 	var item_layer := CanvasLayer.new()       # okienko z przedmiotem: nad pokojem, obok okna dialogu
 	item_layer.layer = 88
 	add_child(item_layer)
@@ -248,6 +259,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_loop_music()
 	_shake_step(delta)
 	_check_textbox()
 	_update_talk_blur(delta)
@@ -330,13 +342,27 @@ func set_chapter(number: String) -> void:
 
 ## Rozprawa: zamiast dużej tabliczki z porą dnia mała "CHAPTER 1 TRIAL" (włącza ją trial_hall.gd).
 func set_trial_mode(on: bool) -> void:
-	_badge.visible = not on
-	_trial_badge.visible = on
 	_trial_on = on
+	_update_frame_parts()
 	if not on:
 		_profile.dismiss(true)
 		_show_name_plate(true)
-	_corner.visible = not on          # na rozprawie bez głośnika z tytułem piosenki
+
+
+## Cutscenka: znikają pora dnia i głośnik z tytułem piosenki (pasek mówiącego zostaje).
+func set_cutscene(on: bool) -> void:
+	_cutscene_on = on
+	_update_frame_parts()
+
+
+func in_cutscene() -> bool:
+	return _cutscene_on
+
+
+func _update_frame_parts() -> void:
+	_badge.visible = not _trial_on and not _cutscene_on
+	_trial_badge.visible = _trial_on and not _cutscene_on
+	_corner.visible = not _trial_on and not _cutscene_on     # na rozprawie bez głośnika z tytułem piosenki
 
 
 func _draw_trial_badge() -> void:
@@ -439,7 +465,7 @@ func overlay_open() -> bool:
 			or (_debate != null and _debate.is_running()) or (_question != null and _question.is_running()) \
 			or (_evidence_pick != null and _evidence_pick.is_running()) \
 			or (_spot_pick != null and _spot_pick.is_running()) \
-			or (_anagram != null and _anagram.is_running()) or prep_open()
+			or (_anagram != null and _anagram.is_running()) or (_fight != null and _fight.is_running()) or prep_open()
 
 
 ## Ekran automatu z prezentami (hotspot w sklepie: game/rooms/machine_hotspot.gd).
@@ -855,8 +881,33 @@ func nonstop_debate(id: String) -> void:
 	if _debate.is_running():
 		return
 	Dialogic.paused = true
+	var next := _next_speaker()
 	await _debate.play(id)
+	await _wide_shot(next, true)
 	Dialogic.paused = false
+
+
+## Walka z ujawnionym culpritem (game/data/fights.gd); dialog czeka do wygranej.
+func trial_fight(id: String) -> void:
+	if _fight.is_running():
+		return
+	Dialogic.paused = true
+	var next := _next_speaker()
+	await _fight.play(id)
+	await _wide_shot(next, true)
+	Dialogic.paused = false
+
+
+## Przejście z widoku całej sali do osoby, która zaraz się odezwie (trial_hall.gd: wide).
+func _wide_shot(who: String, from_black: bool) -> void:
+	var hall := get_tree().current_scene
+	if who != "" and hall != null and hall.has_method("wide") and Flow.mode != Flow.Mode.MENU:
+		await hall.wide(who, from_black)
+
+
+func _next_speaker() -> String:
+	var hall := get_tree().current_scene
+	return hall.next_speaker() if hall != null and hall.has_method("next_speaker") else ""
 
 
 ## Ekran przed rozprawą; dialog czeka na Begin Class Trial.
@@ -892,7 +943,9 @@ func trial_question(id: String) -> void:
 	var q: Dictionary = TRIAL_QUESTION.QDATA.QUESTIONS.get(id, {})
 	Dialogic.paused = true
 	var screen := _anagram if q.has("word") else _spot_pick if q.has("spot") else _evidence_pick if q.has("evidence") else _question
+	var next := _next_speaker()
 	await screen.play(id)
+	await _wide_shot(next, false)
 	Dialogic.paused = false
 
 
@@ -1066,20 +1119,77 @@ func fade_in(time := 0.35) -> void:
 func duck_music(on: bool, time := 0.3) -> void:
 	if _duck_tween:
 		_duck_tween.kill()
+	_ducked = on
 	_duck_tween = create_tween()
 	_duck_tween.tween_property(_music, "volume_db", -40.0 if on else 0.0, time)
 
 
-func play_music(stream: AudioStream) -> void:
+## fade > 0: poprzedni utwór cichnie przez tyle sekund, a nowy wchodzi na jego miejsce.
+func play_music(stream: AudioStream, fade := 0.0) -> void:
 	if stream == null:
-		_music.stop()
+		_retire_music(fade)
 		_set_song(null)
 		return
 	if _music.stream == stream and _music.playing:
 		return
-	_music.stream = stream
-	_music.play()
+	_start_music(stream, fade)
 	_set_song(stream)
+
+
+func _start_music(stream: AudioStream, fade: float) -> void:
+	var fresh := not _music.playing
+	_retire_music(fade)
+	_music.stream = stream
+	_music.volume_db = -40.0 if _ducked else 0.0
+	_music.play()
+	if fade > 0.0 and not fresh and not _ducked:
+		_music.volume_linear = 0.0
+		_music_in_tween = create_tween()
+		_music_in_tween.tween_property(_music, "volume_linear", 1.0, fade * 0.6)
+	_music_end = TRIAL_MUSIC.end_of(stream.resource_path)
+
+
+## Grający utwór przechodzi na drugi odtwarzacz i tam cichnie; _music jest wolny.
+func _retire_music(fade: float) -> void:
+	for tw in [_music_in_tween, _music_old_tween, _duck_tween]:
+		if tw:
+			tw.kill()
+	_music_old.stop()
+	if not _music.playing:
+		return
+	var old := _music
+	_music = _music_old
+	_music_old = old
+	if fade <= 0.0:
+		old.stop()
+		return
+	_music_old_tween = create_tween()
+	_music_old_tween.tween_property(old, "volume_linear", 0.0, fade)
+	_music_old_tween.tween_callback(old.stop)
+
+
+## Utwory z wyciszeniem na końcu: zanim zrobi się cicho, wchodzi początek.
+func _loop_music() -> void:
+	if _music_end > 0.0 and _music.playing and _music.get_playback_position() >= _music_end:
+		_start_music(_music.stream, 1.6)
+
+
+## Muzyka rozprawy według nazwy (game/data/trial_music.gd); tematy rozmowy zapamiętują się.
+func trial_music(mood: String, fade := 0.8) -> void:
+	if mood == "stop":
+		play_music(null, fade)
+		return
+	if not TRIAL_MUSIC.MOODS.has(mood):
+		push_warning("Nie ma muzyki rozprawy '%s' (game/data/trial_music.gd)" % mood)
+		return
+	if mood in TRIAL_MUSIC.TALK:
+		GameState.trial_mood = mood
+	play_music(load(TRIAL_MUSIC.MOODS[mood][0]), fade)
+
+
+## Po debacie, anagramie albo porażce wraca ostatni temat rozmowy.
+func trial_music_back(fade := 0.8) -> void:
+	trial_music(GameState.trial_mood, fade)
 
 
 ## iCoffin (menu-telefon). Otwiera się tylko po odblokowaniu: {items.icoffin} = true.
@@ -1224,6 +1334,9 @@ func _build() -> void:
 	_music = AudioStreamPlayer.new()
 	_music.bus = &"Music"  # osobny kanał muzyki (default_bus_layout.tres)
 	add_child(_music)
+	_music_old = AudioStreamPlayer.new()
+	_music_old.bus = &"Music"
+	add_child(_music_old)
 
 
 func _build_frame(root: Control) -> void:

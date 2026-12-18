@@ -32,6 +32,7 @@ const FOCUS_REGEN := 0.07        # odnawianie na sekundę, gdy nie skupiamy się
 const THOUGHT := Color("8ff0ff")
 const PINK := Color("ff4fae")
 const PINK_HI := Color("ff9fd2")
+const CARD := 0.76               # wielkość karty z imieniem mówiącego (prawy dolny róg)
 const FOCUS_COL := Color("b45cff")      # pasek skupienia (fiolet jak poświata Skupienia)
 const FOCUS_HI := Color("d9a6ff")
 const DARK := Color(0.1, 0.0, 0.14, 0.92)
@@ -65,8 +66,11 @@ var _shot := {}               # lecąca Kula: {from, to, t, bullet}
 var _cooldown := 0.0          # ile sekund do następnego strzału
 var _shards: Array = []
 var _box: Control
+var _after := ""                 # kto odezwie się w dialogu zaraz po tej próbie
+var _mood := ""                  # muzyka tej próby (game/data/trial_music.gd)
 var _box_name: Label
 var _profile: TrialProfile       # twarz i imię mówiącego, jak w zwykłym dialogu rozprawy
+var _use_profile := false        # w samej debacie go nie ma; włączają go pytania (trial_question.gd)
 var _box_text: Label
 var _cut: Control
 var _over: Control
@@ -144,6 +148,7 @@ func play(id: String) -> void:
 		push_warning("Nie ma debaty '%s' w game/data/debates.gd" % id)
 		return
 	_type = data.get("type", "counter")
+	_after = Hud._next_speaker()
 	_time_total = float(data.get("time", 300.0)) * GameState.trial_time_scale()
 	_time_left = _time_total
 	_focus = 1.0
@@ -177,9 +182,8 @@ func play(id: String) -> void:
 	if GameState.trial_hp <= 0:
 		GameState.trial_hp = GameState.trial_hp_max()
 	if _scene != null:
-		var music = _scene.get("debate_music")
-		if music:
-			Hud.play_music(music)
+		_mood = data.get("music", "heat")
+		Hud.trial_music(_mood, 0.3)
 		await _scene.spin(2.9, 1.75, "NONSTOP DEBATE", 1.5, 12.0, _seat_angle(_stmts[0].who))
 		Dialogic.paused = true
 	visible = true
@@ -206,6 +210,9 @@ func play(id: String) -> void:
 	_stmts.clear()
 	visible = false
 	_state = "off"
+	if not _quit_to_title and _mood != "":
+		Hud.trial_music_back()
+	_mood = ""
 	if is_instance_valid(_layout):
 		_layout.visible = _layout_was
 	if _quit_to_title:
@@ -583,6 +590,7 @@ func _on_impact(at: Vector2, bid: String) -> void:
 
 func _success(kind: String, node: Statement, hit: int, at := Vector2(960, 540), bid := "") -> void:
 	_state = "busy"
+	Hud.trial_music("stop", 0.25)                # trafienie: muzyka milknie aż do końca BREAK!
 	GameState.trial_mend()
 	if kind == "agree":
 		await _agree(node, at, bid)
@@ -594,7 +602,7 @@ func _success(kind: String, node: Statement, hit: int, at := Vector2(960, 540), 
 	Sfx.play("debate_break")
 	var flash := ColorRect.new()
 	flash.color = Color(1, 1, 1, 0.85)
-	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash.size = Vector2(1920, 1080)
 	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(flash)
 	create_tween().tween_property(flash, "color:a", 0.0, 0.35).finished.connect(flash.queue_free)
@@ -603,10 +611,23 @@ func _success(kind: String, node: Statement, hit: int, at := Vector2(960, 540), 
 	tw.parallel().tween_property(node, "modulate:a", 0.0, 0.3)
 	await get_tree().create_timer(0.35).timeout
 	await _cut_in("I AGREE!" if kind == "agree" else "NO, THAT'S WRONG!", col, kind)
+	await _leave_black()
+	_done.emit()
+
+
+## Po BREAK! ekran jest czarny. Kamera sali staje wtedy na osobie, która odezwie się jako następna,
+## żeby nie mignęło zbliżenie z debaty. Gdy ktoś zaraz mówi, z czerni wyprowadza przejście
+## Hud._wide_shot; inaczej ekran po prostu się rozjaśnia.
+func _leave_black() -> void:
+	if _scene != null:
+		_scene.set("close_shot", false)
+		_scene.set("mid_shot", false)
+		_scene.focus(_after if _after != "" else "Frankie", true)
+	if _after != "":
+		return
 	var out := create_tween()
 	out.tween_property(self, "modulate:a", 0.0, 0.3)
 	await out.finished
-	_done.emit()
 
 
 ## Zgoda (niebieski punkt): scena z Frankie i osobą, której przyznaje rację, potem rozbicie szyby i BREAK!
@@ -628,9 +649,7 @@ func _agree(node: Statement, at: Vector2, bid: String) -> void:
 	cut.queue_free()
 	await _shatter(last)
 	await _break_word(PINK)
-	var out := create_tween()
-	out.tween_property(self, "modulate:a", 0.0, 0.3)
-	await out.finished
+	await _leave_black()
 	_done.emit()
 
 
@@ -925,6 +944,7 @@ func _defeat() -> bool:
 	for s in _stmts:
 		s.node.visible = false
 	Sfx.play("trial_defeat")
+	Hud.trial_music("despair", 0.5)
 	for line in DATA.DEFEAT_LINES:
 		if _scene != null:
 			_scene.trial_command(PackedStringArray(["pose", line[0], line[1]]))
@@ -972,6 +992,10 @@ func _defeat() -> bool:
 	_voice(DATA.NEVER_GIVE_UP_VOICE)
 	await _say("Frankie", DATA.NEVER_GIVE_UP)
 	GameState.trial_hp = GameState.trial_hp_max()
+	if _mood != "":
+		Hud.trial_music(_mood)
+	else:
+		Hud.trial_music_back()
 	_hearts.queue_redraw()
 	_time_left = _time_total
 	return true
@@ -1064,8 +1088,8 @@ func _voice(path: String) -> void:
 ## Kwestia w okienku na dole ekranu; czeka na klik / Enter.
 func _say(who: String, text: String, thought := false) -> void:
 	_box_name.text = who
-	_box_name.visible = false                     # imię jest w profilu
-	if who != "" and not thought:
+	_box_name.visible = who != "" and not _use_profile      # z profilem imię jest w nim
+	if _use_profile and who != "" and not thought:
 		_profile.present(who)
 	else:
 		_profile.dismiss()
@@ -1093,7 +1117,7 @@ func _game_over(head := "HEARTBROKEN", body := "Frankie's stitches came apart...
 	add_child(_over)
 	var dim := ColorRect.new()
 	dim.color = Color(0.03, 0.0, 0.05, 0.85)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.size = Vector2(1920, 1080)
 	_over.add_child(dim)
 	var title := Label.new()
 	title.text = head
@@ -1231,12 +1255,15 @@ func _draw_hud() -> void:
 	if _idx >= 0 and _state in ["play", "busy"] and not _stmts.is_empty():
 		var who: String = _stmts[_idx].who
 		var band := PackedVector2Array([Vector2(820, 1032), Vector2(1920, 990), Vector2(1920, 1040), Vector2(800, 1078)])
+		# cała karta jest pomniejszona do prawego dolnego rogu
+		var corner := Vector2(1920, 1080)
+		draw_set_transform(corner * (1.0 - CARD), 0.0, Vector2.ONE * CARD)
 		draw_colored_polygon(band, PINK)
 		draw_polyline(PackedVector2Array([Vector2(820, 1032), Vector2(1920, 990)]), Color.WHITE, 4)
-		draw_set_transform(Vector2(1640, 1032), -0.038, Vector2.ONE)
+		draw_set_transform(corner * (1.0 - CARD) + Vector2(1640, 1032) * CARD, -0.038, Vector2.ONE * CARD)
 		draw_string_outline(Fonts.NAME, Vector2(-400, 0), who, HORIZONTAL_ALIGNMENT_RIGHT, 640, 40, 10, Color(0.3, 0.0, 0.2))
 		draw_string(Fonts.NAME, Vector2(-400, 0), who, HORIZONTAL_ALIGNMENT_RIGHT, 640, 40, Color.WHITE)
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		draw_set_transform(corner * (1.0 - CARD), 0.0, Vector2.ONE * CARD)
 		var fr := Rect2(Vector2(1718, 820), Vector2(170, 170))
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = DARK
@@ -1249,6 +1276,7 @@ func _draw_hud() -> void:
 			var sz := tex.get_size()
 			var f := 130.0 / maxf(sz.x, sz.y)
 			draw_texture_rect(tex, Rect2(fr.get_center() - sz * f / 2.0, sz * f), false)
+		draw_set_transform(Vector2.ZERO)
 
 
 func _skulette(who: String) -> Texture2D:

@@ -118,6 +118,7 @@ directories/dtl_directory={
 "ch1_01": "res://dialogs/ch1/ch1_01.dtl",
 "ch1_02": "res://dialogs/ch1/ch1_02.dtl",
 "ch1_03_narada": "res://dialogs/ch1/ch1_03_narada.dtl",
+"ch1_fight": "res://dialogs/trial/ch1_fight.dtl",
 "ch1_kitchen_fridge": "res://dialogs/ch1/ch1_kitchen_fridge.dtl",
 "ch1_pool_body": "res://dialogs/ch1/ch1_pool_body.dtl",
 "ch1_pool_bottles": "res://dialogs/ch1/ch1_pool_bottles.dtl",

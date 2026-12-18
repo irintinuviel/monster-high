@@ -60,6 +60,7 @@ var _trial := {}
 func _ready() -> void:
 	layer = 38                                 # pod oknem zapisu (40) i pytaniami Yes / No (90)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Hud.trial_music("prep")
 	_trial = TRIALS.TRIALS.get(Hud.get_chapter(), {})
 	var bg := TextureRect.new()
 	bg.texture = BG
@@ -265,6 +266,7 @@ func _begin() -> void:
 	if not yes:
 		return
 	_page = "leaving"
+	Hud.trial_music("stop", 0.6)
 	Sfx.play("prep_begin")
 	GameState.start_trial()
 	var tw := create_tween()

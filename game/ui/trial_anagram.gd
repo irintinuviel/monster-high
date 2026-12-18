@@ -1,8 +1,9 @@
 extends "res://game/ui/trial_question.gd"
 ## Anagram na rozprawie, "Scrambled Stitches": pytanie z polem "word" w game/data/questions.gd.
-## Litery są ukryte na naszywkach. Co kilka sekund przez ekran przejeżdża snop światła albo rośnie
-## koło światła i wtedy je widać; trzeba zebrać litery słowa po kolei (w ciemności też wolno).
-## Skupienie (Shift / prawy przycisk) zwalnia naszywki, światło i zegar.
+## Litery są ukryte na naszywkach. Co kilka sekund przez ekran przejeżdża snop światła
+## i wtedy je widać; trzeba zebrać litery słowa po kolei (w ciemności też wolno).
+## Skupienie (Shift / prawy przycisk): dopóki jest wciśnięte, od środka rośnie koło światła i odsłania
+## litery. Po puszczeniu albo gdy skończy się energia, szybko się zwija.
 
 const BOARD := preload("res://game/ui/anagram_board.gdshader")
 const FIGURE := preload("res://game/ui/anagram_figure.gdshader")
@@ -11,11 +12,11 @@ const FRANKIE := preload("res://art/sprites/FRA/FRA_01_thinking.png")
 const COUNT := 20                # ile naszywek
 const R := 56.0
 const FIELD := Rect2(-70, 190, 2060, 800)
-const SLOW := 0.35               # tempo w skupieniu
 const DARK_TIME := 3.6           # przerwa między światłami
 const SWEEP := 1.9               # tyle jedzie snop
-const DISC := 2.7                # tyle rośnie koło
-const DISC_R := 440.0
+const DISC_R := 860.0            # największe koło skupienia
+const DISC_GROW := 300.0         # px/s na początku, im większe, tym wolniej rośnie
+const DISC_SHRINK := 3400.0      # px/s po puszczeniu
 const SKULL_COINS := 5           # nagroda za ukrytą skulette
 const CELL := 152                # kratka arkusza z gotowymi naszywkami
 const GOLD := Color("ffd23c")
@@ -36,7 +37,9 @@ var _sheet: SubViewport          # naszywki narysowane raz, potem tylko przesuwa
 var _cells := {}                 # litera (albo "" = zakryta, "*" = skulette) -> numer kratki
 var _hot := -1                   # naszywka pod celownikiem
 var _to := Vector2(960, 900)     # dokąd idzie celownik
-var _lamp := 0                   # 0 ciemno, 1 snop, 2 koło
+var _lamp := 0                   # 0 ciemno, 1 jedzie snop
+var _disc := 0.0                 # promień koła skupienia
+var _spent := false              # energia się skończyła: trzeba puścić i wcisnąć od nowa
 var _lamp_t := 0.0
 var _lamp_n := 0
 var _fly := {}                   # litera lecąca na swoje miejsce
@@ -135,6 +138,8 @@ func play(id: String) -> void:
 	await _say("", _q.text, true)
 	Hud.set_frame_visible(false)
 	_deal()
+	_mood = _q.get("music", "anagram")
+	Hud.trial_music(_mood, 0.4)
 	await _show_title()
 	while _got < _word.length():
 		_state = "question"
@@ -159,6 +164,9 @@ func play(id: String) -> void:
 	_asking = false
 	_focusing = false
 	_state = "off"
+	if not _quit_to_title:
+		Hud.trial_music_back()
+	_mood = ""
 	Hud.set_frame_visible(_frame_was)
 	if is_instance_valid(_layout):
 		_layout.visible = _layout_was
@@ -200,6 +208,7 @@ func _deal() -> void:
 	_lamp = 0
 	_lamp_t = DARK_TIME - 0.9                    # pierwszy snop rusza prawie od razu
 	_lamp_n = 0
+	_disc = 0.0
 	_q_left = _q_total
 	_tick = 0
 	_to = Vector2(960, 900)
@@ -270,14 +279,11 @@ func _run_lamp(dt: float) -> void:
 		0:
 			if _lamp_t >= DARK_TIME:
 				_lamp_n += 1
-				_lamp = 1 if _lamp_n % 2 == 1 else 2
+				_lamp = 1
 				_lamp_t = 0.0
 				Sfx.play("anagram_light")
 		1:
 			if _lamp_t >= SWEEP:
-				_lights_out()
-		2:
-			if _lamp_t >= DISC + 0.35:
 				_lights_out()
 
 
@@ -288,14 +294,10 @@ func _lights_out() -> void:
 
 func _set_light() -> void:
 	var beam := Vector2(-9999, 1)
-	var disc := Vector3(960, 560, 0)
+	var disc := Vector3(960, 560, _disc)
 	if _lamp == 1:
-		var dir := 1.0 if _lamp_n % 4 == 1 else -1.0      # raz z lewej, raz z prawej
+		var dir := 1.0 if _lamp_n % 2 == 1 else -1.0      # raz z lewej, raz z prawej
 		beam = Vector2(960.0 + dir * lerpf(-1150.0, 1750.0, _lamp_t / SWEEP), dir)
-	elif _lamp == 2:
-		disc.z = DISC_R * ease(clampf(_lamp_t / DISC, 0.0, 1.0), 0.45)
-		if _lamp_t > DISC:
-			disc.z *= 1.0 - clampf((_lamp_t - DISC) / 0.3, 0.0, 1.0)
 	for m in _mats:
 		m.set_shader_parameter("beam", beam)
 		m.set_shader_parameter("disc", disc)
@@ -390,6 +392,7 @@ func _complete() -> void:
 	_stage.visible = false
 	_hearts.visible = false
 	_p = 0.0
+	Hud.trial_music("stop", 0.25)
 	Sfx.play("anagram_complete")
 	if _scene != null:
 		_scene.trial_command(PackedStringArray(["pose", "Frankie", "determined"]))
@@ -427,22 +430,26 @@ func _process(delta: float) -> void:
 		_title.queue_redraw()
 	var want := live and (Input.is_physical_key_pressed(KEY_SHIFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
 			or Input.get_joy_axis(0, JOY_AXIS_TRIGGER_LEFT) > 0.4)
-	if want and (_focus > 0.15 or (_focusing and _focus > 0.0)):
+	if not want:
+		_spent = false
+	if want and not _spent and _focus > 0.02:
 		if not _focusing:
 			Sfx.play("debate_focus")
 		_focusing = true
 		_focus = maxf(_focus - FOCUS_DRAIN * (0.6 if GameState.has_skill("focus_long") else 1.0) * delta, 0.0)
+		_disc = minf(_disc + DISC_GROW * (1.0 - 0.8 * _disc / DISC_R) * delta, DISC_R)
+		_spent = _focus <= 0.02
 	else:
 		_focusing = false
+		_disc = maxf(_disc - DISC_SHRINK * delta, 0.0)
 		_focus = minf(_focus + FOCUS_REGEN * (2.0 if GameState.has_skill("focus_fast") else 1.0) * delta, 1.0)
-	_ts = lerpf(_ts, SLOW if _focusing else 1.0, 1.0 - exp(-12.0 * delta))
 	if _stage.visible:
 		_open += delta
 		if _fly.is_empty():
-			_move_orbs(delta * _ts)
+			_move_orbs(delta)
 		if live:
-			_run_lamp(delta * _ts)
-			_q_left = maxf(_q_left - delta * _ts, 0.0)
+			_run_lamp(delta)
+			_q_left = maxf(_q_left - delta, 0.0)
 			if _q_left <= 5.0 and _q_left > 0.0 and int(ceil(_q_left)) != _tick:
 				_tick = int(ceil(_q_left))
 				Sfx.play("question_tick")
@@ -460,10 +467,9 @@ func _process(delta: float) -> void:
 			if o.pop > 0.0:
 				o.pop += delta
 		_set_light()
-		_mats[0].set_shader_parameter("focus", clampf((1.0 - _ts) / (1.0 - SLOW), 0.0, 1.0))
 		_stage.modulate.a = _p
 		_dark.queue_redraw()
-		_lit.visible = _lamp != 0
+		_lit.visible = _lamp != 0 or _disc > 0.0
 		_lit.queue_redraw()
 	_mark_t += delta
 	if _note_t >= 0.0:

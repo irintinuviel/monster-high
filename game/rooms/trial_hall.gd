@@ -22,10 +22,15 @@ extends Node3D
 ##                            rush (gwałtowny najazd z daleka), slide (przejazd od sąsiada),
 ##                            rise (zjazd znad głowy), side (z boku, sąsiad na pierwszym planie)
 ##   trial insight [Imię]     ważne odkrycie (domyślnie Frankie), wstaw tuż przed kwestią: cięcie na
-##                            przechylony kadr, szybki najazd z powidokami i błyskiem, kolczaste okno
-##                            dialogu; kończy się, gdy odezwie się ktoś inny (albo: trial insight off)
+##                            przechylony kadr, szybki najazd z powidokami i błyskiem
+##                            na ekranie; kończy się, gdy odezwie się ktoś inny (albo: trial insight off)
+##   trial music <nazwa>      zmiana muzyki: dawn sun resurrection heat break hope closing breakthrough
+##                            monstromi despair prep stop (game/data/trial_music.gd)
 ##   trial debate             start dyskusji (Nonstop Debate): szybki obrót kamery po sali
 ##                            z napisem NONSTOP DEBATE, potem cięcie na pierwszego mówiącego
+##   trial wide [Imię]        z czerni wyłania się cała rozmyta sala, łapie ostrość, potem cięcie na
+##                            osobę (domyślnie tę, która mówi jako następna); dialog czeka. Po dobrej
+##                            odpowiedzi na pytanie, po debacie i po walce dzieje się to samo z siebie
 ##   trial spin [s] [obroty]  sam obrót bez napisu (dialog czeka), np. trial spin 3.6 2
 ##   trial mistake            zła odpowiedź gracza (liczy się do wyniku)
 ##   trial reward [ile]       koniec procesu: Skull Coins za wynik (GameState.trial_reward)
@@ -55,10 +60,8 @@ const SHARED := {"Holt": "Jackson"}
 
 @export var room_id := "trial_hall"
 @export var display_name := "Trial Hall"
-## muzyka sali (gra od wejścia)
-@export var music: AudioStream
-## muzyka dyskusji: włącza się, gdy kamera zaczyna się obracać (trial debate)
-@export var debate_music: AudioStream
+## jasność sali: lampy, witraże, neony i strop (1.0 = dawna, jasna); postaci nie przyciemnia
+@export_range(0.2, 1.2) var brightness := 0.4
 ## promień kręgu mównic (m)
 @export var radius := 3.3
 ## wysokość postaci na ekranie (m)
@@ -101,6 +104,12 @@ signal spin_finished
 const INSIGHT_FX := preload("res://game/ui/insight_fx.gd")
 const INSIGHT_TILT := 0.17     # przechył kadru (rad)
 const INSIGHT_TIME := 0.75     # czas najazdu (s)
+# przejście z widoku całej sali (trial wide)
+const WIDE_BLUR := preload("res://game/rooms/wide_blur.gdshader")
+const WIDE_TIME := 2.0          # s od czerni do cięcia
+const WIDE_RADIUS := 30.0       # rozmycie na początku (px)
+var _wide := -1.0               # s od początku przejścia, -1 = nie trwa
+var _wide_a := 0.0
 # ujęcia mówiących: from -> mid szybko (fast s), potem -> to powoli (slow s)
 # d = odległość kamery od postaci (m), side = kąt kamery w bok, look = kąt patrzenia w bok
 # (w odstępach między mównicami), up = o ile wyżej patrzy kamera (m)
@@ -132,7 +141,10 @@ var _insight_fx: Node
 func _ready() -> void:
 	Hud.set_room_name(display_name)
 	Hud.set_trial_mode(true)
-	Router.play_room_music(music)
+	if Router.next_music != null:
+		Router.play_room_music(null)               # muzyka zamówiona przez "room trial_hall <plik>"
+	else:
+		Hud.trial_music(GameState.trial_mood, 0.0)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_build_environment()
 	_build_shell()
@@ -157,12 +169,13 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Hud.set_trial_mode(false)
+	Hud.trial_music("stop", 0.6)               # muzyka rozprawy nie wychodzi z sali
 	if Dialogic.has_subsystem("Text") and Dialogic.Text.about_to_show_text.is_connected(_on_text):
 		Dialogic.Text.about_to_show_text.disconnect(_on_text)
 		Dialogic.Text.text_finished.disconnect(_on_text_finished)
 	if Dialogic.timeline_ended.is_connected(_on_timeline_ended):
 		Dialogic.timeline_ended.disconnect(_on_timeline_ended)
-	if _spinning:
+	if _spinning or _wide >= 0.0:
 		Dialogic.paused = false
 
 
@@ -213,16 +226,90 @@ func trial_command(args: PackedStringArray) -> void:
 				insight(who if who != "" else "Frankie")
 		"debate":
 			if who != "off":                   # "debate off" zostaje dla zgodności, nic nie robi
-				if debate_music:
-					Hud.play_music(debate_music)
+				Hud.trial_music("heat", 0.3)
 				# ok. 1,5 okrążenia z daleka, potem równy przejazd z bliska przy twarzach
 				# (0,3 okrążenia, 12 s = tempo na pełne okrążenie), który kończy się
 				# dokładnie na osobie mówiącej jako następna
 				spin(2.9, 1.75, "NONSTOP DEBATE", 1.5, 12.0, _next_speaker_angle())
+		"music":
+			Hud.trial_music(who)
+		"wide":
+			wide(who if who != "" else next_speaker())
 		"spin":
 			# trial spin [sekundy] [obroty]
 			var turns := float(args[2]) if args.size() > 2 and args[2].is_valid_float() else 1.5
 			spin(float(who) if who.is_valid_float() else 3.0, turns)
+
+
+## Widok całej sali zza pleców uczniów: wyłania się z czerni rozmyty, łapie ostrość, kamera
+## powoli najeżdża i cięcie na osobę. from_black: ekran jest już czarny (po BREAK!).
+func wide(who: String, from_black := false) -> void:
+	var seat_name: String = SHARED.get(who, who)
+	if _wide >= 0.0 or _spinning or not (_seats.has(seat_name) or who == "Monstromi"):
+		return
+	var paused_before: bool = Dialogic.paused
+	Dialogic.paused = true
+	if Dialogic.has_subsystem("Text"):
+		Dialogic.Text.hide_textbox(true)
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	add_child(layer)
+	var veil := ColorRect.new()
+	veil.size = get_viewport().get_visible_rect().size
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = WIDE_BLUR
+	m.set_shader_parameter("light", 0.0 if from_black else 1.0)
+	veil.material = m
+	layer.add_child(veil)
+	if not from_black:
+		var out := create_tween()
+		out.tween_method(func(v: float): m.set_shader_parameter("light", v), 1.0, 0.0, 0.22)
+		await out.finished
+	_end_insight()
+	var frame_was: bool = Hud._frame.visible
+	Hud.set_frame_visible(false)
+	_wide_a = _seats[seat_name].angle if _seats.has(seat_name) else 0.0
+	_wide = 0.0
+	_cam.fov = 58.0
+	if _seats.has(seat_name):
+		_highlight(_seats[seat_name].sprite, _seats[seat_name].sprite.global_position, true)
+	Sfx.play("trial_wide")
+	while _wide < WIDE_TIME:
+		m.set_shader_parameter("light", smoothstep(0.05, 0.85, _wide))
+		m.set_shader_parameter("radius", WIDE_RADIUS * (1.0 - smoothstep(0.65, 1.2, _wide)))
+		await get_tree().process_frame
+		if _wide > 0.3 and Input.is_action_just_pressed("dialogic_default_action"):
+			break                                         # klik albo Enter pomija
+	_wide = -1.0
+	layer.queue_free()
+	Hud.set_frame_visible(frame_was)
+	if _shot_next == "":
+		_shot_next = "push"
+	focus(who, true)
+	Dialogic.paused = paused_before
+
+
+func _wide_camera() -> void:
+	var e := 1.0 - pow(1.0 - clampf(_wide / WIDE_TIME, 0.0, 1.0), 1.6)
+	_cam.position = _ring(_wide_a + PI + 0.1, radius + lerpf(3.4, 2.2, e), lerpf(3.5, 2.75, e))
+	_cam.look_at(_ring(_wide_a, radius * 0.55, 0.95))
+
+
+## Kto odezwie się zaraz po bieżącym zdarzeniu dialogu; "" = nikt albo wcześniej jest inna scena.
+func next_speaker() -> String:
+	var events: Array = Dialogic.current_timeline_events
+	for i in range(Dialogic.current_event_idx + 1, events.size()):
+		var ev = events[i]
+		if ev is DialogicTextEvent:
+			return String(ev.character.resource_path).get_file().get_basename() if ev.character else ""
+		if ev is DialogicSignalEvent:
+			var arg := str(ev.argument)
+			if not (arg.begins_with("trial music") or arg.begins_with("trial pose") or arg.begins_with("sfx")):
+				return ""
+		elif not ev is DialogicVoiceEvent:
+			return ""
+	return ""
 
 
 ## Ważne odkrycie: kamera tnie na szeroki, przechylony kadr i gwałtownie najeżdża na postać.
@@ -245,6 +332,7 @@ func insight(who := "Frankie") -> void:
 		add_child(_insight_fx)
 	_insight_fx.start()
 	Sfx.play("trial_insight")
+	Hud.trial_music("breakthrough", 0.35)
 
 
 func _end_insight() -> void:
@@ -546,7 +634,7 @@ func _set_texture(sp: Sprite3D, path: String, height: float) -> void:
 
 func _highlight(sp: Sprite3D, pos: Vector3, instant := false) -> void:
 	_speaking = sp
-	_spot.light_energy = 6.0
+	_spot.light_energy = 6.0 * sqrt(brightness)      # na mówiącym gaśnie mniej niż reszta
 	if _spot_tween:
 		_spot_tween.kill()
 	var at := Vector3(pos.x * 0.94, 6.8, pos.z * 0.94)
@@ -606,6 +694,9 @@ func _process(delta: float) -> void:
 		_cam.position = _ring(a, lerpf(-0.5, radius - 1.2, w), lerpf(far_h, 1.62, w))
 		_cam.look_at(_ring(a, radius, lerpf(1.35, figure_height * 0.78, w)))
 		_cam.fov = lerpf(_cam.fov, lerpf(62.0, 46.0, w), 1.0 - exp(-10.0 * delta))
+	elif _wide >= 0.0:
+		_wide += delta
+		_wide_camera()
 	elif _insight != "":
 		_insight_camera(delta)
 	else:
@@ -689,7 +780,7 @@ func _flat(color: Color, glow := 0.0, rough := 0.6, metal := 0.0) -> StandardMat
 	if glow > 0.0:
 		m.emission_enabled = true
 		m.emission = color
-		m.emission_energy_multiplier = glow
+		m.emission_energy_multiplier = glow * brightness
 	return m
 
 
@@ -878,14 +969,14 @@ func _build_environment() -> void:
 	env.background_color = Color(0.03, 0.02, 0.05)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.5, 0.4, 0.75)
-	env.ambient_light_energy = 0.42
+	env.ambient_light_energy = 0.42 * brightness
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.16, 0.08, 0.22)
 	env.fog_density = 0.016
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 1.05
 	env.glow_enabled = true
-	env.glow_intensity = 0.45
+	env.glow_intensity = 0.45 * brightness
 	env.glow_bloom = 0.05
 	env.glow_hdr_threshold = 0.9
 	env.adjustment_enabled = true
@@ -1014,7 +1105,7 @@ func _candle(pos: Vector3, parent: Node, h := 0.16, light := false) -> void:
 		l = OmniLight3D.new()
 		l.position = pos + Vector3(0, h + 0.2, -0.25)
 		l.light_color = Color(1.0, 0.66, 0.4)
-		l.light_energy = 1.7
+		l.light_energy = 1.7 * brightness
 		l.omni_range = 6.0
 		l.omni_attenuation = 1.4
 		parent.add_child(l)
@@ -1060,6 +1151,7 @@ func _build_window(a: float) -> void:
 	q.mesh = qm
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = _window_tex(w, top - y0, spring - y0)
+	m.albedo_color = Color(brightness, brightness, brightness)      # szkło świeci samo
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -1208,6 +1300,7 @@ func _build_rose_window() -> void:
 	q.mesh = qm
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = ImageTexture.create_from_image(img)
+	m.albedo_color = Color(brightness, brightness, brightness)      # szkło świeci samo
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -1233,12 +1326,13 @@ func _build_dome() -> void:
 	dome.mesh = sm
 	dome.scale = Vector3(1, 0.42, 1)
 	dome.position.y = _wall_h - 0.05
-	var m := _mat(TEX_CEIL, Color(0.42, 0.33, 0.55), 0.35, 0.9)
+	var m := _mat(TEX_CEIL, Color(0.42, 0.33, 0.55) * Color(brightness, brightness, brightness), 0.35, 0.9)
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	dome.material_override = m
 	add_child(dome)
 	var rib_mat := _flat(Color(0.2, 0.12, 0.26)).duplicate()
+	rib_mat.albedo_color = Color(0.2, 0.12, 0.26) * Color(brightness, brightness, brightness)
 	rib_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var h := R * 0.42
 	for i in BAYS / 2:
@@ -1282,7 +1376,7 @@ func _build_chandelier() -> void:
 	var l := OmniLight3D.new()
 	l.position = Vector3(0, -0.4, 0)
 	l.light_color = Color(1.0, 0.76, 0.55)
-	l.light_energy = 2.4
+	l.light_energy = 2.4 * brightness
 	l.omni_range = 12.0
 	l.omni_attenuation = 1.2
 	l.shadow_enabled = true
@@ -1290,7 +1384,7 @@ func _build_chandelier() -> void:
 	var fill := OmniLight3D.new()
 	fill.position = Vector3(0, 1.4, 0)
 	fill.light_color = Color(0.55, 0.35, 1.0)
-	fill.light_energy = 0.8
+	fill.light_energy = 0.8 * brightness
 	fill.omni_range = radius + 1.5
 	add_child(fill)
 
@@ -1318,7 +1412,7 @@ func _build_arena() -> void:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
 	m.emission_enabled = true
 	m.emission_texture = CREST
-	m.emission_energy_multiplier = 0.2
+	m.emission_energy_multiplier = 0.2 * brightness
 	m.roughness = 0.45
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	q.material_override = m
@@ -1534,7 +1628,7 @@ func _build_throne() -> void:
 	_set_texture(_throne_sprite, MON_SIT, 1.45)
 	var light := SpotLight3D.new()
 	light.light_color = Color(0.85, 0.5, 1.0)
-	light.light_energy = 3.5
+	light.light_energy = 1.5 * brightness
 	light.spot_range = 10.0
 	light.spot_angle = 32.0
 	add_child(light)
@@ -1738,7 +1832,7 @@ func _animate_lights() -> void:
 		(f[0] as Sprite3D).scale = Vector3(1.0 + n * 0.08, 1.0 + n * 0.14, 1.0) * (f[0] as Sprite3D).get_meta("base_scale", Vector3.ONE)
 		(f[1] as Sprite3D).modulate.a = 0.3 + n * 0.06
 		if f[2]:
-			(f[2] as OmniLight3D).light_energy = 1.7 + n * 0.25
+			(f[2] as OmniLight3D).light_energy = (1.7 + n * 0.25) * brightness
 	var target := Vector3(_spot.position.x, 3.4, _spot.position.z)
 	_beam.position = target
 	_beam_mat.albedo_color.a = _spot.light_energy / 6.0 * 0.07

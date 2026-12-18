@@ -1,11 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://game/rooms/trial_hall.gd" id="1"]
-[ext_resource type="AudioStream" path="res://audio/music/1-08.-Class-Trial-Dawn-Edition-Vol3.mp3" id="2"]
-[ext_resource type="AudioStream" path="res://audio/music/1-14.-V3-Argument-_Turn-Up-the-Heat_.mp3" id="3"]
 
 ; Sala rozpraw: cała geometria budowana z kodu (game/rooms/trial_hall.gd)
 [node name="trial_hall" type="Node3D"]
 script = ExtResource("1")
-music = ExtResource("2")
-debate_music = ExtResource("3")

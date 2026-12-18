@@ -8,6 +8,7 @@ extends RefCounted
 ##   "time"        sekundy na całą debatę (domyślnie 300); gdy się skończą - Time's up
 ##   "type"        "counter" = pomarańczowe słabe punkty (No, that's wrong!)
 ##                 "agree"   = niebieskie punkty zgody (I agree!)
+##   "music"       (opcjonalnie) muzyka: heat (domyślnie), break, hope... (game/data/trial_music.gd)
 ##   "bullets"     id Kul Prawdy załadowanych na tę debatę (game/data/kule/*.tres)
 ##   "statements"  wypowiedzi w kolejności; po ostatniej debata zaczyna się od nowa
 ##
@@ -50,6 +51,7 @@ const DEBATES := {
 	# druga debata rozdziału 1: niebieskie punkty zgody
 	"ch1_agree": {
 		"type": "agree",
+		"music": "break",
 		"bullets": ["ch1_raport", "ch1_sok", "ch1_butelki"],
 		"statements": [
 			{"who": "Heath",

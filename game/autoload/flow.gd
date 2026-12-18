@@ -22,7 +22,9 @@ extends Node
 ##   trial_prep                         ekran przed rozprawą (game/ui/trial_prep.gd); daj go przed "room trial_hall"
 ##   trial_session                      sama plansza CLASS TRIAL IN SESSION (trial_prep pokazuje ją na końcu)
 ##   trial insight [Imię]               ważne odkrycie: przejście na Frankie przed jej kwestią (trial_hall.gd)
+##   trial wide [Imię]                  cała sala wyłania się z rozmycia, potem cięcie na osobę (trial_hall.gd)
 ##   question <id>                      pytanie na rozprawie, odpowiedzi na czas, wybór dowodu, miejsca na obrazku albo anagram (game/data/questions.gd); dialog czeka
+##   fight <id>                         walka z ujawnionym culpritem w rytm muzyki (game/data/fights.gd); dialog czeka
 ##   trial mistake                      błąd na procesie (zła odpowiedź) - mniej monet na koniec
 ##   trial reward [ile]                 koniec procesu: monety za wynik (domyślnie 10, -2 za błąd, +5 bez błędów)
 ##   music <ścieżka.ogg> / music stop   muzyka w tle
@@ -196,6 +198,9 @@ func _on_signal(arg: Variant) -> void:
 		"question":
 			if parts.size() > 1:
 				Hud.trial_question(parts[1])
+		"fight":
+			if parts.size() > 1:
+				Hud.trial_fight(parts[1])
 		"trial_prep":
 			Hud.trial_prep()
 		"trial_session":
@@ -454,6 +459,8 @@ func _cutscene(scene_name: String) -> void:
 		Dialogic.Text.hide_textbox(true)
 	var c: CanvasLayer = preload("res://game/ui/cutscene.gd").new()
 	_cutscene_node = c
+	Hud.set_cutscene(true)
+	c.tree_exited.connect(func(): Hud.set_cutscene(is_instance_valid(_cutscene_node) and _cutscene_node != c))
 	get_tree().root.add_child(c)
 	# pod oknem dialogu: ta sama warstwa co układ Dialogic, ale wcześniej w drzewie
 	var layout = get_tree().get_meta("dialogic_layout_node", null)
