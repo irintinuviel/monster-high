@@ -49,7 +49,7 @@ Room            (room.gd: room_id, display_name, assemble_on_enter, music, first
 
 ## Pokoje 3D (pop-up, jak w Danganronpie)
 
-`dorm_frankie`, `entrance`, `biteology`, `school_shop`, `pool` i `casketball_court` używają `popup_room.gd`: tło jest rzutowane na bryłę 3D, a przedmioty to płaskie wycinki PNG ustawione na swojej głębokości. Opis pokoju (głębokości, nazwy, osie czasu): `game/data/popup_rooms.gd`.
+`dorm_frankie`, `entrance`, `biteology`, `school_shop`, `pool`, `casketball_court` i `locker_room` używają `popup_room.gd`: tło jest rzutowane na bryłę 3D, a przedmioty to płaskie wycinki PNG ustawione na swojej głębokości. Opis pokoju (głębokości, nazwy, osie czasu): `game/data/popup_rooms.gd`.
 
 **Podmiana przedmiotu na dokładniejszy (np. z Gemini):** nadpisz plik w `art/rooms_3d/<pokój>/` pod tą samą nazwą, np. `desk.png`. Obrazek musi mieć **przezroczyste tło** i być przycięty do przedmiotu; rozdzielczość jest dowolna, gra sama wpasuje go w miejsce oryginału. Zachowaj podobne proporcje i kąt widzenia (najlepiej wyślij do Gemini stary wycinek jako wzór). `jar_frogs.png` i `jar_empty.png` to ten sam słój, więc podmieniaj je parą.
 

@@ -1,85 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
-[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
-[ext_resource type="Texture2D" path="res://art/rooms/locker_room.png" id="bg"]
+[ext_resource type="Script" path="res://game/rooms/popup_room.gd" id="1"]
 
-[node name="locker_room" type="Node2D"]
-script = ExtResource("room")
+[node name="locker_room" type="Node3D"]
+script = ExtResource("1")
 room_id = "locker_room"
 display_name = "Locker Room"
-assemble_on_enter = false
-
-[node name="Background" type="Sprite2D" parent="."]
-texture_filter = 4
-scale = Vector2(0.465116, 0.465116)
-texture = ExtResource("bg")
-centered = false
-
-[node name="Props" type="Node2D" parent="."]
-
-[node name="Hotspots" type="Node2D" parent="."]
-
-[node name="DoorCourt" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Casketball Court"
-target_room = "casketball_court"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorCourt"]
-polygon = PackedVector2Array(0.0, 866.7, 0.0, 280.0, 26.7, 240.0, 73.3, 220.0, 116.7, 253.3, 143.3, 313.3, 143.3, 826.7)
-
-[node name="DoorPool" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Pool"
-target_room = "pool"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorPool"]
-polygon = PackedVector2Array(1920.0, 1013.3, 1920.0, 266.7, 1893.3, 220.0, 1846.7, 200.0, 1800.0, 240.0, 1766.7, 300.0, 1760.0, 946.7)
-
-[node name="DoorHallway" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Hallway"
-target_room = "hall_north"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorHallway"]
-polygon = PackedVector2Array(466.7, 1071.3, 506.7, 1000.0, 1413.3, 1000.0, 1453.3, 1071.3)
-
-[node name="Camera" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Security Camera"
-timeline = "locker_room_camera"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Camera"]
-polygon = PackedVector2Array(1540, 150, 1720, 150, 1720, 300, 1540, 300)
-
-[node name="Monitor" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Monitor"
-timeline = "locker_room_monitor"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
-polygon = PackedVector2Array(1000, 200, 1380, 200, 1380, 470, 1000, 470)
-
-[node name="WetFloor" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Wet Floor Sign"
-timeline = "locker_room_wet_floor"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/WetFloor"]
-polygon = PackedVector2Array(1580, 680, 1740, 680, 1740, 930, 1580, 930)
-
-[node name="CleaningSupplies" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Cleaning Supplies"
-timeline = "locker_room_cleaning_supplies"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CleaningSupplies"]
-polygon = PackedVector2Array(1020, 540, 1095, 540, 1095, 660, 1020, 660)
-
-[node name="Bench" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Bench"
-timeline = "locker_room_bench"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Bench"]
-polygon = PackedVector2Array(1100, 600, 1280, 600, 1280, 830, 1100, 830)
+exit_room = "hall_north"
