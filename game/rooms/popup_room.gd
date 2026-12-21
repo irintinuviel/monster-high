@@ -35,6 +35,7 @@ uniform vec3 origin;       // zawias kartki
 uniform vec4 rect;         // polozenie i rozmiar wycinka w obrazie
 uniform vec2 vp;
 uniform float focal;
+uniform vec4 glint = vec4(0.0);     // blysk na szkle: prostokat w uv kartki (0 = brak)
 varying vec3 pos;
 void vertex() {
 	pos = VERTEX + origin;
@@ -55,6 +56,14 @@ void fragment() {
 	vec3 col = c.rgb * tint * (1.0 - smoothstep(0.55, 1.0, uv.y) * floor_shade);
 	col = mix(col, haze_color, haze);
 	col *= 1.0 + 0.18 * hover + 1.0 * flash;
+	if (glint.z > 0.0) {             // jak machine_glint.gdshader
+		vec2 g = (uv - glint.xy) / glint.zw;
+		vec2 p = g * 2.0 - 1.0;
+		float t = mod(TIME, 5.5) / 5.5 * 3.2 - 1.0;
+		float dist = abs(g.x * 0.8 + g.y * 0.6 - t);
+		float band = smoothstep(0.10, 0.0, dist) + smoothstep(0.35, 0.0, dist) * 0.25;
+		col += vec3(1.0, 0.92, 1.0) * band * smoothstep(1.0, 0.82, dot(p, p)) * smoothstep(1.0, 0.9, g.y) * 0.3;
+	}
 	ALBEDO = mix(col, vec3(1.0, 0.03, 0.26), edge);
 	ALPHA = max(c.a, edge);
 }"""
@@ -111,6 +120,7 @@ class Card:
 	var id := ""
 	var timeline := ""
 	var timeline_repeat := ""
+	var action := ""                 # np. "present_machine" (zamiast osi czasu)
 	var target := ""
 	var show_if := ""
 	var decor := false               # sama dekoracja: bez nazwy i klikania
@@ -286,6 +296,11 @@ func _add_item(it: Dictionary) -> void:
 		at += (box - px) * _hinge(it.kind)
 	var c := _add_card(tex, at, px, it.depth, it.get("label", ""), it.kind)
 	c.decor = it.get("decor", false)
+	c.action = it.get("action", "")
+	if it.has("glint"):
+		var g: Rect2 = it.glint
+		var o := (g.position - at) / px
+		c.mat.set_shader_parameter("glint", Vector4(o.x, o.y, g.size.x / px.x, g.size.y / px.y))
 	c.id = it.file
 	c.timeline = it.get("timeline", "")
 	c.timeline_repeat = it.get("timeline_repeat", "")
@@ -640,6 +655,10 @@ func _click(c: Card) -> void:
 	await tw.finished
 	_busy = false
 	var key := "%s/%s" % [room_id, c.id]
+	if c.action == "present_machine":
+		GameState.examined[key] = true
+		Hud.open_present_machine()
+		return
 	var t := c.timeline
 	if GameState.examined.has(key) and c.timeline_repeat != "":
 		t = c.timeline_repeat

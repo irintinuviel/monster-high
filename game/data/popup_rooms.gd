@@ -14,6 +14,8 @@
 ##               "hang" = zwisa z sufitu
 ##     decor     true = sama dekoracja: bez nazwy i klikania (ale zasłania to, co za nią)
 ##     timeline  oś czasu po kliknięciu, timeline_repeat = przy kolejnych
+##     action    zamiast osi czasu: "present_machine" = ekran automatu z prezentami
+##     glint     Rect2 w obrazie (px): błysk przesuwający się po szkle
 ##     target    przejście do innego pokoju
 ##     show_if   warunek widoczności jak w hotspotach, np. "!ch1.zbrodnia" (opcjonalny)
 ##     locked_if warunek, przy którym drzwi są zamknięte - wtedy gra "timeline" zamiast przejścia
@@ -22,6 +24,7 @@
 const FRANKIE_POS := preload("res://game/data/popup_dorm_frankie.gd").POS
 const ENTRANCE_POS := preload("res://game/data/popup_entrance.gd").POS
 const BITEOLOGY := preload("res://game/data/popup_biteology.gd")
+const SCHOOL_SHOP := preload("res://game/data/popup_school_shop.gd")
 
 const ROOMS := {
 	"dorm_frankie": {
@@ -135,6 +138,57 @@ const ROOMS := {
 				"depth": [[2614, 2.6], [4032, 3.1]]},
 			{"file": "books", "label": "Book Tower", "kind": "floor", "timeline": "bite_books",
 				"depth": [[2614, 2.6], [4032, 3.1]]},
+		],
+	},
+	"school_shop": {
+		"dir": "res://art/rooms_3d/school_shop/",
+		"pos": SCHOOL_SHOP.POS, "size": SCHOOL_SHOP.SIZE, "pop_step": 0.09,
+		"vp": Vector2(1955, 929), "f": 2000.0, "ceiling": 1.9, "view": 0.78, "orbit": 0.29,
+		"walls": [[0, 3.0], [609, 3.4], [833, 3.7], [1178, 5.5], [2388, 5.5], [2884, 4.2], [3045, 3.9], [4128, 3.0]],
+		"items": [
+			{"file": "door", "label": "Hallway", "kind": "door", "target": "hall_south",
+				"depth": [[77, 3.0], [612, 3.35]]},
+			{"file": "bags", "label": "Bags", "kind": "wall", "timeline": "school_shop_bags",
+				"depth": [[1546, 5.4]]},
+			{"file": "bookshelf", "label": "Bookshelf", "kind": "floor", "timeline": "school_shop_bookshelf",
+				"depth": [[2123, 5.35]]},
+			{"file": "carton", "kind": "floor", "decor": true,
+				"depth": [[1803, 5.2]]},
+			{"file": "posters", "label": "Posters", "kind": "wall", "timeline": "school_shop_posters",
+				"depth": [[2538, 4.95], [2840, 4.4]]},
+			{"file": "plushies", "label": "Plushies", "kind": "floor", "timeline": "school_shop_plushies",
+				"depth": [[2404, 5.0], [2724, 4.3], [2897, 4.2]]},
+			{"file": "chandelier_small", "kind": "hang", "decor": true,
+				"depth": [[1840, 4.5]]},
+			{"file": "sconce", "kind": "wall", "decor": true,
+				"depth": [[2868, 4.05]]},
+			{"file": "counter", "kind": "floor", "decor": true,
+				"depth": [[1202, 3.85]]},
+			{"file": "register", "label": "Cash Register", "kind": "floor", "timeline": "school_shop_register",
+				"depth": [[897, 3.83]]},
+			{"file": "chandelier_big", "kind": "hang", "decor": true,
+				"depth": [[2147, 3.6]]},
+			{"file": "box_right", "label": "Clothes Boxes", "kind": "floor", "timeline": "school_shop_clothes_boxes",
+				"depth": [[1250, 3.45]]},
+			{"file": "box_left", "label": "Clothes Boxes", "kind": "floor", "timeline": "school_shop_clothes_boxes",
+				"depth": [[881, 3.35]]},
+			{"file": "monitor", "label": "Monitor", "kind": "wall", "timeline": "school_shop_monitor",
+				"depth": [[3622, 3.3], [4128, 3.0]]},
+			{"file": "camera", "label": "Security Camera", "kind": "wall", "timeline": "school_shop_camera",
+				"depth": [[3734, 3.2]]},
+			{"file": "machine", "label": "Present Machine", "kind": "floor", "action": "present_machine",
+				"glint": Rect2(2945, 790, 639, 500),
+				"depth": [[3221, 3.05]]},
+			{"file": "box_corner", "kind": "floor", "decor": true,
+				"depth": [[545, 2.95]]},
+			{"file": "crate", "kind": "floor", "decor": true,
+				"depth": [[3426, 2.85], [4128, 2.95]]},
+			{"file": "box_front", "label": "Clothes Boxes", "kind": "floor", "timeline": "school_shop_clothes_boxes",
+				"depth": [[1154, 2.75]]},
+			{"file": "table", "label": "Stationery", "kind": "floor", "timeline": "school_shop_stationery",
+				"depth": [[2388, 2.72]]},
+			{"file": "balls", "label": "Crate", "kind": "floor", "timeline": "school_shop_crate",
+				"depth": [[3237, 2.7]]},
 		],
 	},
 }
