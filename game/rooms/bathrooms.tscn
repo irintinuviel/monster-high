@@ -1,94 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
-[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
-[ext_resource type="Texture2D" path="res://art/rooms/bathrooms.png" id="bg"]
+[ext_resource type="Script" path="res://game/rooms/popup_room.gd" id="1"]
 
-[node name="bathrooms" type="Node2D"]
-script = ExtResource("room")
+[node name="bathrooms" type="Node3D"]
+script = ExtResource("1")
 room_id = "bathrooms"
 display_name = "Bathrooms"
-assemble_on_enter = false
-
-[node name="Background" type="Sprite2D" parent="."]
-texture_filter = 4
-scale = Vector2(0.697674, 0.697674)
-texture = ExtResource("bg")
-centered = false
-
-[node name="Props" type="Node2D" parent="."]
-
-[node name="Hotspots" type="Node2D" parent="."]
-
-
-[node name="Door" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Pool"
-target_room = "pool"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Door"]
-polygon = PackedVector2Array(1008.1, 881.9, 1008.1, 690.7, 1039.5, 638.4, 1084.9, 608.4, 1130.2, 638.4, 1161.6, 690.7, 1161.6, 881.9)
-
-[node name="Camera" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Security Camera"
-timeline = "bathrooms_camera"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Camera"]
-polygon = PackedVector2Array(2460, 40, 2880, 40, 2880, 320, 2460, 320)
-
-[node name="Monitor" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Monitor"
-timeline = "bathrooms_monitor"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
-polygon = PackedVector2Array(2120, 330, 2660, 330, 2660, 960, 2120, 960)
-
-[node name="SmallMirror" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Mirror"
-timeline = "bathrooms_mirror"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/SmallMirror"]
-polygon = PackedVector2Array(1578, 600, 1660, 600, 1660, 822, 1578, 822)
-
-[node name="HairDryer" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Hair Dryer"
-timeline = "bathrooms_hair_dryer"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/HairDryer"]
-polygon = PackedVector2Array(1950, 580, 2100, 580, 2100, 800, 1950, 800)
-
-[node name="Showers" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Shower"
-timeline = "bathrooms_showers"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Showers"]
-polygon = PackedVector2Array(1720, 380, 1940, 380, 1940, 1200, 1720, 1200)
-
-[node name="Stalls" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Changing Stalls"
-timeline = "bathrooms_stalls"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Stalls"]
-polygon = PackedVector2Array(0, 200, 560, 200, 560, 1500, 0, 1500)
-
-[node name="Towels" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Towels"
-timeline = "bathrooms_towels"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Towels"]
-polygon = PackedVector2Array(2080, 1150, 2220, 1150, 2220, 1260, 2080, 1260)
-
-[node name="TrashCan" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Trash Can"
-timeline = "bathrooms_trash_can"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/TrashCan"]
-polygon = PackedVector2Array(2460, 1160, 2880, 1160, 2880, 1607, 2460, 1607)
+exit_room = "pool"

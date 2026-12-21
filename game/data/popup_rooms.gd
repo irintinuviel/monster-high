@@ -10,9 +10,11 @@
 ##             jest wpasowywany w to miejsce z zachowaniem proporcji
 ##   pop_step  (opcjonalne) odstęp między wstającymi przedmiotami (s)
 ##   items     wycinki (kolejność = kolejność wstawania):
-##     kind      "floor" = stoi na podłodze, "wall" = wisi na ścianie, "door" = drzwi (część tła),
+##     kind      "floor" = stoi na podłodze, "wall" = wisi na ścianie, "door" = drzwi (część tła;
+##               bez "target" = inna część tła na ścianie, np. wnęka z prysznicem),
 ##               "hang" = zwisa z sufitu, "ground" = płaska część podłogi (jest też w tle;
 ##               "depth" tylko do kolejności)
+##     id        (opcjonalne) wspólna nazwa kilku wycinków, które liczą się jako jeden przedmiot
 ##     decor     true = sama dekoracja: bez nazwy i klikania (ale zasłania to, co za nią)
 ##     timeline  oś czasu po kliknięciu, timeline_repeat = przy kolejnych
 ##     action    zamiast osi czasu: "present_machine" = ekran automatu z prezentami
@@ -29,6 +31,7 @@ const SCHOOL_SHOP := preload("res://game/data/popup_school_shop.gd")
 const POOL := preload("res://game/data/popup_pool.gd")
 const CASKETBALL_COURT := preload("res://game/data/popup_casketball_court.gd")
 const LOCKER_ROOM := preload("res://game/data/popup_locker_room.gd")
+const BATHROOMS := preload("res://game/data/popup_bathrooms.gd")
 
 const ROOMS := {
 	"dorm_frankie": {
@@ -345,6 +348,52 @@ const ROOMS := {
 				"depth": [[3413, 2.86]]},
 			{"file": "sign", "label": "Wet Floor Sign", "kind": "floor", "timeline": "locker_room_wet_floor",
 				"depth": [[3574, 2.62]]},
+		],
+	},
+	"bathrooms": {
+		"dir": "res://art/rooms_3d/bathrooms/",
+		"pos": BATHROOMS.POS, "size": BATHROOMS.SIZE, "pop_step": 0.07,
+		"vp": Vector2(1580, 1094), "f": 2300.0, "ceiling": 1.9, "view": 0.78, "orbit": 0.26,
+		"walls": [[0, 3.49], [1332, 22.3], [1872, 22.3], [4128, 2.56]],
+		"items": [
+			{"file": "door", "label": "Pool", "kind": "door", "target": "pool",
+				"depth": [[1556, 21.5]]},
+			{"file": "shower", "label": "Shower", "kind": "door", "timeline": "bathrooms_showers",
+				"depth": [[2446, 7.49], [2843, 5.14]]},
+			{"file": "mirror", "label": "Mirror", "kind": "wall", "timeline": "bathrooms_mirror",
+				"depth": [[2222, 9.74], [2437, 7.3]]},
+			{"file": "bench_far", "kind": "floor", "decor": true,
+				"depth": [[1972, 13.2]]},
+			{"file": "stalls_far", "id": "stalls", "label": "Changing Stalls", "kind": "floor", "timeline": "bathrooms_stalls",
+				"depth": [[1110, 7.6], [1336, 13.5]]},
+			{"file": "lamp2", "kind": "hang", "decor": true,
+				"depth": [[1611, 8.6]]},
+			{"file": "dryer", "label": "Hair Dryer", "kind": "wall", "timeline": "bathrooms_hair_dryer",
+				"depth": [[2787, 4.95], [3030, 4.12]]},
+			{"file": "monitor", "label": "Monitor", "kind": "wall", "timeline": "bathrooms_monitor",
+				"depth": [[3032, 4.34], [3820, 2.81]]},
+			{"file": "shelf", "kind": "wall", "decor": true,
+				"depth": [[3011, 4.18], [3659, 2.88]]},
+			{"file": "bench_mid", "kind": "floor", "decor": true,
+				"depth": [[2103, 10.55], [2439, 6.43]]},
+			{"file": "stall4", "id": "stalls", "label": "Changing Stalls", "kind": "floor", "timeline": "bathrooms_stalls",
+				"depth": [[1054, 6.0]]},
+			{"file": "stall3", "id": "stalls", "label": "Changing Stalls", "kind": "floor", "timeline": "bathrooms_stalls",
+				"depth": [[862, 4.8]]},
+			{"file": "lamp1", "kind": "hang", "decor": true,
+				"depth": [[1688, 4.7]]},
+			{"file": "camera", "label": "Security Camera", "kind": "wall", "timeline": "bathrooms_camera",
+				"depth": [[3796, 2.7]]},
+			{"file": "stall2", "id": "stalls", "label": "Changing Stalls", "kind": "floor", "timeline": "bathrooms_stalls",
+				"depth": [[441, 3.45]]},
+			{"file": "bench", "kind": "floor", "decor": true,
+				"depth": [[2812, 4.48], [3597, 2.74]]},
+			{"file": "towels", "label": "Towels", "kind": "floor", "timeline": "bathrooms_towels",
+				"depth": [[2927, 4.06], [3202, 3.37]]},
+			{"file": "stall1", "id": "stalls", "label": "Changing Stalls", "kind": "floor", "timeline": "bathrooms_stalls",
+				"depth": [[-120, 2.23], [377, 2.85]]},
+			{"file": "trash", "label": "Trash Can", "kind": "floor", "timeline": "bathrooms_trash_can",
+				"depth": [[3828, 2.5]]},
 		],
 	},
 }

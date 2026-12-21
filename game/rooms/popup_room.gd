@@ -301,7 +301,7 @@ func _add_item(it: Dictionary) -> void:
 		var g: Rect2 = it.glint
 		var o := (g.position - at) / px
 		c.mat.set_shader_parameter("glint", Vector4(o.x, o.y, g.size.x / px.x, g.size.y / px.y))
-	c.id = it.file
+	c.id = it.get("id", it.file)
 	c.timeline = it.get("timeline", "")
 	c.timeline_repeat = it.get("timeline_repeat", "")
 	c.target = it.get("target", "")
@@ -645,12 +645,12 @@ func _click(c: Card) -> void:
 		return
 	_busy = true
 	var tw := create_tween()
-	if c.kind == "door":                    # zamknięte drzwi: szarpnięcie
+	if c.kind == "door" and c.target != "": # zamknięte drzwi: szarpnięcie
 		Sfx.play("door_locked")
 		var x := c.root.position.x
 		for a in [0.02, -0.02, 0.015, 0.0]:
 			tw.tween_property(c.root, "position:x", x + a, 0.05)
-	elif c.kind == "ground":                # część podłogi: tylko błysk
+	elif c.kind in ["ground", "door"]:      # część tła: tylko błysk
 		Sfx.play_item_click()
 		tw.tween_method(func(v): c.mat.set_shader_parameter("flash", v), 0.35, 0.0, 0.2)
 	else:
