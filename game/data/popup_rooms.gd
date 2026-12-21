@@ -6,8 +6,13 @@
 ##   ceiling   sufit nad oczami (m);  view = jaka część obrazu mieści się na ekranie
 ##   orbit     przesunięcie kamery na boki (m)
 ##   walls     głębokość ścian w kolejnych kolumnach obrazu: [x, metry]
+##   size      (opcjonalne) rozmiary wycinków w tle; podmieniony PNG o innej rozdzielczości
+##             jest wpasowywany w to miejsce z zachowaniem proporcji
+##   pop_step  (opcjonalne) odstęp między wstającymi przedmiotami (s)
 ##   items     wycinki (kolejność = kolejność wstawania):
-##     kind      "floor" = stoi na podłodze, "wall" = wisi na ścianie, "door" = drzwi (część tła)
+##     kind      "floor" = stoi na podłodze, "wall" = wisi na ścianie, "door" = drzwi (część tła),
+##               "hang" = zwisa z sufitu
+##     decor     true = sama dekoracja: bez nazwy i klikania (ale zasłania to, co za nią)
 ##     timeline  oś czasu po kliknięciu, timeline_repeat = przy kolejnych
 ##     target    przejście do innego pokoju
 ##     show_if   warunek widoczności jak w hotspotach, np. "!ch1.zbrodnia" (opcjonalny)
@@ -16,6 +21,7 @@
 
 const FRANKIE_POS := preload("res://game/data/popup_dorm_frankie.gd").POS
 const ENTRANCE_POS := preload("res://game/data/popup_entrance.gd").POS
+const BITEOLOGY := preload("res://game/data/popup_biteology.gd")
 
 const ROOMS := {
 	"dorm_frankie": {
@@ -69,6 +75,66 @@ const ROOMS := {
 				"depth": [[3712, 3.75], [4106, 3.8]]},
 			{"file": "statue", "label": "Statue", "kind": "floor", "timeline": "entrance_statue",
 				"depth": [[2099, 3.75]]},
+		],
+	},
+	"biteology": {
+		"dir": "res://art/rooms_3d/biteology/",
+		"pos": BITEOLOGY.POS, "size": BITEOLOGY.SIZE, "pop_step": 0.07,
+		"vp": Vector2(2110, 859), "f": 2000.0, "ceiling": 2.6, "view": 0.76, "orbit": 0.36,
+		"walls": [[0, 3.6], [501, 4.1], [657, 4.5], [830, 5.4], [1080, 6.4], [1377, 9.0], [1823, 10.0], [2340, 10.0], [2786, 8.7], [3099, 6.0], [3209, 5.4], [3562, 4.4], [3725, 4.0], [4032, 3.4]],
+		"items": [
+			{"file": "door", "label": "Hallway", "kind": "door", "target": "hall_south",
+				"depth": [[448, 4.0], [657, 4.5], [877, 5.6]]},
+			{"file": "monitor", "label": "Monitor", "kind": "wall", "timeline": "bite_monitor",
+				"depth": [[2074, 9.8]]},
+			{"file": "blackboard", "label": "Blackboard", "kind": "wall", "timeline": "bite_blackboard",
+				"depth": [[2074, 9.7]]},
+			{"file": "vine", "label": "Giant Vine", "kind": "floor", "timeline": "bite_vine",
+				"depth": [[1534, 8.7]]},
+			{"file": "chair", "label": "Teacher's Desk", "kind": "floor", "timeline": "bite_desk",
+				"depth": [[1620, 7.0]]},
+			{"file": "table", "kind": "floor", "decor": true,
+				"depth": [[2528, 6.35]]},
+			{"file": "jar_frogs", "label": "Frog Jar", "kind": "floor", "timeline": "bite_frogs", "show_if": "!ch1.zabki_zniknely",
+				"depth": [[2410, 6.33]]},
+			{"file": "jar_empty", "label": "Empty Jar", "kind": "floor", "timeline": "bite_frogs_empty", "show_if": "ch1.zabki_zniknely",
+				"depth": [[2410, 6.32]]},
+			{"file": "desk", "label": "Teacher's Desk", "kind": "floor", "timeline": "bite_desk",
+				"depth": [[1737, 6.3]]},
+			{"file": "bin", "kind": "floor", "decor": true,
+				"depth": [[1537, 6.1]]},
+			{"file": "chandelier_left", "kind": "hang", "decor": true,
+				"depth": [[1586, 5.8]]},
+			{"file": "chandelier_right", "kind": "hang", "decor": true,
+				"depth": [[2540, 5.8]]},
+			{"file": "terrarium", "label": "Terrariums", "kind": "wall", "timeline": "bite_terrarium",
+				"depth": [[3354, 4.75], [3591, 4.4]]},
+			{"file": "terrarium_small", "label": "Terrariums", "kind": "wall", "timeline": "bite_terrarium",
+				"depth": [[3706, 4.05], [3879, 3.75]]},
+			{"file": "jars", "label": "Potion Shelf", "kind": "wall", "timeline": "bite_jar_shelf",
+				"depth": [[3310, 4.2]]},
+			{"file": "plants", "label": "Carnivorous Plants", "kind": "floor", "timeline": "bite_plants",
+				"depth": [[3267, 4.15], [4032, 3.35]]},
+			{"file": "camera", "label": "Security Camera", "kind": "wall", "timeline": "bite_camera",
+				"depth": [[3757, 3.7]]},
+			{"file": "desk_left_back", "kind": "floor", "decor": true,
+				"depth": [[540, 3.4], [1731, 3.0]]},
+			{"file": "desk_right_back", "kind": "floor", "decor": true,
+				"depth": [[2296, 3.0], [3541, 3.4]]},
+			{"file": "desk_left_mid", "kind": "floor", "decor": true,
+				"depth": [[1330, 2.87]]},
+			{"file": "desk_right_mid", "kind": "floor", "decor": true,
+				"depth": [[2504, 2.87]]},
+			{"file": "stack", "kind": "floor", "decor": true,
+				"depth": [[1777, 2.82]]},
+			{"file": "desk_left_front", "kind": "floor", "decor": true,
+				"depth": [[0, 3.1], [1252, 2.6]]},
+			{"file": "textbook", "label": "Biteology Textbook", "kind": "floor", "timeline": "bite_textbook",
+				"depth": [[0, 3.1], [1252, 2.6]]},
+			{"file": "desk_right_front", "kind": "floor", "decor": true,
+				"depth": [[2614, 2.6], [4032, 3.1]]},
+			{"file": "books", "label": "Book Tower", "kind": "floor", "timeline": "bite_books",
+				"depth": [[2614, 2.6], [4032, 3.1]]},
 		],
 	},
 }
