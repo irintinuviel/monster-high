@@ -8,6 +8,7 @@ extends Node3D
 ## jak w zwykłym pokoju; w grze zamieniają się w kartki.
 ##
 ## Kursor / lewa gałka: rozglądanie i celowanie, klik / A: interakcja, Esc / B: wyjście.
+## Podmiana przedmiotu na dokładniejszy: nadpisz jego PNG w art/rooms_3d/<pokój>/ (README).
 ## Wycinki i tło: _backup_placeholdery/popup_demo_cut.py, popup_entrance_cut.py.
 
 const ROOMS := preload("res://game/data/popup_rooms.gd").ROOMS
@@ -34,6 +35,7 @@ uniform vec3 origin;       // zawias kartki
 uniform vec4 rect;         // polozenie i rozmiar wycinka w obrazie
 uniform vec2 vp;
 uniform float focal;
+uniform vec4 glint = vec4(0.0);     // blysk na szkle: prostokat w uv kartki (0 = brak)
 varying vec3 pos;
 void vertex() {
 	pos = VERTEX + origin;
@@ -54,6 +56,14 @@ void fragment() {
 	vec3 col = c.rgb * tint * (1.0 - smoothstep(0.55, 1.0, uv.y) * floor_shade);
 	col = mix(col, haze_color, haze);
 	col *= 1.0 + 0.18 * hover + 1.0 * flash;
+	if (glint.z > 0.0) {             // jak machine_glint.gdshader
+		vec2 g = (uv - glint.xy) / glint.zw;
+		vec2 p = g * 2.0 - 1.0;
+		float t = mod(TIME, 5.5) / 5.5 * 3.2 - 1.0;
+		float dist = abs(g.x * 0.8 + g.y * 0.6 - t);
+		float band = smoothstep(0.10, 0.0, dist) + smoothstep(0.35, 0.0, dist) * 0.25;
+		col += vec3(1.0, 0.92, 1.0) * band * smoothstep(1.0, 0.82, dot(p, p)) * smoothstep(1.0, 0.9, g.y) * 0.3;
+	}
 	ALBEDO = mix(col, vec3(1.0, 0.03, 0.26), edge);
 	ALPHA = max(c.a, edge);
 }"""
@@ -110,8 +120,10 @@ class Card:
 	var id := ""
 	var timeline := ""
 	var timeline_repeat := ""
+	var action := ""                 # np. "present_machine" (zamiast osi czasu)
 	var target := ""
 	var show_if := ""
+	var decor := false               # sama dekoracja: bez nazwy i klikania
 	var locked_if := ""          # warunek, przy którym drzwi są zamknięte (gra wtedy timeline)
 	var repeat_label := ""
 	var npc: RoomNpc                   # postać (null = przedmiot)
@@ -139,6 +151,8 @@ var _view := 0.8
 var _orbit := 0.3
 var _walls := []
 var _items := []
+var _sizes := {}
+var _pop_step := POP_STEP
 var _order: Array[Card] = []       # kolejność wstawania
 var _cam: Camera3D
 var _shell: ShaderMaterial
@@ -183,6 +197,8 @@ func _load_data() -> void:
 	_orbit = d.orbit
 	_walls = d.walls
 	_items = d.items
+	_sizes = d.get("size", {})
+	_pop_step = d.get("pop_step", POP_STEP)
 	_img = (load(_dir + "background.png") as Texture2D).get_size()
 	if exit_room == "":
 		var targets := []
@@ -272,13 +288,36 @@ func _build_shell() -> void:
 
 func _add_item(it: Dictionary) -> void:
 	var tex: Texture2D = load(_dir + it.file + ".png")
-	var c := _add_card(tex, _pos[it.file], tex.get_size(), it.depth, it.label, it.kind)
+	var at: Vector2 = _pos[it.file]
+	var px := tex.get_size()
+	if _sizes.has(it.file):                 # podmieniony obrazek: wpasuj w miejsce oryginału
+		var box: Vector2 = _sizes[it.file]
+		px *= minf(box.x / px.x, box.y / px.y)
+		at += (box - px) * _hinge(it.kind)
+	var c := _add_card(tex, at, px, it.depth, it.get("label", ""), it.kind)
+	c.decor = it.get("decor", false)
+	c.action = it.get("action", "")
+	if it.has("glint"):
+		var g: Rect2 = it.glint
+		var o := (g.position - at) / px
+		c.mat.set_shader_parameter("glint", Vector4(o.x, o.y, g.size.x / px.x, g.size.y / px.y))
 	c.id = it.file
 	c.timeline = it.get("timeline", "")
 	c.timeline_repeat = it.get("timeline_repeat", "")
 	c.target = it.get("target", "")
 	c.show_if = it.get("show_if", "")
 	c.locked_if = it.get("locked_if", "")
+
+
+## Zawias kartki (ułamek jej rozmiaru): na dole, u wiszących z sufitu na górze,
+## a u rzeczy na ścianie w środku.
+func _hinge(kind: String) -> Vector2:
+	match kind:
+		"floor":
+			return Vector2(0.5, 1.0)
+		"hang":
+			return Vector2(0.5, 0.0)
+	return Vector2(0.5, 0.5)
 
 
 ## Postacie ze sceny (Characters/*, npc.gd) jako kartki. Ich pozycja i skala odpowiadają
@@ -366,8 +405,8 @@ func _add_shadows(c: Card, n: RoomNpc, foot_px: Vector2, sc: float, z: float, ne
 func _sort_cards() -> void:
 	_order = _cards.duplicate()
 	if _cards.any(func(c): return c.npc != null):
-		var doors := _order.filter(func(c): return c.kind == "door")
-		var rest := _order.filter(func(c): return c.kind != "door")
+		var doors := _order.filter(func(c): return c.kind in ["door", "ground"])
+		var rest := _order.filter(func(c): return not c.kind in ["door", "ground"])
 		rest.sort_custom(func(a, b): return a.depth > b.depth)
 		_cards.assign(doors + rest)
 	for i in _cards.size():
@@ -394,10 +433,10 @@ func _add_card(tex: Texture2D, at: Vector2, px: Vector2, pts: Array, label: Stri
 	c.img = tex.get_image()
 	if c.img.is_compressed():
 		c.img.decompress()
-	# zawias: przy podłodze, a u rzeczy wiszących na ścianie w ich środku
-	var pivot_px := at + px * Vector2(0.5, 1.0 if kind == "floor" else 0.5)
+	var pivot_px := at + px * _hinge(kind)
 	c.root = Node3D.new()
-	c.root.position = _point(pivot_px, _depth_at(pts, pivot_px.x))
+	var ground := kind == "ground"           # leży na podłodze: głębokość zależy od wiersza
+	c.root.position = _point(pivot_px, _floor_depth(pivot_px.y) if ground else _depth_at(pts, pivot_px.x))
 	add_child(c.root)
 	var mi := MeshInstance3D.new()
 	var st := SurfaceTool.new()
@@ -408,7 +447,8 @@ func _add_card(tex: Texture2D, at: Vector2, px: Vector2, pts: Array, label: Stri
 		for k in [i, i + 1]:
 			var x: float = at.x + px.x * k / float(n)
 			for v in [0.0, 1.0]:
-				corner.append(_point(Vector2(x, at.y + px.y * v), _depth_at(pts, x)) - c.root.position)
+				var y: float = at.y + px.y * v
+				corner.append(_point(Vector2(x, y), _floor_depth(y) if ground else _depth_at(pts, x)) - c.root.position)
 		for k in [0, 2, 1, 1, 2, 3]:
 			st.add_vertex(corner[k])
 			c.tris.append(corner[k])
@@ -461,7 +501,7 @@ var _scan_marks: Control
 
 ## Przedmioty z trybu skanowania, od lewej (postacie nie mają znaczników).
 func scan_items() -> Array:
-	var out := _cards.filter(func(c): return not c.npc and c.root.visible and not c.tris.is_empty())
+	var out := _cards.filter(func(c): return not c.npc and not c.decor and c.root.visible and not c.tris.is_empty())
 	out.sort_custom(func(a, b): return _card_mid(a).x < _card_mid(b).x)
 	return out
 
@@ -521,7 +561,7 @@ func _card_at(screen: Vector2) -> Card:
 			var p := Vector2(_vp.x - hit.x / hit.z * _f, _vp.y + hit.y / hit.z * _f)      # piksel obrazu
 			var uv := ((p - c.at) / c.px).clamp(Vector2.ZERO, Vector2.ONE * 0.9999)
 			if c.img.get_pixelv(Vector2i(uv * Vector2(c.img.get_size()))).a > 0.4:
-				return c
+				return null if c.decor else c
 			break
 	return null
 
@@ -610,6 +650,9 @@ func _click(c: Card) -> void:
 		var x := c.root.position.x
 		for a in [0.02, -0.02, 0.015, 0.0]:
 			tw.tween_property(c.root, "position:x", x + a, 0.05)
+	elif c.kind == "ground":                # część podłogi: tylko błysk
+		Sfx.play_item_click()
+		tw.tween_method(func(v): c.mat.set_shader_parameter("flash", v), 0.35, 0.0, 0.2)
 	else:
 		Sfx.play_item_click()
 		for a in [0.06, -0.04, 0.0]:
@@ -617,6 +660,10 @@ func _click(c: Card) -> void:
 	await tw.finished
 	_busy = false
 	var key := "%s/%s" % [room_id, c.id]
+	if c.action == "present_machine":
+		GameState.examined[key] = true
+		Hud.open_present_machine()
+		return
 	var t := c.timeline
 	if GameState.examined.has(key) and c.timeline_repeat != "":
 		t = c.timeline_repeat
@@ -668,7 +715,7 @@ func _assemble() -> void:
 	_set_hover(null)
 	_busy = true
 	for c in _cards:
-		c.root.rotation = Vector3(-PI / 2, 0, 0) if c.kind == "floor" else Vector3.ZERO
+		c.root.rotation = Vector3(-PI / 2, 0, 0) if c.kind in ["floor", "hang"] else Vector3.ZERO
 		c.root.scale = Vector3.ONE * 0.01
 		for sh in c.shadows:
 			sh.scale = Vector3.ONE * 0.0001
@@ -680,14 +727,14 @@ func _assemble() -> void:
 		for sh in c.shadows:
 			tw.tween_property(sh, "scale", Vector3.ONE, 0.01).set_delay(t + POP * 0.7)
 		match c.kind:
-			"door":                             # jest już namalowana w tle
+			"door", "ground":                   # jest już namalowana w tle
 				tw.tween_property(c.root, "scale", Vector3.ONE, 0.01).set_delay(0.15 + FOLD)
 			"wall":                             # wyskakuje ze środka
 				tw.tween_property(c.root, "scale", Vector3.ONE, POP).set_delay(t).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-				t += POP_STEP
-			_:                                  # wstaje z podłogi
+				t += _pop_step
+			_:                                  # wstaje z podłogi / opada z sufitu
 				tw.tween_property(c.root, "scale", Vector3.ONE, 0.02).set_delay(t)
 				tw.tween_property(c.root, "rotation:x", 0.0, POP).set_delay(t).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-				t += CAST_STEP if c.npc else POP_STEP
+				t += CAST_STEP if c.npc else _pop_step
 	await tw.finished
 	_busy = false

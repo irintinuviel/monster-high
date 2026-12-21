@@ -47,6 +47,14 @@ Room            (room.gd: room_id, display_name, assemble_on_enter, music, first
 - **Hotspot**: obrysuj obiekt na tle narzędziem polygon (zaznacz `Shape` → kliknij punkty). Pola: `label` (nazwa po najechaniu), `timeline` (oś po kliknięciu), `timeline_repeat` (przy kolejnych kliknięciach), `target_room` (jeśli to wyjście), `show_if`.
 - `assemble_on_enter` = propsy pojawiają się po kolei z animacją przy wejściu.
 
+## Pokoje 3D (pop-up, jak w Danganronpie)
+
+`dorm_frankie`, `entrance`, `biteology`, `school_shop`, `pool`, `casketball_court` i `locker_room` używają `popup_room.gd`: tło jest rzutowane na bryłę 3D, a przedmioty to płaskie wycinki PNG ustawione na swojej głębokości. Opis pokoju (głębokości, nazwy, osie czasu): `game/data/popup_rooms.gd`.
+
+**Podmiana przedmiotu na dokładniejszy (np. z Gemini):** nadpisz plik w `art/rooms_3d/<pokój>/` pod tą samą nazwą, np. `desk.png`. Obrazek musi mieć **przezroczyste tło** i być przycięty do przedmiotu; rozdzielczość jest dowolna, gra sama wpasuje go w miejsce oryginału. Zachowaj podobne proporcje i kąt widzenia (najlepiej wyślij do Gemini stary wycinek jako wzór). `jar_frogs.png` i `jar_empty.png` to ten sam słój, więc podmieniaj je parą.
+
+Miejsce i wielkość przedmiotu zmieniasz w `game/data/popup_<pokój>.gd` (`POS`, `SIZE`), odległość od kamery w `depth`.
+
 ## Mapa
 
 `game/ui/map.tscn`: trzy piętra (Parter, Piętro 2, Katakumby) z obrazkami z `art/maps/`. Każdy pokój to niewidzialny przycisk `MapButton` z polem `room_id`; w edytorze widać żółte ramki, które można przesuwać. Pokoje bez gotowej sceny są nieaktywne. Klawisz **M**.
