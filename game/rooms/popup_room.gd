@@ -405,8 +405,8 @@ func _add_shadows(c: Card, n: RoomNpc, foot_px: Vector2, sc: float, z: float, ne
 func _sort_cards() -> void:
 	_order = _cards.duplicate()
 	if _cards.any(func(c): return c.npc != null):
-		var doors := _order.filter(func(c): return c.kind == "door")
-		var rest := _order.filter(func(c): return c.kind != "door")
+		var doors := _order.filter(func(c): return c.kind in ["door", "ground"])
+		var rest := _order.filter(func(c): return not c.kind in ["door", "ground"])
 		rest.sort_custom(func(a, b): return a.depth > b.depth)
 		_cards.assign(doors + rest)
 	for i in _cards.size():
@@ -435,7 +435,8 @@ func _add_card(tex: Texture2D, at: Vector2, px: Vector2, pts: Array, label: Stri
 		c.img.decompress()
 	var pivot_px := at + px * _hinge(kind)
 	c.root = Node3D.new()
-	c.root.position = _point(pivot_px, _depth_at(pts, pivot_px.x))
+	var ground := kind == "ground"           # leży na podłodze: głębokość zależy od wiersza
+	c.root.position = _point(pivot_px, _floor_depth(pivot_px.y) if ground else _depth_at(pts, pivot_px.x))
 	add_child(c.root)
 	var mi := MeshInstance3D.new()
 	var st := SurfaceTool.new()
@@ -446,7 +447,8 @@ func _add_card(tex: Texture2D, at: Vector2, px: Vector2, pts: Array, label: Stri
 		for k in [i, i + 1]:
 			var x: float = at.x + px.x * k / float(n)
 			for v in [0.0, 1.0]:
-				corner.append(_point(Vector2(x, at.y + px.y * v), _depth_at(pts, x)) - c.root.position)
+				var y: float = at.y + px.y * v
+				corner.append(_point(Vector2(x, y), _floor_depth(y) if ground else _depth_at(pts, x)) - c.root.position)
 		for k in [0, 2, 1, 1, 2, 3]:
 			st.add_vertex(corner[k])
 			c.tris.append(corner[k])
@@ -648,6 +650,9 @@ func _click(c: Card) -> void:
 		var x := c.root.position.x
 		for a in [0.02, -0.02, 0.015, 0.0]:
 			tw.tween_property(c.root, "position:x", x + a, 0.05)
+	elif c.kind == "ground":                # część podłogi: tylko błysk
+		Sfx.play_item_click()
+		tw.tween_method(func(v): c.mat.set_shader_parameter("flash", v), 0.35, 0.0, 0.2)
 	else:
 		Sfx.play_item_click()
 		for a in [0.06, -0.04, 0.0]:
@@ -722,7 +727,7 @@ func _assemble() -> void:
 		for sh in c.shadows:
 			tw.tween_property(sh, "scale", Vector3.ONE, 0.01).set_delay(t + POP * 0.7)
 		match c.kind:
-			"door":                             # jest już namalowana w tle
+			"door", "ground":                   # jest już namalowana w tle
 				tw.tween_property(c.root, "scale", Vector3.ONE, 0.01).set_delay(0.15 + FOLD)
 			"wall":                             # wyskakuje ze środka
 				tw.tween_property(c.root, "scale", Vector3.ONE, POP).set_delay(t).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
