@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://duvjcib2nv234"]
 
-[ext_resource type="Script" path="res://game/tools/fight_test.gd" id="1"]
+[ext_resource type="Script" uid="uid://d4beauma8oudh" path="res://game/tools/fight_test.gd" id="1"]
 
-[node name="fight_test" type="Node"]
+[node name="fight_test" type="Node" unique_id=1921453123]
 script = ExtResource("1")

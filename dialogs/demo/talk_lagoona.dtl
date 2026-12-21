@@ -2,7 +2,7 @@
 Lagoona (kind): G'day! Lagoona Blue. First time here, yeah?
 [signal arg="intro Lagoona"]
 Frankie: Yes. I'm Frankie. You don't know how you got here either?
-[voice path="res://audio/voice/LAG/LAG_EMBARASSED.wav" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_EMBARASSED.wav" volume="0.0" bus="Voice"]
 Lagoona (nervous): Not a clue. And I'm drying out a bit. Fish out of water... literally.
 Lagoona (apologetic): The brochure had a **pool**. Once we can get out of this hall, that's where I'm going.
 Lagoona (kind): I've got some little froggy mates who'd love it too. Don't laugh!
@@ -14,6 +14,6 @@ set {ch0.poznana_Lagoona} = true
 leave --All--
 [end_timeline]
 label again
-[voice path="res://audio/voice/LAG/LAG_DAMN.wav" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_DAMN.wav" volume="0.0" bus="Voice"]
 Lagoona (nervous): Still no water anywhere. If you find a tap, you're my hero.
 leave --All--

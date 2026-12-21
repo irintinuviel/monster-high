@@ -1,11 +1,9 @@
-[gd_resource type="Resource" script_class="EvidenceItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="EvidenceItem" format=3 uid="uid://dsk7en4k3688u"]
 
-[ext_resource type="Script" path="res://game/data/evidence_item.gd" id="1"]
+[ext_resource type="Script" uid="uid://tuwa1o56nrkb" path="res://game/data/evidence_item.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
 id = "ch1_raport"
 title = "Monstromi's Report #1"
-description = "Lagoona Blue, time of death around 2:00 AM. Head injury from hitting a hard surface. No water in the lungs. Stamped: \"Sleeping sweetly ♥\"."
-chapter = 1
-order = 0
+description = "Lagoona Blue, time of death around 2:00 AM. Head injury from hitting a hard surface. No water in the lungs."

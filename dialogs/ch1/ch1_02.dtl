@@ -7,7 +7,7 @@ leave Clawdeen
 set {ch1.zbrodnia} = true
 [signal arg="sfx body_found"]
 join Draculaura (scared) center
-[voice path="res://audio/voice/DRA/DRA_OMYGOTH.wav" bus="Voice"]
+[voice path="res://audio/voice/DRA/DRA_OMYGOTH.wav" volume="0.0" bus="Voice"]
 Draculaura (scared): Blood... so much blood...
 leave Draculaura
 [signal arg="sfx announce_chime"]
@@ -26,10 +26,9 @@ join Monstromi (amused) center
 Monstromi (amused): Shhh, our little mermaid is only sleeping.
 leave Monstromi
 [signal arg="file 1 Lagoona ch1_raport"]
-The victim is Lagoona Blue. Time of death: around 2:00 AM.
+The victim is Lagoona Blue. Time of death\: around 2\:00 AM.
 [signal arg="file situation"]
-Cause of death: a head injury from hitting a hard surface. There's no water in her lungs.
-And at the bottom, a little stamp... "Sleeping sweetly ♥".
+Cause of death\: a head injury from hitting a hard surface. There's no water in her lungs.
 [signal arg="file off"]
 [signal arg="bullet ch1_raport"]
 "[color=#ff9fd2]Monstromi's Report #1[/color]" has been added to the Truth Bullets section of your iCoffin.
