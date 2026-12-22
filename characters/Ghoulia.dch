@@ -77,6 +77,24 @@
 "offset": Vector2(0, 0),
 "scale": 1,
 "scene": ""
+},
+"sad": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/GHO/GHO_07_sad.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"sigh": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/GHO/GHO_08_sigh.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
 }
 },
 "scale": 1.529
