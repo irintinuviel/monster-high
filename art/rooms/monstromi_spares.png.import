@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://coq2db53vlmss"
-path="res://.godot/imported/37_monstromi_spares_upscayl_3x_high-fidelity-4x.png-5ebc0dd36abb59cffddc7edee4db4cfa.ctex"
+uid="uid://cvt5vsgu250ad"
+path="res://.godot/imported/monstromi_spares.png-a9a63b7e22ca03fd093f3bbf37430f0a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/rooms/37_monstromi_spares_upscayl_3x_high-fidelity-4x.png"
-dest_files=["res://.godot/imported/37_monstromi_spares_upscayl_3x_high-fidelity-4x.png-5ebc0dd36abb59cffddc7edee4db4cfa.ctex"]
+source_file="res://art/rooms/monstromi_spares.png"
+dest_files=["res://.godot/imported/monstromi_spares.png-a9a63b7e22ca03fd093f3bbf37430f0a.ctex"]
 
 [params]
 

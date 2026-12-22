@@ -621,6 +621,55 @@
       "width": 7.0
     }
   ],
+  "b": [
+    {
+      "doors": [
+        {
+          "label": "Stairs to 1F",
+          "normal": [
+            -0.0000000874227765734759,
+            -1.0
+          ],
+          "side": "back",
+          "style": "passage",
+          "target": "hall_east",
+          "world": [
+            0.0,
+            0.0
+          ],
+          "z": 0.0
+        },
+        {
+          "label": "Concert Hall",
+          "normal": [
+            0.0,
+            1.0
+          ],
+          "side": "end",
+          "style": "crypt",
+          "target": "concert_hall",
+          "width": 3.4,
+          "world": [
+            0.0,
+            -22.0
+          ],
+          "z": 0.0
+        }
+      ],
+      "fwd": [
+        0.0,
+        -1.0
+      ],
+      "id": "catacombs",
+      "length": 22.0,
+      "name": "Catacombs",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "width": 7.0
+    }
+  ],
   "dorms": [
     {
       "doors": [

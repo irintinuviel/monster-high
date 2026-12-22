@@ -1,11 +1,11 @@
 extends Node
-## Zapisuje układ korytarzy 3D (parter i 2. piętro: położenie, długość, drzwi po wyrównaniu
+## Zapisuje układ korytarzy 3D (parter, 2. piętro, akademik i katakumby: położenie, długość, drzwi po wyrównaniu
 ## do przęseł) do art/maps/layout3d.json - z tego tools/map3d/bake_map3d.py rysuje mapę.
 ## Uruchom po zmianie korytarzy (corridor_network.gd, hall_2f.tscn):
 ##   Godot_console.exe --headless --path . res://tools/map3d/export_layout3d.tscn
 
 const OUT := "res://art/maps/layout3d.json"
-const FLOORS := {"1f": "res://game/rooms/hall_west.tscn", "2f": "res://game/rooms/hall_2f.tscn", "dorms": "res://game/rooms/dorms.tscn"}
+const FLOORS := {"1f": "res://game/rooms/hall_west.tscn", "2f": "res://game/rooms/hall_2f.tscn", "dorms": "res://game/rooms/dorms.tscn", "b": "res://game/rooms/catacombs.tscn"}
 
 
 func _ready() -> void:

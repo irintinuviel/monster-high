@@ -2,6 +2,8 @@ extends "res://game/ui/trial_question.gd"
 ## VOTING TIME: głosowanie na końcu rozprawy (jak w Danganronpie), w stylu Monster High.
 ## Dane: game/data/votes.gd. Start: sygnał "vote <id>" (Hud.vote). Dialog czeka, aż głos będzie dobry.
 ##
+## 0. Wejście: na rozmytej posadzce sali rozpraw z dołu wjeżdża iCoffin obrócony bokiem, na jego ekranie już jest głosowanie;
+##    kamera najeżdża na ekran, aż wypełni cały obraz.
 ## 1. Siatka skulette wszystkich miejsc na sali; po prawej wielki sprite wskazanej osoby i jej imię.
 ##    Nieobecni (zmarli) są przygaszeni i przekreśleni szwem. Mysz: najedź i kliknij. Klawiatura / pad:
 ##    strzałki (krzyżak) = wybór, Enter (A) = głos. Zegar; koniec czasu = pomyłka.
@@ -21,6 +23,15 @@ const PATTERN := preload("res://art/ui/whos_left_pattern.png")   # różowe ikon
 const BAND := preload("res://art/ui/free_time/band.png")         # pasy argyle z przeszyciem
 const SKUL_PATH := "res://art/ui/skulettes/%s.png"
 const SILHOUETTE := preload("res://art/ui/trial/vote_silhouette.png")   # łysa sylwetka bez cech (unisex)
+const COFFIN := preload("res://art/ui/icoffin/v2/frame.png")    # ramka iCoffina (600x840, ekran przezroczysty)
+## iCoffin leży bokiem (obrót o 90° w prawo, ramka 840x600). Prostokąt 16:9 wpisany w jego ekran
+## zaczyna się w (148, 122) i ma 631 px szerokości; tyle razy powiększona ramka trafia ekranem
+## dokładnie w obraz 1920x1080.
+const COFFIN_K := 1920.0 / 631.0
+const COFFIN_AT := Vector2(148, 122)
+const COFFIN_HOLE := Rect2(140, 61, 640, 478)   # ekran ramki po obrocie (px ramki)
+const COFFIN_START := 0.36                      # skala na początku najazdu
+const FLOOR_BLUR := preload("res://art/ui/trial/vote_floor.png")   # rozmyta posadzka sali z oczu Frankie (znad jej mównicy)
 const HOT := Color("ff2e8b")
 const SOFT := Color("ff8fc8")
 const BLUE := Color("5ac7f2")
@@ -59,6 +70,9 @@ var _vrot := 0.0                  # obrót koła (płynnie goni -_vspin * krok)
 var _vland := 0.0                 # błysk po zatrzymaniu koła
 var _vconf: Array = []            # konfetti
 var _vig: GradientTexture2D       # winieta: ciemne brzegi ekranu
+var _vintro := 0.0                # 1 = iCoffin widać (wejście), 0 = już pełny ekran
+var _vcoffin: Control              # ramka iCoffina nad całym ekranem głosowania
+var _vfloor: TextureRect          # tło wejścia: rozmyta posadzka sali (stoi w miejscu, nie skaluje się)
 
 
 func _default_time() -> float:
@@ -107,8 +121,8 @@ func play(id: String) -> void:
 	_mood = _vd.get("music", "")
 	if _mood != "":
 		Hud.trial_music(_mood)
+	await _coffin_intro()
 	Sfx.play("question_open")
-	create_tween().tween_property(self, "_p", 1.0, 0.3)
 	var lost := false
 	while true:
 		await _flip_to(0.0)
@@ -138,6 +152,7 @@ func play(id: String) -> void:
 		out.tween_property(self, "_p", 0.0, 0.4)
 		await out.finished
 	visible = false
+	_coffin_reset()
 	_state = "off"
 	_vconf.clear()
 	_hearts.visible = true
@@ -153,6 +168,74 @@ func play(id: String) -> void:
 		Flow.mode = Flow.Mode.MENU
 		Dialogic.end_timeline()
 		Router.go_to_menu()
+
+
+## Wejście: iCoffin wjeżdża z dołu z ekranem głosowania, potem najazd na ekran aż do pełnego obrazu.
+## Cały ekran głosowania (z sercami i zegarem) jest skalowany wokół środka iCoffina.
+func _coffin_intro() -> void:
+	if _vcoffin == null:
+		_vcoffin = Control.new()
+		_vcoffin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_vcoffin.draw.connect(_draw_coffin)
+		add_child(_vcoffin)
+	move_child(_vcoffin, -1)
+	_vcoffin.visible = true
+	if _vfloor == null:
+		_vfloor = TextureRect.new()
+		_vfloor.texture = FLOOR_BLUR
+		_vfloor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_vfloor.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_vfloor.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_vfloor.size = Vector2(1920, 1080)
+		get_parent().add_child(_vfloor)
+	get_parent().move_child(_vfloor, get_index())
+	_vfloor.visible = true
+	_vfloor.modulate.a = 0.0
+	create_tween().tween_property(_vfloor, "modulate:a", 1.0, 0.25)
+	_p = 1.0
+	_vintro = 1.0
+	var mid := (Vector2(420, 300) - COFFIN_AT) * COFFIN_K    # środek iCoffina w układzie ekranu głosowania
+	pivot_offset = mid
+	var start := Vector2(960, 540) - mid
+	position = start + Vector2(0, 1100)
+	scale = Vector2.ONE * COFFIN_START
+	rotation = deg_to_rad(-9.0)
+	Sfx.play("icoffin_open")
+	var t := create_tween().set_parallel()
+	t.tween_property(self, "position", start, 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(self, "rotation", deg_to_rad(2.0), 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await t.finished
+	await get_tree().create_timer(0.45).timeout
+	var z := create_tween().set_parallel()
+	z.tween_property(self, "position", Vector2.ZERO, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	z.tween_property(self, "scale", Vector2.ONE, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	z.tween_property(self, "rotation", 0.0, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	z.tween_property(self, "_vintro", 0.0, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	z.tween_property(_vfloor, "modulate:a", 0.0, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	await z.finished
+	_coffin_reset()
+
+
+func _coffin_reset() -> void:
+	position = Vector2.ZERO
+	scale = Vector2.ONE
+	rotation = 0.0
+	pivot_offset = Vector2.ZERO
+	_vintro = 0.0
+	if _vcoffin != null:
+		_vcoffin.visible = false
+	if _vfloor != null:
+		_vfloor.visible = false
+
+
+## Ramka iCoffina leżącego bokiem, w układzie ekranu głosowania.
+func _draw_coffin() -> void:
+	var o := (Vector2(840, 0) - COFFIN_AT) * COFFIN_K
+	_vcoffin.draw_set_transform(o + Vector2(-14, 22), PI / 2.0, Vector2.ONE * COFFIN_K)   # cień
+	_vcoffin.draw_texture(COFFIN, Vector2.ZERO, Color(0, 0, 0, 0.5))
+	_vcoffin.draw_set_transform(o, PI / 2.0, Vector2.ONE * COFFIN_K)
+	_vcoffin.draw_texture(COFFIN, Vector2.ZERO)
+	_vcoffin.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 func _build_vote() -> void:
@@ -389,6 +472,11 @@ func _draw() -> void:
 		return
 	var a := _p
 	var t := Time.get_ticks_msec() / 1000.0
+	if _vintro > 0.0:
+		# przy wejściu: tło na całym ekranie iCoffina (wokół niego rozmyta posadzka, _vfloor)
+		var hole := Rect2((COFFIN_HOLE.position - COFFIN_AT) * COFFIN_K, COFFIN_HOLE.size * COFFIN_K)
+		draw_rect(hole, NIGHT)
+		draw_texture_rect(PATTERN, hole, true, Color(1, 1, 1, 0.55))
 	draw_rect(Rect2(0, 0, 1920, 1080), Color(NIGHT, 0.97 * a))
 	draw_texture_rect(PATTERN, Rect2(0, 0, 1920, 1080), true, Color(1, 1, 1, 0.55 * a))
 	if _vphase == "pick" or _vphase == "results":

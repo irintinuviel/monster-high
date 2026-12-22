@@ -23,6 +23,7 @@ const CATEGORIES := {
 	"impact": "Low impacts / thuds",
 	"sequence": "Sequences (steps, knocks…)",
 	"ambience": "Long ambience / loops",
+	"#drv3_trial": "DRV3: Class Trial sounds",
 	"#assigned": "Assigned to a slot",
 	"#free": "Not assigned yet",
 }
@@ -57,6 +58,11 @@ const HINTS := [
 	[["Footsteps", "Walk, footsteps", "Run"], "door"],
 ]
 
+## Prawa lista: wszystkie sloty albo tylko sloty rozprawy (przedrostki niżej).
+const SLOT_FILTERS := {"": "All slots", "#trial": "Class Trial slots only"}
+const TRIAL_PREFIXES := ["trial_", "debate_", "question_", "anagram_", "fight_", "heart_", "lucky_",
+		"session_", "prep_", "skill_", "screen_"]
+
 ## etykiety, które nic nie mówią - pomijane w skrócie na liście
 const GENERIC := ["Sound effect", "Music", "Musical instrument", "Speech"]
 
@@ -70,6 +76,7 @@ var _list: ItemList
 var _slot_list: ItemList
 var _search: LineEdit
 var _cat: OptionButton
+var _slot_filter: OptionButton
 var _autoplay: CheckBox
 var _title: Label
 var _info: RichTextLabel
@@ -229,7 +236,18 @@ func _build() -> void:
 	_button(play_row, "▶ Play (Space)", _play_current)
 	_button(play_row, "■ Stop", _player.stop)
 
-	right.add_child(_label("GAME SLOTS  -  pick one, then Enter / Assign", 22, PINK))
+	var slot_head := HBoxContainer.new()
+	right.add_child(slot_head)
+	var sl := _label("GAME SLOTS  -  pick one, then Enter / Assign", 22, PINK)
+	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slot_head.add_child(sl)
+	_slot_filter = OptionButton.new()
+	_slot_filter.add_theme_font_size_override("font_size", 18)
+	for k in SLOT_FILTERS:
+		_slot_filter.add_item(SLOT_FILTERS[k])
+		_slot_filter.set_item_metadata(_slot_filter.item_count - 1, k)
+	_slot_filter.item_selected.connect(func(_i): _refresh_slots())
+	slot_head.add_child(_slot_filter)
 	_slot_list = ItemList.new()
 	_slot_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_slot_list.add_theme_font_size_override("font_size", 18)
@@ -287,6 +305,8 @@ func _refresh_list() -> void:
 			continue
 		if cat == "#free" and not slots.is_empty():
 			continue
+		if cat == "#drv3_trial" and not _is_drv3_trial(inf):
+			continue
 		if cat != "" and not cat.begins_with("#") and inf.get("category", "") != cat:
 			continue
 		var tag_names := PackedStringArray()
@@ -320,6 +340,14 @@ func _refresh_slots() -> void:
 	custom.sort()
 	for k in custom:
 		_slots.append(k)
+	if _slot_filter and _slot_filter.get_item_metadata(_slot_filter.selected) == "#trial":
+		var only := PackedStringArray()
+		for k in _slots:
+			for pre in TRIAL_PREFIXES:
+				if k.begins_with(pre):
+					only.append(k)
+					break
+		_slots = only
 	_slot_list.clear()
 	for k in _slots:
 		var file: String = Sfx.map.get(k, "")
@@ -329,6 +357,14 @@ func _refresh_slots() -> void:
 	var at := _slots.find(sel)
 	if at >= 0:
 		_slot_list.select(at)
+
+
+## Dźwięk z rozpraw DRV3 (tak opisuje go audio/sfx_library/ai_tags.json).
+func _is_drv3_trial(inf: Dictionary) -> bool:
+	for t in inf.get("tags", []):
+		if String(t[0]) == "DRV3 Class Trial":
+			return true
+	return false
 
 
 func _current() -> String:

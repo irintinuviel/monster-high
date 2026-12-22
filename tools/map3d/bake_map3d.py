@@ -1,4 +1,4 @@
-"""Mapa 2. piętra zgodna z korytarzami 3D.
+"""Mapa 2. piętra i katakumb (B) zgodna z korytarzami 3D.
 Parter (1F) rysuje teraz bake_map_1f.py według planu art/maps/plan_1f.png; tu jest pomijany.
 
 Czyta:
@@ -7,7 +7,10 @@ Czyta:
                             Edytujesz ręcznie. Gdy pliku nie ma (albo --reset), skrypt sam
                             dobiera pokoje: każdy za swoimi drzwiami.
                             "to": ["pool"] = przejście (przerwa w ścianie) do sąsiedniego pokoju.
-Zapisuje art/maps/game/<piętro>.png i <piętro>_ids.png oraz podmienia wpisy 1f i 2f
+                            "hidden": true = ukryte miejsce (przerywany kontur, kratka wokół, bez przejść).
+                            "pipes": true = piszczałki organów przy górnej ścianie (sala koncertowa).
+                            Katakumby (b) mają pokoje wpisane tylko ręcznie.
+Zapisuje art/maps/game/<piętro>.png i <piętro>_ids.png oraz podmienia wpisy 2f i b
 w game/ui/map_data.gd (pozostałe piętra zostają). Styl jak w starej mapie.
 
 usage (w folderze gry):  python tools/map3d/bake_map3d.py [--reset [1f|2f]]
@@ -24,8 +27,8 @@ OUT = os.path.join(GAME, "art/maps/game")
 DATA = os.path.join(GAME, "game/ui/map_data.gd")
 
 RES = 0.5                      # metry na komórkę mapy
-SCALE = {"1f": 5, "2f": 7}     # px obrazka na komórkę
-TITLES = {"1f": "Ground Floor", "2f": "Second Floor"}
+SCALE = {"1f": 5, "2f": 7, "b": 11, "3f": 9}     # px obrazka na komórkę
+TITLES = {"1f": "Ground Floor", "2f": "Second Floor", "b": "Catacombs"}
 COR = np.array([236, 224, 247])
 ROOM = np.array([192, 146, 226])
 LINE = np.array([46, 18, 66])
@@ -33,7 +36,8 @@ STAIR = np.array([214, 196, 236])
 GLOW = np.array([176, 98, 240])
 
 # drzwi do korytarza innego piętra = schody na mapie ("@<numer piętra w map_data>")
-STAIRS = {"hall_2f": ("@1", "2F"), "hall_west": ("@0", "1F"), "attic": ("@2", "3F"), "catacombs": ("@3", "B")}
+STAIRS = {"hall_2f": ("@1", "2F"), "hall_west": ("@0", "1F"), "hall_east": ("@0", "1F"), "attic": ("@2", "3F"),
+          "catacombs": ("@3", "B")}
 # pokoje bez drzwi na korytarz: obok którego pokoju leżą (tylko przy --reset)
 CHILDREN = {"1f": {"kitchen": "creepateria", "backstage": "aula", "pool": "locker_room", "bathrooms": "pool"}}
 # przejścia między pokojami (tylko przy --reset; potem pole "to" w rooms3d.json)
@@ -266,8 +270,10 @@ def rect_out(wx, wz, out, along, span, depth):
 
 def bake(key, segs, rooms):
     S = SCALE[key]
-    W = segs[0]["width"]
+    W = segs[0]["width"] if segs else 0.0          # piętro bez korytarza (3F): same pokoje
     rects = [seg_rect(s, W + 1.0) for s in segs] + [r for rm in rooms for r in rm["rects"]]
+    # ukryte miejsca mają ramkę 2 m: obrazek większy, żeby poświata się nie ucinała
+    rects += [[r[0] - 2.0, r[1] - 2.0, r[2] + 2.0, r[3] + 2.0] for rm in rooms if rm.get("hidden") for r in rm["rects"]]
     mx = min(r[0] for r in rects) - 3
     mz = min(r[1] for r in rects) - 3
     Mx = max(r[2] for r in rects) + 3
@@ -349,17 +355,56 @@ def bake(key, segs, rooms):
             half = 1.25 / RES
             keep = np.abs((xx if horiz else yy) - mid) <= half
             gap[yy[keep], xx[keep]] = True
+    # ukryte miejsca: przerywany kontur, a wokół ciemna kratka w przerywanej ramce
+    hidden = np.zeros_like(is_room)
+    frame = np.zeros_like(is_room)
+    for rm in rooms:
+        if rm.get("hidden"):
+            m = L == room_idx[rm["id"]]
+            hidden |= m
+            yy, xx = np.where(m)
+            pad = int(round(2.0 / RES))
+            fy0, fy1 = max(0, yy.min() - pad), min(gh, yy.max() + 1 + pad)
+            fx0, fx1 = max(0, xx.min() - pad), min(gw, xx.max() + 1 + pad)
+            frame[fy0:fy1, fx0:fx1] = True
+    frame &= L == 0
     img = np.zeros((gh, gw, 4), np.float32)
+    if frame.any():
+        yy, xx = np.indices((gh, gw))
+        chk = ((yy + xx) % 2 == 0)
+        img[frame, :3] = np.where(chk[frame][:, None], [74, 52, 94], [58, 40, 76])
+        img[frame, 3] = 255
+        fe = frame & ~(np.roll(frame, 1, 0) & np.roll(frame, -1, 0) & np.roll(frame, 1, 1) & np.roll(frame, -1, 1))
+        dash = ((yy + xx) // 2) % 2 == 0
+        img[fe & dash, :3] = [214, 196, 236]
     img[L == 1, :3] = COR
     img[is_room, :3] = ROOM
     img[stair, :3] = STAIR
     rows = np.arange(gh)[:, None] % 3 == 0
     img[stair & np.broadcast_to(rows, stair.shape), :3] = LINE
     img[outline, :3] = LINE
+    if hidden.any():
+        yy, xx = np.indices((gh, gw))
+        dash = ((yy + xx) // 2) % 2 == 0
+        img[hidden & outline & ~dash, :3] = ROOM
+        img[hidden & outline & dash, :3] = [236, 224, 247]
     img[gap, :3] = COR
     img[L > 0, 3] = 255
     big = np.repeat(np.repeat(img, S, 0), S, 1)
-    sil = np.repeat(np.repeat((L > 0).astype(np.float32), S, 0), S, 1)
+    # piszczałki organów: ciemne pionowe paski przy górnej ścianie, najdłuższe na środku
+    for rm in rooms:
+        if not rm.get("pipes"):
+            continue
+        yy, xx = np.where(L == room_idx[rm["id"]])
+        top = (yy.min() + 1) * S
+        cx = (xx.min() + xx.max() + 1) / 2 * S
+        n, step = 9, S * 0.9
+        for i in range(n):
+            k = abs(i - (n - 1) / 2) / ((n - 1) / 2)
+            ln = int(S * (5.0 - 2.4 * k))
+            x = int(cx + (i - (n - 1) / 2) * step)
+            big[top + 2:top + 2 + ln, x - max(1, S // 5):x + max(1, S // 5) + 1, :3] = LINE
+    sil = np.repeat(np.repeat(((L > 0) | frame).astype(np.float32), S, 0), S, 1)
     glow = np.clip(nd.gaussian_filter(sil, 2.6 * S) * 1.9, 0, 1) * 0.85
     out = np.zeros_like(big)
     out[..., :3] = GLOW
@@ -422,7 +467,7 @@ def main():
             f.write("}\n")
         print("zapisano", ROOMS, "(od nowa:", ", ".join(redo) + ")")
     text = open(DATA, encoding="utf-8").read().split("\n")
-    for key in ("2f",):                    # 1f: bake_map_1f.py
+    for key in ("2f", "b"):                # 1f: bake_map_1f.py
         segs, rooms = list(layout[key]), list(rooms_all[key])
         places = {}
         if key == "1f" and "dorms" in layout:
@@ -437,9 +482,10 @@ def main():
         for i, l in enumerate(text):
             if l.startswith('\t{"key": "%s"' % key):
                 text[i] = line
-    text[0] = "## Generated by _backup_placeholdery/bake_map.py (3F, B) tools/map3d/bake_map_1f.py (1F) and tools/map3d/bake_map3d.py (2F) - do not edit by hand."
+    text[0] = "## Generated by tools/map3d/bake_map_1f.py (1F), tools/map3d/bake_map3d.py (2F, B) and tools/map3d/bake_map_3f.py (3F) - do not edit by hand."
     open(DATA, "w", encoding="utf-8", newline="\n").write("\n".join(text))
     print("gotowe")
 
 
-main()
+if __name__ == "__main__":
+    main()

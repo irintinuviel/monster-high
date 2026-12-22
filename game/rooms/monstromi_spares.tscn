@@ -1,0 +1,129 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
+[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
+[ext_resource type="Texture2D" path="res://art/rooms/monstromi_spares.png" id="bg"]
+
+; 3. piętro (strych). Tło: art/rooms/monstromi_spares.png (4128x2304, w scenie x0.697674).
+
+[node name="monstromi_spares" type="Node2D"]
+script = ExtResource("room")
+room_id = "monstromi_spares"
+display_name = "Monstromi's Spares"
+assemble_on_enter = false
+exit_room = "camera_room"
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.697674, 0.697674)
+texture = ExtResource("bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+
+[node name="Passage" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Camera Room"
+target_room = "camera_room"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Passage"]
+polygon = PackedVector2Array(1060.5, 362.8, 1325.6, 362.8, 1325.6, 976.7, 1060.5, 976.7)
+
+[node name="CameraLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "spares_camera_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
+polygon = PackedVector2Array(69.8, 90.7, 460.5, 90.7, 460.5, 397.7, 69.8, 397.7)
+
+[node name="CameraRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Security Camera"
+timeline = "spares_camera_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
+polygon = PackedVector2Array(2483.7, 90.7, 2832.6, 90.7, 2832.6, 397.7, 2483.7, 397.7)
+
+[node name="BigScreen" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Big Screen"
+timeline = "spares_big_screen"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BigScreen"]
+polygon = PackedVector2Array(1465.1, 376.7, 1918.6, 376.7, 1918.6, 690.7, 1465.1, 690.7)
+
+[node name="Doll" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monstromi Doll"
+timeline = "spares_doll"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Doll"]
+polygon = PackedVector2Array(1241.9, 927.9, 1625.6, 927.9, 1625.6, 1269.8, 1241.9, 1269.8)
+
+[node name="Shelf" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Spare Parts"
+timeline = "spares_shelf"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Shelf"]
+polygon = PackedVector2Array(34.9, 544.2, 572.1, 544.2, 572.1, 1269.8, 34.9, 1269.8)
+
+[node name="SewingMachine" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Sewing Machine"
+timeline = "spares_sewing_machine"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/SewingMachine"]
+polygon = PackedVector2Array(725.6, 858.1, 948.8, 858.1, 948.8, 1011.6, 725.6, 1011.6)
+
+[node name="Mannequin" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Mannequin"
+timeline = "spares_mannequin"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Mannequin"]
+polygon = PackedVector2Array(955.8, 760.5, 1088.4, 760.5, 1088.4, 1130.2, 955.8, 1130.2)
+
+[node name="Cart" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Parts Cart"
+timeline = "spares_cart"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Cart"]
+polygon = PackedVector2Array(1800.0, 1018.6, 2211.6, 1018.6, 2211.6, 1576.7, 1800.0, 1576.7)
+
+[node name="Blueprint" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Blueprint"
+timeline = "spares_blueprint"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Blueprint"]
+polygon = PackedVector2Array(2546.5, 600.0, 2832.6, 600.0, 2832.6, 1053.5, 2546.5, 1053.5)
+
+[node name="Workbench" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Robot Parts"
+timeline = "spares_robot_parts"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Workbench"]
+polygon = PackedVector2Array(2302.3, 976.7, 2797.7, 976.7, 2797.7, 1227.9, 2302.3, 1227.9)
+
+[node name="BasketLeft" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Basket of Limbs"
+timeline = "spares_basket_left"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BasketLeft"]
+polygon = PackedVector2Array(20.9, 1255.8, 348.8, 1255.8, 348.8, 1541.9, 20.9, 1541.9)
+
+[node name="BasketRight" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Stuffing Basket"
+timeline = "spares_basket_right"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BasketRight"]
+polygon = PackedVector2Array(2567.4, 1276.7, 2832.6, 1276.7, 2832.6, 1576.7, 2567.4, 1576.7)

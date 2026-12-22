@@ -47,6 +47,7 @@ const LIBRARY := preload("res://game/data/popup_library.gd")
 const CREEPATERIA := preload("res://game/data/popup_creepateria.gd")
 const KITCHEN := preload("res://game/data/popup_kitchen.gd")
 const PROJECTOR_ROOM := preload("res://game/data/popup_projector_room.gd")
+const TOILETS := preload("res://game/data/popup_toilets.gd")
 
 const ROOMS := {
 	"dorm_frankie": {
@@ -643,6 +644,41 @@ const ROOMS := {
 				"depth": [[1150, 1.52], [1670, 1.65]]},
 			{"file": "rail_r", "kind": "floor", "decor": true, "front": true, "bg": true,
 				"depth": [[2320, 1.6], [2500, 1.52]]},
+		],
+	},
+	"toilets": {
+		"dir": "res://art/rooms_3d/toilets/", "img": Vector2(4128, 2304),
+		"pos": TOILETS.POS, "size": TOILETS.SIZE, "pop_step": 0.07,
+		"vp": Vector2(1510, 840), "f": 2000.0, "ceiling": 3.4, "view": 0.78, "orbit": 0.26,
+		"walls": [[0, 1.27], [1240, 7.1], [2450, 7.1], [4128, 2.55]],
+		"items": [
+			{"file": "stalls", "label": "Stalls", "kind": "door", "timeline": "toilets_stalls",
+				"depth": [[2424, 7.05], [4128, 2.55]]},
+			{"file": "mirrors", "label": "Mirrors", "kind": "wall", "timeline": "toilets_mirrors",
+				"depth": [[195, 1.46], [1145, 5.26]]},
+			{"file": "monitor", "label": "Monitor", "kind": "wall", "timeline": "toilets_monitor",
+				"depth": [[1790, 7.05]]},
+			{"file": "poster", "label": "Poster", "kind": "wall", "timeline": "toilets_poster",
+				"depth": [[2190, 7.05]]},
+			{"file": "camera", "label": "Security Camera", "kind": "wall", "timeline": "toilets_camera",
+				"depth": [[3750, 3.0]]},
+			{"file": "soap", "id": "soap", "label": "Soap Dispenser", "kind": "wall", "timeline": "toilets_soap",
+				"depth": [[370, 1.66]]},
+			{"file": "soap2", "id": "soap", "label": "Soap Dispenser", "kind": "wall", "timeline": "toilets_soap",
+				"depth": [[816, 2.72]]},
+			# każda umywalka osobno (ten sam rysunek, przeskalowany), stoi tam, gdzie jej stopa dotyka podłogi
+			{"file": "sink4", "id": "sinks", "label": "Sinks", "kind": "floor", "timeline": "toilets_sinks",
+				"depth": [[1272, 6.03]]},
+			{"file": "sink3", "id": "sinks", "label": "Sinks", "kind": "floor", "timeline": "toilets_sinks",
+				"depth": [[1207, 4.86]]},
+			{"file": "sink2", "id": "sinks", "label": "Sinks", "kind": "floor", "timeline": "toilets_sinks",
+				"depth": [[1098, 3.48]]},
+			{"file": "trash_under", "kind": "floor", "decor": true, "depth": [[1041, 2.56]]},
+			{"file": "sink1", "id": "sinks", "label": "Sinks", "kind": "floor", "timeline": "toilets_sinks",
+				"depth": [[888, 2.19]]},
+			{"file": "trash_l", "kind": "floor", "decor": true, "depth": [[1392, 6.05]]},
+			{"file": "trash_back", "kind": "floor", "decor": true, "depth": [[2472, 6.94]]},
+			{"file": "trash_r", "kind": "floor", "decor": true, "depth": [[3795, 3.09]]},
 		],
 	},
 }

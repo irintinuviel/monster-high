@@ -1,0 +1,105 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
+[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
+[ext_resource type="Texture2D" path="res://art/rooms/camera_room.png" id="bg"]
+
+; 3. piętro (strych). Tło: art/rooms/camera_room.png (4128x2304, w scenie x0.697674).
+
+[node name="camera_room" type="Node2D"]
+script = ExtResource("room")
+room_id = "camera_room"
+display_name = "Camera Room"
+assemble_on_enter = false
+exit_room = "attic"
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.697674, 0.697674)
+texture = ExtResource("bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+
+[node name="Passage" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monstromi's Spares"
+target_room = "monstromi_spares"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Passage"]
+polygon = PackedVector2Array(188.4, 153.5, 390.7, 153.5, 390.7, 767.4, 188.4, 767.4)
+
+[node name="MonitorWall" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Monitor Wall"
+timeline = "camera_room_monitors"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/MonitorWall"]
+polygon = PackedVector2Array(948.8, 390.7, 2427.9, 390.7, 2427.9, 1088.4, 948.8, 1088.4)
+
+[node name="BigScreen" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Big Screen"
+timeline = "camera_room_big_screen"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BigScreen"]
+polygon = PackedVector2Array(1500.0, 376.7, 1855.8, 376.7, 1855.8, 641.9, 1500.0, 641.9)
+
+[node name="Desk" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Control Desk"
+timeline = "camera_room_desk"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Desk"]
+polygon = PackedVector2Array(1004.7, 1046.5, 1953.5, 1046.5, 1953.5, 1367.4, 1004.7, 1367.4)
+
+[node name="Laptop" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Laptop"
+timeline = "camera_room_laptop"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Laptop"]
+polygon = PackedVector2Array(1255.8, 962.8, 1395.3, 962.8, 1395.3, 1046.5, 1255.8, 1046.5)
+
+[node name="Recorder" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Reel Recorder"
+timeline = "camera_room_recorder"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Recorder"]
+polygon = PackedVector2Array(307.0, 955.8, 530.2, 955.8, 530.2, 1158.1, 307.0, 1158.1)
+
+[node name="ServerRack" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Server Rack"
+timeline = "camera_room_rack"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/ServerRack"]
+polygon = PackedVector2Array(2197.7, 725.6, 2441.9, 725.6, 2441.9, 1227.9, 2197.7, 1227.9)
+
+[node name="MapBoard" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "School Map"
+timeline = "camera_room_map"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/MapBoard"]
+polygon = PackedVector2Array(2546.5, 600.0, 2832.6, 600.0, 2832.6, 1053.5, 2546.5, 1053.5)
+
+[node name="Shelves" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Binders"
+timeline = "camera_room_binders"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Shelves"]
+polygon = PackedVector2Array(0.0, 655.8, 314.0, 655.8, 314.0, 1437.2, 0.0, 1437.2)
+
+[node name="FuseBox" type="Area2D" parent="Hotspots"]
+script = ExtResource("hot")
+label = "Fuse Box"
+timeline = "camera_room_fuse_box"
+
+[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/FuseBox"]
+polygon = PackedVector2Array(620.9, 739.5, 739.5, 739.5, 739.5, 914.0, 620.9, 914.0)
