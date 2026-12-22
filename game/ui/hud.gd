@@ -604,21 +604,34 @@ func _scan_room() -> bool:
 
 ## Skanowanie (Q / X): fala przechodzi przez pokój od lewej do prawej, a gdy minie rzecz do
 ## zbadania, pojawia się na niej znacznik (z dźwiękiem). Po chwili znaczniki gasną.
+## W pokojach 3D (popup_room.gd) fala idzie w głąb pokoju po ścianach, podłodze i suficie.
+## Kolejne skanowanie można zacząć dopiero, gdy zgasną znaczniki poprzedniego (SCAN_COOLDOWN).
 func scan_pulse() -> void:
-	scan_t0 = Time.get_ticks_msec() / 1000.0
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - scan_t0 < scan_wave_len + SCAN_HOLD + SCAN_FADE + SCAN_COOLDOWN:
+		Sfx.play("ui_back")
+		return
+	scan_t0 = now
 	scan_mode = true
 	scan_changed.emit(true)
 	Sfx.play("scan_on")
-	_scan_wave()
 	var room := get_tree().current_scene
+	var delays := []
+	if room != null and room.has_method("scan_wave_3d"):
+		scan_wave_len = room.scan_wave_3d()
+		delays = room.scan_screen_marks().map(func(m): return m.delay)
+	else:
+		scan_wave_len = SCAN_WAVE
+		_scan_wave()
+		for x in _scan_screen_xs():
+			if x >= 0.0 and x <= 1920.0:         # poza ekranem: bez znacznika i bez dźwięku
+				delays.append(_wave_delay(x))
 	var t0 := scan_t0
-	for x in _scan_screen_xs():
-		if x < 0.0 or x > 1920.0:
-			continue                     # poza ekranem: bez znacznika i bez dźwięku
-		get_tree().create_timer(_wave_delay(x)).timeout.connect(func():
+	for d in delays:
+		get_tree().create_timer(d).timeout.connect(func():
 			if scan_t0 == t0 and get_tree().current_scene == room:
 				Sfx.play("scan_found", 0.0, 0.04))
-	get_tree().create_timer(SCAN_WAVE + SCAN_HOLD + SCAN_FADE).timeout.connect(func():
+	get_tree().create_timer(scan_wave_len + SCAN_HOLD + SCAN_FADE).timeout.connect(func():
 		if scan_t0 == t0:
 			scan_mode = false
 			scan_changed.emit(false))
@@ -627,7 +640,9 @@ func scan_pulse() -> void:
 const SCAN_WAVE := 0.9          # czas przejścia fali przez ekran
 const SCAN_HOLD := 2.6          # jak długo znaczniki zostają po przejściu fali
 const SCAN_FADE := 0.5
+const SCAN_COOLDOWN := 1.0      # przerwa po zgaśnięciu znaczników, zanim można skanować znowu
 var scan_t0 := -100.0
+var scan_wave_len := SCAN_WAVE  # ile szła ostatnia fala (w pokojach 3D dłużej)
 
 
 func _wave_delay(screen_x: float) -> float:
@@ -724,12 +739,12 @@ func _draw_banner() -> void:
 
 ## Znacznik trybu skanowania (jak w Danganronpie): różowy romb z celownikiem, pulsuje.
 ## Rysowany przez pokoje na rzeczach do zbadania.
-func draw_scan_marker(c: CanvasItem, at: Vector2, screen_x: float) -> void:
+func draw_scan_marker(c: CanvasItem, at: Vector2, screen_x: float, delay := -1.0) -> void:
 	var t := Time.get_ticks_msec() / 1000.0
-	var age := t - scan_t0 - _wave_delay(screen_x)
+	var age := t - scan_t0 - (delay if delay >= 0.0 else _wave_delay(screen_x))
 	if age < 0.0:
 		return                                   # fala jeszcze tu nie doszła
-	var life := t - scan_t0 - SCAN_WAVE - SCAN_HOLD
+	var life := t - scan_t0 - scan_wave_len - SCAN_HOLD
 	var out := clampf(1.0 - life / SCAN_FADE, 0.0, 1.0) if life > 0.0 else 1.0
 	if out <= 0.0:
 		return

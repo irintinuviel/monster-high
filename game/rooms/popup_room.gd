@@ -36,6 +36,8 @@ uniform vec4 rect;         // polozenie i rozmiar wycinka w obrazie
 uniform vec2 vp;
 uniform float focal;
 uniform vec4 glint = vec4(0.0);     // blysk na szkle: prostokat w uv kartki (0 = brak)
+uniform float scan_d = -1.0;       // skanowanie: odległość czoła fali (m), < 0 = brak
+uniform float scan_a = 0.0;
 varying vec3 pos;
 void vertex() {
 	pos = VERTEX + origin;
@@ -63,6 +65,10 @@ void fragment() {
 		float dist = abs(g.x * 0.8 + g.y * 0.6 - t);
 		float band = smoothstep(0.10, 0.0, dist) + smoothstep(0.35, 0.0, dist) * 0.25;
 		col += vec3(1.0, 0.92, 1.0) * band * smoothstep(1.0, 0.82, dot(p, p)) * smoothstep(1.0, 0.9, g.y) * 0.3;
+	}
+	if (scan_d > 0.0) {              // czoło fali skanowania przechodzi też po przedmiotach
+		float front = smoothstep(0.45, 0.0, abs(scan_d + pos.z));
+		col += mix(vec3(1.0, 0.18, 0.6), vec3(1.0, 0.85, 0.95), front) * front * 0.7 * scan_a;
 	}
 	ALBEDO = mix(col, vec3(1.0, 0.03, 0.26), edge);
 	ALPHA = max(c.a, edge);
@@ -92,6 +98,8 @@ uniform vec2 vp;
 uniform vec2 img;
 uniform float focal;
 uniform float eye;
+uniform float scan_d = -1.0;       // skanowanie: odległość czoła fali (m), < 0 = brak
+uniform float scan_a = 0.0;
 varying vec3 pos;
 void vertex() {
 	pos = VERTEX;   // punkt w zlozonym pokoju, z niego liczone jest miejsce w obrazie
@@ -104,7 +112,22 @@ void vertex() {
 }
 void fragment() {
 	vec2 p = vec2(vp.x + pos.x / -pos.z * focal, vp.y - pos.y / -pos.z * focal) / img;
-	ALBEDO = textureGrad(tex, 1.0 - abs(1.0 - abs(p)), dFdx(p), dFdy(p)).rgb;
+	vec3 col = textureGrad(tex, 1.0 - abs(1.0 - abs(p)), dFdx(p), dFdy(p)).rgb;
+	if (scan_d > 0.0) {
+		// fala skanowania idzie w głąb pokoju: jasne czoło, za nim różowa siatka po ścianach,
+		// podłodze i suficie
+		float d = -pos.z;
+		float behind = scan_d - d;
+		float front = smoothstep(0.45, 0.0, abs(behind)) ;
+		float trail = behind > 0.0 ? exp(-behind * 0.35) : 0.0;
+		vec3 g = abs(fract(pos + 0.5) - 0.5) / max(fwidth(pos), vec3(1e-4));
+		float grid = 1.0 - clamp(min(min(g.x, g.y), g.z) - 0.5, 0.0, 1.0);
+		vec3 pink = vec3(1.0, 0.18, 0.6);
+		col = mix(col, col * 0.75 + pink * 0.25, trail * 0.6 * scan_a);
+		col += pink * grid * trail * 0.55 * scan_a;
+		col += mix(pink, vec3(1.0, 0.85, 0.95), front) * front * 0.9 * scan_a;
+	}
+	ALBEDO = col;
 }"""
 
 
@@ -476,6 +499,7 @@ func _active() -> bool:
 
 
 func _process(delta: float) -> void:
+	_update_scan(delta)
 	var mouse := get_viewport().get_mouse_position()
 	if _active():
 		var view := get_viewport().get_visible_rect().size
@@ -515,6 +539,60 @@ func _card_mid(c: Card) -> Vector3:
 	return mid / c.tris.size() + c.root.position
 
 
+## Skanowanie w 3D: fala rusza spod nóg i idzie w głąb pokoju (Hud.scan_pulse).
+const SCAN_TIME := 1.5          # tyle fala idzie do najdalszej ściany
+const SCAN_OUT := 0.7           # potem gaśnie
+const SCAN_FROM := 1.0          # m od kamery
+var _scan_t := -1.0
+
+
+func scan_wave_3d() -> float:
+	_scan_t = 0.0
+	return SCAN_TIME
+
+
+func _scan_far() -> float:
+	var far := 4.0
+	for w in _walls:
+		far = maxf(far, float(w[1]))
+	return minf(far, 30.0) + 1.0
+
+
+## Po ilu sekundach fala dochodzi do rzeczy na tej głębokości.
+func scan_delay(depth: float) -> float:
+	return clampf((depth - SCAN_FROM) / (_scan_far() - SCAN_FROM), 0.0, 1.0) * SCAN_TIME
+
+
+func _update_scan(delta: float) -> void:
+	if _scan_t < 0.0:
+		return
+	_scan_t += delta
+	var d := -1.0
+	var a := 0.0
+	if _scan_t < SCAN_TIME + SCAN_OUT:
+		d = SCAN_FROM + (_scan_far() - SCAN_FROM) * _scan_t / SCAN_TIME
+		a = 1.0 - clampf((_scan_t - SCAN_TIME) / SCAN_OUT, 0.0, 1.0)
+	else:
+		_scan_t = -1.0
+	for m in [_shell] + _cards.map(func(c): return c.mat):
+		m.set_shader_parameter("scan_d", d)
+		m.set_shader_parameter("scan_a", a)
+
+
+## Znaczniki: miejsce na ekranie i chwila, w której dochodzi do nich fala.
+func scan_screen_marks() -> Array:
+	var view := get_viewport().get_visible_rect().size
+	var out := []
+	for c in scan_items():
+		var mid := _card_mid(c)
+		if mid.z >= _cam.position.z:
+			continue
+		var s := _cam.unproject_position(mid)
+		if Rect2(Vector2.ZERO, view).grow(-20).has_point(s):
+			out.append({"at": s, "delay": scan_delay(_cam.position.z - mid.z)})
+	return out
+
+
 ## Położenia znaczników na ekranie (dla fali skanowania).
 func scan_screen_points() -> Array:
 	var view := get_viewport().get_visible_rect().size
@@ -530,8 +608,8 @@ func scan_screen_points() -> Array:
 
 
 func _draw_scan_marks() -> void:
-	for s in scan_screen_points():
-		Hud.draw_scan_marker(_scan_marks, s, s.x)
+	for s in scan_screen_marks():
+		Hud.draw_scan_marker(_scan_marks, s.at, s.at.x, s.delay)
 
 
 ## Widok przesuwa się po obrazie, a kamera jednocześnie lekko krąży, co daje głębię.
