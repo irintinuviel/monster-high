@@ -41,8 +41,11 @@ const CARD := 0.76               # wielkość karty z imieniem mówiącego (praw
 const FOCUS_COL := Color("b45cff")      # pasek skupienia (fiolet jak poświata Skupienia)
 const FOCUS_HI := Color("d9a6ff")
 const DARK := Color(0.1, 0.0, 0.14, 0.92)
-const INTRO_STEP := 0.28         # odstęp między kulami w pokazie na starcie
-const INTRO_HOLD := 1.5          # ile pokaz stoi po załadowaniu ostatniej kuli
+const INTRO_STEP := 0.3          # odstęp między kulami w pokazie na starcie
+const INTRO_HOLD := 1.1          # ile pokaz stoi po załadowaniu ostatniej kuli
+const INTRO_IN := 0.65           # smuga światła i wlot bębna, zanim zaczną się ładować kule
+const INTRO_OUT := 0.45          # bęben i kula zjeżdżają na swoje miejsce w rogu
+const INTRO_ROT := -0.2          # kule w pokazie leżą po skosie
 const SKUL_DIR := "res://art/ui/skulettes/"
 const PAD_AIM := 1250.0          # prędkość celownika na gałce (px/s)
 const PAD_DEAD := 0.18
@@ -70,6 +73,10 @@ var _hover := -1
 var _shot := {}               # błysk w szum albo w puste miejsce: {to, t, noise}
 var _fx: Control                 # efekty strzału (debate_shot.gd)
 var _fired := -1.0               # s od wystrzelenia Kuli z bębna, -1 = Kula siedzi w bębnie
+var _fire_to := Vector2(960, 540) # dokąd leci wystrzelona Kula
+var _kick := -1.0                # s od odrzutu bębna (każdy strzał), -1 = spokój
+const KICK_TIME := 0.5           # odrzut: bęben bieleje, obraca się w głąb i wraca
+const MUZZLE := Vector2(130, 962)  # skąd z bębna wylatuje strzał
 var _hud_on := true              # po dobrym trafieniu interfejs znika
 var _aim_layer: Control          # celownik, nad słowami
 var _aim_k := 0.0                # 0 = mały, 0.6 = nad słowem, 1 = nad słabym punktem
@@ -104,6 +111,7 @@ var _clock_red := false
 var _scene_bob = null
 var _frame_was := true
 var _intro_t := 0.0
+var _intro_out := 0.0            # od tej chwili pokaz zjeżdża do rogu (klik przyspiesza)
 var _cyl_rot := 0.0             # obrót bębna (animowany przy zmianie Kuli)
 var _cyl_to := 0.0
 var _pad := false               # ostatnio używany pad (zmienia podpowiedzi przy przyciskach)
@@ -319,22 +327,31 @@ func _restart() -> void:
 	_next()
 
 
-## Pokaz Kul Prawdy na starcie: bęben po lewej, Kule wjeżdżają po kolei. Klik pomija.
+## Pokaz Kul Prawdy na starcie (jak w Danganronpie V3): przez ekran przelatuje smuga światła,
+## z lewego dołu wlatuje duży szklisty bęben, a Kule wsuwają się po skosie jedna pod drugą,
+## każda z białym błyskiem. Na koniec bęben maleje do rogu, a wybrana Kula siada obok niego.
+## Klik przeskakuje od razu do zjazdu do rogu.
 func _bullet_showcase() -> void:
 	_state = "intro"
 	_intro_t = 0.0
 	_cyl_rot = 0.0
 	_cyl_to = 0.0
-	var total := INTRO_STEP * _bullets.size() + 0.35 + INTRO_HOLD
+	_intro_out = INTRO_IN + INTRO_STEP * _bullets.size() + INTRO_HOLD
 	var loaded := -1
-	while _intro_t < total and _state == "intro":
+	while _intro_t < _intro_out + INTRO_OUT:
 		await get_tree().process_frame
 		_intro_t += get_process_delta_time()
-		var k := int((_intro_t - 0.35) / INTRO_STEP)
-		if k > loaded and k < _bullets.size() and _intro_t >= 0.35:
+		if _state != "intro":            # klik: od razu zjazd do rogu
+			_state = "intro"
+			if _intro_t < _intro_out:
+				_intro_t = _intro_out
+				loaded = _bullets.size()
+		var k := int((_intro_t - INTRO_IN) / INTRO_STEP)
+		if k > loaded and k < _bullets.size() and _intro_t >= INTRO_IN:
 			loaded = k
 			_cyl_to -= TAU / 6.0
 			Sfx.play("debate_load")
+	_cyl_rot = _cyl_to
 	_state = "busy"
 
 
@@ -443,6 +460,10 @@ func _process(delta: float) -> void:
 			var landed := _shot
 			_shot = {}
 			_streak_hit(landed.to, landed.noise, landed.blocked)
+	if _kick >= 0.0:
+		_kick += delta
+		if _kick > KICK_TIME:
+			_kick = -1.0
 	if _fired >= 0.0:
 		_fired += delta
 	var over := 0.0                          # celownik rośnie nad słowami, najmocniej nad słabym punktem
@@ -638,6 +659,8 @@ func _shoot() -> void:
 		_fire(hit, _reticle)
 		return
 	_cooldown = _reload_time() * 0.45
+	_kick = 0.0
+	_fire_to = _reticle
 	_shot = {"to": _reticle, "t": 0.0, "noise": noise, "blocked": hit >= 0}
 	Sfx.play("debate_noise_shot")
 
@@ -711,6 +734,8 @@ func _fire(hit: int, at: Vector2) -> void:
 	_fx.alert(self, at)
 	await get_tree().create_timer(ALERT_TIME).timeout
 	_fired = 0.0
+	_kick = 0.0
+	_fire_to = at
 	Sfx.play("debate_shoot")
 	Hud.screen_shake(SHOT_SHAKE, 0.28, true, true)
 	await get_tree().create_timer(0.22).timeout
@@ -1303,7 +1328,7 @@ func _draw() -> void:
 		_draw_hud()
 	# błysk w szum albo w puste miejsce
 	if not _shot.is_empty():
-		var from := Vector2(2050, _shot.to.y - 60.0)
+		var from := MUZZLE                       # strzał wylatuje z bębna w rogu
 		var head: Vector2 = from.lerp(_shot.to, _shot.t)
 		var tail: Vector2 = from.lerp(_shot.to, maxf(_shot.t - 0.45, 0.0))
 		for l in [[46.0, Color(PINK, 0.25)], [26.0, Color(0.7, 0.9, 1.0, 0.6)], [12.0, Color.WHITE]]:
@@ -1337,21 +1362,98 @@ func _draw_reticle() -> void:
 
 
 func _draw_showcase() -> void:
-	var fade := clampf(_intro_t / 0.3, 0.0, 1.0)
-	draw_rect(Rect2(Vector2.ZERO, Vector2(1920, 1080)), Color(0.05, 0.0, 0.08, 0.45 * fade))
-	_draw_cylinder(Vector2(-30, 540), 330.0, _cyl_rot, fade)
+	var t := _intro_t
+	var out := _ease(clampf((t - _intro_out) / INTRO_OUT, 0.0, 1.0))
+	# lekkie przyciemnienie z lewej, żeby napisy na Kulach były czytelne
+	var dim := clampf(t / 0.4, 0.0, 1.0) * (1.0 - out)
+	draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(1100, 0), Vector2(1100, 1080), Vector2(0, 1080)]),
+			PackedColorArray([Color(0.05, 0.0, 0.08, 0.55 * dim), Color(0.05, 0.0, 0.08, 0.0),
+			Color(0.05, 0.0, 0.08, 0.0), Color(0.05, 0.0, 0.08, 0.55 * dim)]))
+	# smuga światła przez cały ekran
+	for l in [[560.0, 0.0], [880.0, 0.08]]:
+		var e := clampf((t - l[1]) / 0.32, 0.0, 1.0)
+		if e > 0.0 and e < 1.0:
+			var x1 := lerpf(-200.0, 2300.0, _ease(e))
+			var x0 := lerpf(-200.0, 2300.0, _ease(maxf(e - 0.35, 0.0) / 0.65))
+			var fa := sin(e * PI)
+			for w in [[22.0, Color(PINK, 0.25 * fa)], [9.0, Color(PINK_HI, 0.6 * fa)], [3.0, Color(1, 1, 1, fa)]]:
+				draw_line(Vector2(x0, l[0]), Vector2(x1, l[0]), w[1], w[0])
+	# bęben: wlatuje obracając się, potem maleje do rogu i zamienia w zwykły bęben interfejsu
+	var e_in := _ease(clampf((t - 0.15) / 0.5, 0.0, 1.0))
+	var c := Vector2(-520, 1320).lerp(Vector2(170, 600), e_in).lerp(Vector2(-20, 1000), out)
+	var r := lerpf(260.0, 440.0, e_in) * lerpf(1.0, 170.0 / 440.0, out)
+	var spin := (1.0 - e_in) * -2.4 + _cyl_rot
+	if e_in > 0.0:
+		_draw_glass_cylinder(c, r, spin, lerpf(-0.32, 0.0, out), lerpf(0.8, 1.0, out), e_in * (1.0 - out))
+		if out > 0.0:
+			_draw_cylinder(c, r, spin, out)
+	# Kule po skosie, jedna pod drugą
 	var n := _bullets.size()
-	var top := 540.0 - (n - 1) * 46.0
+	var h := 64.0
+	var font: Font = Fonts.BOLD
 	for k in n:
-		var t0 := 0.35 + k * INTRO_STEP
-		var e := clampf((_intro_t - t0) / 0.3, 0.0, 1.0)
+		var t0 := INTRO_IN + k * INTRO_STEP
+		var e := clampf((t - t0) / 0.28, 0.0, 1.0)
 		if e <= 0.0:
 			continue
-		var slide := 1.0 - pow(1.0 - e, 3.0)
-		var x := lerpf(-700.0, 300.0 + absf(k - (n - 1) / 2.0) * -26.0 + 40.0, slide)
-		_bullet_pill(Vector2(x, top + k * 92.0), _bullets[k].title, e, 1.25, true)
-	var title_a := clampf((_intro_t - 0.1) / 0.3, 0.0, 1.0)
-	var font: Font = Fonts.STAMP
+		var at := Vector2(250, 600 - (n - 1) * 36.0) + Vector2(34, 72) * k
+		var dir := Vector2.from_angle(INTRO_ROT)
+		var pos := at - dir * 1100.0 * pow(1.0 - e, 3.0)
+		var title: String = _bullets[k].title
+		var fs := 34
+		var w := BULLET.width(title, font, fs, h)
+		var rot := INTRO_ROT
+		var a := e
+		var sc := 1.0
+		if out > 0.0:
+			if k == _sel:            # wybrana Kula siada obok bębna w rogu
+				pos = pos.lerp(Vector2(150, 992), out)
+				rot = lerpf(INTRO_ROT, BULLET.TILT, out)
+				sc = lerpf(1.0, 58.0 / 64.0, out)
+			else:
+				pos -= dir * 500.0 * out
+				a *= 1.0 - out
+		BULLET.draw(self, pos, h * sc, w * sc, title, font, int(fs * sc), a, 1.0)
+		# biały błysk przelatujący przez świeżo załadowaną Kulę
+		var f := clampf((t - t0 - 0.12) / 0.35, 0.0, 1.0)
+		if f > 0.0 and f < 1.0 and out <= 0.0:
+			var head := pos - dir * 260.0 + dir * (w + 520.0) * f
+			var tail := head - dir * 420.0
+			var nrm := dir.orthogonal()
+			var fa := 1.0 - f
+			for l in [[30.0, Color(1, 1, 1, 0.25 * fa)], [12.0, Color(1, 1, 1, 0.85 * fa)]]:
+				draw_colored_polygon(PackedVector2Array([tail, head + nrm * l[0], head + dir * l[0] * 2.5, head - nrm * l[0]]), l[1])
+
+
+static func _ease(x: float) -> float:
+	return 1.0 - pow(1.0 - x, 3.0)
+
+
+## Duży bęben z pokazu: półprzezroczysty, różowe szkło w ukośne paski, jasny obrys,
+## spłaszczony i przechylony, jakby stał w przestrzeni.
+func _draw_glass_cylinder(c: Vector2, r: float, rot: float, tilt: float, squash: float, a: float) -> void:
+	if a <= 0.0:
+		return
+	draw_set_transform(c, tilt, Vector2(squash, 1.0))
+	draw_circle(Vector2.ZERO, r * 1.06, Color(PINK_HI, 0.18 * a))
+	draw_circle(Vector2.ZERO, r, Color(PINK, 0.3 * a))
+	var step := r * 0.09                              # ukośne paski wewnątrz tarczy
+	var d := -r + fposmod(_intro_t * 60.0, step)
+	while d < r:
+		var half := sqrt(maxf(r * r - d * d, 0.0))
+		var u := Vector2(0.7071, -0.7071)
+		var v := Vector2(0.7071, 0.7071)
+		draw_line(v * d - u * half, v * d + u * half, Color(1, 0.85, 0.95, 0.13 * a), 3.0)
+		d += step
+	for j in 6:                                       # komory: ciemne szkło z jasnym brzegiem
+		var hc := Vector2.from_angle(rot + j * TAU / 6.0) * r * 0.56
+		draw_circle(hc, r * 0.22, Color(0.16, 0.0, 0.14, 0.45 * a))
+		draw_arc(hc, r * 0.22, 0, TAU, 40, Color(1, 0.9, 0.97, 0.75 * a), 4.0, true)
+	draw_circle(Vector2.ZERO, r * 0.13, Color(0.16, 0.0, 0.14, 0.45 * a))
+	draw_arc(Vector2.ZERO, r * 0.13, 0, TAU, 32, Color(1, 0.9, 0.97, 0.7 * a), 3.0, true)
+	draw_arc(Vector2.ZERO, r, 0, TAU, 96, Color(1, 1, 1, 0.85 * a), 5.0, true)
+	draw_arc(Vector2.ZERO, r * 1.06, 0, TAU, 96, Color(PINK_HI, 0.5 * a), 3.0, true)
+	draw_set_transform(Vector2.ZERO)
 
 
 ## Interfejs w czasie debaty (jak w Danganronpie, ale różowy).
@@ -1359,13 +1461,7 @@ func _draw_hud() -> void:
 	var font: Font = Fonts.BOLD
 	if not _paused_ui:              # w pauzie (błąd, koniec okrążenia) bez Kul i przycisków
 		# --- bęben i aktualna Kula (lewy dół)
-		_draw_cylinder(Vector2(-20, 1000), 170.0, _cyl_rot, 1.0)
-		if _fired >= 0.0 and _fired < 0.3:                # Kula wyskakuje z bębna białym błyskiem
-			var k := _fired / 0.3
-			draw_circle(Vector2(-20, 1000), 175.0, Color(1, 1, 1, 0.75 * (1.0 - k)))
-			var x := 150.0 + 2100.0 * k * k
-			draw_line(Vector2(120, 995), Vector2(x + 420.0, 978), Color(1, 1, 1, 0.5 * (1.0 - k)), 18)
-			BULLET.draw(self, Vector2(x, 992), 62.0, 460.0, "", Fonts.BOLD, 10, 1.0 - k * 0.5, 1.0, -0.03, Color.WHITE)
+		_draw_hud_cylinder()
 		if not _bullets.is_empty():
 			if _fired < 0.0:
 				_bullet_pill(Vector2(150, 992), _bullets[_sel].title, 1.0, 1.0, true)
@@ -1426,6 +1522,47 @@ func _skulette(who: String) -> Texture2D:
 		var path := SKUL_DIR + who + ".png"
 		_skul[who] = load(path) if ResourceLoader.exists(path) else null
 	return _skul[who]
+
+
+## Bęben w rogu. Przy strzale (jak w Danganronpie V3) bieleje, odskakuje obracając się w głąb
+## ekranu i przekręca o komorę, a z niego wylatuje biała smuga (i Kula, gdy trafiamy w słaby punkt).
+func _draw_hud_cylinder() -> void:
+	var c := Vector2(-20, 1000)
+	var r := 170.0
+	if _kick < 0.0:
+		_draw_cylinder(c, r, _cyl_rot, 1.0)
+		return
+	var p := clampf(_kick / KICK_TIME, 0.0, 1.0)
+	var punch := sin(clampf(p * 1.7, 0.0, 1.0) * PI)       # szybko w górę i z powrotem
+	var turn := _ease(p)
+	# bęben wyskakuje z rogu do przodu (większy, bardziej na ekranie) i obraca się w głąb
+	var sc := Vector2(1.0 - 0.4 * punch, 1.0 + 0.3 * punch)
+	var at := c + Vector2(95, -55) * punch
+	var spin := _cyl_rot - TAU / 6.0 * turn                 # 6 komór: po obrocie wygląda tak samo
+	draw_set_transform(at, -0.3 * punch, sc)
+	_draw_cylinder(Vector2.ZERO, r, spin, 1.0)
+	var white := pow(1.0 - p, 1.6)
+	draw_circle(Vector2.ZERO, r * 1.08, Color(1, 1, 1, 0.85 * white))
+	for j in 6:                                             # komory przebijają przez biel
+		var hc := Vector2.from_angle(spin + j * TAU / 6.0) * r * 0.56
+		draw_arc(hc, r * 0.22, 0, TAU, 32, Color(0.35, 0.0, 0.2, 0.7 * white), 5.0, true)
+	draw_set_transform(Vector2.ZERO)
+	# biała smuga z wylotu w stronę celu
+	var dir := (_fire_to - MUZZLE).normalized()
+	var nrm := dir.orthogonal()
+	var f := clampf(_kick / 0.28, 0.0, 1.0)
+	if f < 1.0:
+		var ln := lerpf(250.0, 1100.0, _ease(f))
+		var fa := 1.0 - f
+		for l in [[34.0, Color(PINK_HI, 0.35 * fa)], [16.0, Color(1, 1, 1, 0.9 * fa)]]:
+			draw_colored_polygon(PackedVector2Array([MUZZLE + nrm * l[0], MUZZLE + dir * ln,
+					MUZZLE - nrm * l[0], MUZZLE - dir * l[0]]), l[1])
+		draw_circle(MUZZLE, 46.0 * (1.0 - f * 0.6), Color(1, 1, 1, 0.8 * fa))
+	# Kula leci z bębna do celu (dalej przejmują litery z _fx.letters)
+	if _fired >= 0.0 and _fired < 0.3:
+		var k := _fired / 0.3
+		var head := MUZZLE.lerp(_fire_to, k * k)
+		BULLET.draw(self, head - dir * 330.0, 76.0, 330.0, "", Fonts.BOLD, 10, 1.0 - k * 0.3, 1.0, dir.angle(), PINK_HI)
 
 
 ## Bęben rewolweru: różowa tarcza z 6 komorami i srebrną obręczą.
