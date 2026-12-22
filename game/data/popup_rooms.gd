@@ -465,8 +465,6 @@ const ROOMS := {
 				"depth": [[2628, 10.4]]},
 			{"file": "door_kitchen", "label": "Kitchen", "kind": "door", "target": "kitchen",
 				"depth": [[335, 7.2], [662, 8.3]]},
-			{"file": "crest", "label": "Monster High Crest", "kind": "wall", "timeline": "creepateria_crest",
-				"depth": [[861, 9.4]]},
 			{"file": "vending", "label": "Vending Machine", "kind": "floor", "timeline": "test_vending_bullet",
 				"depth": [[994, 9.8]]},
 			{"file": "t_back1", "kind": "floor", "decor": true,
