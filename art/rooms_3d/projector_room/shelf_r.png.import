@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bakcdqovdxky7"
-path="res://.godot/imported/table_mid.png-d067a8cd6974c5603d1463ba6ffc38e0.ctex"
+uid="uid://5nsew0hqif0h"
+path="res://.godot/imported/shelf_r.png-c53a3ca07ff39a7e997e06e1052f08ca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/rooms_3d/library/table_mid.png"
-dest_files=["res://.godot/imported/table_mid.png-d067a8cd6974c5603d1463ba6ffc38e0.ctex"]
+source_file="res://art/rooms_3d/projector_room/shelf_r.png"
+dest_files=["res://.godot/imported/shelf_r.png-c53a3ca07ff39a7e997e06e1052f08ca.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://extvg8bkjv15"
-path="res://.godot/imported/computers.png-c8afc4937ca5ebef440006d0007503d1.ctex"
+uid="uid://c4lfg37xapfcp"
+path="res://.godot/imported/desk_lb.png-2774b4cdb6b027181a4f82d3bb077852.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/rooms_3d/library/computers.png"
-dest_files=["res://.godot/imported/computers.png-c8afc4937ca5ebef440006d0007503d1.ctex"]
+source_file="res://art/rooms_3d/projector_room/desk_lb.png"
+dest_files=["res://.godot/imported/desk_lb.png-2774b4cdb6b027181a4f82d3bb077852.ctex"]
 
 [params]
 

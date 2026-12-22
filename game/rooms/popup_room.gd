@@ -223,7 +223,7 @@ func _load_data() -> void:
 	_items = d.items
 	_sizes = d.get("size", {})
 	_pop_step = d.get("pop_step", POP_STEP)
-	_img = (load(_dir + "background.png") as Texture2D).get_size()
+	_img = d.get("img", (load(_dir + "background.png") as Texture2D).get_size())
 	if exit_room == "":
 		var targets := []
 		for it in _items:

@@ -1,0 +1,77 @@
+TŁA POKOJÓW 3D Z GEMINI
+=======================
+
+Po co: w pokojach 3D przedmioty są osobnymi wycinkami, a tło pod nimi było dorysowane
+automatycznie i jest rozmyte. Gemini może narysować to samo pomieszczenie zupełnie puste.
+
+Jak:
+1. W Gemini wgraj oryginalny obraz pokoju z art/rooms/<plik>.png (tabela niżej).
+2. Wklej PROMPT OGÓLNY, a pod nim linijkę z listą dla tego pokoju.
+3. Sprawdź wynik: ściany, podłoga, drzwi i okna muszą być DOKŁADNIE w tych samych
+   miejscach co na oryginale (porównaj, przełączając obrazy). Jeśli coś się przesunęło,
+   wygeneruj jeszcze raz.
+4. Zapisz jako art/rooms_3d/<folder>/background.png (zastąp stary plik).
+   Rozdzielczość dowolna, ale proporcje 16:9 (np. 1920x1080, 3840x2160).
+   Wycinków (pozostałe PNG w folderze) nie ruszaj.
+
+  pokój            oryginał                     folder
+  Library          art/rooms/library.png        art/rooms_3d/library/
+  Creepateria      art/rooms/creepateria.png    art/rooms_3d/creepateria/
+  Kitchen          art/rooms/kitchen.png        art/rooms_3d/kitchen/
+  History Class    art/rooms/projector_room.png art/rooms_3d/projector_room/
+
+
+PROMPT OGÓLNY (po angielsku, wklej w całości)
+---------------------------------------------
+Edit this image. Keep the exact same camera angle, framing, perspective, lens,
+lighting, colours and art style (2D cartoon illustration with dark outlines).
+Do not move, resize or redraw the walls, floor, ceiling, doors, windows or pillars:
+every edge of the room must stay in exactly the same place.
+Remove ALL furniture and loose objects listed below and show the empty room behind
+them: continue the floor pattern, the wall bricks/tiles and the baseboards naturally
+where the objects were. No shadows of removed objects, no new objects, no people,
+no text. Output the same 16:9 aspect ratio.
+
+Remove:
+
+
+LISTA DLA POKOJU (dopisz pod "Remove:")
+---------------------------------------
+Library:
+  all bookshelves and bookcases (the tall ones on the back and left walls, the leaning
+  ones, the ones on the right and in the front left corner), all reading tables and
+  chairs, the small tables with computers at the back, the librarian's desk on the
+  right, the stacks of books on the floor, the wall monitor and both security cameras.
+  Keep: the arched door frame and door, the banners, the chandeliers, the stone walls,
+  the green patterned floor.
+
+Creepateria:
+  all picnic tables and benches, the vending machine, the trash cans and bins, the wall
+  monitor, both security cameras, the big Monster High crest on the left wall, the
+  poster on the far left wall and the CREEPATERIA sign.
+  Keep: both doors, the banners, the lamps and chandelier, the walls, the tiled floor.
+
+Kitchen:
+  the big kitchen island in front with pots, the second island behind it, the double
+  fridge, all floor counters and cabinets along the left, back and right walls with
+  sinks, stoves and microwaves, the trash can, the fire extinguisher, the papers on the
+  floor, the wall monitor, the poster, both security cameras and the two hanging lamps
+  in front.
+  Keep: the upper wall cabinets on the left wall, the ceiling truss and the two small
+  lamps at the back, the pipes, the wall tiles, the purple tiled floor.
+
+History Class:
+  the projector screen, the wall monitor on a pole, both bookshelves at the back, the
+  teacher's desk and red chair on the stage, the small table with the globe on the
+  stage, the projector cart, the shelf unit and long table on the right with the bust,
+  globe and scrolls, the map on the right wall, all student desks in front with the
+  books, scrolls, notebook, ink and magnifying glass, the book piles on the floor, the
+  cabinet in the left corner and both security cameras.
+  Keep: the door, the purple pillars, the wooden stage with its steps, the chandeliers,
+  the cobwebs, the stone walls, the wooden floor and the stairs at the bottom.
+
+
+To samo dla innych pokojów 3D: oryginał jest w art/rooms/, folder w art/rooms_3d/<id>/.
+Listę "Remove" ułóż z nazw plików PNG w tym folderze (każdy plik = przedmiot do usunięcia),
+poza tymi oznaczonymi jako "ground" w game/data/popup_rooms.gd (np. woda w basenie,
+logo na podłodze sali), bo one są częścią tła.
