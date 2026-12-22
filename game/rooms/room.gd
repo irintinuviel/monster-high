@@ -170,7 +170,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		Hud.hide_tooltip()
 		if await Flow.ask_leave():
-			Router.go_to(exit_room)
+			Router.go_to(exit_room, false, true)
 		return
 	# przeciąganie widoku prawym przyciskiem myszy
 	if _cam and event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT \

@@ -17,8 +17,11 @@ const SESSION := preload("res://game/ui/session_splash.gd")
 const TRIAL_MUSIC := preload("res://game/data/trial_music.gd")
 const TRIAL_PREP := preload("res://game/ui/trial_prep.gd")
 const TRIAL_FIGHT := preload("res://game/ui/trial_fight.gd")
+const WHEREABOUTS := preload("res://game/ui/whereabouts.gd")
+const VOTE := preload("res://game/ui/vote.gd")
 const TRIAL_ANAGRAM := preload("res://game/ui/trial_anagram.gd")
 const TRIAL_SPOT := preload("res://game/ui/trial_spot.gd")
+const CLOSING_ARGUMENT := preload("res://game/ui/closing_argument.gd")
 const TRIAL_EVIDENCE := preload("res://game/ui/trial_evidence.gd")
 const TRIAL_QUESTION := preload("res://game/ui/trial_question.gd")
 const NONSTOP_DEBATE := preload("res://game/ui/nonstop_debate.gd")
@@ -124,6 +127,9 @@ var _evidence_pick: Control    # pytanie, na które odpowiada się dowodem (game
 var _fight: Control            # walka z culpritem w rytm muzyki (game/ui/trial_fight.gd)
 var _anagram: Control          # litery słowa ukryte na naszywkach (game/ui/trial_anagram.gd)
 var _spot_pick: Control        # wskazywanie miejsca na obrazku pokoju (game/ui/trial_spot.gd)
+var _closing: Control          # Closing Argument: komiks ze zbrodnią (game/ui/closing_argument.gd)
+var _where: Control            # WHO STOOD WHERE?: łamigłówka z planem miejsca (game/ui/whereabouts.gd)
+var _vote: Control             # VOTING TIME: głosowanie na końcu rozprawy (game/ui/vote.gd)
 var _prep: CanvasLayer         # ekran przed rozprawą (game/ui/trial_prep.gd)
 var _ft_layer: CanvasLayer     # pełnoekranowe plansze
 var _debate: Control           # Nonstop Debate na rozprawie (game/ui/nonstop_debate.gd)
@@ -177,6 +183,12 @@ func _ready() -> void:
 	ft_layer.add_child(_evidence_pick)
 	_spot_pick = TRIAL_SPOT.new()
 	ft_layer.add_child(_spot_pick)
+	_closing = CLOSING_ARGUMENT.new()
+	ft_layer.add_child(_closing)
+	_where = WHEREABOUTS.new()
+	ft_layer.add_child(_where)
+	_vote = VOTE.new()
+	ft_layer.add_child(_vote)
 	_anagram = TRIAL_ANAGRAM.new()
 	ft_layer.add_child(_anagram)
 	_fight = TRIAL_FIGHT.new()
@@ -467,6 +479,9 @@ func overlay_open() -> bool:
 			or (_debate != null and _debate.is_running()) or (_question != null and _question.is_running()) \
 			or (_evidence_pick != null and _evidence_pick.is_running()) \
 			or (_spot_pick != null and _spot_pick.is_running()) \
+			or (_closing != null and _closing.is_running()) \
+			or (_where != null and _where.is_running()) \
+			or (_vote != null and _vote.is_running()) \
 			or (_anagram != null and _anagram.is_running()) or (_fight != null and _fight.is_running()) or prep_open()
 
 
@@ -904,6 +919,28 @@ func nonstop_debate(id: String) -> void:
 	Dialogic.paused = false
 
 
+## WHO STOOD WHERE? (game/data/whereabouts.gd); dialog czeka, aż plansza będzie ułożona.
+func whereabouts(id: String) -> void:
+	if _where.is_running():
+		return
+	Dialogic.paused = true
+	var next := _next_speaker()
+	await _where.play(id)
+	await _wide_shot(next, true)
+	Dialogic.paused = false
+
+
+## VOTING TIME (game/data/votes.gd); dialog czeka, aż głos będzie dobry i koło stanie na sprawcy.
+func vote(id: String) -> void:
+	if _vote.is_running():
+		return
+	Dialogic.paused = true
+	var next := _next_speaker()
+	await _vote.play(id)
+	await _wide_shot(next, true)
+	Dialogic.paused = false
+
+
 ## Walka z ujawnionym culpritem (game/data/fights.gd); dialog czeka do wygranej.
 func trial_fight(id: String) -> void:
 	if _fight.is_running():
@@ -966,6 +1003,17 @@ func trial_question(id: String) -> void:
 	Dialogic.paused = false
 
 
+## Closing Argument (game/data/closing.gd): komiks ze zbrodnią; dialog czeka, aż będzie ułożony i opowiedziany.
+func closing_argument(id: String) -> void:
+	if _closing.is_running():
+		return
+	Dialogic.paused = true
+	var next := _next_speaker()
+	await _closing.play(id)
+	await _wide_shot(next, true)
+	Dialogic.paused = false
+
+
 ## Plansza "Who's left?"; newly = kto odpada teraz. Dialog czeka, aż gracz ją zamknie.
 func whos_left(newly: Array) -> void:
 	var paused_before: bool = Dialogic.paused
@@ -991,12 +1039,45 @@ func preview_whos_left() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
-			and event.keycode in [KEY_F10, KEY_F11]:
+			and event.keycode in [KEY_F4, KEY_F5, KEY_F6, KEY_F10, KEY_F11]:
 		get_viewport().set_input_as_handled()
-		if event.keycode == KEY_F10:
+		if event.keycode == KEY_F4:
+			preview_vote()
+		elif event.keycode == KEY_F5:
+			preview_where()
+		elif event.keycode == KEY_F6:
+			preview_closing()
+		elif event.keycode == KEY_F10:
 			preview_whos_left()
 		else:
 			preview_file_scene()
+
+
+## TEST (F4): głosowanie z rozdziału 1 (game/data/votes.gd), od razu, gdziekolwiek jesteś.
+func preview_vote() -> void:
+	if _vote.is_running():
+		return
+	var paused: bool = Dialogic.paused
+	await _vote.play("ch1")
+	Dialogic.paused = paused
+
+
+## TEST (F5): WHO STOOD WHERE? z rozdziału 1 (game/data/whereabouts.gd), od razu, gdziekolwiek jesteś.
+func preview_where() -> void:
+	if _where.is_running():
+		return
+	var paused: bool = Dialogic.paused
+	await _where.play("ch1_pool")
+	Dialogic.paused = paused
+
+
+## TEST (F6): Closing Argument z rozdziału 1 (game/data/closing.gd), od razu, gdziekolwiek jesteś.
+func preview_closing() -> void:
+	if _closing.is_running():
+		return
+	var paused: bool = Dialogic.paused
+	await _closing.play("ch1")
+	Dialogic.paused = paused
 
 
 

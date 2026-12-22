@@ -28,3 +28,8 @@ Frankie (thinking): But they didn't start out in the trash. Somebody had to take
 [signal arg="question ch1_bottles_from"]
 [signal arg="trial insight"]
 Frankie (idea): The fridge! There were six bottles of iron juice inside, and now only four are left.
+Frankie (thinking): But wait... Abbey was guarding the pool door all night. So how did anyone even get to Lagoona?
+Frankie (determined): Let's work out exactly where everyone was when it happened.
+[signal arg="where ch1_pool"]
+Frankie (idea): Everyone's story checks out... and the only spot left is the vent grate in the pool room!
+Frankie (objection): Whoever attacked Lagoona didn't use the door. They came in through the vent!

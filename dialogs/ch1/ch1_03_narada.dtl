@@ -5,7 +5,7 @@ Monstromi (happy): Everyone, come to the Entrance Hall and step into your coffin
 leave Monstromi
 [signal arg="trial dead Lagoona"]
 [signal arg="cutscene coffins"]
-[signal arg="room catacombs"]
+[signal arg="room trial_foyer"]
 [signal arg="cutscene end"]
 The lids creaked open. We were somewhere deep under the school... right in front of the trial room doors.
 [signal arg="trial_prep"]

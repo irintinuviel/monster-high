@@ -24,7 +24,10 @@ extends Node
 ##   trial insight [Imię]               ważne odkrycie: przejście na Frankie przed jej kwestią (trial_hall.gd)
 ##   trial wide [Imię]                  cała sala wyłania się z rozmycia, potem cięcie na osobę (trial_hall.gd)
 ##   question <id>                      pytanie na rozprawie, odpowiedzi na czas, wybór dowodu, miejsca na obrazku albo anagram (game/data/questions.gd); dialog czeka
+##   closing <id>                       Closing Argument: komiks ze zbrodnią do ułożenia, potem odtworzenie z narracją (game/data/closing.gd); dialog czeka
 ##   fight <id>                         walka z ujawnionym culpritem w rytm muzyki (game/data/fights.gd); dialog czeka
+##   where <id>                         WHO STOOD WHERE?: łamigłówka z planem miejsca (game/data/whereabouts.gd); dialog czeka
+##   vote <id>                          VOTING TIME: głosowanie na sprawcę, wyniki i koło VERDICT (game/data/votes.gd); dialog czeka
 ##   trial mistake                      błąd na procesie (zła odpowiedź) - mniej monet na koniec
 ##   trial reward [ile]                 koniec procesu: monety za wynik (domyślnie 10, -2 za błąd, +5 bez błędów)
 ##   music <ścieżka.ogg> / music stop   muzyka w tle
@@ -200,9 +203,18 @@ func _on_signal(arg: Variant) -> void:
 		"question":
 			if parts.size() > 1:
 				Hud.trial_question(parts[1])
+		"where":
+			if parts.size() > 1:
+				Hud.whereabouts(parts[1])
 		"fight":
 			if parts.size() > 1:
 				Hud.trial_fight(parts[1])
+		"closing":
+			if parts.size() > 1:
+				Hud.closing_argument(parts[1])
+		"vote":
+			if parts.size() > 1:
+				Hud.vote(parts[1])
 		"trial_prep":
 			Hud.trial_prep()
 		"trial_session":

@@ -148,6 +148,10 @@ class Card:
 	var show_if := ""
 	var decor := false               # sama dekoracja: bez nazwy i klikania
 	var still := false               # po kliknięciu tylko błysk, bez kołysania
+	var front := false               # zawsze nad innymi kartkami (np. listwa nachodząca na ławki)
+	var bg := false                  # pojawia się razem z tłem (np. barierki schodów), nie wstaje
+	var group := ""                  # kartki z tą samą grupą wstają jednocześnie
+	var passthru := false            # kliknięcia przechodzą na kartkę pod spodem (np. garnki na wyspie)
 	var locked_if := ""          # warunek, przy którym drzwi są zamknięte (gra wtedy timeline)
 	var repeat_label := ""
 	var npc: RoomNpc                   # postać (null = przedmiot)
@@ -173,6 +177,8 @@ var _f := 1.0                      # ogniskowa
 var _ceiling := 2.5
 var _view := 0.8
 var _orbit := 0.3
+var _orbit_right := -1.0           # osobny zasięg w prawo (gdy < 0: jak _orbit)
+var _look_down := 1.0               # jak daleko (0..1) widok może zjechać w dół
 var _walls := []
 var _items := []
 var _sizes := {}
@@ -219,6 +225,8 @@ func _load_data() -> void:
 	_ceiling = d.ceiling
 	_view = d.view
 	_orbit = d.orbit
+	_look_down = d.get("look_down", 1.0)
+	_orbit_right = d.get("orbit_right", -1.0)
 	_walls = d.walls
 	_items = d.items
 	_sizes = d.get("size", {})
@@ -318,9 +326,13 @@ func _add_item(it: Dictionary) -> void:
 		var box: Vector2 = _sizes[it.file]
 		px *= minf(box.x / px.x, box.y / px.y)
 		at += (box - px) * _hinge(it.kind)
-	var c := _add_card(tex, at, px, it.depth, it.get("label", ""), it.kind)
+	var c := _add_card(tex, at, px, it.depth, it.get("label", ""), it.kind, it.get("back", false), it.get("top", []), it.get("edge", []))
 	c.decor = it.get("decor", false)
 	c.still = it.get("still", false)
+	c.front = it.get("front", false)
+	c.bg = it.get("bg", false)
+	c.passthru = it.get("pass", false)
+	c.group = it.get("group", "")
 	c.action = it.get("action", "")
 	if it.has("glint"):
 		var g: Rect2 = it.glint
@@ -432,8 +444,10 @@ func _sort_cards() -> void:
 	if _cards.any(func(c): return c.npc != null):
 		var doors := _order.filter(func(c): return c.kind in ["door", "ground"])
 		var rest := _order.filter(func(c): return not c.kind in ["door", "ground"])
+		var front := rest.filter(func(c): return c.front)
+		rest = rest.filter(func(c): return not c.front)
 		rest.sort_custom(func(a, b): return a.depth > b.depth)
-		_cards.assign(doors + rest)
+		_cards.assign(doors + rest + front)
 	for i in _cards.size():
 		_cards[i].mat.render_priority = i + 1
 
@@ -448,7 +462,13 @@ func _depth_at(pts: Array, x: float) -> float:
 
 
 ## Kartka zajmująca w obrazie prostokąt (at, px), na głębokości z punktów pts.
-func _add_card(tex: Texture2D, at: Vector2, px: Vector2, pts: Array, label: String, kind := "floor") -> Card:
+## back = mebel stoi przy ścianie: górna krawędź kartki (tył blatu, góra regału) jest
+## odsunięta w głąb aż do ściany, żeby przy ruchu kamery nie odjeżdżała od niej.
+## top = [wiersz tylnej, wiersz przedniej krawędzi blatu] (px obrazu): blat leży poziomo
+## od przodu (głębokość z pts) do tyłu, a to, co nad tylną krawędzią, stoi na jej głębokości.
+## edge = [[x, y], [x, y]] przednia krawędź blatu (px obrazu, linia): z back szafki pod nią stoją
+## pionowo, a tylko pas nad nią przechyla się do ściany (blat boczny nie odstaje, front się nie gnie).
+func _add_card(tex: Texture2D, at: Vector2, px: Vector2, pts: Array, label: String, kind := "floor", back := false, top := [], edge := []) -> Card:
 	var c := Card.new()
 	c.label = label
 	c.at = at
@@ -466,17 +486,40 @@ func _add_card(tex: Texture2D, at: Vector2, px: Vector2, pts: Array, label: Stri
 	var mi := MeshInstance3D.new()
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var n := 1 if pts.size() == 1 else 32
+	var n := 1 if pts.size() == 1 and edge.is_empty() else 32
+	var rows: Array[float] = [at.y]
+	for ty in top:
+		if ty > at.y and ty < at.y + px.y:
+			rows.append(float(ty))
+	if edge.size() == 2:                     # gęste wiersze: krawędź blatu biegnie ukośnie
+		var ry := at.y + 16.0
+		while ry < minf(maxf(edge[0][1], edge[1][1]) + 32.0, at.y + px.y):
+			rows.append(ry)
+			ry += 16.0
+	rows.append(at.y + px.y)
+	rows.sort()
 	for i in n:
-		var corner := []
-		for k in [i, i + 1]:
-			var x: float = at.x + px.x * k / float(n)
-			for v in [0.0, 1.0]:
-				var y: float = at.y + px.y * v
-				corner.append(_point(Vector2(x, y), _floor_depth(y) if ground else _depth_at(pts, x)) - c.root.position)
-		for k in [0, 2, 1, 1, 2, 3]:
-			st.add_vertex(corner[k])
-			c.tris.append(corner[k])
+		for r in rows.size() - 1:
+			var corner := []
+			for k in [i, i + 1]:
+				var x: float = at.x + px.x * k / float(n)
+				for y in [rows[r], rows[r + 1]]:
+					var z := _floor_depth(y) if ground else _depth_at(pts, x)
+					if top.size() == 2:          # poziomy blat: głębokość rośnie ku tylnej krawędzi
+						z *= (float(top[1]) - _vp.y) / (clampf(y, top[0], top[1]) - _vp.y)
+					if back and edge.size() == 2:     # pas nad przednią krawędzią blatu przechyla się do ściany
+						var t := clampf((x - float(edge[0][0])) / float(edge[1][0] - edge[0][0]), 0.0, 1.0)
+						var ye := lerpf(float(edge[0][1]), float(edge[1][1]), t)
+						if y < ye:
+							var zw := maxf(z, _wall_depth(x) - 0.05)
+							var u := clampf((ye - y) / maxf(ye - at.y, 1.0), 0.0, 1.0)
+							z = 1.0 / lerpf(1.0 / z, 1.0 / zw, u)
+					elif back and y == at.y:
+						z = maxf(z, _wall_depth(x) - 0.05)
+					corner.append(_point(Vector2(x, y), z) - c.root.position)
+			for k in [0, 2, 1, 1, 2, 3]:
+				st.add_vertex(corner[k])
+				c.tris.append(corner[k])
 	mi.mesh = st.commit()
 	c.mat = ShaderMaterial.new()
 	c.mat.shader = Shader.new()
@@ -614,10 +657,12 @@ func _draw_scan_marks() -> void:
 
 ## Widok przesuwa się po obrazie, a kamera jednocześnie lekko krąży, co daje głębię.
 func _update_camera(look: Vector2) -> void:
+	look.y = minf(look.y, _look_down)
 	var near := 0.1
 	var view := _img * _view
 	var slack := (_img - view) / 2.0 - Vector2(85, 35)      # zapas na ruch kamery przy krawędziach
-	_cam.position = Vector3(look.x * _orbit, -look.y * ORBIT_Y, 0)
+	var orb := _orbit_right if look.x > 0.0 and _orbit_right >= 0.0 else _orbit
+	_cam.position = Vector3(look.x * orb, -look.y * ORBIT_Y, 0)
 	var off := Vector2(_img.x / 2 - _vp.x + look.x * slack.x, _vp.y - _img.y / 2 - look.y * slack.y) * near / _f
 	off -= Vector2(_cam.position.x, _cam.position.y) / LOOK_DEPTH * near
 	_cam.set_frustum(view.y * near / _f, off, near, 40.0)
@@ -631,7 +676,7 @@ func _card_at(screen: Vector2) -> Card:
 	var dir := Vector3(ndc.x + _cam.frustum_offset.x, ndc.y + _cam.frustum_offset.y, -_cam.near)
 	for k in range(_cards.size() - 1, -1, -1):          # od najbliższej
 		var c := _cards[k]
-		if not c.root.visible:
+		if not c.root.visible or c.passthru:
 			continue
 		for i in range(0, c.tris.size(), 3):
 			var o := c.root.position
@@ -691,7 +736,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_click(door)
 			return
 		if await Flow.ask_leave():
-			Router.go_to(way)
+			Router.go_to(way, false, true)
 
 
 ## Dokąd można wyjść przez Esc: exit_room, jeśli jego drzwi są otwarte, inaczej inne otwarte drzwi.
@@ -721,7 +766,7 @@ func _exit_door() -> Card:
 func _click(c: Card) -> void:
 	if c.target != "" and not (c.locked_if != "" and GameState.check(c.locked_if)):
 		_set_hover(null)
-		Router.go_to(c.target)
+		Router.go_to(c.target, false, true)
 		return
 	_busy = true
 	var tw := create_tween()
@@ -795,7 +840,7 @@ func _assemble() -> void:
 	_set_hover(null)
 	_busy = true
 	for c in _cards:
-		c.root.rotation = Vector3(-PI / 2, 0, 0) if c.kind in ["floor", "hang"] else Vector3.ZERO
+		c.root.rotation = Vector3(-PI / 2, 0, 0) if c.kind in ["floor", "hang"] and not c.bg else Vector3.ZERO
 		c.root.scale = Vector3.ONE * 0.01
 		for sh in c.shadows:
 			sh.scale = Vector3.ONE * 0.0001
@@ -803,9 +848,20 @@ func _assemble() -> void:
 	var tw := create_tween().set_parallel()
 	tw.tween_method(func(v): _shell.set_shader_parameter("fold", v), 0.0, 1.0, FOLD).set_delay(0.15)
 	var t := 0.15 + FOLD * 0.85                 # przedmioty ruszają, zanim ściany całkiem staną
+	var groups := {}                            # grupa -> czas startu pierwszej kartki
 	for c in _order:
+		var t_next := -1.0
+		if c.group != "":
+			if groups.has(c.group):
+				t_next = t
+				t = groups[c.group]
+			else:
+				groups[c.group] = t
 		for sh in c.shadows:
 			tw.tween_property(sh, "scale", Vector3.ONE, 0.01).set_delay(t + POP * 0.7)
+		if c.bg:                                # część tła: pojawia się razem ze ścianami
+			tw.tween_property(c.root, "scale", Vector3.ONE, 0.01).set_delay(0.15 + FOLD)
+			continue
 		match c.kind:
 			"door", "ground":                   # jest już namalowana w tle
 				tw.tween_property(c.root, "scale", Vector3.ONE, 0.01).set_delay(0.15 + FOLD)
@@ -816,5 +872,7 @@ func _assemble() -> void:
 				tw.tween_property(c.root, "scale", Vector3.ONE, 0.02).set_delay(t)
 				tw.tween_property(c.root, "rotation:x", 0.0, POP).set_delay(t).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 				t += CAST_STEP if c.npc else _pop_step
+		if t_next >= 0.0:                       # kolejna z grupy nie przesuwa kolejki
+			t = t_next
 	await tw.finished
 	_busy = false

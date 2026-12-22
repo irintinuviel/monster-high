@@ -26,14 +26,15 @@ func is_busy() -> bool:
 
 
 ## force: wczytaj pokój ponownie, nawet gdy już w nim jesteśmy (wczytanie gry).
-func go_to(room_id: String, force := false) -> void:
+## door: przejście przez drzwi (tylko wtedy dźwięk drzwi; mapa, fabuła, wczytanie - bez).
+func go_to(room_id: String, force := false, door := false) -> void:
 	if _busy or (room_id == current_room_id and not force):
 		return
 	if not room_exists(room_id):
 		Hud.toast("Room \"%s\" does not exist yet (%s)" % [room_id, room_path(room_id)])
 		return
 	_busy = true
-	if not Hud.in_cutscene():                  # np. zjazd trumnami: nikt nie przechodzi przez drzwi
+	if door and not Hud.in_cutscene():         # np. zjazd trumnami: nikt nie przechodzi przez drzwi
 		Sfx.play("door")
 	await Hud.fade_out()
 	previous_room_id = current_room_id

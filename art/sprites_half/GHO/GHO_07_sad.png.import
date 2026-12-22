@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b781na730pq66"
-path="res://.godot/imported/fridge_after.png-9b92e44ebcb71db16583fff986c16294.ctex"
+uid="uid://bf1qlqnfm5cwb"
+path="res://.godot/imported/GHO_07_sad.png-00f88622037ac1a21950f75be2524552.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/rooms_3d/kitchen/fridge_after.png"
-dest_files=["res://.godot/imported/fridge_after.png-9b92e44ebcb71db16583fff986c16294.ctex"]
+source_file="res://art/sprites_half/GHO/GHO_07_sad.png"
+dest_files=["res://.godot/imported/GHO_07_sad.png-00f88622037ac1a21950f75be2524552.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

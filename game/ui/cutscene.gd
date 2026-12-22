@@ -258,7 +258,10 @@ const COFFIN_CODES := {"Abbey": "ABB", "Clawd": "CWD", "Clawdeen": "CLD", "Cleo"
 		"Lagoona": "LAG", "Operetta": "OPE", "Rochelle": "ROC", "Scarah": "SCA", "Spectra": "SPE",
 		"Toralei": "TOR"}
 ## Wnętrze otwartej trumny (piksele locker_open.png), tabliczka na zamkniętej, środek korpusu.
-const COFFIN_INSIDE := [Vector2(92, 66), Vector2(228, 66), Vector2(272, 270), Vector2(236, 690), Vector2(86, 690), Vector2(46, 270)]
+## Obrys wyznaczony z grafiki: wewnętrzna krawędź jasnej obwódki (postać nie wchodzi na ramę).
+const COFFIN_INSIDE := [Vector2(103, 78), Vector2(217, 78), Vector2(219, 80), Vector2(265, 246),
+		Vector2(236, 529), Vector2(221, 668), Vector2(218, 676), Vector2(101, 676), Vector2(98, 669),
+		Vector2(66, 368), Vector2(54, 243), Vector2(99, 84)]
 const COFFIN_PLAQUE := Vector2(159, 209)
 ## Miny w trumnach: niepokój zamiast uśmiechu (nazwa pozy z art/sprites/<KOD>/<KOD>_NN_<poza>.png).
 const COFFIN_POSES := {"Abbey": "surprised", "Clawd": "worried", "Clawdeen": "serious", "Cleo": "annoyed",

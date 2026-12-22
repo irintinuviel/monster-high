@@ -41,6 +41,8 @@ const TEX_CEIL := preload("res://art/corridor/ceiling.png")
 const TEX_RUNNER := preload("res://art/corridor/rug_runner.png")
 const TEX_WALL_GREY := preload("res://art/corridor/stone_blocks_grey.png")
 const TEX_CEIL_GREY := preload("res://art/corridor/ceiling_grey.png")
+const TEX_FLAGSTONE := preload("res://art/corridor/floor_flagstone.png")   # kamienne płyty (tools/flagstone_tex.py)
+const TEX_WEB := preload("res://art/corridor/cobweb.png")            # pajęczyna w rogu (tools/cobweb_tex.py)
 
 @export var room_id := "corridor"
 @export var display_name := "Main Hallway"
@@ -96,6 +98,10 @@ const TEX_CEIL_GREY := preload("res://art/corridor/ceiling_grey.png")
 @export var benches := false
 ## wystrój akademika: szary kamień, ciepłe światło i chodnik przez środek
 @export var cozy := false
+## Katakumby: kamienne płyty na posadzce, ciemniejszy fioletowy kamień, gęstsza mgła,
+## fioletowe pochodnie zamiast kinkietów, pajęczyny i gruz; bez szafek, boazerii, obrazów,
+## ławek, latarni i chorągiewek.
+@export var crypt := false
 
 @export_group("Gracz")
 @export var walk_speed := 4.0
@@ -117,6 +123,7 @@ var _released := false   # gracz uwolnił kursor klawiszem Esc
 var _busy := false
 var _bob := 0.0
 var _skip_motion := 0
+var _torches: Array = []          # katakumby: [światło, płomień, faza] - migotanie
 
 
 func _ready() -> void:
@@ -140,13 +147,17 @@ func _build_geometry() -> void:
 	_build_shell()
 	_build_pillars_and_lights()
 	_build_vault_details()
-	_build_wainscot_and_paintings()
+	if not crypt:
+		_build_wainscot_and_paintings()
 	_build_doors()
 	_build_decorations()
-	_build_lockers()
-	_build_benches()
+	if not crypt:
+		_build_lockers()
+		_build_benches()
 	if cozy:
 		_build_cozy()
+	if crypt:
+		_build_crypt_details()
 
 
 func _exit_tree() -> void:
@@ -162,6 +173,12 @@ func _can_move() -> bool:
 func _process(delta: float) -> void:
 	for m in CorridorProps.water_materials:            # woda w fontannach powoli faluje
 		m.uv1_offset += Vector3(delta * 0.04, delta * 0.025, 0)
+	if not _torches.is_empty():                        # pochodnie w katakumbach migoczą
+		var tt := Time.get_ticks_msec() / 1000.0
+		for tr in _torches:
+			var f: float = 0.82 + 0.12 * sin(tt * 9.0 + tr[2]) + 0.06 * sin(tt * 23.0 + tr[2] * 3.0)
+			tr[0].light_energy = 2.4 * f
+			tr[1].scale = Vector3(1.0, f, 1.0)
 	var want := _can_move() and not _released and get_window().has_focus()
 	var mode := Input.MOUSE_MODE_CAPTURED if want else Input.MOUSE_MODE_VISIBLE
 	if Input.mouse_mode != mode:
@@ -270,7 +287,7 @@ func _shoot(door: Door3D) -> void:
 		walk.tween_property(_player, "global_position", _player.global_position.lerp(front, 0.7), 0.45) \
 				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		await walk.finished
-		Router.go_to(target)
+		Router.go_to(target, false, true)
 	else:
 		Sfx.play("door_locked")
 		await door.rattle()
@@ -337,6 +354,12 @@ func _build_environment() -> void:
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.26, 0.19, 0.22) if cozy else Color(0.25, 0.16, 0.38)
 	env.fog_density = 0.018 if cozy else 0.025
+	if crypt:
+		env.background_color = Color(0.03, 0.02, 0.05)
+		env.ambient_light_color = Color(0.5, 0.4, 0.7)
+		env.ambient_light_energy = 0.38
+		env.fog_light_color = Color(0.16, 0.09, 0.24)
+		env.fog_density = 0.032
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	var we := WorldEnvironment.new()
 	we.environment = env
@@ -345,7 +368,7 @@ func _build_environment() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-60, 20, 0)
 	sun.light_color = Color(0.7, 0.75, 1.0)
-	sun.light_energy = 0.35 if cozy else 0.18
+	sun.light_energy = 0.35 if cozy else (0.07 if crypt else 0.18)
 	add_child(sun)
 
 
@@ -356,8 +379,12 @@ func _build_shell() -> void:
 	var w := width
 	var floor_mat := _mat(floor_texture if floor_texture else TEX_FLOOR, Color.WHITE, 0.5, 0.95 if floor_texture and not floor_shiny else 0.18)
 	var wall := _mat(TEX_WALL_GREY if cozy else TEX_WALL, Color(0.95, 0.95, 0.97) if cozy else Color(1.0, 0.97, 1.05), 0.33)
-	_wall_mat = wall
 	var vault := _mat(TEX_WALL_GREY if cozy else TEX_WALL, Color(0.6, 0.6, 0.62) if cozy else Color(0.6, 0.55, 0.7), 0.33)
+	if crypt:
+		floor_mat = _mat(TEX_FLAGSTONE, Color(0.88, 0.84, 0.95), 0.3, 0.75)
+		wall = _mat(TEX_WALL_GREY, Color(1.05, 0.88, 1.3), 0.33, 0.95)
+		vault = _mat(TEX_WALL_GREY, Color(0.5, 0.42, 0.64), 0.33, 0.95)
+	_wall_mat = wall
 	# sklepienie: bryła, której spód ma kształt ostrołuku (żebra wystają z niego)
 	var arch := _arch_ring(w + 0.02, wall_height, height, 0.01)
 	var vault_poly := PackedVector2Array()
@@ -459,8 +486,10 @@ func _wall_pieces(z_a: float, z_b: float, side: float, shrink := 0.0) -> Array:
 ## nietoperze na kolumnach i świeczniki.
 func _build_pillars_and_lights() -> void:
 	var stone := StandardMaterial3D.new()
-	stone.albedo_texture = TEX_CEIL_GREY if cozy else TEX_CEIL
+	stone.albedo_texture = TEX_CEIL_GREY if cozy or crypt else TEX_CEIL
 	stone.albedo_color = Color(1.35, 1.35, 1.38) if cozy else Color(1.7, 1.45, 2.5)
+	if crypt:
+		stone.albedo_color = Color(1.0, 0.82, 1.3)
 	stone.uv1_triplanar = true
 	stone.uv1_scale = Vector3.ONE * 0.6
 	stone.roughness = 0.7
@@ -504,6 +533,10 @@ func _build_pillars_and_lights() -> void:
 		if i % 2 == 0:
 			for side in [-1.0, 1.0]:
 				var x: float = side * (width / 2 - 0.75)
+				if crypt:
+					if not _in_opening(z, side, 0.35):
+						_torch(Vector3(x, 2.5, z), side)
+					continue
 				if not _in_opening(z, side, 0.35):
 					var sc := Sconce3D.new()         # kinkiet jak na sali rozpraw
 					sc.position = Vector3(x, 2.6, z)
@@ -564,8 +597,10 @@ func _merged(parts: Array, mat: Material) -> MeshInstance3D:
 ## zworniki z kamienną rozetą, wiszące latarnie i girlandy z chorągiewek.
 func _build_vault_details() -> void:
 	var stone := StandardMaterial3D.new()
-	stone.albedo_texture = TEX_CEIL_GREY if cozy else TEX_CEIL
+	stone.albedo_texture = TEX_CEIL_GREY if cozy or crypt else TEX_CEIL
 	stone.albedo_color = Color(1.2, 1.2, 1.24) if cozy else Color(1.45, 1.2, 2.15)
+	if crypt:
+		stone.albedo_color = Color(0.9, 0.74, 1.18)
 	stone.uv1_triplanar = true
 	stone.uv1_scale = Vector3.ONE * 0.6
 	stone.roughness = 0.7
@@ -673,6 +708,8 @@ func _build_vault_details() -> void:
 			add_child(hollow)
 		if not has_rib:
 			continue
+		if crypt:
+			continue                                   # w katakumbach bez latarni i chorągiewek
 		if k % 2 == 1:
 			# --- latarnia na łańcuchu, zawieszona na szczycie żebra poprzecznego
 			var top := height - 0.73
@@ -1132,6 +1169,208 @@ func _build_wainscot_and_paintings() -> void:
 
 
 # ---------- przytulny wystrój (akademik) ----------
+
+## Pochodnia w katakumbach: żelazny uchwyt w ścianie, drewniany trzonek, fioletowy płomień
+## i fioletowe światło (jak pochodnie na art/rooms/catacombs.png). side: -1 lewa ściana, 1 prawa.
+func _torch(at: Vector3, side: float) -> void:
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.12, 0.1, 0.14)
+	iron.metallic = 0.6
+	iron.roughness = 0.5
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.28, 0.17, 0.12)
+	wood.roughness = 0.9
+	var inward := -side
+	_box(Vector3(0.06, 0.34, 0.22), at + Vector3(side * 0.02, -0.12, 0), iron, false)          # płytka na ścianie
+	_box(Vector3(0.3, 0.05, 0.05), at + Vector3(inward * 0.14, -0.2, 0), iron, false)          # ramię
+	var stick := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.05
+	cm.bottom_radius = 0.03
+	cm.height = 0.55
+	stick.mesh = cm
+	stick.material_override = wood
+	stick.position = at + Vector3(inward * 0.28, 0.0, 0)
+	stick.rotation.z = side * 0.25
+	add_child(stick)
+	var cup := MeshInstance3D.new()
+	var cc := CylinderMesh.new()
+	cc.top_radius = 0.11
+	cc.bottom_radius = 0.06
+	cc.height = 0.12
+	cup.mesh = cc
+	cup.material_override = iron
+	cup.position = at + Vector3(inward * 0.34, 0.27, 0)
+	add_child(cup)
+	var flame := Sprite3D.new()
+	flame.texture = _crypt_flame_tex()
+	flame.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	flame.shaded = false
+	flame.pixel_size = 0.0022
+	flame.modulate = Color(1, 1, 1, 0.95)
+	flame.centered = true
+	flame.offset = Vector2(0, 110)
+	flame.position = at + Vector3(inward * 0.34, 0.3, 0)
+	add_child(flame)
+	var light := OmniLight3D.new()
+	light.position = at + Vector3(inward * 0.6, 0.6, 0)
+	light.light_color = Color(0.78, 0.4, 1.0)
+	light.light_energy = 2.4
+	light.omni_range = 9.0
+	add_child(light)
+	_torches.append([light, flame, randf() * TAU])
+
+
+static var _flame_cache: Texture2D
+
+## Fioletowy płomień: miękka kropla, biały środek, różowo-fioletowe brzegi.
+func _crypt_flame_tex() -> Texture2D:
+	if _flame_cache:
+		return _flame_cache
+	var w := 128
+	var h := 256
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	for y in h:
+		for x in w:
+			var u := (x - w / 2.0) / (w / 2.0)
+			var v := float(y) / h                       # 0 = czubek, 1 = podstawa
+			var wid := pow(v, 0.7) * (1.0 - pow(v, 6.0) * 0.6)
+			var d := absf(u) / maxf(wid, 0.001)
+			var k := clampf(1.0 - d, 0.0, 1.0) * clampf(v * 4.0, 0.0, 1.0)
+			if k <= 0.0:
+				continue
+			var core := pow(k, 2.5)
+			var col := Color(0.62, 0.25, 1.0).lerp(Color(1.0, 0.55, 1.0), k).lerp(Color(1, 0.95, 1), core)
+			img.set_pixel(x, y, Color(col, pow(k, 0.8)))
+	_flame_cache = ImageTexture.create_from_image(img)
+	return _flame_cache
+
+
+## Katakumby: pajęczyny w górnych rogach przęseł i gruz przy ścianach.
+func _build_crypt_details() -> void:
+	var web := StandardMaterial3D.new()
+	web.albedo_texture = TEX_WEB
+	web.albedo_color = Color(0.85, 0.8, 0.95, 0.6)
+	web.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	web.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	web.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var rubble := StandardMaterial3D.new()
+	rubble.albedo_texture = TEX_WALL_GREY
+	rubble.albedo_color = Color(0.7, 0.6, 0.85)
+	rubble.uv1_triplanar = true
+	rubble.roughness = 1.0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 13
+	var z := -pillar_every
+	var k := 0
+	while z > -length + 1.0:
+		for side in [-1.0, 1.0]:
+			if _in_opening(z, side, 0.5) or _door_near(z, side):
+				continue
+			if (k + int(side > 0)) % 2 == 0:            # pajęczyna w rogu przy kolumnie
+				var q := MeshInstance3D.new()
+				var qm := QuadMesh.new()
+				qm.size = Vector2(1.3, 1.3)
+				q.mesh = qm
+				q.material_override = web
+				# róg pajęczyny przy kolumnie, pod sklepieniem; po prawej stronie odbita
+				q.position = Vector3(side * (width / 2.0 - 0.02), wall_height - 0.7, z - 0.35 - 0.65)
+				q.rotation.y = -side * PI / 2.0
+				q.scale = Vector3(-1.0 if side > 0 else 1.0, 1.0, 1.0)
+				add_child(q)
+			if rng.randf() < 0.55:                          # kilka kamieni przy ścianie
+				var zc := z + rng.randf_range(-1.5, 1.5)
+				for r in rng.randi_range(2, 4):
+					var sz := rng.randf_range(0.12, 0.3)
+					var mi := _box(Vector3(sz, sz * 0.7, sz * 1.2),
+							Vector3(side * (width / 2.0 - 0.25 - rng.randf() * 0.35), sz * 0.35, zc + rng.randf_range(-0.4, 0.4)), rubble, false)
+					mi.rotation = Vector3(rng.randf() * 0.4, rng.randf() * TAU, rng.randf() * 0.4)
+		z -= pillar_every
+		k += 1
+	_build_tablets()
+
+
+## Kamienne tabliczki z zatartymi, nieczytelnymi wyrytymi rzędami na pustych kawałkach ścian
+## (środek przęsła, na zmianę po obu stronach, nie przy drzwiach i otworach).
+func _build_tablets() -> void:
+	var slab := StandardMaterial3D.new()
+	slab.albedo_texture = TEX_CEIL_GREY
+	slab.albedo_color = Color(1.9, 1.7, 2.2)
+	slab.uv1_triplanar = true
+	slab.uv1_scale = Vector3.ONE * 1.6
+	slab.roughness = 1.0
+	var inset := StandardMaterial3D.new()
+	inset.albedo_texture = TEX_CEIL_GREY
+	inset.albedo_color = Color(1.5, 1.34, 1.75)
+	inset.uv1_triplanar = true
+	inset.uv1_scale = Vector3.ONE * 1.6
+	inset.roughness = 1.0
+	var groove := StandardMaterial3D.new()            # wyryte, zatarte litery
+	groove.albedo_color = Color(0.1, 0.05, 0.14)
+	groove.roughness = 1.0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 21
+	var n := 0
+	var k := 1
+	while -k * pillar_every > -length + 1.0:
+		var z := -k * pillar_every
+		var side := -1.0 if k % 2 == 1 else 1.0
+		for s2 in [side, -side]:
+			if _in_opening(z, s2, 0.8) or _door_near(z, s2):
+				continue
+			if s2 != side and k % 3 != 0:
+				continue                                    # co trzecie przęsło tabliczki po obu stronach
+			var x: float = s2 * (width / 2.0)
+			var inward: float = -s2
+			var tilt := 0.03 * (1.0 if n % 2 == 0 else -1.0)
+			var holder := Node3D.new()
+			holder.position = Vector3(x + inward * 0.06, 1.65, z)
+			holder.rotation = Vector3(0, -s2 * PI / 2.0, tilt)
+			add_child(holder)
+			# płyta z zaokrąglonym (ostrołukowym) czubkiem, wpuszczony środek
+			var w := 1.5
+			var h := 1.25
+			var top := PackedVector2Array()
+			top.append(Vector2(-w / 2, -h / 2))
+			top.append(Vector2(w / 2, -h / 2))
+			for q in 9:
+				var a := float(q) / 8.0 * PI
+				top.append(Vector2(cos(a) * w / 2, h / 2 - 0.15 + sin(a) * 0.32))
+			var plate := CSGPolygon3D.new()
+			plate.polygon = top
+			plate.depth = 0.1
+			plate.material = slab
+			plate.position.z = 0.1
+			holder.add_child(plate)
+			var inner := PackedVector2Array()
+			for p in top:
+				inner.append(p * 0.84)
+			var hole := CSGPolygon3D.new()
+			hole.polygon = inner
+			hole.depth = 0.02
+			hole.material = inset
+			hole.position.z = 0.115
+			holder.add_child(hole)
+			# rzędy wyrytych znaków: krótkie, nierówne kreski, część wytarta
+			var lines := rng.randi_range(3, 5)
+			for li in lines:
+				var ly := 0.3 - li * 0.17
+				var lw := rng.randf_range(0.5, 0.95) * (0.7 if li == 0 else 1.0)
+				var gx := -lw / 2.0
+				while gx < lw / 2.0:
+					var gw := rng.randf_range(0.03, 0.1)
+					if rng.randf() > 0.18:
+						var g := MeshInstance3D.new()
+						var gb := BoxMesh.new()
+						gb.size = Vector3(gw, rng.randf_range(0.05, 0.08), 0.012)
+						g.mesh = gb
+						g.material_override = groove
+						g.position = Vector3(gx + gw / 2.0, ly + rng.randf_range(-0.01, 0.01), 0.14)
+						holder.add_child(g)
+					gx += gw + rng.randf_range(0.015, 0.04)
+			n += 1
+		k += 1
+
 
 func _build_cozy() -> void:
 	# chodnik przez środek
