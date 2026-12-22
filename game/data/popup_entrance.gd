@@ -8,4 +8,5 @@ const POS := {
 	"statue": Vector2(1820, 671),
 	"door_left": Vector2(223, 545),
 	"door_right": Vector2(3727, 559),
+	"vending": Vector2(3237, 934),
 }

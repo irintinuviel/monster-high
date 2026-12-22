@@ -8,6 +8,8 @@ extends Control
 
 const SPRITES := "res://art/sprites/"
 const BAND := preload("res://art/ui/free_time/band.png")
+## środek band.png bez gradientu i bez uciętych motywów - kafelkuje się w pionie bez szwu
+const PATTERN := preload("res://art/ui/whos_left_pattern.png")
 const CARDS := preload("res://game/data/report_cards.gd")
 ## imię -> folder z pełnymi sprite'ami (art/sprites/<KOD>/<KOD>_00_neutral.png)
 const CODES := {"Abbey": "ABB", "Clawd": "CWD", "Clawdeen": "CLD", "Cleo": "CLE", "Deuce": "DEU",
@@ -103,23 +105,25 @@ func _label(text: String, font: Font, fsize: int, color: Color, outline: int) ->
 
 func _draw_bg() -> void:
 	_bg.draw_rect(Rect2(Vector2.ZERO, size), Color("#12081a"))
-	# środek wzoru z band.png (bez pasków argyle), kafelkowany, przyciemniony
-	var src := Rect2(0, 78, BAND.get_width(), BAND.get_height() - 156)
-	var th := 260.0
+	# wzór z band.png (bez pasków argyle), kafelkowany, przyciemniony
+	var src := Rect2(Vector2.ZERO, PATTERN.get_size())
+	var th := src.size.y * 1.49
 	var tw := src.size.x * th / src.size.y
 	var off := fmod(_t * 18.0, tw)
 	var y := 0.0
 	while y < size.y:
 		var x := -off
 		while x < size.x:
-			_bg.draw_texture_rect_region(BAND, Rect2(x, y, tw, th), src, Color(1, 1, 1, 0.55))
+			_bg.draw_texture_rect_region(PATTERN, Rect2(x, y, tw, th), src, Color(1, 1, 1, 0.55))
 			x += tw
 		y += th
 	for i in 14:                                   # winieta
 		var a := 0.05 * (i + 1)
 		_bg.draw_rect(Rect2(-i * 6.0, -i * 6.0, size.x + i * 12.0, size.y + i * 12.0), Color(0, 0, 0, 0.0), false, 40.0)
-	_bg.draw_rect(Rect2(0, 0, size.x, 120), Color(0, 0, 0, 0.25))
-	_bg.draw_rect(Rect2(0, size.y - 120, size.x, 120), Color(0, 0, 0, 0.25))
+	for i in 24:                                   # góra i dół płynnie ciemnieją (bez twardej krawędzi)
+		var a := 0.32 * (1.0 - i / 24.0)
+		_bg.draw_rect(Rect2(0, i * 7.0, size.x, 7), Color(0, 0, 0, a))
+		_bg.draw_rect(Rect2(0, size.y - (i + 1) * 7.0, size.x, 7), Color(0, 0, 0, a))
 
 
 func _draw_band() -> void:

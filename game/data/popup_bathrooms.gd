@@ -22,6 +22,8 @@ const POS := {
 	"towels": Vector2(2927, 1664),
 	"stall1": Vector2(-120, 260),
 	"trash": Vector2(3529, 1659),
+	"lagoona_body": Vector2(1135, 1702),
+	"weapon": Vector2(2050, 1572),
 }
 
 ## wycinek -> miejsce, w które wpasowany jest obrazek (px)
@@ -45,4 +47,6 @@ const SIZE := {
 	"towels": Vector2(275, 279),
 	"stall1": Vector2(501, 2114),
 	"trash": Vector2(599, 715),
+	"lagoona_body": Vector2(1030, 360),
+	"weapon": Vector2(785, 359),
 }

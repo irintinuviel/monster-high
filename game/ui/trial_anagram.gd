@@ -1,6 +1,6 @@
 extends "res://game/ui/trial_question.gd"
 ## Anagram na rozprawie, "Scrambled Stitches": pytanie z polem "word" w game/data/questions.gd.
-## Litery są ukryte na naszywkach. Co kilka sekund przez ekran przejeżdża snop światła
+## Litery są ukryte na guzikach. Co kilka sekund przez ekran przejeżdża snop światła
 ## i wtedy je widać; trzeba zebrać litery słowa po kolei (w ciemności też wolno).
 ## Skupienie (Shift / prawy przycisk): dopóki jest wciśnięte, od środka rośnie koło światła i odsłania
 ## litery. Po puszczeniu albo gdy skończy się energia, szybko się zwija.
@@ -9,7 +9,7 @@ const BOARD := preload("res://game/ui/anagram_board.gdshader")
 const FIGURE := preload("res://game/ui/anagram_figure.gdshader")
 const LIT := preload("res://game/ui/anagram_lit.gdshader")
 const FRANKIE := preload("res://art/sprites/FRA/FRA_01_thinking.png")
-const COUNT := 20                # ile naszywek
+const COUNT := 20                # ile guzików
 const R := 56.0
 const FIELD := Rect2(-70, 190, 2060, 800)
 const DARK_TIME := 3.6           # przerwa między światłami
@@ -18,10 +18,11 @@ const DISC_R := 860.0            # największe koło skupienia
 const DISC_GROW := 300.0         # px/s na początku, im większe, tym wolniej rośnie
 const DISC_SHRINK := 3400.0      # px/s po puszczeniu
 const SKULL_COINS := 5           # nagroda za ukrytą skulette
-const CELL := 152                # kratka arkusza z gotowymi naszywkami
+const CELL := 152                # kratka arkusza z gotowymi guzikami
 const GOLD := Color("ffd23c")
 const RED := Color("ff3f5e")
-const COLORS := [Color("ff2e8b"), Color("12a88f"), Color("a03df0"), Color("f0562e"), Color("1f8fe8"), Color("d6a80c"), Color("5aa818")]
+## guziki w barwach Monster High: róż, błękit, fiolet, magenta, morski, lawenda
+const COLORS := [Color("ff2e8b"), Color("2fc4f0"), Color("9a3df0"), Color("d4157a"), Color("14a3b8"), Color("b07cff")]
 const TITLE_TIME := 1.95
 const BURST := 1.05              # wtedy tytuł wybucha kolorem
 
@@ -29,13 +30,13 @@ var _word := ""
 var _got := 0                    # ile liter już jest
 var _orbs: Array = []            # {at, vel, ch, skull, pop}
 var _stage: Control
-var _dark: Control               # zakryte naszywki
+var _dark: Control               # zakryte guziki
 var _lit: Control                # to samo z literami, widoczne tylko w świetle
 var _title: Control
 var _mats: Array = []
-var _sheet: SubViewport          # naszywki narysowane raz, potem tylko przesuwane
+var _sheet: SubViewport          # guziki narysowane raz, potem tylko przesuwane
 var _cells := {}                 # litera (albo "" = zakryta, "*" = skulette) -> numer kratki
-var _hot := -1                   # naszywka pod celownikiem
+var _hot := -1                   # guzik pod celownikiem
 var _to := Vector2(960, 900)     # dokąd idzie celownik
 var _lamp := 0                   # 0 ciemno, 1 jedzie snop
 var _disc := 0.0                 # promień koła skupienia
@@ -177,9 +178,9 @@ func play(id: String) -> void:
 		Router.go_to_menu()
 
 
-# ---------------------------------------------------------------- naszywki
+# ---------------------------------------------------------------- guziki
 
-## Rozkłada naszywki: litery słowa po równo, "extra" to litery-zmyłki, jedna naszywka ma skulette.
+## Rozkłada guziki: litery słowa po równo, "extra" to litery-zmyłki, jeden guzik ma skulette.
 func _deal() -> void:
 	_orbs.clear()
 	var pool := []
@@ -224,7 +225,7 @@ func _skip_spaces() -> void:
 		_got += 1
 
 
-## Na planszy są zawsze co najmniej dwie naszywki z następną literą. Zmieniają się tylko te,
+## Na planszy są zawsze co najmniej dwa guziki z następną literą. Zmieniają się tylko te,
 ## których litera nie będzie już potrzebna, żeby nie psuć tego, co gracz zapamiętał.
 func _enough() -> void:
 	if _got >= _word.length():
@@ -241,7 +242,7 @@ func _enough() -> void:
 				have += 1
 
 
-## Zebrana naszywka odchodzi, nowa wpływa zza brzegu ekranu.
+## Zebrany guzik odchodzi, nowy wpływa zza brzegu ekranu.
 func _replace(i: int, ch: String) -> void:
 	var left := randf() < 0.5
 	var v := _drift()
@@ -305,7 +306,7 @@ func _set_light() -> void:
 
 # ---------------------------------------------------------------- co się dzieje po wybraniu
 
-## Dobra litera: naszywka leci na swoje miejsce, potem CORRECT! (przy ostatniej od razu COMPLETE!).
+## Dobra litera: guzik leci na swoje miejsce, potem CORRECT! (przy ostatniej od razu COMPLETE!).
 func _take(i: int) -> void:
 	var o: Dictionary = _orbs[i]
 	_lights_out()
@@ -384,7 +385,7 @@ func _show_hall(on: bool) -> void:
 		_scene.visible = on
 
 
-## Ostatnia litera: błysk, plansza pęka jak szyba, a na czarnym tle świeci COMPLETE!
+## Ostatnia litera: błysk, plansza pęka jak szyba, na czarnym tle świeci COMPLETE!, potem GOT IT!
 func _complete() -> void:
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
@@ -399,6 +400,11 @@ func _complete() -> void:
 	_show_hall(true)
 	_shatter(shot)                               # napis świeci już nad lecącymi odłamkami
 	await _break_word(CYAN, "COMPLETE!")
+	Sfx.play("question_right")                   # jak po dobrej odpowiedzi na pytanie
+	_voice("res://audio/voice/FRA/FRA_THAT_FILPPED_A_SWITCH.wav")
+	var cut := GOT_IT.new()
+	add_child(cut)
+	await cut.play()
 	var out := create_tween()
 	out.tween_property(self, "modulate:a", 0.0, 0.3)
 	await out.finished
@@ -555,7 +561,7 @@ func _color_of(ch: String) -> Color:
 func _draw_orbs(lit: bool) -> void:
 	var c := _lit if lit else _dark
 	for o in _orbs:
-		if o.pop > 0.0:                          # zła naszywka: rozpruta na dwie połówki
+		if o.pop > 0.0:                          # zły guzik: pęka na dwie połówki
 			if not lit:
 				_torn(c, o)
 			continue
@@ -574,23 +580,35 @@ func _draw_sheet(pen: Control) -> void:
 			_patch(pen, at, R, _color_of(ch), ch, false)
 
 
-## Okrągła naszywka: filc, jaśniejsza krawędź, ścieg dookoła i litera.
+## Guzik: wypukły rant, wklęsły środek i cztery dziurki. Zakryty jest przyszyty nicią na krzyż,
+## odkryty ma na środku literę (albo skulette).
 func _patch(c: Control, at: Vector2, r: float, col: Color, ch: String, skull: bool, a := 1.0) -> void:
-	c.draw_circle(at + Vector2(4, 6), r, Color(0, 0, 0, 0.35 * a), true, -1.0, true)
-	c.draw_circle(at, r, Color(col.darkened(0.35), a), true, -1.0, true)
-	c.draw_circle(at - Vector2(1.5, 2.5), r * 0.94, Color(col, a), true, -1.0, true)
-	c.draw_circle(at - Vector2(r, r) * 0.2, r * 0.6, Color(col.lightened(0.16), 0.6 * a), true, -1.0, true)
-	var thread := Color(col.lightened(0.6 if ch != "" or skull else 0.28), a)
-	for i in 14:
-		var t := TAU * i / 14.0
-		c.draw_arc(at, r * 0.83, t, t + 0.27, 4, thread, r * 0.06, true)
+	c.draw_circle(at + Vector2(5, 7), r, Color(0, 0, 0, 0.4 * a), true, -1.0, true)
+	c.draw_circle(at, r, Color(col.darkened(0.5), a), true, -1.0, true)            # obrys rantu
+	c.draw_circle(at - Vector2(1.0, 1.5), r * 0.94, Color(col, a), true, -1.0, true)
+	c.draw_arc(at, r * 0.84, PI * 1.05, PI * 1.75, 20, Color(col.lightened(0.5), 0.75 * a), r * 0.09, true)
+	c.draw_circle(at, r * 0.72, Color(col.darkened(0.2), a), true, -1.0, true)     # wklęsły środek
+	c.draw_arc(at, r * 0.7, PI * 1.1, PI * 1.9, 20, Color(col.darkened(0.55), 0.6 * a), r * 0.07, true)
+	c.draw_arc(at, r * 0.7, PI * 0.1, PI * 0.9, 20, Color(col.lightened(0.3), 0.5 * a), r * 0.05, true)
+	var holes := []
+	for k in 4:
+		holes.append(at + Vector2.from_angle(PI / 4.0 + k * PI / 2.0) * r * 0.5)
+	if ch == "" and not skull:                       # zakryty: nić na krzyż przez dziurki
+		var thread := Color(col.lightened(0.55), a)
+		c.draw_line(holes[0], holes[2], Color(0, 0, 0, 0.35 * a), r * 0.13, true)
+		c.draw_line(holes[1], holes[3], Color(0, 0, 0, 0.35 * a), r * 0.13, true)
+		c.draw_line(holes[0], holes[2], thread, r * 0.09, true)
+		c.draw_line(holes[1], holes[3], thread, r * 0.09, true)
+	for h in holes:
+		c.draw_circle(h, r * 0.085, Color(INK, a), true, -1.0, true)
+		c.draw_circle(h + Vector2(0.6, 1.0), r * 0.04, Color(col.darkened(0.3), a), true, -1.0, true)
 	if skull:
-		c.draw_texture_rect(SKULL, Rect2(at - Vector2(r, r) * 0.68, Vector2(r, r) * 1.36), false, Color(1, 1, 1, a))
+		c.draw_texture_rect(SKULL, Rect2(at - Vector2(r, r) * 0.55, Vector2(r, r) * 1.1), false, Color(1, 1, 1, a))
 	elif ch != "":
-		var fs := int(r * 1.35)
+		var fs := int(r * 1.1)
 		var w := Fonts.CREEPY.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var base := at + Vector2(-w / 2.0, fs * 0.34)
-		c.draw_string_outline(Fonts.CREEPY, base, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(r * 0.16), Color(INK, 0.85 * a))
+		c.draw_string_outline(Fonts.CREEPY, base, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(r * 0.18), Color(INK, 0.9 * a))
 		c.draw_string(Fonts.CREEPY, base, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, a))
 
 
@@ -604,7 +622,11 @@ func _torn(c: Control, o: Dictionary) -> void:
 		for i in 6:                              # postrzępiony brzeg
 			pts.append(Vector2(6.0 * (1 if i % 2 == 0 else -1), R - (i + 1) * R * 2.0 / 7.0))
 		c.draw_set_transform(o.at + Vector2(s * 70.0 * k, -60.0 * k + 320.0 * k * k), s * k * 1.4, Vector2.ONE)
-		c.draw_colored_polygon(pts, Color(col, 1.0 - k))
+		c.draw_colored_polygon(pts, Color(col.darkened(0.5), 1.0 - k))            # połówki pękniętego guzika
+		var inner := PackedVector2Array()
+		for q in pts:
+			inner.append(q * 0.9)
+		c.draw_colored_polygon(inner, Color(col, 1.0 - k))
 	c.draw_set_transform(Vector2.ZERO)
 
 
@@ -702,7 +724,7 @@ func _draw_question() -> void:
 	draw_multiline_string(Fonts.BOLD, r.position + Vector2(32, 52), _q.text, HORIZONTAL_ALIGNMENT_LEFT, 660, 32, -1, THOUGHT)
 
 
-## Celownik: przeszyte kółko z krzyżykiem; nad naszywką rośnie i zmienia kolor.
+## Celownik: przeszyte kółko z krzyżykiem; nad guzikiem rośnie i zmienia kolor.
 func _draw_aim(t: float) -> void:
 	var on := _hot >= 0
 	var col := GOLD if on else CYAN
@@ -718,7 +740,7 @@ func _draw_aim(t: float) -> void:
 			draw_line(_reticle - d, _reticle + d, c, w)
 
 
-## Litera leci łukiem w górę ekranu i zostawia za sobą smugę naszywek.
+## Litera leci łukiem w górę ekranu i zostawia za sobą smugę guzików.
 func _draw_fly() -> void:
 	var k: float = _fly.k
 	var col := _color_of(_fly.ch)

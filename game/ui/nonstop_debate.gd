@@ -98,7 +98,9 @@ var _focusing := false
 var _fast := false
 var _ts := 1.0                  # tempo debaty (Skupienie / przyspieszenie)
 var _tint: ColorRect
-var _clock: Label
+var _clock: Control                  # zegar: każdy znak w swojej kratce, żeby cyfry nie skakały
+var _clock_cells: Array[Label] = []
+var _clock_red := false
 var _scene_bob = null
 var _frame_was := true
 var _intro_t := 0.0
@@ -139,16 +141,33 @@ func _ready() -> void:
 	_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_tint)
 	move_child(_tint, 0)
-	_clock = Label.new()
-	_clock.add_theme_font_override("font", Fonts.STAMP)
-	_clock.add_theme_font_size_override("font_size", 58)
-	_clock.add_theme_color_override("font_color", Color.WHITE)
-	_clock.add_theme_color_override("font_outline_color", Color(0.12, 0.0, 0.16))
-	_clock.add_theme_constant_override("outline_size", 14)
+	_clock = Control.new()
 	_clock.position = Vector2(1400, 22)
 	_clock.size = Vector2(420, 80)
-	_clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_clock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_clock)
+	# cyfry tej czcionki mają różne szerokości: każda dostaje kratkę szerokości najszerszej
+	var digit_w := 0.0
+	for d in 10:
+		digit_w = maxf(digit_w, Fonts.STAMP.get_string_size(str(d), HORIZONTAL_ALIGNMENT_LEFT, -1, 58).x)
+	var colon_w := Fonts.STAMP.get_string_size(":", HORIZONTAL_ALIGNMENT_LEFT, -1, 58).x + 4.0
+	var cx := _clock.size.x
+	for i in range(7, -1, -1):                       # "00:00:00", od prawej
+		var w := colon_w if i in [2, 5] else digit_w
+		cx -= w
+		var l := Label.new()
+		l.add_theme_font_override("font", Fonts.STAMP)
+		l.add_theme_font_size_override("font_size", 58)
+		l.add_theme_color_override("font_color", Color.WHITE)
+		l.add_theme_color_override("font_outline_color", Color(0.12, 0.0, 0.16))
+		l.add_theme_constant_override("outline_size", 14)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.position = Vector2(cx, 0)
+		l.size = Vector2(w, 80)
+		l.text = ":" if i in [2, 5] else "0"
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_clock.add_child(l)
+		_clock_cells.push_front(l)
 
 
 func is_running() -> bool:
@@ -405,8 +424,13 @@ func _process(delta: float) -> void:
 				_next()
 	_cyl_rot = lerpf(_cyl_rot, _cyl_to, 1.0 - exp(-14.0 * delta))
 	var cs := int(_time_left * 100.0)
-	_clock.text = "%02d:%02d:%02d" % [cs / 6000, (cs / 100) % 60, cs % 100]
-	_clock.add_theme_color_override("font_color", Color("ff4f6e") if _time_left < 30.0 else Color.WHITE)
+	var txt := "%02d:%02d:%02d" % [cs / 6000, (cs / 100) % 60, cs % 100]
+	var red := _time_left < 30.0
+	for i in _clock_cells.size():
+		_clock_cells[i].text = txt[i]
+		if red != _clock_red:
+			_clock_cells[i].add_theme_color_override("font_color", Color("ff4f6e") if red else Color.WHITE)
+	_clock_red = red
 	if _idx >= 0 and _state in ["play", "busy"]:
 		_place(_stmts[_idx])
 	_hover = -1

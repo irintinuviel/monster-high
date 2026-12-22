@@ -3,6 +3,8 @@
 
 ## wycinek -> lewy górny róg (px)
 const POS := {
+	"vacuum": Vector2(3031, 1116),
+	"net": Vector2(3029, 692),
 	"door_court": Vector2(0, 459),
 	"door_pool": Vector2(3749, 414),
 	"exit": Vector2(977, 2083),
@@ -11,7 +13,6 @@ const POS := {
 	"cleaning": Vector2(2179, 1159),
 	"bench": Vector2(2359, 1279),
 	"sign": Vector2(3376, 1453),
-	"vacuum": Vector2(3029, 692),
 	"lamp1": Vector2(677, 0),
 	"lamp2": Vector2(1560, 179),
 	"lamp3": Vector2(1853, 277),
@@ -28,6 +29,8 @@ const POS := {
 
 ## wycinek -> miejsce, w które wpasowany jest obrazek (px)
 const SIZE := {
+	"vacuum": Vector2(782, 793),
+	"net": Vector2(738, 1065),
 	"door_court": Vector2(418, 1444),
 	"door_pool": Vector2(379, 1853),
 	"exit": Vector2(2172, 221),
@@ -36,7 +39,6 @@ const SIZE := {
 	"cleaning": Vector2(333, 290),
 	"bench": Vector2(410, 533),
 	"sign": Vector2(379, 558),
-	"vacuum": Vector2(784, 1217),
 	"lamp1": Vector2(253, 72),
 	"lamp2": Vector2(240, 203),
 	"lamp3": Vector2(193, 160),

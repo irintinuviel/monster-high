@@ -20,6 +20,7 @@
 ##     action    zamiast osi czasu: "present_machine" = ekran automatu z prezentami
 ##     glint     Rect2 w obrazie (px): błysk przesuwający się po szkle
 ##     target    przejście do innego pokoju
+##     still     true = po kliknięciu nie kołysze się, tylko błyska (np. ciało)
 ##     show_if   warunek widoczności jak w hotspotach, np. "!ch1.zbrodnia" (opcjonalny)
 ##     locked_if warunek, przy którym drzwi są zamknięte - wtedy gra "timeline" zamiast przejścia
 ##     depth     lista [x w obrazie, metry]: jeden punkt = płaska kartka, kilka = ukośna / załamana
@@ -83,6 +84,8 @@ const ROOMS := {
 				"depth": [[36, 3.45], [412, 3.75]]},
 			{"file": "camera_right", "label": "Security Camera", "kind": "wall", "timeline": "entrance_camera",
 				"depth": [[3712, 3.75], [4106, 3.8]]},
+			{"file": "vending", "kind": "floor", "decor": true,
+				"depth": [[3380, 5.1]]},
 			{"file": "statue", "label": "Statue", "kind": "floor", "timeline": "entrance_statue",
 				"depth": [[2099, 3.75]]},
 		],
@@ -344,6 +347,8 @@ const ROOMS := {
 				"depth": [[1351, 3.25], [1811, 3.3], [2203, 4.7]]},
 			{"file": "bench", "label": "Bench", "kind": "floor", "timeline": "locker_room_bench",
 				"depth": [[2564, 3.2]]},
+			{"file": "net", "kind": "floor", "decor": true, "show_if": "!ch1.zbrodnia",
+				"depth": [[3045, 3.3], [3750, 4.0]]},
 			{"file": "vacuum", "kind": "floor", "decor": true,
 				"depth": [[3413, 2.86]]},
 			{"file": "sign", "label": "Wet Floor Sign", "kind": "floor", "timeline": "locker_room_wet_floor",
@@ -378,6 +383,10 @@ const ROOMS := {
 				"depth": [[2103, 10.55], [2439, 6.43]]},
 			{"file": "stall4", "id": "stalls", "label": "Changing Stalls", "kind": "floor", "timeline": "bathrooms_stalls",
 				"depth": [[1054, 6.0]]},
+			{"file": "weapon", "label": "Pool Net", "kind": "floor", "timeline": "ch1_pool_net", "show_if": "ch1.zbrodnia", "still": true,
+				"depth": [[2440, 4.4]]},
+			{"file": "lagoona_body", "label": "Lagoona", "kind": "floor", "timeline": "ch1_pool_body", "show_if": "ch1.zbrodnia", "still": true,
+				"depth": [[1650, 3.8]]},
 			{"file": "stall3", "id": "stalls", "label": "Changing Stalls", "kind": "floor", "timeline": "bathrooms_stalls",
 				"depth": [[862, 4.8]]},
 			{"file": "lamp1", "kind": "hang", "decor": true,

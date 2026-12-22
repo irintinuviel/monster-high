@@ -124,6 +124,7 @@ class Card:
 	var target := ""
 	var show_if := ""
 	var decor := false               # sama dekoracja: bez nazwy i klikania
+	var still := false               # po kliknięciu tylko błysk, bez kołysania
 	var locked_if := ""          # warunek, przy którym drzwi są zamknięte (gra wtedy timeline)
 	var repeat_label := ""
 	var npc: RoomNpc                   # postać (null = przedmiot)
@@ -296,6 +297,7 @@ func _add_item(it: Dictionary) -> void:
 		at += (box - px) * _hinge(it.kind)
 	var c := _add_card(tex, at, px, it.depth, it.get("label", ""), it.kind)
 	c.decor = it.get("decor", false)
+	c.still = it.get("still", false)
 	c.action = it.get("action", "")
 	if it.has("glint"):
 		var g: Rect2 = it.glint
@@ -650,7 +652,7 @@ func _click(c: Card) -> void:
 		var x := c.root.position.x
 		for a in [0.02, -0.02, 0.015, 0.0]:
 			tw.tween_property(c.root, "position:x", x + a, 0.05)
-	elif c.kind in ["ground", "door"]:      # część tła: tylko błysk
+	elif c.kind in ["ground", "door"] or c.still:   # część tła albo "still": tylko błysk
 		Sfx.play_item_click()
 		tw.tween_method(func(v): c.mat.set_shader_parameter("flash", v), 0.35, 0.0, 0.2)
 	else:
