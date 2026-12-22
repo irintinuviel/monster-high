@@ -3,6 +3,7 @@
 
 ## wycinek -> lewy górny róg (px)
 const POS := {
+	"vent": Vector2(2868, 546),
 	"door": Vector2(1442, 872),
 	"shower": Vector2(2446, 520),
 	"mirror": Vector2(2222, 794),
@@ -28,6 +29,7 @@ const POS := {
 
 ## wycinek -> miejsce, w które wpasowany jest obrazek (px)
 const SIZE := {
+	"vent": Vector2(154, 214),
 	"door": Vector2(228, 395),
 	"shower": Vector2(397, 1283),
 	"mirror": Vector2(215, 432),

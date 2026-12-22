@@ -1,93 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://game/rooms/room.gd" id="room"]
-[ext_resource type="Script" path="res://game/rooms/hotspot.gd" id="hot"]
-[ext_resource type="Texture2D" path="res://art/rooms/aula.png" id="bg"]
+[ext_resource type="Script" path="res://game/rooms/popup_room.gd" id="1"]
 
-[node name="aula" type="Node2D"]
-script = ExtResource("room")
+[node name="aula" type="Node3D"]
+script = ExtResource("1")
 room_id = "aula"
 display_name = "Auditorium"
-assemble_on_enter = false
-
-[node name="Background" type="Sprite2D" parent="."]
-texture_filter = 4
-scale = Vector2(0.697674, 0.697674)
-texture = ExtResource("bg")
-centered = false
-
-[node name="Props" type="Node2D" parent="."]
-
-[node name="Hotspots" type="Node2D" parent="."]
-
-[node name="DoorLeft" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Hallway"
-target_room = "hall_south"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorLeft"]
-polygon = PackedVector2Array(60, 1085, 60, 600, 100, 520, 160, 475, 220, 520, 265, 600, 265, 1080)
-
-[node name="DoorRight" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Hallway"
-target_room = "hall_south"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/DoorRight"]
-polygon = PackedVector2Array(2615, 1080, 2615, 600, 2660, 520, 2720, 475, 2780, 520, 2820, 600, 2820, 1085)
-
-[node name="BackstageLeft" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Backstage"
-target_room = "backstage"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BackstageLeft"]
-polygon = PackedVector2Array(770, 880, 770, 730, 795, 680, 830, 655, 865, 680, 890, 730, 890, 880)
-
-[node name="BackstageRight" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Backstage"
-target_room = "backstage"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/BackstageRight"]
-polygon = PackedVector2Array(1985, 880, 1985, 730, 2010, 680, 2045, 655, 2080, 680, 2105, 730, 2105, 880)
-
-[node name="Stage" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Stage"
-timeline = "cutscene_monstromi"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Stage"]
-polygon = PackedVector2Array(1150, 500, 1730, 500, 1730, 880, 1150, 880)
-
-[node name="CameraLeft" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Security Camera"
-timeline = "aula_camera_left"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraLeft"]
-polygon = PackedVector2Array(0, 0, 300, 0, 300, 260, 0, 260)
-
-[node name="CameraRight" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Security Camera"
-timeline = "aula_camera_right"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/CameraRight"]
-polygon = PackedVector2Array(2580, 0, 2880, 0, 2880, 260, 2580, 260)
-
-[node name="Monitor" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Monitor"
-timeline = "aula_monitor"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Monitor"]
-polygon = PackedVector2Array(1270, 20, 1610, 20, 1610, 270, 1270, 270)
-
-[node name="Seats" type="Area2D" parent="Hotspots"]
-script = ExtResource("hot")
-label = "Seats"
-timeline = "aula_seats"
-
-[node name="Shape" type="CollisionPolygon2D" parent="Hotspots/Seats"]
-polygon = PackedVector2Array(880, 1000, 1300, 1000, 1300, 1400, 880, 1400)
+exit_room = "hall_south"
