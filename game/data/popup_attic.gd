@@ -1,0 +1,58 @@
+## Wycinki pokoju attic: położenie i rozmiar w obrazie tła (4128x2304 px).
+## Podmieniony PNG może mieć dowolną rozdzielczość - gra wpasuje go w SIZE.
+
+## wycinek -> lewy górny róg (px)
+const POS := {
+	"workbench_legs": Vector2(1751, 1468),
+	"chair_br": Vector2(2588, 1420),
+	"chair_bc": Vector2(1942, 1405),
+	"chair_bl": Vector2(1840, 1478),
+	"camera_l": Vector2(293, 369),
+	"camera_r": Vector2(3467, 383),
+	"mirror": Vector2(2470, 784),
+	"secret_door": Vector2(2414, 744),
+	"corkboard": Vector2(2540, 1121),
+	"trapdoor": Vector2(297, 1273),
+	"chairs_front": Vector2(3420, 1636),
+	"computer_desk": Vector2(3524, 1428),
+	"gears": Vector2(2369, 1923),
+	"workbench": Vector2(1728, 1362),
+	"chair_r": Vector2(2412, 1570),
+	"portraits": Vector2(0, 1323),
+	"chair_l": Vector2(1568, 1552),
+	"covered_boxes": Vector2(3390, 1430),
+	"covered_tall": Vector2(2994, 926),
+	"bin": Vector2(3199, 1455),
+	"chair_red": Vector2(790, 1256),
+	"bookshelf": Vector2(1014, 1024),
+	"covered_sofa": Vector2(1494, 1213),
+	"covered_mid": Vector2(2458, 1268),
+}
+
+## wycinek -> miejsce, w które wpasowany jest obrazek (px)
+const SIZE := {
+	"workbench_legs": Vector2(841, 580),
+	"chair_br": Vector2(114, 274),
+	"chair_bc": Vector2(147, 296),
+	"chair_bl": Vector2(173, 348),
+	"camera_l": Vector2(284, 208),
+	"camera_r": Vector2(258, 176),
+	"mirror": Vector2(316, 195),
+	"secret_door": Vector2(402, 277),
+	"corkboard": Vector2(241, 144),
+	"trapdoor": Vector2(673, 481),
+	"chairs_front": Vector2(500, 668),
+	"computer_desk": Vector2(600, 554),
+	"gears": Vector2(260, 206),
+	"workbench": Vector2(874, 392),
+	"chair_r": Vector2(178, 383),
+	"portraits": Vector2(295, 478),
+	"chair_l": Vector2(194, 447),
+	"covered_boxes": Vector2(358, 244),
+	"covered_tall": Vector2(724, 760),
+	"bin": Vector2(136, 153),
+	"chair_red": Vector2(216, 344),
+	"bookshelf": Vector2(499, 560),
+	"covered_sofa": Vector2(365, 321),
+	"covered_mid": Vector2(603, 236),
+}

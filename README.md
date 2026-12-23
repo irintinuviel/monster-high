@@ -49,7 +49,7 @@ Room            (room.gd: room_id, display_name, assemble_on_enter, music, first
 
 ## Pokoje 3D (pop-up, jak w Danganronpie)
 
-`dorm_frankie`, `entrance`, `biteology`, `school_shop`, `pool`, `casketball_court`, `locker_room`, `bathrooms`, `library`, `creepateria`, `kitchen`, `projector_room`, `toilets`, `aula` i `backstage` używają `popup_room.gd`: tło jest rzutowane na bryłę 3D, a przedmioty to płaskie wycinki PNG ustawione na swojej głębokości. Opis pokoju (głębokości, nazwy, osie czasu): `game/data/popup_rooms.gd`.
+`dorm_frankie`, `entrance`, `biteology`, `school_shop`, `pool`, `casketball_court`, `locker_room`, `bathrooms`, `library`, `creepateria`, `kitchen`, `projector_room`, `toilets`, `aula`, `backstage`, `infirmary`, `recreation_room` i `attic` używają `popup_room.gd`: tło jest rzutowane na bryłę 3D, a przedmioty to płaskie wycinki PNG ustawione na swojej głębokości. Opis pokoju (głębokości, nazwy, osie czasu): `game/data/popup_rooms.gd`.
 
 Puste tło pokoju (`background.png`) można wygenerować w Gemini - instrukcja i prompty: `scenariusze/TLA_GEMINI.txt`. Nowe tło może mieć dowolną rozdzielczość w proporcjach 16:9.
 

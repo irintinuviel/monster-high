@@ -344,6 +344,52 @@ func _add_item(it: Dictionary) -> void:
 	c.target = it.get("target", "")
 	c.show_if = it.get("show_if", "")
 	c.locked_if = it.get("locked_if", "")
+	if it.has("shadow"):
+		_add_floor_shadow(c, it.shadow, it.get("shadow_alpha", 0.75))
+
+
+static var _floor_shadow_tex: Texture2D
+
+## Prostokąt z miękkimi brzegami (ciemny środek, zanika ku krawędziom).
+static func _floor_shadow_texture() -> Texture2D:
+	if _floor_shadow_tex:
+		return _floor_shadow_tex
+	var n := 128
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	for y in n:
+		for x in n:
+			var u := absf(x + 0.5 - n / 2.0) / (n / 2.0)
+			var v := absf(y + 0.5 - n / 2.0) / (n / 2.0)
+			var a := smoothstep(1.0, 0.45, u) * smoothstep(1.0, 0.45, v)
+			img.set_pixel(x, y, Color(0.03, 0.01, 0.06, a))
+	_floor_shadow_tex = ImageTexture.create_from_image(img)
+	return _floor_shadow_tex
+
+
+## Miękki cień na podłodze pod przedmiotem: 4 punkty podłogi w obrazie (px), np. pod nogami łóżka.
+func _add_floor_shadow(c: Card, pts: Array, alpha: float) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var uvs := [Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]
+	for i in 4:
+		var p := Vector2(pts[i][0], pts[i][1])
+		st.set_uv(uvs[i])
+		st.add_vertex(_point(p, _floor_depth(p.y)) + Vector3(0, 0.01, 0))
+	for i in [0, 1, 2, 0, 2, 3]:
+		st.add_index(i)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = _floor_shadow_texture()
+	m.albedo_color = Color(1, 1, 1, alpha)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.no_depth_test = true
+	m.render_priority = 1                   # nad podłogą (ściany/podłoga mają 0), pod przedmiotami
+	mi.material_override = m
+	add_child(mi)
+	c.shadows.append(mi)
 
 
 ## Zawias kartki (ułamek jej rozmiaru): na dole, u wiszących z sufitu na górze,
@@ -449,7 +495,7 @@ func _sort_cards() -> void:
 		rest.sort_custom(func(a, b): return a.depth > b.depth)
 		_cards.assign(doors + rest + front)
 	for i in _cards.size():
-		_cards[i].mat.render_priority = i + 1
+		_cards[i].mat.render_priority = i + 2
 
 
 ## Głębokość w kolumnie x z listy punktów [x, metry] (liniowo zmienia się odwrotność).
