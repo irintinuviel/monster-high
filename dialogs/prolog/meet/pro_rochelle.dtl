@@ -1,0 +1,5 @@
+if {ch0.poznana_Rochelle} == false:
+	jump pro_meet_rochelle/
+Rochelle (salute): Nobody has passed. Nobody has come in. The doors have not moved one millimeter.
+Rochelle (rule): My complaint is now four pages long. I have also started a second complaint about the first complaint not being heard.
+leave --All--

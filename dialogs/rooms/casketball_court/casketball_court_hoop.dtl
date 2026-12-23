@@ -1,1 +1,4 @@
 Frankie: A coffin-shaped backboard. Of course.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (innocent): A coffin backboard. Whoever decorated this school really went all in.
+	leave --All--

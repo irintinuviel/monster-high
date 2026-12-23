@@ -95,7 +95,7 @@ func is_report_open() -> bool:
 
 
 static func unlocked() -> bool:
-	return GameState.is_true("items.icoffin")
+	return GameState.demo or GameState.is_true("items.icoffin")    # w demo zawsze dostępny
 
 
 func toggle() -> void:
@@ -292,7 +292,11 @@ func _show_cards() -> void:
 		_report = REPORT_CARD.new()
 		add_child(_report)
 	_report.visible = true
-	_report.open(_students, _report.index)
+	# tylko uczniowie, których Frankie już poznała (plansza przedstawienia)
+	var known := _students.filter(func(s): return GameState.knows(s[0]))
+	if known.is_empty():
+		known = _students.filter(func(s): return s[0] == "Frankie")
+	_report.open(known, mini(_report.index, known.size() - 1))
 
 
 func _show_rules() -> void:

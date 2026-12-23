@@ -1,0 +1,6 @@
+if {ch0.poznana_Lagoona} == false:
+	jump pro_meet_lagoona/
+Lagoona (kind): Feeling better already! Water fixes everything. Well, almost everything.
+Lagoona (nervous): Don't forget, Frankie. Stay away from the edge. One slip and you'd be a sparkler.
+Lagoona (kind): If you ever need a breather, come sit by the water with me. It helps. Promise.
+leave --All--

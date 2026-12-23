@@ -598,6 +598,16 @@ func _draw_object(kind: String, r: Rect2, a: float) -> void:
 			draw_rect(d.grow(4), ink)
 			draw_rect(d, Color(BLUE, a))
 			draw_rect(r.grow(-6), Color(BLUE, 0.18 * a))
+		"deck_door":                         # drzwi w lewej ścianie pola
+			var d := Rect2(r.position + Vector2(-8, 16), Vector2(18, r.size.y - 32))
+			draw_rect(d.grow(4), ink)
+			draw_rect(d, Color(BLUE, a))
+			draw_rect(r.grow(-6), Color(BLUE, 0.18 * a))
+		"hall_door":                         # drzwi w górnej ścianie pola
+			var d := Rect2(r.position + Vector2(16, -8), Vector2(r.size.x - 32, 18))
+			draw_rect(d.grow(4), ink)
+			draw_rect(d, Color(HOT, a))
+			draw_rect(r.grow(-6), Color(HOT, 0.12 * a))
 		"stove":
 			var g := r.grow(-12)
 			draw_rect(g.grow(4), ink)

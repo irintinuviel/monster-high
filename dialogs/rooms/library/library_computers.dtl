@@ -1,1 +1,6 @@
 Frankie: Computers at the back. None of them have internet.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (crying): No internet?! What about the newest gossip? What if Justin Biter has a new girlfriend and I'm the last to know?!
+	Frankie: I'm sure he'll still be single when we get out.
+	Draculaura (nervous): You don't know that. Nobody knows that.
+	leave --All--

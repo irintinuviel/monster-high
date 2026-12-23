@@ -28,9 +28,9 @@ func play() -> void:
 	var face := Sprite2D.new()
 	face.texture = load("res://art/sprites/FRA/FRA_05_determined.png")
 	face.region_enabled = true
-	face.region_rect = Rect2(40, 10, 700, 520)
+	face.region_rect = Rect2(80, 20, 1400, 1040)     # sprite po upscalu 2x
 	face.centered = false
-	face.scale = Vector2.ONE * 1.4
+	face.scale = Vector2.ONE * 0.7
 	face.position = Vector2(1300, -110)
 	face.modulate.a = 0.0
 	clip.add_child(face)

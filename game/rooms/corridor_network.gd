@@ -114,6 +114,9 @@ func _ready() -> void:
 		var dec: Array[Dictionary] = []
 		dec.assign(s.decorations)
 		c.decorations = dec
+		var cast: Array[Dictionary] = []
+		cast.assign(STORY_CAST.CAST.get(s.id, []))
+		c.npcs = cast
 		c.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(s.yaw)), s.pos)
 		add_child(c)
 		_segs.append(c)

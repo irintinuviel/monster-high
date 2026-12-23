@@ -1,1 +1,5 @@
 Frankie: Bleachers for swim meets. A life ring hangs on the side.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (happy): We should totally have a pool party here! With pink floaties!
+	Draculaura (nervous): ...After we find a way out. Then pool party.
+	leave --All--

@@ -62,6 +62,15 @@
 "scale": 1,
 "scene": ""
 },
+"moved": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/LAG/LAG_08_moved.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "nervous": {
 "export_overrides": {
 "image": "\"res://art/sprites_half/LAG/LAG_03_nervous.png\""
@@ -83,15 +92,6 @@
 "scolding": {
 "export_overrides": {
 "image": "\"res://art/sprites_half/LAG/LAG_04_scolding.png\""
-},
-"mirror": false,
-"offset": Vector2(0, 0),
-"scale": 1,
-"scene": ""
-},
-"moved": {
-"export_overrides": {
-"image": "\"res://art/sprites_half/LAG/LAG_08_moved.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

@@ -1,56 +1,129 @@
 [signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
 [signal arg="hud off"]
-[signal arg="title Prologue|Welcome to Your New Home!"]
 [background arg="res://art/scenes/1_school.png" fade="1.0"]
 Monster High. A school built by monsters, for monsters.
 Behind those iron gates, nobody has to hide their fangs, their fur... or their stitches.
 Every year, new students walk through its doors for the very first time.
 And this year, one of them is me.
 [background arg="res://art/scenes/black.png" fade="0.6"]
-join Frankie (neutral) center
-Frankie (neutral): Oh! Hi! I'm Frankie Stein.
+join Frankie (excited) center
+[voice path="res://audio/voice/FRA/FRA_INTRODUCTION.wav" volume="-2.0" bus="Voice"]
+Frankie (excited): Oh! Hi! I'm Frankie Stein.
 [signal arg="intro Frankie"]
-[voice path="res://audio/voice/FRA/FRA_EXCITED_VOLTAGE.wav" volume="-2.0" bus="Voice"]
 Frankie (idea): My dad built me in his lab. Bolts, stitches, a little lightning... and here I am!
-Frankie (determined): Today's my first day at Monster High. My first day at any school, actually.
+Frankie (excited): And I'm **fifteen days old**! Well, fifteen and a half, if you count the night I got my bolts tightened.
+Frankie (determined): Dad says fifteen days is plenty of time to learn everything a girl needs for high school.
+Frankie (thinking): I've read the brochure eleven times.
+Frankie (excited): I'm so excited that I'll be able to go there! A whole school full of monsters like me!
 Frankie (troubled): Okay. Deep breath. Bolts tight, stitches straight, smile on.
-Frankie (idea): Dad says a school is just a big family you haven't met yet.
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="1.0" bus="Voice"]
-Frankie (thinking): Funny... I've only ever seen it in the brochure, but it feels so **familiar**.
-Frankie (determined): Easy, Frankie. All you have to do is walk through those doors.
+[voice path="res://audio/voice/FRA/FRA_SAD.wav" volume="0.0" bus="Voice"]
+Frankie (troubled): What if nobody likes me? What if my seams come apart in the middle of class? What if I spark when I'm nervous?
+Frankie (determined): No. Easy, Frankie. All you have to do is walk through those doors and say hi.
 leave Frankie
 [background arg="res://art/scenes/1_school.png" fade="0.6"]
-I put my hand on the door handle.
-And that's {p 0.4}the last thing I remember.
+I put my hand on the door handle. It's cold. Heavy.
+The door swings open, and I step inside.
+set {ch0.w_prologu} = true
+[signal arg="room entrance res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+[background fade="0.8"]
+[signal arg="hud on"]
+[wait time="0.8"]
+[voice path="res://audio/voice/FRA/FRA_WHOAH_2.wav" volume="0.0" bus="Voice"]
+{surprise}Whoa.
+The entrance hall is even bigger than in the brochure. Stained glass, chandeliers, a statue of a lady in a long black cape...
+But... where is everybody?
+No students. No teachers. Not even a welcome banner. Just my own footsteps echoing off the stone.
+Maybe I'm early? The brochure said nine o'clock. I checked it twelve times.
+Hello? {p 0.3}Is anybody here?
+Nothing. Only a faint humming somewhere above me, like a lamp that's about to burn out.
+[voice path="res://audio/voice/FRA/FRA_ALRIGHT.wav" volume="0.0" bus="Voice"]
+Okay. Don't panic. I'll just find the office and say "Hi, I'm Frankie"...
+I take one step forward...
+[signal arg="sfx heartbeat"]
+...and the floor tilts.
+Huh? {p 0.3}Why is everything... so far away...
 [signal arg="music stop"]
 [signal arg="sfx blackout"]
 [signal arg="flash white 0.8"]
-[background arg="" fade="1.5"]
-[signal arg="room entrance res://audio/music/1-11.-Nightmare-in-the-Locker.mp3"]
-[signal arg="hud on"]
-[wait time="1.0"]
+[signal arg="hud off"]
+[background arg="res://art/scenes/black.png" fade="0.4"]
+[wait time="1.2"]
+[signal arg="title Prologue|Welcome to Your New Home!"]
 ...
-Cold. Something cold against my cheek.
-Ugh... my head. Did I blow a fuse?
-{shock}Wait. {p 0.3}Is this... the entrance hall?
-I'm lying on the floor of the Monster High entrance hall. I don't remember coming inside. I don't remember falling.
-And it's so dark. Why is it dark in the middle of the day?
-[signal arg="sfx wood_knock"]
-I go to the nearest window. There's no glass to look through. Only **thick wooden boards**, nailed over every frame.
-The nail heads are all on this side.
-{question}Somebody hammered them in **from inside the school**...?
-To keep us in? {p 0.3}Or to keep something out?
-set {ch0.okna} = true
-[signal arg="sfx wind"]
-A cold draft brushes the back of my neck. On the notice board, a page flips over by itself.
-{nervous}...There's no window open. Where did that come from?
-And I'm not alone.
-So many monsters at once... They all look just as lost as I am.
-Hm? There's something in my pocket...
-{surprise}An **iCoffin**? This isn't mine.
-But my name is already on the lock screen.
-set {items.icoffin} = true
-[signal arg="toast New item: iCoffin (Tab)"]
-Okay. First rule of a new school: introduce yourself.
-[signal arg="toast Aim at a student and click to talk to them"]
-[signal arg="explore entrance prolog_02 ch0.poznana_Abbey,ch0.poznana_Clawd,ch0.poznana_Clawdeen,ch0.poznana_Cleo,ch0.poznana_Deuce,ch0.poznana_Draculaura,ch0.poznana_Ghoulia,ch0.poznana_Heath,ch0.poznana_Jackson,ch0.poznana_Lagoona,ch0.poznana_Operetta,ch0.poznana_Rochelle,ch0.poznana_Scarah,ch0.poznana_Toralei"]
+...Hey.
+...Hey, wake up!
+[signal arg="room biteology res://audio/music/1-11.-Nightmare-in-the-Locker.mp3"]
+[background fade="1.2"]
+[signal arg="hud on"]
+[wait time="0.6"]
+Ugh... my head.
+Wooden ceiling. Bookshelves?
+This isn't the entrance hall.
+I sit up too fast. The room tilts, then slowly settles back into place.
+My neck bolts are humming. That's never a good sign.
+join Frankie (troubled) center
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="-2.0" bus="Voice"]
+Frankie (troubled): What happened? Has my power run out?
+Frankie (troubled): Dad always says to keep an eye on my charge... but I was fully charged this morning! I checked twice!
+I pat down my pockets. The only thing I've got is my phone.
+Frankie (thinking): At least that's still here. I'll just text Dad that I made it and...
+Frankie (shocked): {shock}No signal. {p 0.3}No Wi-Fi either. Not even one little bar.
+Frankie (thinking): And it's... empty. No photos, no messages. Just my name on the lock screen.
+Frankie (neutral): Well, it's brand new. Dad gave it to me last week. I guess I haven't had time to fill it up yet.
+leave Frankie
+[voice path="res://audio/voice/DRA/DRA_OMYGOTH.wav" volume="-2.0" bus="Voice"]
+Draculaura (scared): {surprise}Oh my ghoul, you're awake! You're really awake!
+A girl is kneeling next to me. Pink and black pigtails, pale skin, from her look I can tell that she reeeally likes pink. There are two tiny **fangs** peeking out when she talks.
+She's holding a lace fan over me like she's been waving it for a while.
+join Draculaura (nervous) center
+Draculaura (nervous): You were out cold! I was about to try mouth-to-mouth, but I didn't know if you'd zap me.
+join Frankie (troubled) center
+Frankie (troubled): Sorry... I didn't mean to scare you. Where are we?
+Draculaura (neutral): Some kind of classroom.
+Draculaura (nervous): I woke up on the floor right over there. And you were lying next to the teacher's desk, not moving at all.
+Frankie (thinking): Woke up? You fainted too?
+Draculaura (innocent): Um. Maybe? I don't remember coming in here. One second I was... somewhere... and the next, I was on the floor with a horrible headache.
+Draculaura (nervous): Maybe I saw b-b-bloo-d ...  and fainted. It happens to me. Like, embarrassingly a lot.
+Frankie (shocked): {question}You faint when you see blood? But you're a...
+Draculaura (scared): Aaaah, please don't even talk about it!
+Draculaura (scared): I know, I know, I'm a Vampire. But I'm vegan. I don't even like ketchup.
+Draculaura (neutral): Anyway! Did your iCoffin get wiped too? Mine's totally empty.
+Frankie (thinking): My phone? Yeah, it's empty. But it's new, so...
+[voice path="res://audio/voice/DRA/DRA_PANIC.wav" volume="-3.0" bus="Voice"]
+Draculaura (terrified): Mine is NOT new! I had three thousand photos on it! My playlists! My entire wishlist from Scaris Fashion Week!
+Draculaura (crying): Gone. All gone. It's like someone took a big eraser and... {sad}wiped me.
+Frankie (troubled): That's... weird. Mine doesn't have any of that. But I don't remember coming into this room either.
+Frankie (thinking): The last thing I remember is the entrance hall. It was completely empty. Then everything went sideways.
+Draculaura (scared): See? Something is totally off. And look at the windows!
+leave Draculaura
+leave Frankie
+I look around. There are no windows in here at all. Or... there were. You can still see the frames in the stone, but they're covered with planks and shutters.
+Why are the windows covered up? {p 0.4}Is that some kind of special classroom for vampires, I wonder...
+Maybe other monsters are not fond of sunlight as I am...
+join Draculaura (nervous) center
+join Frankie (thinking) center
+Frankie (thinking): Is this, um, a vampire thing? The dark windows?
+Draculaura (innocent): Sunlight's not great for me, but I have an SPF two thousand sunscreen. I don't need anyone to board up a school for me.
+Draculaura (nervous): This feels more like... somebody didn't want us looking out.
+Frankie (troubled): Or didn't want anyone looking in.
+Draculaura (scared): {nervous}Okay, I did NOT need that thought. Thank you.
+Draculaura (neutral): Oh! Sorry, where are my manners? I'm Draculaura!
+[voice path="res://audio/voice/DRA/DRA_GREET.wav" volume="-1.0" bus="Voice"]
+update Draculaura (idol_wink) [animation="Bounce" length="0.35"]
+Draculaura (idol_wink): Sixteen hundred years young, and the first vegan in my family. Nice to meet you!
+[signal arg="intro Draculaura"]
+Frankie (excited): Frankie Stein! Fifteen days old. Nice to meet you, too!
+Draculaura (happy): Fifteen DAYS? Like, days days? That's so cute I could scream!
+Frankie (neutral): Dad says I'm a fast learner. And sixteen hundred years? You don't look a day over sixteen.
+[voice path="res://audio/voice/DRA/DRA_THATSSO_SWEET.wav" volume="-2.0" bus="Voice"]
+Draculaura (idol_wink): {laugh}Oh my ghoul, I LIKE you.
+Frankie (thinking): So... if you woke up here and I woke up here, maybe there are other students here too.
+Draculaura (nervous): You think everyone's scattered around the school?
+Frankie (determined): Only one way to find out. We should find them. Somebody must know what's going on.
+Draculaura (happy): Then let's go together! I'm not walking around a creepy dark school on my own. No way.
+Draculaura (neutral): Take a look around if you want. I'll fix my makeup. Tell me when you're ready to go.
+leave --All--
+I have already made a friend! Dad is going to be proud.
+{p 0.4}...If I ever get to tell him.
+[signal arg="toast Click Draculaura when you're ready to leave the classroom"]
+[signal arg="explore biteology"]

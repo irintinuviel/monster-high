@@ -1,0 +1,43 @@
+Before we even open the door of the history classroom, we can hear her.
+[voice path="res://audio/voice/CLE/CLE_NEVER_BEEN_SO_ANGRY.wav" volume="2.0" bus="Voice"]
+Cleo (outburst): {angry}This is unacceptable! UNACCEPTABLE! Do you hear me?! I know you can hear me!
+Draculaura (scared): {nervous}Who is she yelling at?
+Frankie (troubled): ...The camera, I think.
+A girl is standing on the teacher's stage, glaring straight up at a bat-shaped camera in the corner.
+Golden skin, long black hair with gold streaks, a golden headpiece, and bandages wrapped around her arms and legs like a very expensive dress.
+Even angry, she stands like a queen.
+Cleo (lecturing): I demand to speak to whoever is in charge of this... this dungeon! Right now!
+Cleo (outburst): I woke up on a FLOOR! A dusty, wooden, common FLOOR! My wrappings are wrinkled!
+Cleo (annoyed): {angry}...Oh. Finally. Somebody.
+She turns around and points straight at me.
+Cleo (haughty): You. Stitches. Are you staff? Tell me what is going on, immediately.
+Frankie (shocked): M-me? No! I'm a student. I'm new. Super new.
+Cleo (annoyed): Then you're useless. And you? With the pigtails?
+Draculaura (innocent): Also a student! Also useless! Hi!
+Cleo (outburst): Ugh! Does nobody in this entire building know ANYTHING?!
+Frankie (troubled): Nobody knows how we got here. Everyone just woke up somewhere. We're trying to find out together.
+Cleo (lecturing): "Together." How sweet. Do you know what I want? I want answers. I want a phone that works. I want my servants.
+Cleo (outburst): And I want the person who wiped my iCoffin to be dragged in front of me so I can tell them EXACTLY what three thousand years of royal anger sounds like!
+Draculaura (nervous): {nervous}She has servants?
+Frankie (thinking): I think she has servants.
+Frankie (determined): We all want answers. That's why we're looking for everyone. The more of us there are, the more we'll figure out.
+Cleo (side_glance): ...
+Cleo (side_glance): Hmph. At least you're not crying. Everyone I've seen today looked like they were about to cry.
+Cleo (neutral): Fine. You may know my name.
+[voice path="res://audio/voice/CLE/CLE_INTRODUCTION.wav" volume="2.0" bus="Voice"]
+Cleo (elegant_smile): Cleo de Nile. Daughter of Ramses de Nile. Princess of the Nile. Future ruler of... well. Everything I set my mind to.
+[signal arg="intro Cleo"]
+set {ch0.poznana_Cleo} = true
+Frankie (excited): Frankie Stein! Nice to meet you, Your Highness.
+Cleo (elegant_smile): "Your Highness." Ooh, I like that. Keep that.
+Draculaura (happy): Draculaura! Princess of... um... Transylvanian veganism?
+Cleo (side_glance): Adorable.
+Cleo (lecturing): Now listen. When my father finds out where I am, this building will be buried in lawyers. Then sand. Then more lawyers.
+Cleo (annoyed): Until then, I am NOT leaving this room. It's the only one that has a decent chair.
+Cleo (outburst): And YOU, up there! I'm not done with you! {p 0.4}Don't you dare look away from me!
+leave --All--
+The camera doesn't move. Its little red light just keeps blinking. {p 0.3}Calmly. Patiently.
+Like it has all the time in the world.
+leave --All--
+Every room so far has one. A little red light, always on.
+{p 0.3}Who's on the other end?

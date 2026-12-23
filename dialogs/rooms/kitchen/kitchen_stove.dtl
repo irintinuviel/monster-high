@@ -1,1 +1,4 @@
 Frankie: An old stove. The knobs are shaped like little skulls.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (innocent): Skull knobs! So cute. I would never trust them with my hair, though.
+	leave --All--

@@ -11,6 +11,8 @@ extends Node
 
 const EVIDENCE_DIR := "res://game/data/kule/"
 
+const STORY_LOCKS := preload("res://game/data/story_locks.gd")
+
 ## Kliknięte już hotspoty (żeby przy kolejnym kliknięciu puścić krótszy tekst).
 var examined := {}
 ## Uczniowie, których już nie ma (sala rozpraw pokazuje za nich skulette w ramce): imię -> true.
@@ -24,7 +26,14 @@ var coins := 0
 ## Nowo obejrzane rzeczy od ostatniej monety (0..LOOKS_PER_COIN-1).
 var looks_toward_coin := 0
 ## Błędy na trwającym procesie (zeruje je "trial reward").
+## Tryb DEMO (menu: "Demo - Free Roam"): wszystkie pokoje otwarte od razu, bez fabuły.
+## Drzwi z warunkiem locked_if są wtedy zawsze otwarte. Fabuła (New Game) ma demo = false.
+var demo := false
 var trial_mistakes := 0
+var trial_retries := 0              # ile razy po GAME OVER wybrano "try again"
+var trial_hits := 0                 # ile kawałków serca stracono na tej rozprawie (każda pomyłka w każdej mini-grze)
+## Części rozprawy do ekranu wyników (game/ui/trial_results.gd): [{kind, hits0, hits1, t0, t1}]
+var trial_log: Array = []
 ## Zszyte serca Frankie na rozprawie (game/ui/trial_hearts.gd): TRIAL_HEARTS serc po 2 kawałki.
 ## Każdy błąd w Nonstop Debate zabiera kawałek; "trial reward" znów je napełnia.
 const TRIAL_HEARTS := 5
@@ -95,6 +104,9 @@ func trial_reward(base := TRIAL_COINS) -> void:
 ## Świeży początek rozprawy: pełne serca i bez błędów.
 func start_trial() -> void:
 	trial_mistakes = 0
+	trial_hits = 0
+	trial_retries = 0
+	trial_log.clear()
 	trial_mood = "dawn"
 	lucky_used = false
 	trial_hp = trial_hp_max()
@@ -167,6 +179,32 @@ func all_true(paths: PackedStringArray) -> bool:
 ##   "ch1.zbrodnia"    -> gdy zmienna = true
 ##   "!ch1.zbrodnia"   -> gdy zmienna != true
 ##   "a & !b"          -> oba warunki naraz
+## Czy pokój jest teraz zamknięty przez fabułę (game/data/story_locks.gd)?
+## Zwraca oś czasu do zagrania przy zamkniętych drzwiach ("door_locked", gdy reguła jej nie ma)
+## albo "", gdy można wejść. W trybie demo nic nie jest zamknięte.
+func room_lock(room_id: String) -> String:
+	if demo or room_id == "":
+		return ""
+	for rule in STORY_LOCKS.LOCKS:
+		if not check(str(rule.get("if", ""))):
+			continue
+		var locked: bool
+		if rule.has("allow"):
+			locked = not (room_id in rule.allow)
+		else:
+			locked = room_id in rule.get("rooms", [])
+		if locked:
+			var tl := str(rule.get("timeline", ""))
+			return tl if tl != "" else "door_locked"
+		return ""
+	return ""
+
+
+## Czy Frankie zna już tę postać (imię zamiast "???": plansza przedstawienia albo sygnał "met").
+func knows(who: String) -> bool:
+	return demo or who == "" or who == "Frankie" or examined.has("met/" + who)
+
+
 func check(condition: String) -> bool:
 	for part in condition.split("&", false):
 		var c := part.strip_edges()
@@ -199,3 +237,40 @@ func collected_evidence() -> Array[EvidenceItem]:
 		if is_true("kule." + item.id):
 			out.append(item)
 	return out
+
+
+## Początek części rozprawy (debata, pytanie, anagram...): zamyka poprzednią i zaczyna liczyć nową.
+func trial_seg_begin(kind: String) -> void:
+	trial_seg_end()
+	trial_log.append({"kind": kind, "hits0": trial_hits, "hits1": -1, "t0": Time.get_ticks_msec(), "t1": -1})
+
+
+## Zamyka otwartą część rozprawy (jeśli jest).
+func trial_seg_end() -> void:
+	if not trial_log.is_empty() and int(trial_log[-1].hits1) < 0:
+		trial_log[-1].hits1 = trial_hits
+		trial_log[-1].t1 = Time.get_ticks_msec()
+
+
+## Wynik części: 5000 punktów, mniej za każdą pomyłkę i za długie myślenie.
+static func trial_seg_score(seg: Dictionary) -> int:
+	var hits: int = int(seg.hits1) - int(seg.hits0)
+	var secs: float = (int(seg.t1) - int(seg.t0)) / 1000.0
+	return clampi(int(5000 - hits * 900 - maxf(secs - 25.0, 0.0) * 6.0), 600, 5000)
+
+
+## Ocena za wynik części albo średni wynik rozprawy.
+static func trial_rank(score: int) -> String:
+	if score >= 4600:
+		return "S"
+	if score >= 3700:
+		return "A"
+	if score >= 2600:
+		return "B"
+	return "C"
+
+
+## Ile monet da trial_reward (liczone przed nim, bo trial_reward zeruje rozprawę).
+func trial_coins_preview(base := TRIAL_COINS) -> int:
+	var n := maxi(base - trial_mistakes * TRIAL_MISTAKE_COST, TRIAL_MIN_COINS)
+	return n + (TRIAL_FLAWLESS_BONUS if trial_mistakes == 0 else 0)

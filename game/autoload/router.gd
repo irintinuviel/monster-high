@@ -10,6 +10,8 @@ var current_room_id := ""
 var previous_room_id := ""
 ## muzyka na najbliższe wejście do pokoju zamiast jego własnej (sygnał: room <id> <ścieżka muzyki>)
 var next_music: AudioStream
+## Muzyka obszaru (sygnał "area_music"): gra zamiast własnej muzyki pokoi, dopóki ktoś jej nie wyłączy.
+var area_music: AudioStream
 var _busy := false
 
 
@@ -50,7 +52,7 @@ func go_to(room_id: String, force := false, door := false) -> void:
 
 ## Wołane przez pokój na starcie: jego własna muzyka albo ta zamówiona w next_music.
 func play_room_music(own: AudioStream) -> void:
-	var stream := next_music if next_music else own
+	var stream := next_music if next_music else (area_music if area_music else own)
 	next_music = null
 	if stream:
 		Hud.play_music(stream)

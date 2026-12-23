@@ -1,1 +1,4 @@
-Frankie: A camera over the door. Shh. She's listening.
+if {ch0.w_prologu} == true:
+	Frankie: A camera over the door. Even the library is being watched.
+else:
+	Frankie: A camera over the door. Shh. She's listening.

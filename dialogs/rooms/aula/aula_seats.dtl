@@ -1,2 +1,6 @@
 Frankie: Rows and rows of red velvet seats. Enough for the whole school.
 Frankie: Right now they're all empty.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (happy): Front row, center seat. That's where the main character sits.
+	Draculaura (innocent): ...I'm just saying. If there's ever an assembly, I'm calling it.
+	leave --All--

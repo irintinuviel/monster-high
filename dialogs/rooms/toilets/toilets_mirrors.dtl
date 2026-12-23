@@ -1,1 +1,6 @@
 Frankie: Big mirrors over the sinks. Very bright.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (neutral): Tell me honestly. Are my pigtails even?
+	Frankie: ...The left one is a teeny bit higher.
+	Draculaura (crying): I knew it! This is why vampires need friends.
+	leave --All--

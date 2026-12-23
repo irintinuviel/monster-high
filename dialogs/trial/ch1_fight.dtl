@@ -8,3 +8,4 @@ Monstromi (cheer): Ooh, looks like we've reached a conclusion! It's time to vote
 Monstromi (amused): Pick the monster you think attacked Lagoona. Choose wisely~
 [signal arg="vote ch1"]
 Monstromi (happy): Correct! The one who attacked Lagoona Blue was... Draculaura!
+[signal arg="results 1"]

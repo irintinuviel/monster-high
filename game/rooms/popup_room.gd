@@ -135,6 +135,7 @@ class Card:
 	var root: Node3D
 	var mat: ShaderMaterial
 	var img: Image
+	var ghost := false        # całkiem przezroczysty wycinek: klikalny w całym prostokącie
 	var tris := PackedVector3Array()   # trójkąty kartki względem zawiasu
 	var at: Vector2                    # położenie wycinka w obrazie (px)
 	var px: Vector2
@@ -152,6 +153,8 @@ class Card:
 	var bg := false                  # pojawia się razem z tłem (np. barierki schodów), nie wstaje
 	var group := ""                  # kartki z tą samą grupą wstają jednocześnie
 	var passthru := false            # kliknięcia przechodzą na kartkę pod spodem (np. garnki na wyspie)
+	var knock := false               # drobiazg do strącenia (jak w DRV3): bez skanera i nazwy, daje monety
+	var knocking := false
 	var locked_if := ""          # warunek, przy którym drzwi są zamknięte (gra wtedy timeline)
 	var repeat_label := ""
 	var npc: RoomNpc                   # postać (null = przedmiot)
@@ -169,6 +172,7 @@ class Card:
 
 static var _visited := {}
 
+const STORY_CAST := preload("res://game/data/story_cast.gd")
 var _dir := ""
 var _pos := {}
 var _img := Vector2.ONE
@@ -332,6 +336,7 @@ func _add_item(it: Dictionary) -> void:
 	c.front = it.get("front", false)
 	c.bg = it.get("bg", false)
 	c.passthru = it.get("pass", false)
+	c.knock = it.get("knock", false)
 	c.group = it.get("group", "")
 	c.action = it.get("action", "")
 	if it.has("glint"):
@@ -407,11 +412,17 @@ func _hinge(kind: String) -> Vector2:
 ## węzłowi Background, na którym stoją w edytorze.
 func _add_characters() -> void:
 	var cast := get_node_or_null("Characters") as Node2D
-	if cast == null:
-		return
-	cast.visible = false
 	var bg := get_node_or_null("Background") as Sprite2D
 	var k := bg.scale.x if bg else 1.0
+	var story: Array = STORY_CAST.CAST.get(room_id, [])
+	if cast == null and not story.is_empty():
+		cast = Node2D.new()
+		cast.name = "Characters"
+		add_child(cast)
+	if cast == null:
+		return
+	_add_story_cast(cast, story, k)
+	cast.visible = false
 	if bg:
 		bg.visible = false
 	var y0 := INF
@@ -439,6 +450,32 @@ func _add_characters() -> void:
 		c.mat.set_shader_parameter("haze_color", Vector3(0.07, 0.055, 0.19))
 		c.mat.set_shader_parameter("haze", (1.0 - near) * 0.22)
 		_add_shadows(c, n, foot, sc, z, near)
+
+
+## Postacie z game/data/story_cast.gd: wzrost z perspektywy pokoju (osoba o wzroście h
+## stojąca w wierszu y ma h * (y - vp.y) / 1.6 px, bo oko kamery jest na 1,6 m).
+func _add_story_cast(cast: Node2D, story: Array, k: float) -> void:
+	for e in story:
+		var who: String = e.who
+		var tex := STORY_CAST.texture(who)
+		if tex == null:
+			continue
+		var fig := STORY_CAST.figure_rect(tex)
+		var foot: Vector2 = e.at
+		var h_px: float = float(STORY_CAST.HEIGHTS.get(who, 1.75)) * (foot.y - _vp.y) / 1.6 * float(e.get("scale", 1.0))
+		var sc: float = h_px / maxf(fig.size.y, 1.0)
+		var n := RoomNpc.new()
+		n.name = "story_" + who
+		n.texture = tex
+		n.centered = false
+		n.offset = Vector2(-(fig.position.x + fig.size.x / 2.0), -float(fig.end.y))
+		n.position = foot * k
+		n.scale = Vector2.ONE * sc * k
+		n.label = who
+		n.timeline = e.get("timeline", "")
+		n.repeat_label = e.get("again", "again")
+		n.show_if = e.get("show_if", "")
+		cast.add_child(n)
 
 
 func _add_shadows(c: Card, n: RoomNpc, foot_px: Vector2, sc: float, z: float, near: float) -> void:
@@ -492,8 +529,19 @@ func _sort_cards() -> void:
 		var rest := _order.filter(func(c): return not c.kind in ["door", "ground"])
 		var front := rest.filter(func(c): return c.front)
 		rest = rest.filter(func(c): return not c.front)
-		rest.sort_custom(func(a, b): return a.depth > b.depth)
-		_cards.assign(doors + rest + front)
+		# przedmioty zostają w kolejności z listy (garnki na wyspie, rzeczy na blatach),
+		# a każda postać wchodzi przed pierwszy przedmiot, który stoi bliżej niej
+		var items := rest.filter(func(c): return c.npc == null)
+		var npcs := rest.filter(func(c): return c.npc != null)
+		npcs.sort_custom(func(a, b): return a.depth > b.depth)
+		for n in npcs:
+			var at := items.size()
+			for i in items.size():
+				if items[i].npc == null and items[i].depth < n.depth:
+					at = i
+					break
+			items.insert(at, n)
+		_cards.assign(doors + items + front)
 	for i in _cards.size():
 		_cards[i].mat.render_priority = i + 2
 
@@ -524,6 +572,7 @@ func _add_card(tex: Texture2D, at: Vector2, px: Vector2, pts: Array, label: Stri
 	c.img = tex.get_image()
 	if c.img.is_compressed():
 		c.img.decompress()
+	c.ghost = c.img.get_used_rect().size == Vector2i.ZERO
 	var pivot_px := at + px * _hinge(kind)
 	c.root = Node3D.new()
 	var ground := kind == "ground"           # leży na podłodze: głębokość zależy od wiersza
@@ -616,7 +665,7 @@ var _scan_marks: Control
 
 ## Przedmioty z trybu skanowania, od lewej (postacie nie mają znaczników).
 func scan_items() -> Array:
-	var out := _cards.filter(func(c): return not c.npc and not c.decor and c.root.visible and not c.tris.is_empty())
+	var out := _cards.filter(func(c): return not c.npc and not c.decor and not c.knock and c.root.visible and not c.tris.is_empty())
 	out.sort_custom(func(a, b): return _card_mid(a).x < _card_mid(b).x)
 	return out
 
@@ -722,7 +771,7 @@ func _card_at(screen: Vector2) -> Card:
 	var dir := Vector3(ndc.x + _cam.frustum_offset.x, ndc.y + _cam.frustum_offset.y, -_cam.near)
 	for k in range(_cards.size() - 1, -1, -1):          # od najbliższej
 		var c := _cards[k]
-		if not c.root.visible or c.passthru:
+		if not c.root.visible or (c.passthru and not c.knock):
 			continue
 		for i in range(0, c.tris.size(), 3):
 			var o := c.root.position
@@ -731,8 +780,8 @@ func _card_at(screen: Vector2) -> Card:
 				continue
 			var p := Vector2(_vp.x - hit.x / hit.z * _f, _vp.y + hit.y / hit.z * _f)      # piksel obrazu
 			var uv := ((p - c.at) / c.px).clamp(Vector2.ZERO, Vector2.ONE * 0.9999)
-			if c.img.get_pixelv(Vector2i(uv * Vector2(c.img.get_size()))).a > 0.4:
-				return null if c.decor else c
+			if c.ghost or c.img.get_pixelv(Vector2i(uv * Vector2(c.img.get_size()))).a > 0.4:
+				return c if c.knock or not c.decor else null
 			break
 	return null
 
@@ -757,6 +806,43 @@ func _exit_tree() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 
+# ---------- drobiazgi do strącania (jak w Danganronpie V3) ----------
+
+const KNOCK_PER_COIN := 5               # co tyle różnych strąconych drobiazgów (w rozdziale) jedna moneta
+
+## Przedmiot podskakuje, przechyla się i spada z powrotem na miejsce. Liczy się pierwsze
+## strącenie w danym rozdziale; co KNOCK_PER_COIN takich strąceń wypada Skull Coin.
+func _knock(c: Card, screen: Vector2) -> void:
+	if c.knocking:
+		return
+	c.knocking = true
+	var key := "knock/%s/%s/%s" % [Hud.get_chapter(), room_id, c.id]
+	var first := not GameState.examined.has(key)
+	GameState.examined[key] = true
+	if Sfx.play("object_knock") == null:
+		Sfx.play_item_click()
+	var root := c.root
+	var base := root.position
+	var side := 1.0 if randf() < 0.5 else -1.0
+	var tw := create_tween()
+	tw.tween_property(root, "position:y", base.y + 0.18, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(root, "rotation:z", 0.35 * side, 0.12)
+	tw.tween_property(root, "position:y", base.y, 0.16).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(root, "rotation:z", -0.18 * side, 0.16)
+	tw.tween_property(root, "rotation:z", 0.08 * side, 0.1)
+	tw.tween_property(root, "rotation:z", 0.0, 0.12)
+	if first:
+		var count: int = int(GameState.examined.get("knocks_toward_coin", 0)) + 1
+		if count >= KNOCK_PER_COIN:
+			count = 0
+			GameState.coins += 1
+			Hud.coin_found(1, screen)
+		GameState.examined["knocks_toward_coin"] = count
+	await tw.finished
+	root.position = base
+	c.knocking = false
+
+
 # ---------- sterowanie ----------
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -768,6 +854,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			if c.npc:
 				_shoot(c, event.position)
+			elif c.knock:
+				_knock(c, event.position)
 			else:
 				_click(c)
 	elif exit_room != "" and event.is_action_pressed("ui_cancel"):
@@ -792,7 +880,7 @@ func _open_exit() -> String:
 	for c in _cards:
 		if c.target == "" or c.kind != "door":
 			continue
-		var locked := c.locked_if != "" and GameState.check(c.locked_if)
+		var locked := _door_locked(c)
 		if c.target == exit_room and locked:
 			exit_locked = true
 		elif not locked:
@@ -809,8 +897,17 @@ func _exit_door() -> Card:
 	return null
 
 
+## Drzwi zamknięte: warunek locked_if przedmiotu albo fabuła (game/data/story_locks.gd).
+func _door_locked(c: Card) -> bool:
+	if c.target == "":
+		return false
+	if c.locked_if != "" and not GameState.demo and GameState.check(c.locked_if):
+		return true
+	return GameState.room_lock(c.target) != ""
+
+
 func _click(c: Card) -> void:
-	if c.target != "" and not (c.locked_if != "" and GameState.check(c.locked_if)):
+	if c.target != "" and not (_door_locked(c)):
 		_set_hover(null)
 		Router.go_to(c.target, false, true)
 		return
@@ -838,6 +935,9 @@ func _click(c: Card) -> void:
 	var t := c.timeline
 	if GameState.examined.has(key) and c.timeline_repeat != "":
 		t = c.timeline_repeat
+	var story_lock := GameState.room_lock(c.target) if c.kind == "door" else ""
+	if story_lock != "" and not (c.locked_if != "" and GameState.check(c.locked_if)):
+		t = story_lock                      # zamknięte przez fabułę: kwestia z story_locks.gd
 	GameState.first_look(key, t != "")
 	if t != "":
 		Flow.play(t)
@@ -871,8 +971,7 @@ func _shoot(c: Card, screen: Vector2) -> void:
 	_busy = false
 	var key := "%s/%s" % [room_id, c.id]
 	var again := GameState.examined.has(key) and c.repeat_label != ""
-	if c.npc:
-		GameState.examined["met/" + c.npc.label] = true   # od teraz pełne imię po najechaniu
+	# pełne imię po najechaniu pojawia się dopiero po planszy przedstawienia (Flow: intro / met)
 	if c.npc and Flow.is_hangout_target(c.npc.label):
 		Flow.hang_out(c.npc.label)          # wolny czas: spędzanie czasu i prezent
 		return

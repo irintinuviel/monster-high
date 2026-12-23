@@ -1,0 +1,5 @@
+if {ch0.poznana_Cleo} == false:
+	jump pro_meet_cleo/
+Cleo (annoyed): Are you here with my answers? No? Then why are you here?
+Cleo (haughty): Go. Come back when you've found someone in charge. I'll be waiting. On the only decent chair.
+leave --All--

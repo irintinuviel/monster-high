@@ -1,0 +1,5 @@
+if {ch0.poznana_Scarah} == false:
+	jump pro_meet_library/
+Scarah (worried): You're both looking a bit pale. Well, paler. You should sit down for a minute.
+Scarah (neutral): Don't worry about that draft, by the way. Old buildings breathe. {p 0.3}At least that's what I'm telling myself.
+leave --All--

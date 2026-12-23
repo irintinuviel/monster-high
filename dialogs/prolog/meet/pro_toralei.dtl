@@ -1,0 +1,6 @@
+if {ch0.poznana_Toralei} == false:
+	jump pro_meet_toralei/
+Toralei (arms_crossed): Still here, Sparky? I told you. Upstairs doors don't open. Front door doesn't open.
+Toralei (smirk): If you find a way out, tell me first. I'll be the first one through. You can be second.
+Draculaura (nervous): That's... kind of a compliment? I think?
+leave --All--

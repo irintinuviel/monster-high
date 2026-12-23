@@ -1,1 +1,4 @@
 Frankie: A long reading table with lamps, open books and messy notes.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (happy): I love libraries. They're quiet, and nobody makes you go outside in the sun.
+	leave --All--

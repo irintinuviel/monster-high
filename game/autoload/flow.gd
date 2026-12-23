@@ -28,13 +28,18 @@ extends Node
 ##   fight <id>                         walka z ujawnionym culpritem w rytm muzyki (game/data/fights.gd); dialog czeka
 ##   where <id>                         WHO STOOD WHERE?: łamigłówka z planem miejsca (game/data/whereabouts.gd); dialog czeka
 ##   vote <id>                          VOTING TIME: głosowanie na sprawcę, wyniki i koło VERDICT (game/data/votes.gd); dialog czeka
+##   results <nr>                       koniec rozprawy: wyniki każdej części, Report Card z oceną i monety (game/ui/trial_results.gd); dialog czeka
 ##   trial mistake                      błąd na procesie (zła odpowiedź) - mniej monet na koniec
 ##   trial reward [ile]                 koniec procesu: monety za wynik (domyślnie 10, -2 za błąd, +5 bez błędów)
 ##   music <ścieżka.ogg> / music stop   muzyka w tle
 ##   room <id> <ścieżka muzyki>         przejście do pokoju z inną muzyką niż jego własna (jednorazowo)
 ##   hud off / hud on                   schowaj / pokaż ramkę: pasek z głośnikiem, rozdział i pora dnia
 ##   menu                               powrót do menu głównego
-##   intro <Postać>                     plansza przedstawienia postaci (np. intro Clawdeen)
+##   intro <Postać>                     plansza przedstawienia postaci (np. intro Clawdeen); od niej imię
+##                                      postaci zamiast "???" (okienko, celownik, karty uczniów)
+##   met <Postać>                       to samo bez planszy (np. met Monstromi)
+##   offscreen <Postać> / offscreen off  kwestie tej postaci bez portretu (głos z głośników)
+##   area_music <ścieżka> / area_music off   muzyka na całe zwiedzanie: pokoje nie zmieniają jej na swoją
 ##   cutscene <nazwa> / cutscene end    animowana scena (game/ui/cutscene.gd), zostaje pod dialogiem do "end"
 ##   sfx <slot>                         efekt dźwiękowy (sloty ustawiasz w przeglądarce: F9)
 ##   shake [siła] [czas]                wstrząs ekranu (np. shake 1.5 0.6), gra slot screen_shake
@@ -68,6 +73,9 @@ const GIFTS := preload("res://game/data/gifts.gd")
 const REPORT_CARDS := preload("res://game/data/report_cards.gd")
 const PRESENTS := preload("res://game/data/presents.gd")
 const START_TIMELINE := "prolog_01"
+## Demo: pokój startowy i zmienne ustawione od razu (np. otwarte ukryte przejścia).
+const DEMO_START_ROOM := "entrance"
+const DEMO_VARS := ["ch0.ogloszenie", "attic.secret_door"]
 
 var mode := Mode.MENU
 var explore_next := ""
@@ -87,6 +95,7 @@ func _ready() -> void:
 	Dialogic.timeline_started.connect(_on_timeline_started)
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
 	Dialogic.Text.about_to_show_text.connect(_on_text)
+	Dialogic.Text.speaker_updated.connect(_on_speaker)
 	Dialogic.event_handled.connect(_on_event_handled)
 	# głosy zawsze na szynie Voice (suwak "Voices"), także gdy karta Voice ma domyślne Master
 	Dialogic.Voice.voiceline_started.connect(func(_i): Dialogic.Voice.set_bus("Voice"))
@@ -97,7 +106,29 @@ func _ready() -> void:
 
 
 func new_game() -> void:
+	_reset_game()
+	GameState.demo = false
+	play(START_TIMELINE)
+
+
+## DEMO: swobodne zwiedzanie całej szkoły od razu, bez prologu i bez blokad fabularnych.
+func new_demo() -> void:
+	_reset_game()
+	GameState.demo = true
+	for v in DEMO_VARS:
+		GameState.set_var(v, true)
+	GameState.coins = 30
+	await Router.go_to(DEMO_START_ROOM)
+	enter_free()
+	Hud.toast("Demo mode: every room is open")
+
+
+## Wspólny reset przed nową grą i demem.
+func _reset_game() -> void:
 	Dialogic.VAR.reset()
+	Hud.refresh_chapter_badge()
+	_offscreen = ""
+	Router.area_music = null
 	GameState.examined.clear()
 	GameState.trial_absent.clear()
 	GameState.presents.clear()
@@ -110,7 +141,7 @@ func new_game() -> void:
 	GameState.free_time_next = ""
 	GameState.backlog.clear()
 	explore_next = ""
-	play(START_TIMELINE)
+	explore_vars = PackedStringArray()
 
 
 ## Uruchom oś czasu po nazwie (np. "ch1_01") albo po ścieżce res://.
@@ -152,7 +183,39 @@ func _on_text(info: Dictionary) -> void:
 	if ch:
 		id = String(ch.resource_path).get_file().get_basename()
 		who = ch.display_name if ch.display_name != "" else id
+		if not GameState.knows(id):
+			who = "???"                     # przed przedstawieniem także w historii rozmów
 	GameState.add_backlog(who, String(info.get("text", "")), id)
+
+
+# ---------- "???" zamiast imienia, dopóki Frankie nie pozna postaci ----------
+
+## Dialogic ustawia imię nad okienkiem zaraz po tym sygnale - podmiana w następnej klatce.
+func _on_speaker(ch) -> void:
+	_mask_name.call_deferred(ch)
+
+
+func _mask_name(ch) -> void:
+	if ch == null:
+		return
+	var id := String(ch.resource_path).get_file().get_basename()
+	if GameState.knows(id):
+		return
+	for label in get_tree().get_nodes_in_group("dialogic_name_label"):
+		label.text = "???"
+
+
+## Frankie poznała postać: pełne imię po najechaniu, w okienku dialogu i na kartach uczniów.
+func meet(id: String) -> void:
+	if id == "":
+		return
+	GameState.examined["met/" + id] = true
+	var ch = load("res://characters/%s.dch" % id) if ResourceLoader.exists("res://characters/%s.dch" % id) else null
+	if ch == null:
+		return
+	for label in get_tree().get_nodes_in_group("dialogic_name_label"):
+		if label.text == "???" and Dialogic.Text.speaker_identifier == ch.get_identifier():
+			label.text = Dialogic.Text.get_character_name_parsed(ch)
 
 
 func _on_timeline_started() -> void:
@@ -199,22 +262,31 @@ func _on_signal(arg: Variant) -> void:
 			explore_next = ""
 		"debate":
 			if parts.size() > 1:
+				GameState.trial_seg_begin("debate")
 				Hud.nonstop_debate(parts[1])
 		"question":
 			if parts.size() > 1:
+				GameState.trial_seg_begin(_question_kind(parts[1]))
 				Hud.trial_question(parts[1])
 		"where":
 			if parts.size() > 1:
+				GameState.trial_seg_begin("where")
 				Hud.whereabouts(parts[1])
 		"fight":
 			if parts.size() > 1:
+				GameState.trial_seg_begin("fight")
 				Hud.trial_fight(parts[1])
 		"closing":
 			if parts.size() > 1:
+				GameState.trial_seg_begin("closing")
 				Hud.closing_argument(parts[1])
 		"vote":
 			if parts.size() > 1:
+				GameState.trial_seg_begin("vote")
 				Hud.vote(parts[1])
+		"results":
+			GameState.trial_seg_end()
+			Hud.trial_results(int(parts[1]) if parts.size() > 1 and parts[1].is_valid_int() else 1)
 		"trial_prep":
 			Hud.trial_prep()
 		"trial_session":
@@ -264,6 +336,15 @@ func _on_signal(arg: Variant) -> void:
 			_give_present(parts[1] if parts.size() > 1 else "", int(parts[2]) if parts.size() > 2 else 1)
 		"music":
 			Hud.play_music(null if rest == "stop" else load(rest))
+		"area_music":
+			# muzyka zamiast własnej muzyki pokoi, dopóki nie "area_music off" (np. zwiedzanie w prologu)
+			Router.area_music = null if rest in ["", "off"] else load(rest)
+			if Router.area_music:
+				Hud.play_music(Router.area_music)
+		"met":
+			meet(rest)
+		"offscreen":
+			_offscreen = "" if rest in ["", "off"] else rest
 		"sfx":
 			if parts.size() > 1:
 				Sfx.play(parts[1])
@@ -407,6 +488,7 @@ func _give_present(id: String, amount: int) -> void:
 
 
 func _show_intro(character_id: String) -> void:
+	meet(character_id)
 	# dialog stoi, dopóki plansza postaci nie zniknie
 	Dialogic.paused = true
 	# gitara z końcówki odcinka w wersji tej postaci (tools/intro_music.py) albo zwykła;
@@ -418,7 +500,7 @@ func _show_intro(character_id: String) -> void:
 	var card: CanvasLayer = preload("res://game/ui/character_intro.gd").new()
 	get_tree().root.add_child(card)
 	if stream:
-		card.play(character_id, stream.get_length())
+		card.play(character_id, stream.get_length() + 1.0)   # sekunda dłużej niż gitara
 	else:
 		card.play(character_id)
 	await card.started
@@ -526,6 +608,9 @@ func modifier_shortcuts(text: String) -> String:
 
 const PROTAGONIST := "Frankie"
 
+## "offscreen <Postać>": jej kwestie bez portretu (np. głos z głośników), do "offscreen off".
+var _offscreen := ""
+
 
 func _on_event_handled(ev: DialogicEvent) -> void:
 	if not Dialogic.has_subsystem("Portraits"):
@@ -542,6 +627,8 @@ func _on_event_handled(ev: DialogicEvent) -> void:
 			return
 		if _is_protagonist(ch):
 			return            # Frankie nie wchodzi sama; zostaje tylko, jeśli dodano ją kartą Join
+		if _offscreen != "" and ch.get_identifier() == _offscreen:
+			return            # sam głos (np. ogłoszenie z głośników)
 		if is_instance_valid(_cutscene_node) or ch.portraits.is_empty():
 			return
 		_stage_alone(ch, ev.portrait)
@@ -586,3 +673,15 @@ func _item_texture(what: String) -> Texture2D:
 		return load(what) as Texture2D if ResourceLoader.exists(what) else null
 	var ev := _evidence(what)
 	return ev.image if ev else null
+
+
+## Rodzaj pytania na rozprawie do ekranu wyników: anagram / spot / evidence / question.
+func _question_kind(id: String) -> String:
+	var q: Dictionary = preload("res://game/data/questions.gd").QUESTIONS.get(id, {})
+	if q.has("word"):
+		return "anagram"
+	if q.has("spot"):
+		return "spot"
+	if q.has("evidence"):
+		return "evidence"
+	return "question"

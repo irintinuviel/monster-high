@@ -1,0 +1,49 @@
+The library is so quiet that our footsteps sound like drums.
+Rows and rows of tall bookshelves. Long reading tables. And in the corner, a few old computers glowing green.
+Someone is sitting at one of them, typing very, very fast.
+She has gray skin, long pale blue hair, big cat-eye glasses and a red-and-white striped outfit. A pencil is tucked behind her ear.
+Next to her, leaning against a shelf, is a girl with pale green skin and long black hair held back by a headband, in a simple green dress.
+[voice path="res://audio/voice/GHO/GHO_DISAPPOINTED.wav" volume="-3.0" bus="Voice"]
+Ghoulia (sigh): No network. No server. No local files. Even the solitaire is gone.
+Scarah (worried): That's the fourth computer, love. Maybe give it a rest?
+Ghoulia (thinking): Four out of four. That's not a coincidence. That's a pattern.
+[voice path="res://audio/voice/SCA/SCA_HI.wav" volume="-2.0" bus="Voice"]
+Scarah (happy): Oh! Hey you, lass! And another lass! Come in, come in. Don't mind the quiet, it's a library.
+Frankie (excited): Hi! We're trying to find everyone who woke up today.
+Scarah (neutral): Same story here. I woke up on the floor in the poetry section. Very poetic of me.
+Scarah (hands_on_hips): And this one was already at the computers when I came to. Hasn't stopped typing since.
+Ghoulia (explaining): Someone wiped every machine in this room. Not just deleted. Wiped. Overwritten. Professionally.
+Ghoulia (thinking): Same with our phones. I checked mine. Then I checked hers. Then I checked the storage chips, just to be sure.
+Draculaura (nervous): {question}Is that... bad?
+Ghoulia (explaining): It means it wasn't an accident. Somebody wanted us to have no messages, no photos, no internet. No way to know what happened before today.
+Frankie (troubled): Or what day it even is.
+Ghoulia (proud): Exactly. You're quick.
+Frankie (thinking): You know a lot about computers.
+[voice path="res://audio/voice/GHO/GHO_INTRODUCTION.wav" volume="-3.0" bus="Voice"]
+Ghoulia (smile): I know a lot about everything. It's a zombie thing. Our bodies are slow, so our brains work double. Ghoulia Yelps.
+[signal arg="intro Ghoulia"]
+set {ch0.poznana_Ghoulia} = true
+Scarah (happy): And I'm Scarah Screams! Banshee, from the old country. Pleased to meet you both.
+[signal arg="intro Scarah"]
+set {ch0.poznana_Scarah} = true
+Frankie (excited): Frankie Stein! And this is Draculaura.
+Draculaura (neutral): A banshee? Don't banshees, like... scream?
+Scarah (neutral): Only when we have to.
+[voice path="res://audio/voice/SCA/SCA_YOU_DO_NOT.wav" volume="-2.0" bus="Voice"]
+Scarah (hands_on_hips): And trust me, you do not want to hear me scream. Windows break. Ears bleed. Ghoulia's computers would never forgive me.
+Ghoulia (sigh): They're already dead. They wouldn't notice.
+Frankie (thinking): Have you two seen anyone else? We're kind of building a list.
+Scarah (neutral): You're wondering if we knew each other before today. Ghoulia and me.
+Frankie (shocked): Huh? I mean... yeah. I was just about to ask.
+Scarah (happy): Everyone's wondering that today, love. And no. Never met her in my life.
+Ghoulia (neutral): But she brought me a glass of water without asking. So I decided I like her.
+[signal arg="sfx wind"]
+A cold breeze slips past us. On the table behind Ghoulia, a book flips open by itself. Pages riffle... and stop.
+Draculaura (scared): {shock}Did you see that?!
+Ghoulia (thinking): Air conditioning. Old building. Pressure differences between rooms.
+Draculaura (nervous): That's... a very smart answer. I'm going to believe it really, really hard.
+Scarah (worried): ...
+Scarah (neutral): It's chilly in here, isn't it. Off you go. Find the others. We'll stay with the books.
+leave --All--
+Ghoulia had an answer for everything. Scarah barely said a word. She just smiled and went back to her book.
+Two very different ways of not being scared. {p 0.3}Or of hiding it.

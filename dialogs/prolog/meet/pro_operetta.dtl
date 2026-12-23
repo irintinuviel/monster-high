@@ -1,0 +1,5 @@
+if {ch0.poznana_Operetta} == false:
+	jump pro_meet_operetta/
+Operetta (thinking): Still got that feelin', sugar. Like the curtain's about to go up.
+Operetta (smile): Don't mind me. Go on, find the rest of your crowd. I'll keep the stage warm.
+leave --All--

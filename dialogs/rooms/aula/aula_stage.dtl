@@ -1,0 +1,6 @@
+Frankie: A little stage with a podium in the middle. Painted tombstones, a moon on strings, a castle on the backdrop.
+Frankie: Somebody put a lot of love into this set.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (happy): Ooh, a painted moon! I did a school play once. I was the moon.
+	Draculaura (innocent): Nobody else wanted to stand still for two hours. I was amazing at it.
+	leave --All--

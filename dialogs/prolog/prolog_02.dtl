@@ -1,28 +1,59 @@
-[signal arg="music stop"]
-[signal arg="sfx announce_chime"]
-[wait time="0.6"]
-[signal arg="sfx monitor_on"]
-[signal arg="cutscene monitor"]
-[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="6.0" bus="Voice"]
-Monstromi: Ding-dong! Attention, attention! Is everyone awake? Good!
-[signal arg="cutscene pose happy"]
-Monstromi: All students, please come to the **auditorium** right away for the welcome ceremony!
-[signal arg="cutscene pose cheer"]
-[voice path="res://audio/voice/MON/MON_QUICKLY_QUICKLY_QUICKLY_QUICKLY.wav" volume="1.0" bus="Voice"]
-Monstromi: Don't dawdle, my little monsters! I hate waiting!
-[signal arg="cutscene end"]
-[signal arg="sfx monitor_off"]
-join Cleo (outburst) center [animation="Bounce In" length="0.4"]
-[voice path="res://audio/voice/CLE/CLE_OH_NO_SARCASTIC.wav" volume="2.0" bus="Voice"]
-Cleo (outburst): {angry}Excuse me?! Nobody gives orders to a de Nile!
-[voice path="res://audio/voice/CLD/CLD_SHOCK.wav" volume="1.0" bus="Voice"]
-Clawdeen (stunned): That voice came from every monitor in the hall at once.
+That's everyone. Every single student on the ground floor.
+Thirteen monsters who woke up somewhere they never fell asleep.
+And not one of them knows why.
+join Draculaura (happy) center
+Draculaura (happy): We did it! We found everybody! Thirteen new friends in one afternoon. Or morning. Or whatever time it is.
+Draculaura (nervous): ...Okay, maybe not all of them are friends yet. Toralei threatened my fingers.
+join Frankie (thinking) center
+Frankie (thinking): But nobody knows how we got here. Nobody remembers anything after the entrance hall.
+Frankie (troubled): And everyone's phone is wiped. And the doors are locked. And the windows are boarded from the inside.
+Draculaura (nervous): When you say it all in a row like that, it sounds really bad.
+Frankie (determined): Then we figure it out. All of us, together. Somebody has to be in charge of this school. A teacher, a headmistress...
 leave --All--
-[signal arg="sfx door"]
-[voice path="res://audio/voice/DEU/DEU_HOLDUP_ASEC.wav" bus="Voice"]
-Deuce (serious): {surprise}Hear that? The doors to the rest of the school just **unlocked**.
-leave Deuce
+[signal arg="area_music off"]
+[signal arg="music stop"]
+[wait time="0.6"]
+[signal arg="sfx announce_chime"]
+[wait time="1.0"]
+A chime. Loud, cheerful, coming from everywhere at once.
+From the speakers in the ceiling. From the monitors on the walls, even though their screens stay completely dark.
+[signal arg="offscreen Monstromi"]
+[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="6.0" bus="Voice"]
+Monstromi: Ding-dong! Ahem! Attention, attention! Testing, testing!
+Monstromi: Good morning, good afternoon, good whatever-time-it-is to all my brand-new students!
+Monstromi: All students, please gather in the **auditorium** for the school opening ceremony!
+[voice path="res://audio/voice/MON/MON_QUICKLY_QUICKLY_QUICKLY_QUICKLY.wav" volume="1.0" bus="Voice"]
+Monstromi: Quickly, quickly! Don't dawdle! It's rude to keep a lady waiting!
+[signal arg="offscreen off"]
+[signal arg="sfx monitor_off"]
+[wait time="0.8"]
+And then nothing. Just the hum of the speakers.
+The voice is gone, but my bolts are still prickling, like right before a storm.
+join Draculaura (scared) center
+Draculaura (scared): Who was THAT?
+join Frankie (thinking) center
+Frankie (thinking): That's probably the headmistress. "School opening ceremony"... so it's a welcome assembly?
+Draculaura (nervous): She sounded kind of... squeaky. And way too happy. Is that a normal headmistress voice?
+Frankie (troubled): I don't know. I've never had a headmistress before.
+Frankie (determined): But if she's in charge, she has answers. Come on. Let's go.
+leave --All--
 set {ch0.ogloszenie} = true
-Frankie (determined): Then let's go. Whoever that was, I want answers.
+set {ch0.zebranie} = true
 [signal arg="room aula"]
+[wait time="0.5"]
+The auditorium is filling up.
+Clawd and Clawdeen come in side by side, arguing in whispers. Lagoona's hair is still dripping. Heath is following Abbey at a safe distance. She's ignoring him perfectly.
+Ghoulia and Scarah sit together in the third row. Jackson takes the seat closest to the exit. Deuce walks in still eating a sandwich.
+Cleo makes an entrance, of course. Rochelle marches in like she's leading a parade. Toralei strolls in last, like she's doing all of us a favor.
+Operetta is already here, in the front row, middle seat. Exactly where she woke up.
+Thirteen faces. Fourteen with Draculaura. Fifteen with me.
+For the first time today, we're all in the same room.
+And for the first time today... I feel like everything is going to be okay.
+[voice path="res://audio/voice/CLE/CLE_UM_HELLOO.wav" volume="2.0" bus="Voice"]
+Cleo (annoyed): Well? Where is she? I didn't walk all the way here to stare at an empty podium.
+[voice path="res://audio/voice/ROC/ROC_HMPH.wav" volume="2.0" bus="Voice"]
+Rochelle (rule): Punctuality is the courtesy of kings. And of headmistresses. She is late.
+Deuce (cool): Maybe she's making an entrance. Teachers love entrances.
+Operetta (thinking): ...Here it comes. That feelin'. Like the curtain's about to go up.
+leave --All--
 jump prolog_03/

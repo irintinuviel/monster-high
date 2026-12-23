@@ -1,1 +1,4 @@
 Frankie: Blue bleachers for the crowd. It must get loud in here during a match.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (happy): I'd be up there with pom-poms! Fear squad, front and center.
+	leave --All--

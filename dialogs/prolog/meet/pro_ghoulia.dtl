@@ -1,0 +1,5 @@
+if {ch0.poznana_Ghoulia} == false:
+	jump pro_meet_library/
+Ghoulia (thinking): I'm going through the system logs again. Wiped, wiped, wiped.
+Ghoulia (explaining): Whoever did this was very careful. Careful people usually have a plan. That's what scares me.
+leave --All--

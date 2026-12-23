@@ -186,6 +186,7 @@ func _build() -> void:
 	box.add_theme_constant_override("separation", 22)
 	panel.add_child(box)
 	_add(box, "New Game", _on_new_game)
+	_add(box, "Demo - Free Roam", _on_demo)
 	_continue = _add(box, "Continue", _on_continue)
 	_load = _add(box, "Load Game", _open.bind("res://game/ui/menus/save_menu.gd"))
 	_add(box, "Options", _open.bind("res://game/ui/menus/options_menu.gd"))
@@ -289,6 +290,16 @@ func _on_new_game() -> void:
 	add_child(black)
 	Flow.new_game()
 	Hud.fade_in(0.35)
+
+
+## Demo: od razu cała szkoła do zwiedzania (Flow.new_demo).
+func _on_demo() -> void:
+	for b in _buttons:
+		b.disabled = true
+	await Hud.fade_out(0.35)
+	for c in get_children():
+		c.hide()
+	Flow.new_demo()
 
 
 func _on_continue() -> void:

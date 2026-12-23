@@ -15,7 +15,7 @@ extends CanvasLayer
 const NAME_FONT := Fonts.NAME
 const TITLE_FONT := Fonts.GOTHIC
 const DIR := "res://art/ui/intro/"
-const DEFAULT_TIME := 4.4   # cały czas planszy, gdy postać nie ma muzyki
+const DEFAULT_TIME := 5.4   # cały czas planszy, gdy postać nie ma muzyki
 const FADE_OUT := 0.3
 ## Tła bg_<Postać>.png mają 4x rozdzielczość wzoru; 2.6 / 4 = ta sama wielkość wzoru
 ## co wcześniej, ale ostra (na ekranie 1440p to ~1:1). Generator:

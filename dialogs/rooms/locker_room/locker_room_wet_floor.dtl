@@ -1,1 +1,4 @@
 Frankie: "Wet floor". Noted.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (innocent): Careful, Frankie. If you slip, I'm not strong enough to pick you up. I'd just cheer.
+	leave --All--

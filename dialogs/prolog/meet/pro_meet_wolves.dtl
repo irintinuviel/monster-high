@@ -1,0 +1,43 @@
+The gym doors are open a crack. Voices are coming from inside. Loud ones.
+[voice path="res://audio/voice/CLD/CLD_ARE_YOU_KIDDING_ME.wav" volume="1.0" bus="Voice"]
+Clawdeen (angry): Are you kidding me?! You can't just smash a wall, Clawd! We don't even know where we are!
+Clawd (defiant): We're in a school! Schools have exits! If the doors won't open, I'll make a new one!
+Clawdeen (arms_crossed): With what, your head? You already used it for casketball today. It needs a rest.
+Draculaura (nervous): {nervous}Should we come back later?
+Frankie (determined): No. They're the first people who sound like they have a plan.
+Frankie (excited): Hi! Sorry! Hello! Can we come in?
+Two werewolves turn around at the same time. Same brown fur, same golden eyes, same "who are you?" face. They have to be related.
+The guy is huge. Broad shoulders, a cap pulled low, fists still clenched. The girl is tall, with a wild mane of hair, big hoop earrings and claws painted a perfect deep purple.
+Clawdeen (suspicious): ...Who are you supposed to be?
+Frankie (troubled): Frankie! Frankie Stein. And this is Draculaura. We woke up in a classroom, and we're trying to find everyone.
+Clawd (neutral): A classroom? We woke up right here. Under the bleachers.
+Clawdeen (neutral): He woke up under the bleachers. I woke up next to a cart full of balls with a sneaker in my face.
+Clawdeen (sassy): His sneaker. Do you know what werewolf sneakers smell like? {p 0.3}You don't want to.
+Clawd (thumbs_up): Hey, at least you knew it was me.
+[voice path="res://audio/voice/CWD/CWD_GREETING.wav" volume="2.0" bus="Voice"]
+Clawd (thumbs_up): I'm Clawd. Clawd Wolf. And the one with the attitude is my little sister.
+[signal arg="intro Clawd"]
+set {ch0.poznana_Clawd} = true
+[voice path="res://audio/voice/CLD/CLD_OKAY_CLAWD_SIT.wav" volume="1.0" bus="Voice"]
+Clawdeen (sassy): Okay, Clawd. Sit. {p 0.3}Good boy.
+Clawdeen (grin): Clawdeen Wolf. Middle child of a VERY big family, future fashion icon, and the only one with brains in this pack.
+[signal arg="intro Clawdeen"]
+set {ch0.poznana_Clawdeen} = true
+Draculaura (happy): Oh my ghoul, your earrings! And those nails! Where do you get your polish?
+Clawdeen (grin): Finally, somebody with taste! It's a custom mix. Midnight Grape. I'd lend it to you, but my whole bag is gone.
+Clawdeen (serious): Phone too. Well, not gone. Erased. Every picture of my little brothers and sisters. Wiped.
+Frankie (troubled): Draculaura's too. Mine's empty, but it's new, so I don't know if it counts.
+Clawd (serious): Ours were full this morning. Or... whatever morning that was.
+Clawd (worried): I don't even know what day it is. Last thing I remember is practice. Then this.
+Clawdeen (crying_angry): Mom's going to lose it. If we're not home by dinner, she'll have the whole family out searching the woods.
+Clawdeen (serious): There's like a hundred of us. They'll tear this place apart looking.
+Draculaura (nervous): That's... actually really comforting.
+Frankie (thinking): Clawd, you said something about smashing a wall?
+Clawd (flex): The doors to the outside won't budge. The windows are boarded. I'm strong enough to rip a few planks off.
+Clawdeen (arms_crossed): And I said that's how you break your arm before the season starts.
+Frankie (determined): We're going to check the other rooms. Want to come?
+Clawd (serious): Somebody should keep an eye on the gym. And if anyone finds a door that opens, I want to be first in line.
+Clawdeen (neutral): I'll keep him from punching holes in anything. Go on, we'll catch up.
+leave --All--
+Clawd wants to punch his way out. Clawdeen wants to keep him in one piece.
+So that's what having a sibling is like. {p 0.3}I wonder if Dad ever thought about building me one.

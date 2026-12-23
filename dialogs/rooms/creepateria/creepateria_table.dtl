@@ -1,2 +1,6 @@
 Frankie: Long picnic tables. Plenty of space for everyone.
 Frankie: Feels like way too much space right now.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (nervous): It's so quiet. Cafeterias are supposed to be loud and gossipy.
+	Draculaura (innocent): I can't gossip about nobody. I've tried.
+	leave --All--

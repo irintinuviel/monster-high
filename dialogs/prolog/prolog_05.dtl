@@ -1,3 +1,4 @@
+set {ch0.noc} = true
 [signal arg="music stop"]
 [signal arg="sfx announce_chime"]
 [wait time="0.6"]
@@ -16,8 +17,10 @@ Monstromi: I'll be watching you. {p 0.3}All. {p 0.3}Night. {p 0.3}Long.
 [signal arg="room dorm_frankie"]
 [signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
 I lie down, but I can't sleep.
+The bed is soft. The pillow smells like nothing at all, like nobody has ever slept on it.
 Fifteen monsters. One school. And a rule that says one of us has to...
 No. Nobody's going to do it. {p 0.3}Not if I can help it.
+I think about Dad. Is he looking for me right now? {p 0.3}Does he even know I'm gone?
 [wait time="0.8"]
 ...Pink thread. {p 0.5}Why do I keep thinking about **pink thread**?
 [signal arg="music stop"]

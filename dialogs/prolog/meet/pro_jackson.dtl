@@ -1,0 +1,6 @@
+if {ch0.poznana_Jackson} == false:
+	jump pro_meet_jackson/
+Jackson (nervous): Still nothing. No scorch marks, no broken glass. That's... that's good. Right?
+Jackson (shy): Sorry. I'm fine. Totally fine. You don't have to worry about me.
+Jackson (self_deprecating): If you hear any loud music, though... {p 0.3}just let me know. For no reason.
+leave --All--

@@ -1,0 +1,5 @@
+if {ch0.poznana_Clawd} == false:
+	jump pro_meet_wolves/
+Clawd (serious): I checked the back door of the gym. Bolted from the outside. Somebody really doesn't want us out.
+Clawd (thumbs_up): Don't worry. If it comes to it, I'll carry everybody out on my back. Two at a time.
+leave --All--

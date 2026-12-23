@@ -1,1 +1,4 @@
 Frankie: A row of microwaves. All of them blinking 00:00.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (nervous): Twelve microwaves for one empty school? Who are they planning to feed?
+	leave --All--

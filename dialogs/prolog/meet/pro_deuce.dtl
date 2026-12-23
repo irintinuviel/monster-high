@@ -1,0 +1,7 @@
+if {ch0.poznana_Deuce} == false:
+	jump pro_meet_deuce/
+Deuce (cool): Sandwich number five. Want half? No? More for me.
+Deuce (serious): Seriously though, this pantry. Somebody planned for us to stay here a long time. I don't like it.
+Draculaura (happy): You cook when you're stressed? That's so sweet!
+Deuce (neck_rub): It's not sweet. It's just... something to do with my hands.
+leave --All--

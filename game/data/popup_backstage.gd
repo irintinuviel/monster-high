@@ -17,7 +17,7 @@ const POS := {
 	"mirror_c": Vector2(1438, 835),
 	"dress_forms": Vector2(2293, 1044),
 	"rack_back": Vector2(2676, 1055),
-	"vanity": Vector2(1867, 970),
+	"vanity": Vector2(1817, 802),
 }
 
 const SIZE := {
@@ -36,5 +36,5 @@ const SIZE := {
 	"mirror_c": Vector2(254, 686),
 	"dress_forms": Vector2(370, 378),
 	"rack_back": Vector2(332, 404),
-	"vanity": Vector2(285, 481),
+	"vanity": Vector2(385, 649),
 }

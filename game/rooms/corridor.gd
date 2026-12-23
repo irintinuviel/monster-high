@@ -70,6 +70,8 @@ const TEX_WEB := preload("res://art/corridor/cobweb.png")            # pajęczyn
 	{"label": "Catacombs", "side": "end", "z": 0.0, "target": "old_crypt"},
 ]
 @export var locked_timeline := "door_locked"
+## Postacie stojące w korytarzu (game/data/story_cast.gd: who, z, x, timeline, again, show_if).
+@export var npcs: Array[Dictionary] = []
 
 @export_group("Połączenia")
 ## tylko geometria (bez gracza, UI i muzyki) - fragment corridor_network.gd
@@ -158,6 +160,7 @@ func _build_geometry() -> void:
 		_build_cozy()
 	if crypt:
 		_build_crypt_details()
+	_build_npcs()
 
 
 func _exit_tree() -> void:
@@ -206,6 +209,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if _released:
 			_released = false   # klik wraca do sterowania myszą
+		elif _aimed and _aimed.has_meta("npc_who"):
+			_talk(_aimed)
 		elif _aimed:
 			_shoot(_aimed)
 		get_viewport().set_input_as_handled()
@@ -253,6 +258,8 @@ func _update_aim() -> void:
 	var hit: Node3D = null
 	if _can_move() and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		hit = ray_door()
+		if hit == null:
+			hit = ray_npc()
 	if hit == _aimed:
 		return
 	if _aimed:
@@ -263,7 +270,16 @@ func _update_aim() -> void:
 	_reticle.texture = RETICLE_LOCK if _aimed else RETICLE
 
 
-func _set_door_glow(door: Door3D, on: bool) -> void:
+func _set_door_glow(door: Node3D, on: bool) -> void:
+	if door.has_meta("npc_who"):              # postać: rozjaśnienie i imię pod celownikiem
+		var spr := door.get_node_or_null("Sprite") as Sprite3D
+		if spr:
+			spr.modulate = NPC_TINT.lightened(0.25) if on else NPC_TINT
+		if on:
+			Hud.show_tooltip(Hud.student_name(str(door.get_meta("npc_who"))), true)
+		else:
+			Hud.hide_tooltip()
+		return
 	door.set_glow(on)
 
 func _shoot(door: Door3D) -> void:
@@ -276,7 +292,8 @@ func _shoot(door: Door3D) -> void:
 	tw.parallel().tween_property(_reticle, "rotation", 0.0, 0.0)
 	await tw.finished
 	var target: String = door.data.get("target", "")
-	if target != "" and Router.room_exists(target):
+	var story_lock := GameState.room_lock(target)
+	if target != "" and Router.room_exists(target) and story_lock == "":
 		# drzwi się otwierają, a kamera robi krok w stronę ciemnego przejścia
 		door.set_glow(false)
 		_aimed = null
@@ -293,8 +310,48 @@ func _shoot(door: Door3D) -> void:
 		await door.rattle()
 		_busy = false
 		var lt: String = door.data.get("locked_timeline", locked_timeline)   # drzwi mogą mieć własny tekst
+		if story_lock != "" and Router.room_exists(target):
+			lt = story_lock                  # zamknięte przez fabułę (game/data/story_locks.gd)
 		if lt != "":
 			Flow.play(lt)
+
+## Postać pod celownikiem (albo null).
+func ray_npc() -> Node3D:
+	var from := _cam.global_position
+	var to := from - _cam.global_transform.basis.z * reach
+	var q := PhysicsRayQueryParameters3D.create(from, to, 1 | 2)
+	q.exclude = [_player.get_rid()]
+	var r := get_world_3d().direct_space_state.intersect_ray(q)
+	if r and r.collider is Node and (r.collider as Node).has_meta("npc3d"):
+		var n: Node3D = r.collider.get_meta("npc3d")
+		return n if n.visible else null
+	return null
+
+
+## Rozmowa z postacią w korytarzu (pierwsza cała, potem od etykiety "again").
+func _talk(npc: Node3D) -> void:
+	_set_door_glow(npc, false)
+	_aimed = null
+	Sfx.play_item_click()
+	var who := str(npc.get_meta("npc_who"))
+	var key := "%s/%s" % [str(npc.get_meta("npc_room")), who]
+	var again_label := str(npc.get_meta("npc_again"))
+	var again := GameState.examined.has(key) and again_label != ""
+	GameState.examined[key] = true
+	var tl := str(npc.get_meta("npc_timeline"))
+	if tl != "":
+		Flow.play(tl, again_label if again else "")
+
+
+## Schody zamknięte przez fabułę: gracz cofa się spod łuku.
+func _step_back_from(door: Node3D) -> void:
+	var away := _player.global_position - door.global_position
+	away.y = 0.0
+	if away.length() < 0.01:
+		away = door.global_transform.basis.z
+	_player.global_position += away.normalized() * 1.4
+	_player.velocity = Vector3.ZERO
+
 
 ## Wejście w łuk ze schodami przenosi od razu (bez celowania i klikania).
 ## Fragment korytarza (segment_mode) przekazuje to scenie, która steruje graczem.
@@ -304,6 +361,12 @@ func _on_walked_in(door: Door3D) -> void:
 	if root == null or not root.has_method("_can_move") or not root.call("_can_move"):
 		return
 	var target: String = door.data.get("target", "")
+	var lock := GameState.room_lock(target)
+	if target != "" and lock != "":
+		# schody zamknięte przez fabułę: krok w tył i kwestia Frankie
+		root.call("_step_back_from", door)
+		Flow.play(lock)
+		return
 	if target != "" and Router.room_exists(target):
 		root.set("_busy", true)
 		root.set("_aimed", null)
@@ -311,6 +374,79 @@ func _on_walked_in(door: Door3D) -> void:
 
 
 # ---------- budowa korytarza ----------
+
+const STORY_CAST := preload("res://game/data/story_cast.gd")
+const NPC_TINT := Color(0.86, 0.82, 0.94)
+
+## Postacie jako płaskie figury zwrócone do gracza; kliknięcie = rozmowa (_talk).
+func _build_npcs() -> void:
+	for e in npcs:
+		var who: String = e.get("who", "")
+		var tex := STORY_CAST.texture(who)
+		if tex == null:
+			continue
+		var fig := STORY_CAST.figure_rect(tex)
+		var h: float = float(STORY_CAST.HEIGHTS.get(who, 1.75)) * float(e.get("scale", 1.0))
+		var ps := h / maxf(fig.size.y, 1.0)
+		var root := Node3D.new()
+		root.name = "npc_" + who
+		root.position = Vector3(float(e.get("x", 0.0)), 0.0, float(e.get("z", -5.0)))
+		root.set_meta("npc_who", who)
+		root.set_meta("npc_room", room_id)
+		root.set_meta("npc_timeline", e.get("timeline", ""))
+		root.set_meta("npc_again", e.get("again", "again"))
+		root.set_meta("npc_if", e.get("show_if", ""))
+		add_child(root)
+		var spr := Sprite3D.new()
+		spr.name = "Sprite"
+		spr.texture = tex
+		spr.pixel_size = ps
+		spr.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+		spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		spr.modulate = NPC_TINT
+		spr.offset = Vector2(tex.get_width() / 2.0 - (fig.position.x + fig.size.x / 2.0), 0.0)
+		spr.position.y = (tex.get_height() / 2.0 - float(fig.end.y)) * -ps
+		root.add_child(spr)
+		# miękki cień pod stopami
+		var sh := MeshInstance3D.new()
+		var q := PlaneMesh.new()
+		q.size = Vector2(0.9, 0.45)
+		sh.mesh = q
+		var sm := StandardMaterial3D.new()
+		sm.albedo_texture = RoomNpc._contact_texture(0.8)
+		sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		sh.material_override = sm
+		sh.position.y = 0.012
+		root.add_child(sh)
+		var body := StaticBody3D.new()
+		body.set_meta("npc3d", root)
+		var cs := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(0.7, h, 0.5)
+		cs.shape = box
+		cs.position.y = h / 2.0
+		body.add_child(cs)
+		root.add_child(body)
+	_refresh_npcs()
+	if not npcs.is_empty() and not Dialogic.VAR.variable_changed.is_connected(_on_npc_vars):
+		Dialogic.VAR.variable_changed.connect(_on_npc_vars)
+
+
+func _on_npc_vars(_info: Dictionary) -> void:
+	_refresh_npcs()
+
+
+func _refresh_npcs() -> void:
+	for n in get_children():
+		if n.has_meta("npc_who"):
+			var on := GameState.check(str(n.get_meta("npc_if")))
+			n.visible = on
+			for b in n.get_children():
+				if b is StaticBody3D:
+					b.collision_layer = 1 if on else 0
+
 
 func _mat(tex: Texture2D, color := Color.WHITE, uv_scale := 0.5, rough := 0.85) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

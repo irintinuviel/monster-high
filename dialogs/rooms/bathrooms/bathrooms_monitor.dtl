@@ -1,2 +1,6 @@
-Frankie: I thought this was a mirror... but there's no reflection. It's a monitor, hiding in a bat-wing frame.
-Frankie: The little skull at the bottom has a glowing pink eye. Even in here, she's watching.
+if {ch0.w_prologu} == true:
+	Frankie: I thought this was a mirror... but there's no reflection. It's a monitor, hiding in a bat-wing frame.
+	Frankie: The little skull at the bottom has a glowing pink eye. Even in the bathroom? Weird.
+else:
+	Frankie: I thought this was a mirror... but there's no reflection. It's a monitor, hiding in a bat-wing frame.
+	Frankie: The little skull at the bottom has a glowing pink eye. Even in here, she's watching.

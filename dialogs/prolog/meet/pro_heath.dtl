@@ -1,0 +1,5 @@
+if {ch0.poznana_Heath} == false:
+	jump pro_meet_abbey_heath/
+Heath (hesitant): She's warming up to me. I can feel it. {p 0.3}Okay, I can't feel it. She's literally cold.
+Heath (chill): If anybody finds the snack machine key, I call dibs. Fire elementals burn a lot of calories.
+leave --All--

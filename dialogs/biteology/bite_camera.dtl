@@ -1,1 +1,5 @@
-Frankie: Another camera. Even in class there's no escaping her eyes.
+if {ch0.w_prologu} == true:
+	Frankie: A security camera shaped like a bat. Its little red light is blinking.
+	Frankie: Even the classrooms have cameras? I guess they really care about safety here.
+else:
+	Frankie: Another camera. Even in class there's no escaping her eyes.

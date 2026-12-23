@@ -877,9 +877,9 @@ func _counter_panel(text: String, col: Color) -> void:
 	var face := Sprite2D.new()
 	face.texture = load("res://art/sprites/FRA/FRA_02_objection.png")
 	face.region_enabled = true
-	face.region_rect = Rect2(30, 30, 738, 600)
+	face.region_rect = Rect2(60, 60, 1476, 1200)     # sprite po upscalu 2x
 	face.centered = false
-	face.scale = Vector2.ONE * 1.7
+	face.scale = Vector2.ONE * 0.85
 	face.position = Vector2(860, 70)
 	mask.add_child(face)
 	# hasło
@@ -1163,6 +1163,7 @@ func _defeat() -> bool:
 		_scene.focus("Frankie")
 	_voice(DATA.NEVER_GIVE_UP_VOICE)
 	await _say("Frankie", DATA.NEVER_GIVE_UP)
+	GameState.trial_retries += 1
 	GameState.trial_hp = GameState.trial_hp_max()
 	if _mood != "":
 		Hud.trial_music(_mood)

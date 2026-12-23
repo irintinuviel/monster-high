@@ -1,1 +1,4 @@
 Frankie: A life ring on the wall. Just in case.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (neutral): Can vampires even swim? I've never checked. I don't plan to start today.
+	leave --All--

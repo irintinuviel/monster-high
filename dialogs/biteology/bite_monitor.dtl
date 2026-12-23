@@ -1,2 +1,7 @@
-Frankie: Another monitor. It's dark for now...
-Frankie: ...but I bet it turns on the moment she wants to say something.
+if {ch0.w_prologu} == true:
+	Frankie: A big monitor in a creepy frame, with a skull on top.
+	Frankie: That's probably the monitor the headmistress uses for announcements, but it seems a bit excessive, no?
+	Frankie: It's bigger than the blackboard. Who needs a screen this big to say "lunch is at noon"?
+else:
+	Frankie: Another monitor. It's dark for now...
+	Frankie: ...but I bet it turns on the moment she wants to say something.

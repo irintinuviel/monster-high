@@ -122,20 +122,20 @@ light_x = 1473.0
 
 [node name="Rochelle" type="Sprite2D" parent="Cast"]
 position = Vector2(1100, 1500)
-scale = Vector2(0.2899, 0.2899)
+scale = Vector2(0.14495, 0.14495)
 texture = ExtResource("s0")
 centered = false
-offset = Vector2(-385.0, -1370)
+offset = Vector2(-770.0, -2740.0)
 script = ExtResource("npc")
 label = "Rochelle"
 timeline = "talk_rochelle"
 
 [node name="Ghoulia" type="Sprite2D" parent="Cast"]
 position = Vector2(760, 1500)
-scale = Vector2(0.2720, 0.2720)
+scale = Vector2(0.136, 0.136)
 texture = ExtResource("s1")
 centered = false
-offset = Vector2(-380.5, -1359)
+offset = Vector2(-761.0, -2718.0)
 script = ExtResource("npc")
 label = "Ghoulia"
 timeline = "talk_ghoulia"
@@ -152,20 +152,20 @@ timeline = "talk_toralei"
 
 [node name="Spectra" type="Sprite2D" parent="Cast"]
 position = Vector2(2860, 1500)
-scale = Vector2(0.2501, 0.2501)
+scale = Vector2(0.12505, 0.12505)
 texture = ExtResource("s3")
 centered = false
-offset = Vector2(-338.0, -1512)
+offset = Vector2(-676.0, -3024.0)
 script = ExtResource("npc")
 label = "Spectra"
 timeline = "talk_spectra"
 
 [node name="Operetta" type="Sprite2D" parent="Cast"]
 position = Vector2(280, 1640)
-scale = Vector2(0.3590, 0.3590)
+scale = Vector2(0.1795, 0.1795)
 texture = ExtResource("s4")
 centered = false
-offset = Vector2(-382.5, -1363)
+offset = Vector2(-765.0, -2726.0)
 script = ExtResource("npc")
 label = "Operetta"
 timeline = "talk_operetta"
@@ -182,20 +182,20 @@ timeline = "talk_jackson"
 
 [node name="Heath" type="Sprite2D" parent="Cast"]
 position = Vector2(1580, 1640)
-scale = Vector2(0.3637, 0.3637)
+scale = Vector2(0.18185, 0.18185)
 texture = ExtResource("s6")
 centered = false
-offset = Vector2(-392.0, -1373)
+offset = Vector2(-784.0, -2746.0)
 script = ExtResource("npc")
 label = "Heath"
 timeline = "talk_heath"
 
 [node name="Scarah" type="Sprite2D" parent="Cast"]
 position = Vector2(2230, 1640)
-scale = Vector2(0.3331, 0.3331)
+scale = Vector2(0.16655, 0.16655)
 texture = ExtResource("s7")
 centered = false
-offset = Vector2(-410.0, -1376)
+offset = Vector2(-820.0, -2752.0)
 script = ExtResource("npc")
 label = "Scarah"
 timeline = "talk_scarah"
@@ -222,10 +222,10 @@ timeline = "talk_clawdeen"
 
 [node name="Cleo" type="Sprite2D" parent="Cast"]
 position = Vector2(1250, 1790)
-scale = Vector2(0.4495, 0.4495)
+scale = Vector2(0.22475, 0.22475)
 texture = ExtResource("s10")
 centered = false
-offset = Vector2(-368.5, -1351)
+offset = Vector2(-737.0, -2702.0)
 script = ExtResource("npc")
 label = "Cleo"
 timeline = "talk_cleo"
@@ -252,10 +252,10 @@ timeline = "talk_draculaura"
 
 [node name="Abbey" type="Sprite2D" parent="Cast"]
 position = Vector2(3080, 1790)
-scale = Vector2(0.4658, 0.4658)
+scale = Vector2(0.2329, 0.2329)
 texture = ExtResource("s13")
 centered = false
-offset = Vector2(-358.0, -1374)
+offset = Vector2(-716.0, -2748.0)
 script = ExtResource("npc")
 label = "Abbey"
 timeline = "talk_abbey"

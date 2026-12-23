@@ -288,7 +288,7 @@ func _draw_band() -> void:
 		var y := rng.randf_range(r.position.y, r.end.y)
 		var x := fposmod(rng.randf_range(0, 2600) - t * rng.randf_range(900, 2000), 2600) - 300
 		draw_line(Vector2(x, y), Vector2(x + rng.randf_range(200, 600), y), Color(0.7, 0.93, 1, 0.35), rng.randf_range(2, 5))
-	draw_texture_rect_region(EYES, Rect2(1200, 330, 660, 330), Rect2(150, 190, 440, 220))
+	draw_texture_rect_region(EYES, Rect2(1200, 330, 660, 330), Rect2(300, 380, 880, 440))      # sprite po upscalu 2x
 	for y in [330.0, 660.0]:
 		draw_line(Vector2(-300, y), Vector2(2300, y), INK, 18)
 		for i in 62:

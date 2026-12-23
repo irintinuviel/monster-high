@@ -1,0 +1,6 @@
+if {ch0.poznana_Clawdeen} == false:
+	jump pro_meet_wolves/
+Clawdeen (serious): I'm trying not to think about my family. Mom, the little ones... they must be going crazy.
+Clawdeen (grin): Hey, Draculaura. When we get out of here, you and me are going shopping. Deal?
+Draculaura (happy): Deal! {p 0.3}Oh my ghoul, it's a date!
+leave --All--

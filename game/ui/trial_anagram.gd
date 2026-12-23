@@ -63,7 +63,7 @@ func _ready() -> void:
 	var fig := TextureRect.new()
 	fig.texture = FRANKIE
 	fig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	fig.size = FRANKIE.get_size() * 2.0
+	fig.size = FRANKIE.get_size()          # sprite po upscalu 2x (wcześniej rozmiar * 2)
 	fig.position = Vector2(170, 60)
 	fig.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fig.material = _material(FIGURE)

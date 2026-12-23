@@ -34,6 +34,7 @@ const SLOTS := {
 	"door_locked": "trying a locked door",
 	"examine": "clicking a hotspot to examine it",
 	"item_click": "clicking a thing to examine (if empty, \"examine\" plays)",
+	"object_knock": "knocking a small object in a room (if empty, \"item_click\" plays)",
 	"machine_coin": "present machine: coin drops into the slot",
 	"hover": "cursor lands on something to examine - the name bar pops up at the bottom",
 	"scan_on": "scan (Q / X): a wave sweeps across the room",

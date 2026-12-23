@@ -1,2 +1,6 @@
 Frankie: A mirror with a little skull and bat wings on the frame.
 Frankie: My bolts are a bit crooked today.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (innocent): Crooked bolts are part of your look! Like a signature.
+	Draculaura (neutral): Me? I just see the wall behind me. Vampire thing.
+	leave --All--

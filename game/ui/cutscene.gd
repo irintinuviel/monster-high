@@ -9,12 +9,14 @@ extends CanvasLayer
 ## Nowa scena = nowa funkcja _scene_<nazwa>() zwracająca po zakończeniu animacji.
 ## Sceny: coffins (żywi uczniowie zjeżdżają w szafkach-trumnach do katakumb; art/cutscenes/coffins/),
 ##        monstromi_drop (Monstromi spada na scenę auli),
+##        monstromi_appears (kamera idzie między uczniami do sceny, Monstromi spada obok mównicy),
 ##        monitor (zbliżenie na monitor w holu, Monstromi mówi z ekranu;
 ##        miny: [signal arg="cutscene pose scary"] - neutral/amused/cheer/happy/scary)
 ## Uczniowie widziani od tyłu: art/cutscenes/backs/<Imię>.png
 ## (generator _backup_placeholdery/cutscene_backs.py).
 
 const BACKS := "res://art/cutscenes/backs/"
+const STORY_CAST := preload("res://game/data/story_cast.gd")
 const TITLE_FONT := preload("res://game/ui/dialog/font_name.tres")
 
 var _root: Control
@@ -246,6 +248,159 @@ func _scene_monstromi_drop() -> void:
 	glow.tween_property(spot, "color:a", 0.17, 1.2).set_trans(Tween.TRANS_SINE)
 	glow.tween_property(spot, "color:a", 0.24, 1.2).set_trans(Tween.TRANS_SINE)
 	await _wait(0.6)
+
+
+# ---------- Monstromi spada na scenę obok mównicy (ujęcie jak w filmiku appears.mp4) ----------
+
+## Gdzie Monstromi ląduje: deski sceny tuż na prawo od mównicy (piksele aula.png).
+const APPEAR_LANDING := Vector2(1800, 1376)
+## Uczniowie widziani od tyłu: [imię, x (m, w bok), z (m, w głąb)]. Kamera = oczy Frankie, więc bez niej;
+## Spectry nikt jeszcze nie zna.
+## Stoją blisko, żeby ucięty dół wycinków był zawsze pod ekranem; środek zostaje wolny na przejście kamery.
+const APPEAR_CROWD := [["Draculaura", 0.6, 1.0], ["Clawdeen", -0.75, 1.2], ["Toralei", -1.8, 1.35], ["Lagoona", 1.2, 1.45],
+		["Clawd", -1.5, 1.6], ["Deuce", 1.9, 1.75], ["Cleo", -0.6, 1.85], ["Rochelle", 0.65, 2.0], ["Jackson", 2.3, 2.05],
+		["Ghoulia", -1.25, 2.1], ["Scarah", -2.1, 2.2], ["Heath", 1.45, 2.2], ["Abbey", -0.7, 2.25], ["Operetta", 1.0, 2.3]]
+const APPEAR_BODY := 0.62         # wycinki od tyłu sięgają od czubka głowy do ok. 62% wzrostu
+const APPEAR_PODIUM_Z := 14.0     # m od kamery do mównicy
+const APPEAR_F := 1000.0          # ogniskowa (px)
+const APPEAR_HORIZON := 700.0     # linia oczu na ekranie (kamera patrzy lekko w górę, na scenę)
+
+var _ap_world: Node2D             # aula + Monstromi + mównica (piksele obrazka)
+var _ap_crowd: Array = []         # [Sprite2D, x, z, wzrost]
+var _ap_cam := 0.0                # ile metrów kamera przeszła do przodu
+var _ap_focus := Vector2.ZERO     # punkt obrazka na środku ekranu
+var _ap_s0 := 0.0
+
+
+func _ap_apply() -> void:
+	var s := _ap_s0 * APPEAR_PODIUM_Z / (APPEAR_PODIUM_Z - _ap_cam)
+	_ap_world.scale = Vector2.ONE * s
+	_ap_world.position = Vector2(960, 540) - _ap_focus * s
+	for c in _ap_crowd:
+		var spr: Sprite2D = c[0]
+		var dz: float = c[2] - _ap_cam
+		if dz < 0.12:                 # już za kamerą (wcześniej wyjeżdża bokiem poza kadr)
+			spr.visible = false
+			continue
+		spr.visible = true
+		var k := APPEAR_F / dz
+		var head: float = APPEAR_HORIZON + (1.6 - c[3]) * k
+		var h: float = APPEAR_BODY * c[3] * k
+		spr.position = Vector2(960 + c[1] * k, head + h)
+		spr.scale = Vector2.ONE * (h / spr.texture.get_height())
+
+
+func _ap_set_cam(v: float) -> void:
+	_ap_cam = v
+	_ap_apply()
+
+
+func _ap_set_focus(v: Vector2) -> void:
+	_ap_focus = v
+	_ap_apply()
+
+
+func _scene_monstromi_appears() -> void:
+	var aula: Texture2D = load("res://art/rooms/aula.png")
+	_ap_world = Node2D.new()
+	_ap_world.modulate = Color(0.72, 0.66, 0.86)
+	_root.add_child(_ap_world)
+	var bg := Sprite2D.new()
+	bg.texture = aula
+	bg.centered = false
+	_ap_world.add_child(bg)
+	# reflektor na miejsce lądowania obok mównicy
+	var spot := Polygon2D.new()
+	spot.polygon = PackedVector2Array([Vector2(1770, 600), Vector2(1830, 600), Vector2(1945, 1400), Vector2(1655, 1400)])
+	spot.color = Color(1.0, 0.92, 0.75, 0.0)
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	spot.material = add
+	_ap_world.add_child(spot)
+	# cień rośnie, kiedy Monstromi spada
+	var shadow := Polygon2D.new()
+	var sh_pts := PackedVector2Array()
+	for k in 24:
+		var a := TAU * k / 24.0
+		sh_pts.append(Vector2(cos(a) * 62, sin(a) * 13))
+	shadow.polygon = sh_pts
+	shadow.color = Color(0.05, 0.0, 0.1, 0.0)
+	shadow.position = APPEAR_LANDING
+	shadow.scale = Vector2(0.2, 0.2)
+	_ap_world.add_child(shadow)
+	var mon_tex: Texture2D = load("res://art/sprites/MON/MON_00_neutral.png")
+	var mon := Sprite2D.new()
+	mon.texture = mon_tex
+	mon.centered = false
+	mon.offset = Vector2(-mon_tex.get_width() / 2.0, -float(mon_tex.get_image().get_used_rect().end.y))
+	var mon_scale := 250.0 / (mon_tex.get_height() * 1372.0 / 1376.0)
+	mon.scale = Vector2.ONE * mon_scale
+	mon.position = APPEAR_LANDING + Vector2(0, -1500)
+	_ap_world.add_child(mon)
+	# uczniowie od tyłu, ciemni jak sylwetki pod światło sceny
+	_ap_crowd.clear()
+	var order := APPEAR_CROWD.duplicate()
+	order.sort_custom(func(a, b): return a[2] > b[2])          # dalsi rysowani najpierw
+	for r in order:
+		var tex: Texture2D = load(BACKS + "%s.png" % r[0])
+		if tex == null:
+			continue
+		var spr := Sprite2D.new()
+		spr.texture = tex
+		spr.centered = false
+		spr.offset = Vector2(-tex.get_width() / 2.0, -tex.get_height())
+		spr.self_modulate = Color(0.30, 0.25, 0.38)
+		_root.add_child(spr)
+		_ap_crowd.append([spr, r[1], r[2], float(STORY_CAST.HEIGHTS.get(r[0], 1.75))])
+	_ap_s0 = 1920.0 / 2700.0
+	_ap_focus = Vector2(2064, 1010)
+	_ap_set_cam(0.0)
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(black)
+
+	# --- animacja: kamera idzie między uczniami w stronę sceny ---
+	var tw := create_tween()
+	tw.tween_property(black, "color:a", 0.0, 0.6)
+	tw.tween_interval(0.5)
+	await tw.finished
+	black.queue_free()
+	var target := Vector2(1735, 1215)          # mównica i miejsce obok niej
+	var mid := _ap_focus.lerp(target, 0.45)
+	var walk := create_tween().set_parallel()
+	walk.tween_method(_ap_set_cam, 0.0, 6.6, 3.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	walk.tween_method(_ap_set_focus, _ap_focus, mid, 3.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await walk.finished
+	# najazd na scenę, reflektor się zapala
+	var push := create_tween().set_parallel()
+	push.tween_method(_ap_set_cam, 6.6, 9.8, 1.3).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	push.tween_method(_ap_set_focus, mid, target, 1.3).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	push.tween_property(spot, "color:a", 0.16, 0.5).set_delay(0.6)
+	push.tween_property(_ap_world, "modulate", Color(0.86, 0.8, 0.96), 1.0)
+	await push.finished
+	await _wait(0.55)
+	# upadek z góry na deski obok mównicy: przyspieszenie, cień rośnie, wstrząs i kurz
+	Sfx.play("monstromi_appear")
+	var fall := create_tween().set_parallel()
+	fall.tween_property(mon, "position:y", APPEAR_LANDING.y, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	fall.tween_property(shadow, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	fall.tween_property(shadow, "color:a", 0.5, 0.5)
+	await fall.finished
+	_shake = 0.8
+	_flash(0.4)
+	_dust(_ap_world.position + APPEAR_LANDING * _ap_world.scale.x)
+	var land := create_tween()
+	land.tween_property(mon, "scale", Vector2(mon_scale * 1.16, mon_scale * 0.8), 0.07)
+	land.tween_property(mon, "scale", Vector2(mon_scale * 0.95, mon_scale * 1.06), 0.12)
+	land.tween_property(mon, "scale", Vector2.ONE * mon_scale, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await land.finished
+	_idle.append([mon, mon.position, 0.0, 1.2])
+	var glow := create_tween().set_loops()
+	glow.tween_property(spot, "color:a", 0.12, 1.2).set_trans(Tween.TRANS_SINE)
+	glow.tween_property(spot, "color:a", 0.19, 1.2).set_trans(Tween.TRANS_SINE)
+	await _wait(0.4)
 
 
 # ---------- zjazd do sali rozpraw ----------

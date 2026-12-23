@@ -1,0 +1,5 @@
+if {ch0.poznana_Abbey} == false:
+	jump pro_meet_abbey_heath/
+Abbey (neutral): The cameras followed you when you came in. Then they followed you to me.
+Abbey (side_glance): Whoever watches is very interested in you, Frankie Stein. Be careful.
+leave --All--

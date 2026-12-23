@@ -1,1 +1,4 @@
 Frankie: A wall-mounted hair dryer shaped like a skull. It blows hot air out of its mouth.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (happy): A skull hair dryer! Finally, something in this school I approve of.
+	leave --All--

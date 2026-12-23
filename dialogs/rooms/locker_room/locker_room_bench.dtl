@@ -1,1 +1,5 @@
 Frankie: A bench for changing. A little wobbly.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (nervous): I woke up on a desk. Somebody else probably woke up right here, on this bench.
+	Draculaura (scared): Somebody carried us all here and laid us down like dolls. I don't like thinking about it.
+	leave --All--

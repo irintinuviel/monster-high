@@ -1,14 +1,13 @@
 [signal arg="music stop"]
-The auditorium is dark. Only the stage is lit, with one empty podium in the middle.
+The lights go out. All of them at once.
+Only the stage stays lit, with one empty podium in the middle.
 [voice path="res://audio/voice/TOR/TOR_WOW.wav" volume="-1.0" bus="Voice"]
-Toralei (arms_crossed): A welcome ceremony. In a prison. How festive.
+Toralei (arms_crossed): A welcome ceremony. In a school with no windows. How festive.
 [voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="-2.0" bus="Voice"]
 Heath (scared): Guys? Maybe "welcome" is a good sign?
 leave --All--
-[signal arg="sfx dlg_impact"]
-[signal arg="shake 1.2 0.5"]
-[signal arg="cutscene monstromi_drop"]
-[signal arg="music res://audio/music/1-09-100-Mile-Junk-Food-Dash.ogg"]
+[signal arg="music res://audio/music/trial/monstromi_lesson.mp3"]
+[signal arg="cutscene monstromi_appears"]
 [voice path="res://audio/voice/MON/MON_HEY_HEY.wav" volume="5.0" bus="Voice"]
 Monstromi: Ahem! Testing, testing... Is this thing on?
 [voice path="res://audio/voice/MON/MON_HIYA.wav" volume="6.0" bus="Voice"]
@@ -17,6 +16,7 @@ Monstromi: Welcome, welcome, my dear students! What a terrifically gruesome turn
 Frankie: {shock}W-What is that thing?!
 [voice path="res://audio/voice/MON/MON_WHY_YOU.wav" volume="1.0" bus="Voice"]
 Monstromi: "Thing"? How rude! I am **Monstromi**, your new headmistress!
+[signal arg="met Monstromi"]
 [voice path="res://audio/voice/MON/MON_PUHUHU_3.wav" volume="6.0" bus="Voice"]
 Monstromi: And from today, this school belongs to me. And so do you, my precious little monsters!
 [signal arg="cutscene end"]
@@ -47,6 +47,17 @@ Monstromi (amused): {laugh}Exactly what a killer would say!
 Monstromi (happy): That's why I'm keeping you here. Safe. Inside. Forever and ever.
 Monstromi (neutral): There's food in the kitchen, beds in the dormitories, and classrooms for all of you.
 Monstromi (happy): You'll spend **the rest of your lives** here. Isn't that cozy?
+[voice path="res://audio/voice/CLE/CLE_WHAT_DID_YOU_SAY!!.wav" volume="2.0" bus="Voice"]
+Cleo (outburst): {angry}{shake 1.0}The rest of our - absolutely NOT! **MY mummy will know about this!!!**
+Cleo (outburst): And my father! And our lawyers! And their lawyers!
+[voice path="res://audio/voice/MON/MON_PUHUHU_4.wav" volume="0.0" bus="Voice"]
+Monstromi (amused): Oh, I don't think so. No phones, no letters, no internet. Nothing goes out, and nothing comes in.
+Monstromi (happy): Your little iCoffins? Wiped clean! A fresh start for everyone! Isn't that thoughtful?
+[voice path="res://audio/voice/DRA/DRA_PANIC.wav" bus="Voice"]
+Draculaura (breakdown): {shock}No internet?! How am I gonna live without the net??
+Draculaura (crying): What about the newest gossip? What if **Justin Biter** has a new girlfriend?? I'd never even know!
+[voice path="res://audio/voice/TOR/TOR_SHEEESH.wav" volume="2.0" bus="Voice"]
+Toralei (arms_crossed): Priorities, fangs. Priorities.
 join Clawdeen (angry) center [animation="Bounce In" length="0.4"]
 [voice path="res://audio/voice/CLD/CLD_ANGRY.wav" volume="2.0" bus="Voice"]
 Clawdeen (angry): {shake 0.8}The REST of our LIVES?!
@@ -70,44 +81,6 @@ Draculaura (terrified): {shock}K-kill?! No. No, no, no. Nobody here is going to 
 leave Draculaura
 [voice path="res://audio/voice/MON/MON_PUHUHU_PUHUHUHU.wav" volume="5.0" bus="Voice"]
 Monstromi (amused): {laugh}Oh, we'll see. We'll see.
-join Heath (angry) center [animation="Bounce In" length="0.4"]
-[voice path="res://audio/voice/HEA/HEA_DONT_AGGRO.wav" volume="-3.0" bus="Voice"]
-Heath (angry): {angry}You know what? I'm DONE with this creepy puppet show!
-[voice path="res://audio/voice/HEA/HEA_STAND_BACK.wav" volume="2.0" bus="Voice"]
-Heath (angry): HEY, PINCUSHION! {p 0.2}Catch!
-[signal arg="sfx fire"]
-[signal arg="flash #ff8a20 0.6"]
-[signal arg="shake 2 0.6"]
-join Monstromi (scary) center
-update Monstromi (scary) [animation="Shake X" length="0.4"]
-[voice path="res://audio/voice/MON/MON_NNNNNNNNNNNN.wav" volume="3.0" bus="Voice"]
-Monstromi (scary): Aaaah! Hot, hot, hot! My stuffing!
-leave Monstromi [animation="Fade Out Down" length="0.8" wait="true"]
-Heath's fireball hits her square in the face. A second later, there's nothing left on the stage but a pile of smoking cotton and **pink thread**.
-join Heath (excited) center
-update Heath (excited) [animation="Bounce" length="0.35"]
-[voice path="res://audio/voice/HEA/HEA_LAUGH.wav" volume="-2.0" bus="Voice"]
-Heath (excited): HA! Did you see that?! Who's the hottest guy in school now?!
-[signal arg="sfx monstromi_appear"]
-join Monstromi (amused) center [animation="Slide In Down" length="0.5"]
-[signal arg="shake 1 0.3"]
-[voice path="res://audio/voice/MON/MON_PHEW.wav" volume="-1.0" bus="Voice"]
-Monstromi (amused): Ahem. Where was I?
-join Heath (fright) center
-update Heath (fright) [animation="Bounce" length="0.35"]
-[voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="-4.0" bus="Voice"]
-Heath (fright): {shock}W-wha...?!
-[voice path="res://audio/voice/MON/MON_PUHUHUHU_AS_IF.wav" volume="4.0" bus="Voice"]
-Monstromi (happy): Silly boy. I always have **spare parts**. Lots and lots of spare parts.
-update Monstromi (scary)
-[voice path="res://audio/voice/MON/MON_HOW_DARE_YOU_DEFY_ME.wav" volume="3.0" bus="Voice"]
-Monstromi (scary): {dread}But that was very naughty. **Violence against the headmistress** is forbidden.
-[voice path="res://audio/voice/MON/MON_PUNISHMENT_IS_WAITING_FOR_YOU.wav" volume="4.0" bus="Voice"]
-Monstromi (scary): Next time, you won't get a warning. You'll get a **punishment**.
-[voice path="res://audio/voice/CWD/CWD_DO_SOMETHING_BOUT_IT!.wav" bus="Voice"]
-Clawd (defiant): Then next time, we'll make sure there's nothing left to sew back together.
-[voice path="res://audio/voice/MON/MON_HA_HA.wav" volume="6.0" bus="Voice"]
-Monstromi (amused): {laugh}Ooh, the big bad wolf! I'll remember you.
 [voice path="res://audio/voice/MON/MON_NOW_THEN.wav" volume="5.0" bus="Voice"]
 Monstromi (neutral): Now! Each of you found an **iCoffin** in your pocket. The school rules are inside.
 Monstromi (happy): Read them carefully! I may add new ones at any time.
@@ -119,4 +92,31 @@ Monstromi (scary): ...Or don't. I'm always watching. Toodle-oo!
 [signal arg="sfx monstromi_leave"]
 leave Monstromi [animation="Slide Out Up" length="0.4"]
 [signal arg="music stop"]
+[wait time="1.5"]
+Nobody moves.
+The stage is empty again. Just the podium, and the spotlight still shining on it.
+Somewhere in the back row, someone is crying very quietly. I don't turn around to see who.
+Kill one of your classmates.
+I look at the faces around me. Faces I learned only a few hours ago.
+Clawd's clenched fists. Cleo's shaking hands. Draculaura, white as a sheet, gripping my sleeve.
+An hour ago, I wanted to be friends with every single one of them.
+Now every single one of them is... {p 0.5}someone who could kill me.
+And I'm someone who could kill them.
+join Draculaura (terrified) center
+Draculaura (terrified): Frankie... {p 0.4}she was joking. Right?
+Draculaura (crying): Right?
+leave --All--
+I open my mouth to say "of course she was."
+{p 0.6}Nothing comes out.
+[signal arg="sfx heartbeat"]
+[background arg="res://art/scenes/black.png" fade="2.0"]
+[wait time="1.0"]
+Fifteen days old.
+My first day at Monster High.
+{p 0.6}And it might be my last.
+[wait time="1.0"]
+set {ch0.w_prologu} = false
+[signal arg="area_music off"]
+[signal arg="title Prologue|End"]
+[background arg="" fade="1.5"]
 jump prolog_04/

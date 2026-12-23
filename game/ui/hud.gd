@@ -81,6 +81,7 @@ var _bubble: TextureRect
 var _badge: TextureRect         # tabliczka CHAPTER + pora dnia
 var _trial_badge: Control       # mała tabliczka na rozprawie: CHAPTER 1 TRIAL
 var _chapter_num: Label
+var _chapter_word: Label         # "CHAPTER", w prologu "PROLOGUE" (bez numeru)
 var _time_label: Label
 var _time_icon: TextureRect
 
@@ -130,6 +131,7 @@ var _spot_pick: Control        # wskazywanie miejsca na obrazku pokoju (game/ui/
 var _closing: Control          # Closing Argument: komiks ze zbrodnią (game/ui/closing_argument.gd)
 var _where: Control            # WHO STOOD WHERE?: łamigłówka z planem miejsca (game/ui/whereabouts.gd)
 var _vote: Control             # VOTING TIME: głosowanie na końcu rozprawy (game/ui/vote.gd)
+var _results: Control          # wyniki rozprawy z Report Card (game/ui/trial_results.gd)
 var _prep: CanvasLayer         # ekran przed rozprawą (game/ui/trial_prep.gd)
 var _ft_layer: CanvasLayer     # pełnoekranowe plansze
 var _debate: Control           # Nonstop Debate na rozprawie (game/ui/nonstop_debate.gd)
@@ -189,6 +191,8 @@ func _ready() -> void:
 	ft_layer.add_child(_where)
 	_vote = VOTE.new()
 	ft_layer.add_child(_vote)
+	_results = preload("res://game/ui/trial_results.gd").new()
+	ft_layer.add_child(_results)
 	_anagram = TRIAL_ANAGRAM.new()
 	ft_layer.add_child(_anagram)
 	_fight = TRIAL_FIGHT.new()
@@ -206,6 +210,7 @@ func _ready() -> void:
 	_fragment = FRAGMENT.new()
 	pick_layer.add_child(_fragment)
 	Dialogic.Text.speaker_updated.connect(_on_speaker)
+	Dialogic.VAR.variable_changed.connect(func(_i): refresh_chapter_badge())
 	Dialogic.Text.text_started.connect(_on_text_started)
 	Dialogic.Text.about_to_show_text.connect(func(info: Dictionary): _on_speaker(info.get("character")))
 	Dialogic.Backgrounds.background_changed.connect(_on_background_changed)
@@ -349,8 +354,18 @@ func fade_frame_in(time := 0.6) -> void:
 
 
 ## Numer rozdziału na tabliczce, np. "01" albo "05".
+## Tabliczka w rogu: w prologu (ch0.w_prologu) "PROLOGUE" zamiast "CHAPTER 01".
+func refresh_chapter_badge() -> void:
+	if _chapter_word == null:
+		return
+	var pro := GameState.check("ch0.w_prologu")
+	_chapter_word.text = "PROLOGUE" if pro else "CHAPTER"
+	_chapter_num.visible = not pro
+
+
 func set_chapter(number: String) -> void:
 	_chapter_num.text = number
+	refresh_chapter_badge()
 	_trial_badge.queue_redraw()
 
 
@@ -605,7 +620,7 @@ func hide_tooltip() -> void:
 
 ## Imię postaci po najechaniu: pełne imię i nazwisko, jeśli Frankie już z nią rozmawiała.
 func student_name(first: String) -> String:
-	if not GameState.examined.has("met/" + first):
+	if not GameState.knows(first):
 		return "???"
 	return FULL_NAMES.get(first, first)
 
@@ -832,14 +847,14 @@ func obtain_bullet(tex: Texture2D, title: String) -> void:
 
 ## Znaleziona moneta: srebrna Skull Coin wyskakuje na środku ekranu, obraca się i znika w górę.
 ## Nie zatrzymuje gry ani dialogu.
-func coin_found(n := 1) -> void:
+func coin_found(n := 1, at := Vector2(960, 470)) -> void:
 	Sfx.play("coin_found")
 	var layer := CanvasLayer.new()
 	layer.layer = 96
 	add_child(layer)
 	var root := Control.new()
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.position = Vector2(960, 470)
+	root.position = at.clamp(Vector2(200, 200), Vector2(1720, 860))
 	layer.add_child(root)
 	var glow := TextureRect.new()                  # różowa poświata za monetą
 	glow.texture = _coin_glow()
@@ -879,7 +894,7 @@ func coin_found(n := 1) -> void:
 	tw.tween_method(func(t: float): coin.scale = Vector2(absf(cos(t * TAU * 2.0)) * 0.9 + 0.1, 1.0), 0.0, 1.0, 0.9)
 	tw.tween_property(glow, "rotation", PI, 1.8)
 	tw.chain().tween_interval(0.55)
-	tw.chain().tween_property(root, "position:y", 380.0, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.chain().tween_property(root, "position:y", root.position.y - 90.0, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tw.tween_property(root, "modulate:a", 0.0, 0.4)
 	tw.chain().tween_callback(layer.queue_free)
 
@@ -938,6 +953,15 @@ func vote(id: String) -> void:
 	var next := _next_speaker()
 	await _vote.play(id)
 	await _wide_shot(next, true)
+	Dialogic.paused = false
+
+
+## Wyniki rozprawy (game/ui/trial_results.gd); dialog czeka, aż gracz przejdzie dalej.
+func trial_results(case_no: int) -> void:
+	if _results.is_running():
+		return
+	Dialogic.paused = true
+	await _results.call("play", case_no)
 	Dialogic.paused = false
 
 
@@ -1039,7 +1063,7 @@ func preview_whos_left() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
-			and event.keycode in [KEY_F4, KEY_F5, KEY_F6, KEY_F10, KEY_F11]:
+			and event.keycode in [KEY_F4, KEY_F5, KEY_F6, KEY_F8, KEY_F10, KEY_F11]:
 		get_viewport().set_input_as_handled()
 		if event.keycode == KEY_F4:
 			preview_vote()
@@ -1047,6 +1071,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			preview_where()
 		elif event.keycode == KEY_F6:
 			preview_closing()
+		elif event.keycode == KEY_F8:
+			preview_results()
 		elif event.keycode == KEY_F10:
 			preview_whos_left()
 		else:
@@ -1060,6 +1086,35 @@ func preview_vote() -> void:
 	var paused: bool = Dialogic.paused
 	await _vote.play("ch1")
 	Dialogic.paused = paused
+
+
+## TEST (F8): wyniki rozprawy z przykładowymi częściami (bez monet - stan rozprawy wraca jak był).
+func preview_results() -> void:
+	if _results.is_running():
+		return
+	var saved := [GameState.trial_log.duplicate(true), GameState.trial_hits, GameState.trial_mistakes, GameState.coins]
+	var now := Time.get_ticks_msec()
+	GameState.trial_log = [
+		{"kind": "debate", "hits0": 0, "hits1": 0, "t0": now - 40000, "t1": now - 10000},
+		{"kind": "debate", "hits0": 0, "hits1": 1, "t0": now - 40000, "t1": now - 5000},
+		{"kind": "question", "hits0": 1, "hits1": 1, "t0": now - 9000, "t1": now},
+		{"kind": "evidence", "hits0": 1, "hits1": 1, "t0": now - 20000, "t1": now},
+		{"kind": "spot", "hits0": 1, "hits1": 1, "t0": now - 12000, "t1": now},
+		{"kind": "anagram", "hits0": 1, "hits1": 2, "t0": now - 60000, "t1": now},
+		{"kind": "where", "hits0": 2, "hits1": 2, "t0": now - 90000, "t1": now},
+		{"kind": "fight", "hits0": 2, "hits1": 2, "t0": now - 30000, "t1": now},
+		{"kind": "closing", "hits0": 2, "hits1": 2, "t0": now - 50000, "t1": now},
+		{"kind": "vote", "hits0": 2, "hits1": 2, "t0": now - 8000, "t1": now},
+	]
+	GameState.trial_hits = 2
+	GameState.trial_mistakes = 2
+	var paused: bool = Dialogic.paused
+	await _results.call("play", 1)
+	Dialogic.paused = paused
+	GameState.trial_log = saved[0]
+	GameState.trial_hits = saved[1]
+	GameState.trial_mistakes = saved[2]
+	GameState.coins = saved[3]
 
 
 ## TEST (F5): WHO STOOD WHERE? z rozdziału 1 (game/data/whereabouts.gd), od razu, gdziekolwiek jesteś.
@@ -1122,17 +1177,12 @@ func chapter_card(title: String, subtitle := "") -> void:
 	_last_chapter_sub = subtitle
 	_card_title.text = title
 	_card_sub.text = subtitle
-	Sfx.play("chapter_card")
-	_card.modulate.a = 0.0
-	_card.show()
 	var paused_before: bool = Dialogic.paused
 	Dialogic.paused = true
-	var tw := create_tween()
-	tw.tween_property(_card, "modulate:a", 1.0, 0.6)
-	tw.tween_interval(2.0)
-	tw.tween_property(_card, "modulate:a", 0.0, 0.6)
-	await tw.finished
-	_card.hide()
+	# plansza rozdziału jak w Danganronpie (game/ui/chapter_splash.gd); podtytuł "End" = plansza końca
+	var splash: CanvasLayer = load("res://game/ui/chapter_splash.gd").new()
+	get_tree().root.add_child(splash)
+	await splash.play(title, subtitle, subtitle.strip_edges().to_lower() == "end")
 	Dialogic.paused = paused_before
 
 
@@ -1490,6 +1540,7 @@ func _build_frame(root: Control) -> void:
 	var badge := _badge
 	var word := _title_label(badge, "CHAPTER", 52, Color("#120a12"))
 	word.position = Vector2(62, 30)
+	_chapter_word = word
 	_chapter_num = _title_label(badge, "01", 52, Color.WHITE)
 	_chapter_num.position = Vector2(262, 30)
 	_time_label = _title_label(badge, "DAYTIME", 46, Color("#ff2e8b"))

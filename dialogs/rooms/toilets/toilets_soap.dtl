@@ -1,1 +1,4 @@
 Frankie: A skull soap dispenser. Soap comes out of its mouth.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (happy): Aww, it's like the skull is blowing bubbles. I want one for my room.
+	leave --All--

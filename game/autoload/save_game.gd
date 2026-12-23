@@ -94,6 +94,8 @@ func save(slot: int) -> bool:
 			"trial_absent": GameState.trial_absent.duplicate(),
 			"presents": GameState.presents.duplicate(),
 			"coins": GameState.coins,
+			"demo": GameState.demo,
+			"area_music": Router.area_music.resource_path if Router.area_music else "",
 			"looks_toward_coin": GameState.looks_toward_coin,
 			"trial_mistakes": GameState.trial_mistakes,
 			"trial_hp": GameState.trial_hp,
@@ -147,6 +149,9 @@ func load_slot(slot: int) -> bool:
 	GameState.trial_absent = game.get("trial_absent", {}).duplicate()
 	GameState.presents = game.get("presents", {}).duplicate()
 	GameState.coins = int(game.get("coins", 0))
+	GameState.demo = bool(game.get("demo", false))
+	var am := str(game.get("area_music", ""))
+	Router.area_music = load(am) if am != "" and ResourceLoader.exists(am) else null
 	GameState.looks_toward_coin = int(game.get("looks_toward_coin", 0))
 	GameState.trial_mistakes = int(game.get("trial_mistakes", 0))
 	GameState.skills_owned = game.get("skills_owned", {}).duplicate()

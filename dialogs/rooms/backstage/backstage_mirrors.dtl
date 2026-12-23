@@ -1,2 +1,8 @@
 Frankie: Tall mirrors in iron frames, lined up in a row.
 Frankie: I can see myself three times over. It's a little dizzying.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (innocent): Three Frankies! And zero Draculauras.
+	Draculaura (neutral): Vampires don't have reflections. I do my makeup completely from memory.
+	Frankie: Wait, really? It looks perfect.
+	Draculaura (happy): Sixteen hundred years of practice, sweetie.
+	leave --All--

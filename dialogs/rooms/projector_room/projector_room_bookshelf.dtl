@@ -1,1 +1,6 @@
 Frankie: History books. One of them is called "Monsters and Men". It's missing.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (neutral): History class is easy when you were actually there for most of it.
+	Frankie: How old are you, exactly?
+	Draculaura (innocent): A lady never tells. {p 0.3}...Sixteen hundred. Give or take.
+	leave --All--

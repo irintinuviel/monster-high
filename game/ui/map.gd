@@ -35,6 +35,7 @@ const ICON_DIR := "res://art/ui/skulettes/"
 const ROOM_DIR := "res://game/rooms/"
 const PLAYER := "Frankie"
 const ICON_MAX := 40.0          # największa ikona na planie (px)
+const ROOM_ICON_MAX := 96.0     # największa ikona sali na planie (px)
 const ZOOM_MAX := 4.0
 const ZOOM_STEP := 1.18         # jeden ząbek kółka
 const DRAG_START := 8.0         # px ruchu, po którym klik staje się przeciąganiem
@@ -246,30 +247,42 @@ func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes
 			c.draw_string_outline(LABEL_FONT, at, t, HORIZONTAL_ALIGNMENT_LEFT, -1, base, 6, Color("#1d0a2a"))
 			c.draw_string(LABEL_FONT, at, t, HORIZONTAL_ALIGNMENT_LEFT, -1, base, PALE)
 			continue
-		var max_w := float(r.w) - 8.0
-		var size := base
-		var lines := _fit(String(r.label), max_w, size)
-		while lines.is_empty() and size > 10:
-			size -= 1
-			lines = _fit(String(r.label), max_w, size)
-		if lines.is_empty():
-			lines = [String(r.label)]
-		var sub := String(r.sub)
-		var sub_size := maxi(size - 4, 13)
-		var h := lines.size() * size * 1.1 + (sub_size * 1.3 if sub != "" else 0.0)
-		# uczniowie w pokoju: napis i ikony razem, na środku pokoju
+		# ikona sali zamiast napisu (nazwa jest w panelu po prawej po najechaniu)
+		var box: Rect2 = boxes.get(int(r.index), Rect2(pos - Vector2(r.w, r.w) / 2.0, Vector2(r.w, r.w)))
 		var names: Array = _here.get(String(r.id), []).filter(func(n): return _icon(n) != null) if _here.has(String(r.id)) else []
-		var box: Rect2 = boxes.get(int(r.index), Rect2(pos, Vector2.ZERO))
-		var grid := _icon_grid(names.size(), box.size.x - 8, box.size.y - h - 10) if not names.is_empty() else Vector3.ZERO
+		var room_tex := _room_icon(String(r.id))
+		var side := clampf(minf(box.size.x, box.size.y) * (0.5 if names.is_empty() else 0.4), 18.0, ROOM_ICON_MAX)
+		var grid := _icon_grid(names.size(), box.size.x - 8, box.size.y - side - 14) if not names.is_empty() else Vector3.ZERO
 		var icons_h := grid.z * grid.x * 0.82 + grid.x * 0.18 + 4.0 if not names.is_empty() else 0.0
-		var y := pos.y - (h + icons_h) / 2 + size * 0.85
+		var top := pos.y - (side + icons_h) / 2.0
+		if room_tex:
+			var rr := Rect2(Vector2(pos.x - side / 2.0, top), Vector2(side, side))
+			c.draw_rect(rr.grow(2), Color("#1d0a2a"))
+			c.draw_texture_rect(room_tex, rr, false)
+		else:                                   # brak ikony: napis jak dawniej
+			var size := base
+			var lines := _fit(String(r.label), box.size.x - 8.0, size)
+			while lines.is_empty() and size > 10:
+				size -= 1
+				lines = _fit(String(r.label), box.size.x - 8.0, size)
+			var y := top + size * 0.85
+			for ln in (lines if not lines.is_empty() else [String(r.label)]):
+				c.draw_string(LABEL_FONT, Vector2(pos.x - box.size.x / 2.0, y), ln, HORIZONTAL_ALIGNMENT_CENTER, box.size.x, size, INK)
+				y += size * 1.1
 		if not names.is_empty():
-			_draw_icons(c, names, Rect2(box.position.x + 4, pos.y - (h + icons_h) / 2 + h + 4, box.size.x - 8, icons_h - 4), grid)
-		for ln in lines:
-			c.draw_string(LABEL_FONT, Vector2(pos.x - max_w / 2, y), ln, HORIZONTAL_ALIGNMENT_CENTER, max_w, size, INK)
-			y += size * 1.1
-		if sub != "":
-			c.draw_string(SUB_FONT, Vector2(pos.x - max_w / 2, y + 2), sub, HORIZONTAL_ALIGNMENT_CENTER, max_w, sub_size, Color(INK, 0.75))
+			_draw_icons(c, names, Rect2(box.position.x + 4, top + side + 6, box.size.x - 8, icons_h - 4), grid)
+
+
+## Ikona sali: art/ui/map_icons/<id>.png, a jeśli jej nie ma - tabliczka z drzwi (art/ui/room_icons/).
+func _room_icon(id: String) -> Texture2D:
+	if not _room_icons.has(id):
+		var tex: Texture2D = null
+		for dir in ["res://art/ui/map_icons/", "res://art/ui/room_icons/"]:
+			if ResourceLoader.exists(dir + id + ".png"):
+				tex = load(dir + id + ".png")
+				break
+		_room_icons[id] = tex
+	return _room_icons[id]
 
 
 ## Rozmiar ikon (x), liczba kolumn (y) i rzędów (z) dla n ikon w podanym miejscu.
@@ -610,7 +623,11 @@ func _on_floor_input(event: InputEvent, v: Dictionary) -> void:
 			Hud.toggle_map()
 		elif Router.room_exists(id):
 			Hud.toggle_map()
-			Router.go_to(id)
+			var lock := GameState.room_lock(id)
+			if lock != "":                  # fabuła: tam jeszcze nie wolno
+				Flow.play(lock)
+			else:
+				Router.go_to(id)
 
 
 func _set_hover(v: Dictionary, idx: int) -> void:

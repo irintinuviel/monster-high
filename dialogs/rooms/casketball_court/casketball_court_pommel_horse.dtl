@@ -1,1 +1,4 @@
 Frankie: A pommel horse. I'm not trusting my knee bolts on that one.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (nervous): Gym class. My mortal enemy. Well, immortal enemy, in my case.
+	leave --All--

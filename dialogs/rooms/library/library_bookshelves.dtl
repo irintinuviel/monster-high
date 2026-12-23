@@ -1,1 +1,4 @@
 Frankie: Shelves full of books, up to the ceiling. Some have no titles on the spine.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (neutral): Books with no titles. That's either really mysterious or really bad organizing.
+	leave --All--

@@ -1,0 +1,8 @@
+if {ch0.wyjscie_z_klasy} == true:
+	join Draculaura (nervous) center
+	Draculaura (nervous): Um, Frankie? Can we not go wandering off too far? I want to find the others first.
+	Draculaura (scared): Safety in numbers. Big, loud, friendly numbers.
+	leave Draculaura
+	Frankie: She's right. Let's stick to this floor until we've found everyone.
+else:
+	Frankie: I should find out where everyone went before I go anywhere else.

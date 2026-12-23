@@ -1,2 +1,6 @@
 Frankie: A rack full of costumes: frills, capes, a giant purple hat.
 Frankie: This school takes its shows seriously.
+if {ch0.wyjscie_z_klasy} == true and {ch0.zebranie} == false:
+	Draculaura (happy): That purple hat is calling my name. Quietly. Like a little hat whisper.
+	Draculaura (nervous): ...No. Focus, Draculaura. Find the others first. Then hats.
+	leave --All--

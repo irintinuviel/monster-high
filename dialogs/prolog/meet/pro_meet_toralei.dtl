@@ -1,0 +1,37 @@
+A girl is leaning against the wall a few steps from the classroom door, like she's been waiting for a bus that's very late.
+Orange-and-black striped hair, two pointy **cat ears**, a long tail flicking back and forth. Her nails are filed into neat little claws.
+She's watching us with half-closed eyes. Not scared. Not confused. Just... {p 0.3}bored.
+[voice path="res://audio/voice/TOR/TOR_WHY_YOU_LOOKIN_AT_ME.wav" volume="2.0" bus="Voice"]
+Toralei (arms_crossed): Take a picture. It lasts longer.
+Frankie (troubled): Oh! Sorry, I didn't mean to stare. Hi! We're looking for the other students.
+Toralei (smirk): Congratulations. You found one. Now you can stop looking.
+Draculaura (nervous): Did you wake up in a weird place too? We woke up in that classroom. On the floor. With headaches.
+Toralei (neutral): I woke up right here. On the floor. With a headache. Thrilling story, right?
+[voice path="res://audio/voice/TOR/TOR_UGH.wav" volume="2.0" bus="Voice"]
+Toralei (arms_crossed): And I'm not walking around a haunted castle looking for a hall monitor. If someone wants me, they know where I am.
+Frankie (thinking): Do you know how we got here? The last thing I remember is the entrance hall.
+Toralei (smirk): Same. A lot of monsters standing around like a herd of lost sheep. Then lights out.
+Toralei (scheming): Personally, I think it's a prank. Some rich kid with too much free time drugged the welcome punch.
+Draculaura (scared): There was no welcome punch.
+Toralei (smirk): {laugh}Then it was a really good prank.
+Frankie (determined): I'm Frankie Stein. And this is Draculaura. What's your name?
+[voice path="res://audio/voice/TOR/TOR_SO_I_DONT_CARE.wav" volume="2.0" bus="Voice"]
+Toralei (neutral): ...You're one of those, huh. The "let's all be friends" type.
+Toralei (smirk): Fine. If it gets you to go away faster.
+[voice path="res://audio/voice/TOR/TOR_PURRFECT.wav" volume="2.0" bus="Voice"]
+Toralei (smirk): Toralei Stripe. Werecat. Purr-fessional troublemaker. Don't wear it out.
+[signal arg="intro Toralei"]
+set {ch0.poznana_Toralei} = true
+Draculaura (happy): A werecat! Ooh, can I touch your ears? They look so soft!
+[voice path="res://audio/voice/TOR/TOR_KEEP_YOUR_CLAWS_OFF.wav" volume="2.0" bus="Voice"]
+Toralei (angry_point): {angry}Touch my ears and you'll be a vampire with nine fingers.
+Draculaura (scared): {sad}Noted! Totally noted.
+Toralei (neutral): Here's a tip, Sparky. Doors on this floor open. Doors upstairs don't. The front door? {p 0.3}Don't even bother.
+Frankie (troubled): You tried to get out?
+Toralei (arms_crossed): Of course I tried. I'm a cat. A closed door is a personal insult.
+Toralei (smirk): Now shoo. Go collect the rest of your little club.
+leave --All--
+Draculaura (nervous): She's kinda scary. {p 0.3}But her hair is amazing. Ugh, why are the scary ones always so pretty?
+leave --All--
+She tried every door before the rest of us even woke up.
+Toralei acts like she doesn't care about anything. {p 0.3}But I think she wants out more than anyone.

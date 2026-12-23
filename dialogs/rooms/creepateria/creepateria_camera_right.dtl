@@ -1,1 +1,4 @@
-Frankie: And another. She sees everything we eat.
+if {ch0.w_prologu} == true:
+	Frankie: Another bat-shaped camera. It turned when I walked past. Abbey was right.
+else:
+	Frankie: And another. She sees everything we eat.

@@ -1,0 +1,36 @@
+At the far end of the corridor, a boy is walking in circles, staring at the floor.
+He looks... {p 0.3}totally normal. No fur, no fangs, no stitches. Messy black hair, square glasses, a yellow shirt under a neat checkered sweater vest.
+He stops by a bench and runs his hand along it. Then he checks the wall. Then the ceiling. Like he's looking for something burned or broken.
+[voice path="res://audio/voice/JAC/JAC_PANICKING_I_I.wav" volume="-1.0" bus="Voice"]
+Jackson (nervous): No scorch marks. No dents. Nothing smashed. Okay. Okay, okay, okay...
+Frankie (thinking): Um... hi? Are you okay?
+Jackson (scared): {shock}AH! I mean - hi! Hello! Sorry. You scared me.
+Jackson (nervous): Wait. Did you see anything? Here, in this hallway? Anything... broken? On fire? Really, really loud?
+Draculaura (innocent): Like... a party?
+Jackson (scared): Kind of like a party, yeah. {p 0.3}A very bad party.
+Frankie (troubled): We didn't see anything like that. We just woke up in a classroom down the hall. We don't know how we got there.
+Jackson (nervous): You blacked out too? Oh no. Oh, no, no. That's... that's how it always starts.
+Draculaura (scared): How WHAT starts?
+Jackson (self_deprecating): Nothing! Forget it. It's a... medical thing. A family thing. A family medical thing.
+[voice path="res://audio/voice/JAC/JAC_NERVOUS_BLACKED_OUT.wav" volume="-1.0" bus="Voice"]
+Jackson (nervous): When I lose time, it usually means something went really, really wrong. And somebody's going to blame me for it.
+Jackson (confused): But if everyone blacked out... then it wasn't... {p 0.3}it can't have been...
+Jackson (nervous): ...Never mind. That's good news. I think. Is it good news? It doesn't feel like good news.
+Frankie (determined): Hey. Whatever it is, you're not the only one. Everyone woke up somewhere strange. I'm Frankie Stein.
+Draculaura (happy): And I'm Draculaura! We're doing a school tour. Wanna come?
+Jackson (shy): I'm... I should stay here and check the rest of this floor. Just to be sure.
+[voice path="res://audio/voice/JAC/JAC_INTRODUCTION.wav" volume="-1.0" bus="Voice"]
+Jackson (shy): I'm Jackson. Jackson Jekyll. Nice to meet you. Really. Sorry for the screaming.
+[signal arg="intro Jackson"]
+set {ch0.poznana_Jackson} = true
+Draculaura (neutral): Jekyll? Like Dr. Jekyll? So you're a monster too?
+Jackson (self_deprecating): Sort of. It's complicated. Most days I'm the most boring monster in the world.
+Jackson (nervous): Most days.
+Frankie (thinking): And on the other days?
+Jackson (scared): {nervous}Let's hope we don't find out! Ha. Ha ha. Okay, bye!
+leave --All--
+Jackson goes back to inspecting the benches, muttering under his breath.
+Draculaura (nervous): He's sweet. {p 0.3}And a little bit like a smoke alarm with a low battery.
+leave --All--
+Jackson counted every bench in this room. Twice.
+I think being careful is how he stays calm. {p 0.3}I wish I had a trick like that.

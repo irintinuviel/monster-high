@@ -34,6 +34,7 @@ func lose_piece() -> void:
 		Sfx.play("lucky_bolt")
 		return
 	GameState.trial_hp -= 1
+	GameState.trial_hits += 1
 	_lost_piece = GameState.trial_hp
 	_lost_anim = 0.0
 	_drop = Vector2.ZERO
