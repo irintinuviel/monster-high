@@ -6,7 +6,7 @@ Scarah (neutral): I'm a banshee. This is my healthy color.
 [voice path="res://audio/voice/SCA/SCA_HMM.wav" bus="Voice"]
 Scarah (worried): It's just... a whole hall full of monsters, and it's so **quiet** in here.
 Frankie (thinking): {question}Quiet? But everybody's talking at once.
-[voice path="res://audio/voice/SCA/SCA_SORRY.wav" volume="1.0" bus="Voice"]
+[voice path="res://audio/voice/SCA/SCA_SORRY.wav" bus="Voice"]
 Scarah (worried): {nervous}...Right. Of course they are. Sorry, never mind me.
 [voice path="res://audio/voice/SCA/SCA_LOVELY.wav" bus="Voice"]
 Scarah (happy): Let's stick together, all right? It's nicer than standing here alone.

@@ -1,19 +1,19 @@
-[voice path="res://audio/voice/LAG/LAG_GREETING.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_GREETING.wav" bus="Voice"]
 Lagoona (kind): G'day! Lagoona Blue. First time here, yeah?
 [signal arg="intro Lagoona"]
 Frankie: Yes. I'm Frankie. You don't know how you got here either?
-[voice path="res://audio/voice/LAG/LAG_EMBARASSED.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_EMBARASSED.wav" bus="Voice"]
 Lagoona (nervous): Not a clue. And I'm drying out a bit. Fish out of water... literally.
 Lagoona (apologetic): The brochure had a **pool**. Once we can get out of this hall, that's where I'm going.
 Lagoona (kind): I've got some little froggy mates who'd love it too. Don't laugh!
-[voice path="res://audio/voice/ABB/ABB_PIECE_OF_PIE.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/ABB/ABB_PIECE_OF_PIE.wav" bus="Voice"]
 Abbey (encourage): She will not dry. I will make ice. Ice melts. Melting is water.
-[voice path="res://audio/voice/LAG/LAG_THANKS.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_THANKS.wav" bus="Voice"]
 Lagoona (kind): See? Abbey's got my back.
 set {ch0.poznana_Lagoona} = true
 leave --All--
 [end_timeline]
 label again
-[voice path="res://audio/voice/LAG/LAG_DAMN.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_DAMN.wav" bus="Voice"]
 Lagoona (nervous): Still no water anywhere. If you find a tap, you're my hero.
 leave --All--

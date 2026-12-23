@@ -1,15 +1,15 @@
 [signal arg="trial cut Frankie"]
-[voice path="res://audio/voice/FRA/FRA_HEY_WAIT.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_HEY_WAIT.wav" bus="Voice"]
 Frankie (determined): Okay, everyone. Before anyone starts pointing fingers, let's go over what we actually know.
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="1.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" bus="Voice"]
 Frankie (thinking): The body was found by the pool, and the floor around it was soaking wet, so...
 [signal arg="trial shake"]
-[voice path="res://audio/voice/CLD/CLD_BE_CAREFUL.wav" volume="-5.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_BE_CAREFUL.wav" bus="Voice"]
 Clawdeen (pointing): Hold it right there, Frankie!
 [signal arg="debate ch1_intro"]
 Frankie (objection): We DO have evidence, Heath. Monstromi gave every one of us her report.
 Frankie (determined): It's right here in my iCoffin. Before anyone points fingers, we start with that.
-[voice path="res://audio/voice/MON/MON_PUHUHU_6.wav" volume="5.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_6.wav" bus="Voice"]
 Monstromi (happy): Ooh, look at you all, squabbling like real detectives! Now THIS is a Class Trial!
 Frankie (objection): Then let's do this properly. One clue at a time!
 [signal arg="debate ch1_agree"]

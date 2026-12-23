@@ -4,7 +4,7 @@ Draculaura (neutral): All done looking around? My pigtails are as perfect as the
 - Let's go find the others.
 	join Frankie (determined) center
 	Frankie (determined): Let's go. Stay close, okay?
-	[voice path="res://audio/voice/DRA/DRA_FANGTASTIC.wav" volume="-2.0" bus="Voice"]
+	[voice path="res://audio/voice/DRA/DRA_FANGTASTIC.wav" bus="Voice"]
 	Draculaura (happy): Like a bat on a belfry! ...That's a vampire saying. I think I just made it up.
 	jump wyjscie
 - Not yet.

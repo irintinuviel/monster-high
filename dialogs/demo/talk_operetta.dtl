@@ -1,8 +1,8 @@
-[voice path="res://audio/voice/OPE/OPE_HI.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_HI.wav" bus="Voice"]
 Operetta (horns): Well, howdy. Operetta, queen of the underground stage. And who are you?
 [signal arg="intro Operetta"]
 Frankie: Frankie Stein. It's my first day of school.
-[voice path="res://audio/voice/OPE/OPE_AMUSED.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_AMUSED.wav" bus="Voice"]
 Operetta (amused): Sugar, this is one first day you won't forget.
 Operetta (thinking): Those cameras with the little red lights... You know what this feels like?
 [voice path="res://audio/voice/OPE/OPE_YOU_KNOW_WHAT_AM_SAYIN.wav" bus="Voice"]
@@ -11,6 +11,6 @@ set {ch0.poznana_Operetta} = true
 leave --All--
 [end_timeline]
 label again
-[voice path="res://audio/voice/OPE/OPE_MY_MUSIC.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_MY_MUSIC.wav" bus="Voice"]
 Operetta (guitar): If I had my guitar, I'd play these walls a song they'd never forget.
 leave --All--

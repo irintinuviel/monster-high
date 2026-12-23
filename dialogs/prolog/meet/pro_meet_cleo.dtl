@@ -1,5 +1,5 @@
 Before we even open the door of the history classroom, we can hear her.
-[voice path="res://audio/voice/CLE/CLE_NEVER_BEEN_SO_ANGRY.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_NEVER_BEEN_SO_ANGRY.wav" bus="Voice"]
 Cleo (outburst): {angry}This is unacceptable! UNACCEPTABLE! Do you hear me?! I know you can hear me!
 Draculaura (scared): {nervous}Who is she yelling at?
 Frankie (troubled): ...The camera, I think.
@@ -24,7 +24,7 @@ Frankie (determined): We all want answers. That's why we're looking for everyone
 Cleo (side_glance): ...
 Cleo (side_glance): Hmph. At least you're not crying. Everyone I've seen today looked like they were about to cry.
 Cleo (neutral): Fine. You may know my name.
-[voice path="res://audio/voice/CLE/CLE_INTRODUCTION.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_INTRODUCTION.wav" bus="Voice"]
 Cleo (elegant_smile): Cleo de Nile. Daughter of Ramses de Nile. Princess of the Nile. Future ruler of... well. Everything I set my mind to.
 [signal arg="intro Cleo"]
 set {ch0.poznana_Cleo} = true

@@ -1,68 +1,68 @@
 [signal arg="music stop"]
 The lights go out. All of them at once.
 Only the stage stays lit, with one empty podium in the middle.
-[voice path="res://audio/voice/TOR/TOR_WOW.wav" volume="-1.0" bus="Voice"]
+[voice path="res://audio/voice/TOR/TOR_WOW.wav" volume="0.0" bus="Voice"]
 Toralei (arms_crossed): A welcome ceremony. In a school with no windows. How festive.
-[voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="0.0" bus="Voice"]
 Heath (scared): Guys? Maybe "welcome" is a good sign?
 leave --All--
 [signal arg="music res://audio/music/trial/monstromi_lesson.mp3"]
 [signal arg="cutscene monstromi_appears"]
-[voice path="res://audio/voice/MON/MON_HEY_HEY.wav" volume="5.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_HEY_HEY.wav" volume="0.0" bus="Voice"]
 Monstromi: Ahem! Testing, testing... Is this thing on?
-[voice path="res://audio/voice/MON/MON_HIYA.wav" volume="6.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_HIYA.wav" volume="0.0" bus="Voice"]
 Monstromi: Welcome, welcome, my dear students! What a terrifically gruesome turnout!
-[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="-5.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
 Frankie: {shock}W-What is that thing?!
-[voice path="res://audio/voice/MON/MON_WHY_YOU.wav" volume="1.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_WHY_YOU.wav" volume="0.0" bus="Voice"]
 Monstromi: "Thing"? How rude! I am **Monstromi**, your new headmistress!
 [signal arg="met Monstromi"]
-[voice path="res://audio/voice/MON/MON_PUHUHU_3.wav" volume="6.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_3.wav" volume="0.0" bus="Voice"]
 Monstromi: And from today, this school belongs to me. And so do you, my precious little monsters!
 [signal arg="cutscene end"]
-[voice path="res://audio/voice/MON/MON_WOW.wav" volume="1.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_WOW.wav" volume="0.0" bus="Voice"]
 Monstromi (happy): Look at you all! Fifteen... {p 0.3}oh, give or take... beautiful faces!
 It's a ragdoll. Stitched together with **pink thread**.
 join Cleo (outburst) center [animation="Bounce In" length="0.4"]
-[voice path="res://audio/voice/CLE/CLE_I_WILL_FIND_SOMEONE_TO_FIX_THIS.wav" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_I_WILL_FIND_SOMEONE_TO_FIX_THIS.wav" volume="0.0" bus="Voice"]
 Cleo (outburst): {angry}A talking pincushion is NOT a headmistress! Where is Headmistress Bloodgood?!
 [voice path="res://audio/voice/MON/MON_PUHUHU_4.wav" volume="0.0" bus="Voice"]
 Monstromi (amused): Bloodgood? Oh, she's on a little vacation. I'm in charge now.
 join Rochelle (shout) center [animation="Bounce In" length="0.4"]
-[voice path="res://audio/voice/ROC/ROC_YOU_CANT.wav" volume="-1.0" bus="Voice"]
+[voice path="res://audio/voice/ROC/ROC_YOU_CANT.wav" volume="0.0" bus="Voice"]
 Rochelle (shout): {angry}Then explain the boarded windows! And the locked doors! This is against every rule!
-[voice path="res://audio/voice/MON/MON_VERY_NICE.wav" volume="3.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_VERY_NICE.wav" volume="0.0" bus="Voice"]
 Monstromi (neutral): Rules! I love a girl who likes rules. We'll get to the rules.
 update Monstromi (scary)
-[voice path="res://audio/voice/MON/MON_WELL_NOW_WELL_NOW_WELL.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_WELL_NOW_WELL_NOW_WELL.wav" volume="0.0" bus="Voice"]
 Monstromi (scary): {dread}But first... let's talk about the **outside**.
 [signal arg="music res://audio/music/1-05-Beautiful-Death.ogg"]
 Monstromi (scary): Out there, beyond these walls, are **humans**. Lots of them. With torches. And pitchforks. And very, very big guns.
 Monstromi (scary): They don't like monsters, you know. They think you're dangerous. Bloodthirsty. {p 0.4}**Killers**.
-[voice path="res://audio/voice/LAG/LAG_NO.wav" volume="-1.0" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_NO.wav" volume="0.0" bus="Voice"]
 Lagoona (nervous): That's not true! We're students! We just want to go to class!
 leave Lagoona
-[voice path="res://audio/voice/MON/MON_NYAHAHAHAHA.wav" volume="3.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_NYAHAHAHAHA.wav" volume="0.0" bus="Voice"]
 Monstromi (amused): {laugh}Exactly what a killer would say!
 Monstromi (happy): That's why I'm keeping you here. Safe. Inside. Forever and ever.
 Monstromi (neutral): There's food in the kitchen, beds in the dormitories, and classrooms for all of you.
 Monstromi (happy): You'll spend **the rest of your lives** here. Isn't that cozy?
-[voice path="res://audio/voice/CLE/CLE_WHAT_DID_YOU_SAY!!.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_WHAT_DID_YOU_SAY!!.wav" volume="0.0" bus="Voice"]
 Cleo (outburst): {angry}{shake 1.0}The rest of our - absolutely NOT! **MY mummy will know about this!!!**
 Cleo (outburst): And my father! And our lawyers! And their lawyers!
 [voice path="res://audio/voice/MON/MON_PUHUHU_4.wav" volume="0.0" bus="Voice"]
 Monstromi (amused): Oh, I don't think so. No phones, no letters, no internet. Nothing goes out, and nothing comes in.
 Monstromi (happy): Your little iCoffins? Wiped clean! A fresh start for everyone! Isn't that thoughtful?
-[voice path="res://audio/voice/DRA/DRA_PANIC.wav" bus="Voice"]
+[voice path="res://audio/voice/DRA/DRA_PANIC.wav" volume="0.0" bus="Voice"]
 Draculaura (breakdown): {shock}No internet?! How am I gonna live without the net??
 Draculaura (crying): What about the newest gossip? What if **Justin Biter** has a new girlfriend?? I'd never even know!
-[voice path="res://audio/voice/TOR/TOR_SHEEESH.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/TOR/TOR_SHEEESH.wav" volume="0.0" bus="Voice"]
 Toralei (arms_crossed): Priorities, fangs. Priorities.
 join Clawdeen (angry) center [animation="Bounce In" length="0.4"]
-[voice path="res://audio/voice/CLD/CLD_ANGRY.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_ANGRY.wav" volume="0.0" bus="Voice"]
 Clawdeen (angry): {shake 0.8}The REST of our LIVES?!
 leave Clawdeen
-[voice path="res://audio/voice/MON/MON_HMM_4.wav" volume="1.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_HMM_4.wav" volume="0.0" bus="Voice"]
 Monstromi (amused): Well... {p 0.4}there IS one way to leave this school.
 Monstromi (amused): Every student graduates someday. And to graduate from my school...
 update Monstromi (scary) [animation="Heartbeat" length="0.8"]
@@ -70,25 +70,25 @@ update Monstromi (scary) [animation="Heartbeat" length="0.8"]
 Monstromi (scary): {dread}{shake 1.5}...you have to **kill one of your classmates**.
 [wait time="1.2"]
 Monstromi (scary): Any victim. Any way you like. Then hide it well.
-[voice path="res://audio/voice/MON/MON_LISTEN_UP.wav" volume="3.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_LISTEN_UP.wav" volume="0.0" bus="Voice"]
 Monstromi (neutral): After a short investigation, we'll hold a **Class Trial**. Everyone votes for who they think did it.
 Monstromi (happy): Find the culprit, and only the culprit is punished!
-[voice path="res://audio/voice/MON/MON_PUHUHU_8.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_8.wav" volume="0.0" bus="Voice"]
 Monstromi (scary): But vote for the wrong monster... and the culprit **graduates** and goes home. And everyone else is punished instead!
 join Draculaura (terrified) center [animation="Bounce In" length="0.4"]
-[voice path="res://audio/voice/DRA/DRA_PANIC.wav" bus="Voice"]
+[voice path="res://audio/voice/DRA/DRA_PANIC.wav" volume="0.0" bus="Voice"]
 Draculaura (terrified): {shock}K-kill?! No. No, no, no. Nobody here is going to do that!
 leave Draculaura
-[voice path="res://audio/voice/MON/MON_PUHUHU_PUHUHUHU.wav" volume="5.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_PUHUHUHU.wav" volume="0.0" bus="Voice"]
 Monstromi (amused): {laugh}Oh, we'll see. We'll see.
-[voice path="res://audio/voice/MON/MON_NOW_THEN.wav" volume="5.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_NOW_THEN.wav" volume="0.0" bus="Voice"]
 Monstromi (neutral): Now! Each of you found an **iCoffin** in your pocket. The school rules are inside.
 Monstromi (happy): Read them carefully! I may add new ones at any time.
 [signal arg="toast New in iCoffin: Regulations"]
 Monstromi (happy): That's all for today! Explore your new home. Find your rooms. Make friends!
 update Monstromi (scary)
-[voice path="res://audio/voice/MON/MON_PUHUHUHU_SEE_YOU_LATER.wav" volume="3.0" bus="Voice"]
-Monstromi (scary): ...Or don't. I'm always watching. Toodle-oo!
+[voice path="res://audio/voice/MON/MON_PUHUHUHU_SEE_YOU_LATER.wav" volume="0.0" bus="Voice"]
+Monstromi (scary): ...Or don't. I'm always watching. See yaaaa!
 [signal arg="sfx monstromi_leave"]
 leave Monstromi [animation="Slide Out Up" length="0.4"]
 [signal arg="music stop"]
@@ -118,5 +118,5 @@ My first day at Monster High.
 set {ch0.w_prologu} = false
 [signal arg="area_music off"]
 [signal arg="title Prologue|End"]
-[background arg="" fade="1.5"]
+[background fade="1.5"]
 jump prolog_04/

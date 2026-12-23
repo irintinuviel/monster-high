@@ -1,15 +1,15 @@
 [signal arg="cutscene monitor"]
-[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="6.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" bus="Voice"]
 Monstromi: Ding-dong! Attention, attention! Is everyone listening? Good!
 [signal arg="cutscene pose happy"]
-[voice path="res://audio/voice/MON/MON_PUHUHU_2.wav" volume="6.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_2.wav" bus="Voice"]
 Monstromi: This is your beloved headmaster speaking, live from... well, somewhere very cozy!
-[voice path="res://audio/voice/FRA/FRA_SHOCKING.wav" volume="-4.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_SHOCKING.wav" bus="Voice"]
 Frankie: The monitor... it's talking?!
 [signal arg="cutscene pose scary"]
-[voice path="res://audio/voice/MON/MON_PUHUHU_11.wav" volume="4.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_11.wav" bus="Voice"]
 Monstromi: Remember, my little monsters. I am always watching. Every hallway, every classroom, every single dorm room!
 [signal arg="cutscene pose cheer"]
-[voice path="res://audio/voice/MON/MON_SEE_YA_LATER.wav" volume="1.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_SEE_YA_LATER.wav" bus="Voice"]
 Monstromi: Now run along and have a frightfully fun day! Toodle-oo!
 [signal arg="cutscene end"]

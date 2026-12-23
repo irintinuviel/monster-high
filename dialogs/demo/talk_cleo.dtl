@@ -1,16 +1,16 @@
-[voice path="res://audio/voice/CLE/CLE_YOU_MAY_APPROACH_ME_NOW.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_YOU_MAY_APPROACH_ME_NOW.wav" bus="Voice"]
 Cleo (haughty): Of course you already know me. Cleo de Nile. The queen of this school.
 [signal arg="intro Cleo"]
 Frankie: I'm Frankie. I actually just started here.
 Cleo (lecturing): It shows. Rule number one: don't get in my way. Rule number two: see rule number one.
 update Cleo (outburst) [animation="Shake X" length="0.4"]
-[voice path="res://audio/voice/CLE/CLE_NONONONONO.wav" volume="-3.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_NONONONONO.wav" bus="Voice"]
 Cleo (outburst): {angry}Locking ME in? With commoners?! {shake 0.6}My father will have someone's head for this!
 Cleo (side_glance): ...Several heads, probably. He has a collection.
 set {ch0.poznana_Cleo} = true
 leave --All--
 [end_timeline]
 label again
-[voice path="res://audio/voice/CLE/CLE_WASTED_ENOUG_ON_YOU.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_WASTED_ENOUG_ON_YOU.wav" bus="Voice"]
 Cleo (annoyed): Stop staring at me and go find a way out!
 leave --All--

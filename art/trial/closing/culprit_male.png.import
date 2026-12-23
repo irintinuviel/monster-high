@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbc3iorrxfvdg"
-path="res://.godot/imported/jars.png-cc5d2b87e1eccf7c5b5a23495ed176ff.ctex"
+uid="uid://cbuhnp7krjp0r"
+path="res://.godot/imported/culprit_male.png-a11efb564b817ad042ee0c105492f8ad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/rooms_3d/biteology/jars.png"
-dest_files=["res://.godot/imported/jars.png-cc5d2b87e1eccf7c5b5a23495ed176ff.ctex"]
+source_file="res://art/trial/closing/culprit_male.png"
+dest_files=["res://.godot/imported/culprit_male.png-a11efb564b817ad042ee0c105492f8ad.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

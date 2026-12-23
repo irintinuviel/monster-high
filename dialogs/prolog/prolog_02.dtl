@@ -1,4 +1,4 @@
-That's everyone. Every single student on the ground floor.
+That's it. I think we checked every room here on the first floor.
 Thirteen monsters who woke up somewhere they never fell asleep.
 And not one of them knows why.
 join Draculaura (happy) center
@@ -6,7 +6,7 @@ Draculaura (happy): We did it! We found everybody! Thirteen new friends in one a
 Draculaura (nervous): ...Okay, maybe not all of them are friends yet. Toralei threatened my fingers.
 join Frankie (thinking) center
 Frankie (thinking): But nobody knows how we got here. Nobody remembers anything after the entrance hall.
-Frankie (troubled): And everyone's phone is wiped. And the doors are locked. And the windows are boarded from the inside.
+Frankie (troubled): And everyone's phone is wiped, the doors are locked...
 Draculaura (nervous): When you say it all in a row like that, it sounds really bad.
 Frankie (determined): Then we figure it out. All of us, together. Somebody has to be in charge of this school. A teacher, a headmistress...
 leave --All--
@@ -18,11 +18,11 @@ leave --All--
 A chime. Loud, cheerful, coming from everywhere at once.
 From the speakers in the ceiling. From the monitors on the walls, even though their screens stay completely dark.
 [signal arg="offscreen Monstromi"]
-[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="6.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="0.0" bus="Voice"]
 Monstromi: Ding-dong! Ahem! Attention, attention! Testing, testing!
 Monstromi: Good morning, good afternoon, good whatever-time-it-is to all my brand-new students!
 Monstromi: All students, please gather in the **auditorium** for the school opening ceremony!
-[voice path="res://audio/voice/MON/MON_QUICKLY_QUICKLY_QUICKLY_QUICKLY.wav" volume="1.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_QUICKLY_QUICKLY_QUICKLY_QUICKLY.wav" volume="0.0" bus="Voice"]
 Monstromi: Quickly, quickly! Don't dawdle! It's rude to keep a lady waiting!
 [signal arg="offscreen off"]
 [signal arg="sfx monitor_off"]
@@ -49,10 +49,11 @@ Operetta is already here, in the front row, middle seat. Exactly where she woke 
 Thirteen faces. Fourteen with Draculaura. Fifteen with me.
 For the first time today, we're all in the same room.
 And for the first time today... I feel like everything is going to be okay.
-[voice path="res://audio/voice/CLE/CLE_UM_HELLOO.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_UM_HELLOO.wav" volume="0.0" bus="Voice"]
 Cleo (annoyed): Well? Where is she? I didn't walk all the way here to stare at an empty podium.
-[voice path="res://audio/voice/ROC/ROC_HMPH.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/ROC/ROC_HMPH.wav" volume="0.0" bus="Voice"]
 Rochelle (rule): Punctuality is the courtesy of kings. And of headmistresses. She is late.
+[voice path="res://audio/voice/DEU/DEU_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Deuce (cool): Maybe she's making an entrance. Teachers love entrances.
 Operetta (thinking): ...Here it comes. That feelin'. Like the curtain's about to go up.
 leave --All--

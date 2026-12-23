@@ -7,7 +7,7 @@ else:
 	update Lagoona (kind) [animation="Bounce" length="0.35"]
 	[voice path="res://audio/voice/LAG/LAG_VERY_EXCITED.wav" bus="Voice"]
 	Lagoona (kind): {surprise}A pool! A real pool! Frankie, look!
-	[voice path="res://audio/voice/LAG/LAG_NO_WORRIES.wav" volume="-4.0" bus="Voice"]
+	[voice path="res://audio/voice/LAG/LAG_NO_WORRIES.wav" bus="Voice"]
 	Lagoona (kind): And there's a little reed corner by the drain. Perfect for my froggy mates.
 	leave Lagoona
 	There's a big **vent grate** high up on the wall. To pull out the damp, I guess.

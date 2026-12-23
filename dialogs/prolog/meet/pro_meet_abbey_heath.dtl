@@ -3,7 +3,7 @@ And two students. One is sitting perfectly still. The other one is... {p 0.3}try
 The one sitting is a tall girl with white hair that falls all the way to her waist, light blue skin, and two little tusks at the corners of her mouth.
 Frost is creeping across the table around her hands. She's staring straight ahead like the rest of the world doesn't exist.
 The other is a boy with spiky red-orange hair, a cocky grin, and... {p 0.3}flames. Actual flames, flickering on top of his head.
-[voice path="res://audio/voice/HEA/HEA_YO_YO.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_YO_YO.wav" bus="Voice"]
 Heath (flirt): So, uh, come here often? {p 0.3}Ha, I'm kidding, nobody's been here before. Probably. I don't know.
 Heath (flirt_2): You're like, ice, right? And I'm, like, fire. We'd make the perfect... uh... lukewarm.
 Abbey (neutral): ...
@@ -13,7 +13,7 @@ Heath (hesitant): Okay! Cool! Cool, cool. Very cool. {p 0.3}Ha. Like you.
 Draculaura (nervous): {nervous}Oh no. Oh, this is painful. Should we help him?
 Frankie (troubled): I'm not sure he can be helped.
 Frankie (excited): Hi! Hi, sorry to interrupt! We're looking for everybody who woke up today!
-[voice path="res://audio/voice/HEA/HEA_PHEW.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_PHEW.wav" bus="Voice"]
 Heath (excited): New people! Oh, thank ghoul. Hi! I'm Heath. Heath Burns. Son of the Fire Elemental. You probably noticed the hair.
 [signal arg="intro Heath"]
 set {ch0.poznana_Heath} = true
@@ -22,7 +22,7 @@ Draculaura (happy): Draculaura! And this is Frankie. Did you wake up in here too
 Heath (chill): Yup. Face-down in a tray of something green. I hope it was jello.
 Frankie (neutral): And you? What's your name?
 The white-haired girl finally turns her head. Her eyes are pale and very, very calm.
-[voice path="res://audio/voice/ABB/ABB_IS_NOT_NECESSARY.wav" volume="5.0" bus="Voice"]
+[voice path="res://audio/voice/ABB/ABB_IS_NOT_NECESSARY.wav" bus="Voice"]
 Abbey (side_glance): Introductions are not necessary. We do not know if we will be here long.
 Frankie (troubled): Maybe not. But it's nicer to know who we're stuck with, right?
 Abbey (neutral): ...

@@ -21,7 +21,7 @@ const CAST := {
 		{"who": "Toralei", "scale": 1.035, "z": -14.0, "x": 1.5, "timeline": "pro_toralei", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.72 m * 1.035 = 1.78 m, tyle co Frankie
 	],
 	"hall_north": [
-		{"who": "Jackson", "scale": 0.99, "z": -11.0, "x": -1.2, "timeline": "pro_jackson", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.80 m * 0.99 = 1.78 m, tyle co Frankie
+		{"who": "Jackson", "scale": 1.12, "z": -11.0, "x": -1.2, "timeline": "pro_jackson", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.80 m * 1.12 = 2.0 m, wyższy od Frankie
 	],
 	"casketball_court": [
 		{"who": "Clawd", "scale": 0.75, "at": Vector2(1700, 1460), "timeline": "pro_clawd", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},

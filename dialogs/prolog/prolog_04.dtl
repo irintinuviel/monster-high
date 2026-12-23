@@ -1,20 +1,20 @@
 For a long time, nobody says a word.
 Everyone looks at the floor. At their shoes. At anything but each other.
 I can hear my own heartbeat. Can everyone else hear theirs?
-[voice path="res://audio/voice/JAC/JAC_PANICKING_I_I.wav" volume="-1.0" bus="Voice"]
+[voice path="res://audio/voice/JAC/JAC_PANICKING_I_I.wav" bus="Voice"]
 Jackson (scared): Sh-she's joking. Right? It's some kind of... sick prank?
-[voice path="res://audio/voice/TOR/TOR_OH_RIGHT.wav" volume="6.0" bus="Voice"]
+[voice path="res://audio/voice/TOR/TOR_OH_RIGHT.wav" bus="Voice"]
 Toralei (scheming): A prank with boarded windows and a talking teddy bear? Sure.
 leave --All--
-[voice path="res://audio/voice/GHO/GHO_TOLD_YOU.wav" volume="-3.0" bus="Voice"]
+[voice path="res://audio/voice/GHO/GHO_TOLD_YOU.wav" bus="Voice"]
 Ghoulia (thinking): If nobody kills, nobody leaves. But nobody dies either. It's simple math.
-[voice path="res://audio/voice/ABB/ABB_I_UNDERSTAND.wav" volume="5.0" bus="Voice"]
+[voice path="res://audio/voice/ABB/ABB_I_UNDERSTAND.wav" bus="Voice"]
 Abbey (chin): Ghoulia is right. Then nobody kills. Done.
 leave --All--
-[voice path="res://audio/voice/CLE/CLE_SAD.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_SAD.wav" bus="Voice"]
 Cleo (haughty): Fine. Nobody kills anybody, we find a way out, and my father sues this school into dust.
 leave Cleo
-[voice path="res://audio/voice/FRA/FRA_YOURE_RIGHT.wav" volume="-1.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_YOURE_RIGHT.wav" bus="Voice"]
 Frankie (determined): Then let's split up and search the school. Exits, phones, anything.
 Frankie (determined): We'll meet in the dormitories before night-time.
 [signal arg="music res://audio/music/1-07.-Re-Beautiful-Morning.ogg"]

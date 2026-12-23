@@ -49,6 +49,25 @@ var _rp_page := 0
 var _rp_k: Array = []            # wjazd każdego kadru 0..1
 var _rp_cur := -1                # kadr, o którym teraz mowa
 var _rp_page_a := 1.0
+var _rp_t := 0.0                 # czas od wjazdu bieżącego kadru (powolny najazd kamery)
+var _rp_flash := 0.0             # biały błysk przy wjeździe kadru
+var _shake := 0.0                # drganie ekranu
+var _page_out := 0.0             # wylot strony przy zmianie (0..1)
+# scena "winowajca" na koniec odtworzenia (jak w Danganronpie)
+var _cs := {}                    # dane sceny z closing.gd ("reveal")
+var _cs_tex := {}                # "frankie" / "culprit" -> Texture2D
+var _cs_in := 0.0                # wjazd obu kadrów
+var _cs_fra := 0.0               # Frankie: sylwetka -> kolor
+var _cs_eyes := 0.0              # czerwone oczy w sylwetce winowajcy
+var _cs_flash := 0.0             # biały wybuch przy odsłonięciu winowajcy
+var _cs_cul := 0.0               # winowajca: sylwetka -> kolor
+var _cs_crack := 0.0             # pęknięcia jak w szkle
+var _cs_cracks: Array = []       # łamane linie pęknięć
+var _cs_shot: Texture2D = null   # zrzut ekranu, który rozpada się na odłamki
+var _cs_shards: Array = []       # [wielokąt, środek, prędkość, obrót]
+var _cs_break := -1.0            # czas od rozpadu (sekundy); -1 = jeszcze nie
+var _cs_done := 0.0              # napis COMPLETE!
+var _cs_black := 0.0             # wygaszenie na koniec
 
 
 func _default_time() -> float:
@@ -313,24 +332,34 @@ func _replay() -> void:
 	for pg in pages.size():
 		_rp_page = pg
 		_rp_page_a = 1.0
+		_page_out = 0.0
 		_rp_cur = -1
 		_rp_k.clear()
 		for j in pages[pg].panels.size():
 			_rp_k.append(0.0)
 		for j in pages[pg].panels.size():
 			_rp_cur = j
+			_rp_t = 0.0
 			Sfx.play("question_open")
 			var jj: int = j
 			var pt := create_tween()
 			pt.tween_method(func(v): _rp_k[jj] = v, 0.0, 1.0, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-			await get_tree().create_timer(0.4).timeout
+			await get_tree().create_timer(0.32).timeout
+			_rp_flash = 1.0                  # kadr uderza o stronę: błysk i lekkie drgnięcie
+			_shake = 0.6
+			await get_tree().create_timer(0.08).timeout
 			for line in pages[pg].panels[j].get("narration", []):
 				await _say("", line)
 		_rp_cur = -1
 		await get_tree().create_timer(0.5).timeout
+		Sfx.play("page_flip")                  # strona odwraca się i odlatuje
 		var out := create_tween()
-		out.tween_property(self, "_rp_page_a", 0.0, 0.35)
+		out.tween_property(self, "_page_out", 1.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 		await out.finished
+		_rp_page_a = 0.0
+	if _cl.has("reveal"):
+		await _culprit_scene()
+		return
 	var end := create_tween()
 	end.tween_property(self, "_rp_a", 0.0, 0.4)
 	await end.finished
@@ -343,6 +372,13 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	_stk_k = maxf(_stk_k - delta * 5.0, 0.0)
+	_rp_t += delta
+	_rp_flash = maxf(_rp_flash - delta * 3.0, 0.0)
+	_shake = maxf(_shake - delta * 4.0, 0.0)
+	_cs_flash = maxf(_cs_flash - delta * 1.4, 0.0)
+	if _cs_break >= 0.0:
+		_cs_break += delta
+
 
 
 func _input(event: InputEvent) -> void:
@@ -477,6 +513,9 @@ func _draw() -> void:
 	if _mode == "replay":
 		_draw_replay()
 		return
+	if _mode == "culprit":
+		_draw_culprit()
+		return
 	if _p <= 0.01:
 		return
 	var a := _p
@@ -573,12 +612,12 @@ func _draw_blank(r: Rect2, a: float, t: float, now: bool) -> void:
 
 
 ## Obrazek przycięty tak, by wypełnił kadr; bez pliku: zastępczy kadr z podpisem i nazwą pliku.
-func _draw_piece(r: Rect2, pid: String, a: float, bright := 1.0) -> void:
+func _draw_piece(r: Rect2, pid: String, a: float, bright := 1.0, zoom := 1.0, pan := Vector2.ZERO) -> void:
 	var tex: Texture2D = _texs.get(pid)
 	if tex != null:
 		var ts := tex.get_size()
-		var k := maxf(r.size.x / ts.x, r.size.y / ts.y)
-		var src := Rect2((ts - r.size / k) / 2, r.size / k)
+		var k := maxf(r.size.x / ts.x, r.size.y / ts.y) * zoom
+		var src := Rect2((ts - r.size / k) / 2 + pan * (ts - r.size / k) / 2, r.size / k)
 		draw_texture_rect_region(tex, r, src, Color(bright, bright, bright, a))
 		return
 	draw_rect(r, Color(NIGHT * bright, a))
@@ -716,12 +755,16 @@ func _draw_heading(a: float, t: float) -> void:
 
 ## Odtworzenie: kadry jak naklejki na czarnym tle z ikonkami; bieżący jasny, wcześniejsze przygaszone.
 func _draw_replay() -> void:
+	var t := Time.get_ticks_msec() / 1000.0
 	draw_rect(Rect2(0, 0, 1920, 1080), Color(0, 0, 0, _rp_a))
-	draw_texture_rect(PATTERN, Rect2(0, 0, 1920, 1080), true, Color(1, 1, 1, 0.45 * _rp_a))
+	draw_texture_rect(PATTERN, Rect2(Vector2(fmod(t * 14.0, 256.0) - 256.0, fmod(t * 9.0, 256.0) - 256.0), Vector2(2432, 1592)), true, Color(1, 1, 1, 0.45 * _rp_a))
 	draw_texture_rect_region(BAND, Rect2(0, 0, 1920, 58), Rect2(0, 0, 1920, 58), Color(1, 1, 1, _rp_a))
 	if _rp_k.is_empty() or _rp_page >= _cl.pages.size():
 		return
-	var page_xf := Transform2D(REPLAY_ROT, REPLAY.get_center())
+	var shake := Vector2(sin(t * 93.0) * 16.0, cos(t * 71.0) * 11.0) * _shake * _shake
+	var po := ease(_page_out, 2.0)
+	var page_xf := Transform2D(REPLAY_ROT - po * 0.55, Vector2.ONE * lerpf(1.0, 0.7, po), 0.0,
+			REPLAY.get_center() + shake + Vector2(-1500, -260) * po)
 	var panels: Array = _cl.pages[_rp_page].panels
 	for j in mini(panels.size(), _rp_k.size()):
 		var k: float = _rp_k[j]
@@ -732,12 +775,248 @@ func _draw_replay() -> void:
 		var xf := Transform2D((1.0 - k) * (0.16 if j % 2 == 0 else -0.16), Vector2.ONE * lerpf(0.8, 1.0, k), 0.0, r.get_center() + from * (1.0 - k))
 		draw_set_transform_matrix(page_xf * xf)
 		var half := r.size / 2
-		var a := clampf(k * 1.6, 0.0, 1.0) * _rp_page_a * _rp_a
-		var now := j == _rp_cur or _rp_cur < 0
+		var a := clampf(k * 1.6, 0.0, 1.0) * _rp_page_a * _rp_a * (1.0 - po)
+		var focus := j == _rp_cur
+		var now := focus or _rp_cur < 0
 		var bright := 1.0 if now else 0.5
+		var pulse := 0.5 + 0.5 * sin(t * 5.0)
+		var rim: Color = HOT.lerp(Color.WHITE, pulse * 0.45) if focus else Color.WHITE
 		draw_rect(Rect2(-half - Vector2(10, 10) + Vector2(10, 12), r.size + Vector2(20, 20)), Color(0, 0, 0, 0.55 * a))
+		if focus:
+			draw_rect(Rect2(-half - Vector2(26, 26), r.size + Vector2(52, 52)), Color(HOT, (0.18 + 0.14 * pulse) * a))
 		draw_rect(Rect2(-half - Vector2(15, 15), r.size + Vector2(30, 30)), Color(NIGHT, a))
-		draw_rect(Rect2(-half - Vector2(11, 11), r.size + Vector2(22, 22)), Color((HOT if now and _rp_cur >= 0 else Color.WHITE) * bright, a))
+		draw_rect(Rect2(-half - Vector2(11, 11), r.size + Vector2(22, 22)), Color(rim * bright, a))
 		draw_rect(Rect2(-half - Vector2(3, 3), r.size + Vector2(6, 6)), Color(NIGHT, a))
-		_draw_piece(Rect2(-half, r.size), panels[j].piece, a, bright)
+		var zoom := 1.0 + minf(_rp_t, 8.0) * 0.012 if focus else 1.0      # powolny najazd
+		var pan := Vector2(0.35 if j % 2 == 0 else -0.35, -0.25) * minf(_rp_t / 8.0, 1.0) if focus else Vector2.ZERO
+		_draw_piece(Rect2(-half, r.size), panels[j].piece, a, bright, zoom, pan)
+		if focus and _rp_flash > 0.0:
+			draw_rect(Rect2(-half, r.size), Color(1, 1, 1, 0.85 * _rp_flash * _rp_flash * a))
 	draw_set_transform(Vector2.ZERO)
+
+
+# ---------------------------------------------------------------- efekty odtworzenia
+
+# ---------------------------------------------------------------- scena winowajcy
+
+const CS_LEFT := Rect2(110, 96, 830, 700)        # Frankie
+const CS_RIGHT := Rect2(980, 96, 830, 700)       # winowajca
+
+## Na koniec odtworzenia: dwa kadry obok siebie. Najpierw same czarne sylwetki, potem Frankie,
+## potem winowajca z czerwonymi oczami, błysk i odsłonięcie, a po kwestii Frankie wszystko pęka
+## jak szkło i rozpada się na odłamki z napisem COMPLETE!
+func _culprit_scene() -> void:
+	_cs = _cl.reveal
+	_hearts.visible = false
+	_cs_tex = {"frankie": load(_cs.get("frankie", "res://art/sprites_half/FRA/FRA_02_objection.png")),
+			"culprit": load(_cs.pose),
+			"shadow": load("res://art/trial/closing/culprit_%s.png" % _cs.get("shadow", "female"))}
+	_cs_in = 0.0
+	_cs_fra = 0.0
+	_cs_eyes = 0.0
+	_cs_flash = 0.0
+	_cs_cul = 0.0
+	_cs_crack = 0.0
+	_cs_break = -1.0
+	_cs_done = 0.0
+	_cs_black = 0.0
+	_cs_shot = null
+	_mode = "culprit"
+	var tw := create_tween()
+	tw.tween_property(self, "_cs_in", 1.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	Sfx.play("question_open")
+	await get_tree().create_timer(1.3).timeout
+	Sfx.play("screen_flash")                 # Frankie wychodzi z cienia
+	tw = create_tween()
+	tw.tween_property(self, "_cs_fra", 1.0, 0.5)
+	await get_tree().create_timer(1.0).timeout
+	Sfx.play("question_spot")                # w sylwetce winowajcy zapalają się oczy
+	tw = create_tween()
+	tw.tween_property(self, "_cs_eyes", 1.0, 0.6)
+	await get_tree().create_timer(1.6).timeout
+	Sfx.play("anagram_light")                # błysk i odsłonięcie
+	_cs_flash = 1.0
+	_shake = 0.8
+	tw = create_tween()
+	tw.tween_property(self, "_cs_cul", 1.0, 0.25).set_delay(0.3)
+	await get_tree().create_timer(1.0).timeout
+	await _say("", "%s\n%s" % [_cs.get("line", "That's the truth behind your lies..."), _cs.get("name", "")])
+	await get_tree().create_timer(0.3).timeout
+	# pęknięcia, zrzut ekranu i rozpad na odłamki
+	_make_cracks()
+	Sfx.play("debate_break")
+	tw = create_tween()
+	tw.tween_property(self, "_cs_crack", 1.0, 0.35)
+	await tw.finished
+	await get_tree().create_timer(0.25).timeout
+	await RenderingServer.frame_post_draw
+	_cs_shot = ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+	_make_shards()
+	Sfx.play("debate_shatter")
+	_cs_break = 0.0
+	await get_tree().create_timer(0.25).timeout
+	Sfx.play("anagram_complete")
+	tw = create_tween()
+	tw.tween_property(self, "_cs_done", 1.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await get_tree().create_timer(1.9).timeout
+	tw = create_tween()
+	tw.tween_property(self, "_cs_black", 1.0, 0.6)
+	await tw.finished
+	_rp_a = 0.0
+	_mode = "replay"
+
+
+func _make_cracks() -> void:
+	_cs_cracks.clear()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 41
+	var c := Vector2(960, 446)
+	for k in 11:
+		var dir := Vector2.from_angle(k * TAU / 11.0 + rng.randf_range(-0.2, 0.2))
+		var pts := PackedVector2Array([c])
+		var p := c
+		for s in 9:
+			p += dir.rotated(rng.randf_range(-0.6, 0.6)) * rng.randf_range(70, 140)
+			pts.append(p)
+		_cs_cracks.append(pts)
+
+
+func _make_shards() -> void:
+	_cs_shards.clear()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 19
+	var nx := 10
+	var ny := 6
+	var grid := []
+	for y in ny + 1:
+		var row := []
+		for x in nx + 1:
+			var p := Vector2(1920.0 * x / nx, 1080.0 * y / ny)
+			if x > 0 and x < nx and y > 0 and y < ny:
+				p += Vector2(rng.randf_range(-60, 60), rng.randf_range(-45, 45))
+			row.append(p)
+		grid.append(row)
+	var mid := Vector2(960, 446)
+	for y in ny:
+		for x in nx:
+			var a: Vector2 = grid[y][x]
+			var b: Vector2 = grid[y][x + 1]
+			var c: Vector2 = grid[y + 1][x + 1]
+			var d: Vector2 = grid[y + 1][x]
+			for tri in ([[a, b, c], [a, c, d]] if (x + y) % 2 == 0 else [[a, b, d], [b, c, d]]):
+				var cen: Vector2 = (tri[0] + tri[1] + tri[2]) / 3.0
+				var out := (cen - mid).normalized()
+				_cs_shards.append([PackedVector2Array(tri), cen, out * rng.randf_range(500, 1300) + Vector2(0, -rng.randf_range(0, 300)),
+						rng.randf_range(-5, 5)])
+
+
+## Tło kadru: Frankie w różowo-złotym wybuchu, winowajca w fioletowych smugach.
+func _cs_panel_bg(r: Rect2, frankie: bool, a: float, t: float) -> void:
+	draw_rect(r, Color(NIGHT, a))
+	if frankie:
+		draw_rect(r, Color(Color("ffd84a"), 0.85 * a))
+		for k in 8:                          # jaśniej w środku kadru
+			draw_rect(r.grow(-k * 34.0), Color(1, 1, 1, 0.05 * a))
+	else:
+		draw_rect(r, Color(Color("2a1450"), a))
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 5
+		for k in 46:                         # pionowe smugi jak na filmiku, w kolorach szkoły
+			var x := r.position.x + rng.randf() * r.size.x
+			var w := rng.randf_range(4, 26)
+			var col: Color = [HOT, BLUE, Color("7a2bd6"), Color.WHITE][k % 4]
+			col.a = rng.randf_range(0.12, 0.45) * a
+			var off := fmod(t * rng.randf_range(160, 420) + rng.randf() * r.size.y, r.size.y * 2.0) - r.size.y
+			draw_rect(Rect2(x, r.position.y + off, w, r.size.y * 0.9).intersection(r), col)
+
+
+## Postać w kadrze od głowy do pasa; k: 0 czarna sylwetka, 1 kolor.
+func _cs_figure(r: Rect2, tex: Texture2D, k: float, a: float, mirror: bool, tint := Color.BLACK) -> Rect2:
+	var ts := tex.get_size()
+	var w := ts.x * 0.92
+	var src := Rect2((ts.x - w) / 2.0, 0, w, w * r.size.y / r.size.x)
+	var dst := r
+	if mirror:
+		dst = Rect2(r.end.x, r.position.y, -r.size.x, r.size.y)
+	draw_texture_rect_region(tex, dst, src, Color(tint.r, tint.g, tint.b, a * (1.0 - k)))
+	if k > 0.0:
+		draw_texture_rect_region(tex, dst, src, Color(1, 1, 1, a * k))
+	return src
+
+
+func _cs_frame(r: Rect2, a: float, rim: Color) -> void:
+	draw_rect(r.grow(16), Color(NIGHT, a))
+	draw_rect(r.grow(11), Color(rim, a))
+	draw_rect(r.grow(4), Color(NIGHT, a))
+
+
+func _draw_culprit() -> void:
+	var t := Time.get_ticks_msec() / 1000.0
+	draw_rect(Rect2(0, 0, 1920, 1080), Color.BLACK)
+	if _cs_break >= 0.0 and _cs_shot != null:
+		_draw_shards(t)
+		return
+	draw_texture_rect(PATTERN, Rect2(0, 0, 1920, 1080), true, Color(1, 1, 1, 0.3))
+	var shake := Vector2(sin(t * 93.0) * 16.0, cos(t * 71.0) * 11.0) * _shake * _shake
+	var k := _cs_in
+	for side in 2:
+		var r := CS_LEFT if side == 0 else CS_RIGHT
+		var from := Vector2(-1100 if side == 0 else 1100, 0) * (1.0 - k)
+		var rot := (-0.02 if side == 0 else 0.02)
+		draw_set_transform(r.get_center() + from + shake, rot)
+		var lr := Rect2(-r.size / 2, r.size)
+		var a := clampf(k * 1.5, 0.0, 1.0)
+		if side == 0:
+			_cs_frame(lr, a, HOT)
+			_cs_panel_bg(lr, true, a * maxf(_cs_fra, 0.0), t)
+			_cs_figure(lr, _cs_tex.frankie, _cs_fra, a, false)
+		else:
+			_cs_frame(lr, a, Color.WHITE.lerp(HOT, _cs_cul))
+			draw_rect(lr, Color(Color("0b0614"), a))
+			_cs_panel_bg(lr, false, a * maxf(_cs_eyes * 0.6, _cs_cul), t)
+			# najpierw czarna sylwetka anonimowego winowajcy, potem jego czerwone oczy i uśmiech,
+			# a po błysku prawdziwa postać
+			_cs_figure(lr, _cs_tex.shadow, _cs_eyes, a * (1.0 - _cs_cul), false)
+			if _cs_cul > 0.0:
+				_cs_figure(lr, _cs_tex.culprit, 1.0, a * _cs_cul, false)
+			if _cs_flash > 0.0:                       # biały wybuch nad winowajcą
+				draw_rect(lr, Color(1, 1, 1, _cs_flash * _cs_flash))
+	draw_set_transform(Vector2.ZERO)
+	# pęknięcia
+	if _cs_crack > 0.0:
+		for pts: PackedVector2Array in _cs_cracks:
+			var n := maxi(2, int(pts.size() * _cs_crack))
+			var part := pts.slice(0, n)
+			draw_polyline(part, Color(HOT, 0.55), 14.0)
+			draw_polyline(part, Color(1, 1, 1, 0.95), 4.0)
+		draw_rect(Rect2(0, 0, 1920, 1080), Color(1, 1, 1, 0.25 * _cs_crack * (1.0 - _cs_crack)))
+
+
+func _draw_shards(t: float) -> void:
+	var tt := _cs_break
+	var uv_k := Vector2(1.0 / 1920.0, 1.0 / 1080.0)
+	for s in _cs_shards:
+		var cen: Vector2 = s[1]
+		var move: Vector2 = s[2] * tt + Vector2(0, 900) * tt * tt
+		var rot: float = s[3] * tt
+		var pts := PackedVector2Array()
+		var uvs := PackedVector2Array()
+		for p: Vector2 in s[0]:
+			pts.append(cen + move + (p - cen).rotated(rot))
+			uvs.append(p * uv_k)
+		var fade := clampf(1.0 - tt / 1.6, 0.0, 1.0)
+		draw_polygon(pts, PackedColorArray([Color(1, 1, 1, fade)]), uvs, _cs_shot)
+		draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), Color(1, 1, 1, 0.7 * fade), 2.0)
+	if _cs_done > 0.0:                               # COMPLETE! w stylu naklejki
+		var sc := lerpf(2.2, 1.0, _cs_done)
+		draw_set_transform(Vector2(960, 520), -0.06, Vector2(sc, sc))
+		var text := "COMPLETE!"
+		var fs := 150
+		var w := Fonts.STAMP.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var a := clampf(_cs_done * 2.0, 0.0, 1.0) * (1.0 - _cs_black)
+		draw_string_outline(Fonts.STAMP, Vector2(-w / 2, 50), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 34, Color(NIGHT, a))
+		draw_string_outline(Fonts.STAMP, Vector2(-w / 2, 50), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 18, Color(1, 1, 1, a))
+		draw_string(Fonts.STAMP, Vector2(-w / 2, 50), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(HOT, a))
+		draw_set_transform(Vector2.ZERO)
+	if _cs_black > 0.0:
+		draw_rect(Rect2(0, 0, 1920, 1080), Color(0, 0, 0, _cs_black))

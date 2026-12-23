@@ -7,7 +7,7 @@ Every year, new students walk through its doors for the very first time.
 And this year, one of them is me.
 [background arg="res://art/scenes/black.png" fade="0.6"]
 join Frankie (excited) center
-[voice path="res://audio/voice/FRA/FRA_INTRODUCTION.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_INTRODUCTION.wav" volume="0.0" bus="Voice"]
 Frankie (excited): Oh! Hi! I'm Frankie Stein.
 [signal arg="intro Frankie"]
 Frankie (idea): My dad built me in his lab. Bolts, stitches, a little lightning... and here I am!
@@ -51,6 +51,7 @@ Huh? {p 0.3}Why is everything... so far away...
 [signal arg="title Prologue|Welcome to Your New Home!"]
 ...
 ...Hey.
+[voice path="res://audio/voice/DRA/DRA_HEY.wav" volume="0.0" bus="Voice"]
 ...Hey, wake up!
 [signal arg="room biteology res://audio/music/1-11.-Nightmare-in-the-Locker.mp3"]
 [background fade="1.2"]
@@ -58,11 +59,11 @@ Huh? {p 0.3}Why is everything... so far away...
 [wait time="0.6"]
 Ugh... my head.
 Wooden ceiling. Bookshelves?
-This isn't the entrance hall.
+audio -
+{surprise}This isn't the entrance hall.
 I sit up too fast. The room tilts, then slowly settles back into place.
 My neck bolts are humming. That's never a good sign.
 join Frankie (troubled) center
-[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="-2.0" bus="Voice"]
 Frankie (troubled): What happened? Has my power run out?
 Frankie (troubled): Dad always says to keep an eye on my charge... but I was fully charged this morning! I checked twice!
 I pat down my pockets. The only thing I've got is my phone.
@@ -71,7 +72,7 @@ Frankie (shocked): {shock}No signal. {p 0.3}No Wi-Fi either. Not even one little
 Frankie (thinking): And it's... empty. No photos, no messages. Just my name on the lock screen.
 Frankie (neutral): Well, it's brand new. Dad gave it to me last week. I guess I haven't had time to fill it up yet.
 leave Frankie
-[voice path="res://audio/voice/DRA/DRA_OMYGOTH.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/DRA/DRA_OMYGOTH.wav" volume="0.0" bus="Voice"]
 Draculaura (scared): {surprise}Oh my ghoul, you're awake! You're really awake!
 A girl is kneeling next to me. Pink and black pigtails, pale skin, from her look I can tell that she reeeally likes pink. There are two tiny **fangs** peeking out when she talks.
 She's holding a lace fan over me like she's been waving it for a while.
@@ -82,14 +83,16 @@ Frankie (troubled): Sorry... I didn't mean to scare you. Where are we?
 Draculaura (neutral): Some kind of classroom.
 Draculaura (nervous): I woke up on the floor right over there. And you were lying next to the teacher's desk, not moving at all.
 Frankie (thinking): Woke up? You fainted too?
-Draculaura (innocent): Um. Maybe? I don't remember coming in here. One second I was... somewhere... and the next, I was on the floor with a horrible headache.
+[voice path="res://audio/voice/DRA/DRA_WELL_III.wav" volume="0.0" bus="Voice"]
+Draculaura (innocent): Well I... I don't remember coming in here. One second I was... somewhere... and the next, I was on the floor with a horrible headache.
 Draculaura (nervous): Maybe I saw b-b-bloo-d ...  and fainted. It happens to me. Like, embarrassingly a lot.
 Frankie (shocked): {question}You faint when you see blood? But you're a...
+[voice path="res://audio/voice/DRA/DRA_SCARED2.wav" volume="0.0" bus="Voice"]
 Draculaura (scared): Aaaah, please don't even talk about it!
 Draculaura (scared): I know, I know, I'm a Vampire. But I'm vegan. I don't even like ketchup.
 Draculaura (neutral): Anyway! Did your iCoffin get wiped too? Mine's totally empty.
 Frankie (thinking): My phone? Yeah, it's empty. But it's new, so...
-[voice path="res://audio/voice/DRA/DRA_PANIC.wav" volume="-3.0" bus="Voice"]
+[voice path="res://audio/voice/DRA/DRA_PANIC.wav" volume="0.0" bus="Voice"]
 Draculaura (terrified): Mine is NOT new! I had three thousand photos on it! My playlists! My entire wishlist from Scaris Fashion Week!
 Draculaura (crying): Gone. All gone. It's like someone took a big eraser and... {sad}wiped me.
 Frankie (troubled): That's... weird. Mine doesn't have any of that. But I don't remember coming into this room either.
@@ -107,15 +110,16 @@ Draculaura (innocent): Sunlight's not great for me, but I have an SPF two thousa
 Draculaura (nervous): This feels more like... somebody didn't want us looking out.
 Frankie (troubled): Or didn't want anyone looking in.
 Draculaura (scared): {nervous}Okay, I did NOT need that thought. Thank you.
+[voice path="res://audio/voice/DRA/DRA_INTRODUCTION.wav" volume="0.0" bus="Voice"]
 Draculaura (neutral): Oh! Sorry, where are my manners? I'm Draculaura!
-[voice path="res://audio/voice/DRA/DRA_GREET.wav" volume="-1.0" bus="Voice"]
 update Draculaura (idol_wink) [animation="Bounce" length="0.35"]
 Draculaura (idol_wink): Sixteen hundred years young, and the first vegan in my family. Nice to meet you!
 [signal arg="intro Draculaura"]
 Frankie (excited): Frankie Stein! Fifteen days old. Nice to meet you, too!
+[voice path="res://audio/voice/DRA/DRA_OH.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): Fifteen DAYS? Like, days days? That's so cute I could scream!
 Frankie (neutral): Dad says I'm a fast learner. And sixteen hundred years? You don't look a day over sixteen.
-[voice path="res://audio/voice/DRA/DRA_THATSSO_SWEET.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/DRA/DRA_THATSSO_SWEET.wav" volume="0.0" bus="Voice"]
 Draculaura (idol_wink): {laugh}Oh my ghoul, I LIKE you.
 Frankie (thinking): So... if you woke up here and I woke up here, maybe there are other students here too.
 Draculaura (nervous): You think everyone's scattered around the school?

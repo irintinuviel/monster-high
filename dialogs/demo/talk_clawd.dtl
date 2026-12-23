@@ -1,17 +1,17 @@
-[voice path="res://audio/voice/CWD/CWD_GREETING.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_GREETING.wav" bus="Voice"]
 Clawd (thumbs_up): Hey! Clawd Wolf, captain of the casketball team. You must be new.
 [signal arg="intro Clawd"]
 Frankie: Frankie. Wolf... are you related to Clawdeen?
 Clawd (neutral): Big brother. She'll tell you I'm the annoying one. Don't listen.
-[voice path="res://audio/voice/CWD/CWD_NOT_COOL.wav" volume="1.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_NOT_COOL.wav" bus="Voice"]
 Clawd (worried): Last thing I remember is practice. Then this hall. I lost a whole day, maybe more.
 update Clawd (flex) [animation="Bounce" length="0.35"]
-[voice path="res://audio/voice/CWD/CWD_GRR.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_GRR.wav" bus="Voice"]
 Clawd (flex): Relax. If somebody's playing games with us, they picked the wrong **pack**.
 set {ch0.poznana_Clawd} = true
 leave --All--
 [end_timeline]
 label again
-[voice path="res://audio/voice/CWD/CWD_THATS_RIGHT.wav" volume="-1.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_THATS_RIGHT.wav" bus="Voice"]
 Clawd (serious): Stick with the group, Frankie. Wolves don't leave anyone behind.
 leave --All--

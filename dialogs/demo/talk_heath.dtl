@@ -1,21 +1,21 @@
-[voice path="res://audio/voice/HEA/HEA_INTRODUCTION_PT2.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_INTRODUCTION_PT2.wav" bus="Voice"]
 Heath (excited): Yo! Heath Burns, the hottest guy in school! {p 0.3}Literally.
 [signal arg="intro Heath"]
 Frankie: Frankie. Um... your head is smoking.
 update Heath (dumb) [animation="Bounce" length="0.35"]
 [voice path="res://audio/voice/HEA/HEA_AW_NO.wav" bus="Voice"]
 Heath (dumb): {surprise}Seriously?! Again? It's my nerves. When I get nervous I kinda... flare up.
-[voice path="res://audio/voice/HEA/HEA_SCORCHIN.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_SCORCHIN.wav" bus="Voice"]
 Heath (flirt): But hey, if this place has a pool, I'm totally showing off my cannonball. The ladies love it.
-[voice path="res://audio/voice/CLD/CLD_REALLY_UMM_OK.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_REALLY_UMM_OK.wav" bus="Voice"]
 Clawdeen (arms_crossed): The ladies would throw you out, Burns.
 leave Clawdeen
-[voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="-2.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_YIKES.wav" bus="Voice"]
 Heath (scared): ...Just don't tell anyone I'm scared, okay?
 set {ch0.poznana_Heath} = true
 leave --All--
 [end_timeline]
 label again
-[voice path="res://audio/voice/HEA/HEA_IS_IT_HOT_IN_HERE.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_IS_IT_HOT_IN_HERE.wav" bus="Voice"]
 Heath (hesitant): If I hold my breath, I don't smoke. Probably. Hmmph.
 leave --All--

@@ -4,7 +4,7 @@ Just a quiet melody, no words. It echoes off the walls so it sounds like it's co
 There's a girl sitting on the edge of the stage, legs dangling, humming to herself.
 Curly red hair pinned up, a black lace mask pattern on one side of her face, and a pair of ripped jeans with a corset top. Half opera star, half rock 'n' roll.
 She stops the second she sees us.
-[voice path="res://audio/voice/OPE/OPE_GOLLY.wav" volume="-1.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_GOLLY.wav" bus="Voice"]
 Operetta (amused): Well, golly. An audience. Took y'all long enough.
 Frankie (excited): That was beautiful! Sorry, we didn't mean to interrupt.
 Operetta (smile): Ain't nothin' to interrupt, sugar. Just warmin' up the old pipes. Keeps my nerves from janglin'.
@@ -19,7 +19,7 @@ Operetta (amused): {laugh}Last I checked.
 Frankie (troubled): There are cameras everywhere in this school. Maybe that's what you're feeling?
 Operetta (thinking): ...Maybe. Maybe that's it.
 Operetta (neutral): But cameras don't clap, darlin'. And this feelin'... it's like they're waitin' for somethin' to happen.
-[voice path="res://audio/voice/OPE/OPE_HI.wav" volume="-1.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_HI.wav" bus="Voice"]
 Operetta (peace): Where are my manners. Name's Operetta. Rock 'n' roll, country, opera, you name it. If it's got a tune, I'll sing it.
 [signal arg="intro Operetta"]
 set {ch0.poznana_Operetta} = true

@@ -23,6 +23,11 @@ extends RefCounted
 ##   "ask"        (opcjonalnie) pytanie: kadr jest pusty i gracz musi go wypełnić;
 ##                bez "ask" kadr jest od początku narysowany
 ##   "narration"  kwestie narracji przy odtwarzaniu tego kadru (lista)
+##
+## "reveal" (opcjonalnie): scena po odtworzeniu, jak w Danganronpie: Frankie i winowajca w dwóch kadrach.
+##   "pose"     sprite winowajcy (od głowy do pasa), "shadow": "female" albo "male" (anonimowa postać
+##              z czerwonymi oczami przed odsłonięciem: art/trial/closing/culprit_<shadow>.png),
+##   "frankie"  sprite Frankie, "line" + "name": kwestia Frankie (dwie linijki)
 
 const CLOSING := {
 	"ch1": {
@@ -80,9 +85,16 @@ const CLOSING := {
 					"narration": ["She poured the juice out next to the body, so we would all see a red puddle and stop thinking."]},
 				{"rect": Rect2(0.7, 0.5, 0.3, 0.5), "piece": "culprit",
 					"ask": "And the monster who did all of this is...",
-					"narration": ["Isn't that right...",
-						"Draculaura!"]},
+					"narration": ["And the monster who did all of this is..."]},
 			]},
 		],
+		# scena na koniec odtworzenia: Frankie i winowajca w dwóch kadrach (sylwetki -> odsłonięcie -> rozpad)
+		"reveal": {
+			"pose": "res://art/sprites_half/DRA/DRA_00_neutral.png",
+			"shadow": "female",                                  # anonimowa postać przed odsłonięciem
+			"frankie": "res://art/sprites_half/FRA/FRA_02_objection.png",
+			"line": "That's the truth behind your lies...",
+			"name": "Draculaura!",
+		},
 	},
 }

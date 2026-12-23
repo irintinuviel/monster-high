@@ -2,7 +2,7 @@ The kitchen is huge, all steel counters and big stoves. It smells like toast.
 A guy is standing by the island in the middle, carefully stacking a sandwich taller than my head.
 He's got a green-and-black mohawk... {p 0.3}wait. That's not a mohawk. Those are **snakes**. Little green snakes, hissing softly, growing out of the top of his head.
 He's wearing red sunglasses. Indoors. In a kitchen with no windows.
-[voice path="res://audio/voice/DEU/DEU_WHOA_WHOA.wav" volume="1.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_WHOA_WHOA.wav" bus="Voice"]
 Deuce (defensive): Whoa, whoa! Don't sneak up on a guy holding a bread knife!
 Frankie (troubled): Sorry! Sorry. We're not sneaking. We're just looking for everybody.
 Deuce (cool): All good. You want a sandwich? I made like four. Stress cooking. It's a thing.
@@ -13,7 +13,7 @@ Deuce (serious): Because if they'd come all the way off and somebody walked in..
 Deuce (sad): I'm a gorgon. Son of Medusa. One look, no glasses, and boom. Stone.
 Draculaura (scared): {shock}Wait. Like, forever?
 Deuce (neck_rub): Nah. A few hours, usually. Still. Not the kind of first impression you want.
-[voice path="res://audio/voice/DEU/DEU_GREETING.wav" volume="1.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_GREETING.wav" bus="Voice"]
 Deuce (cool): Anyway! Deuce Gorgon. Nice to meet you. With my glasses on.
 [signal arg="intro Deuce"]
 set {ch0.poznana_Deuce} = true

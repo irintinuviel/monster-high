@@ -1,11 +1,11 @@
 [signal arg="title Chapter 1|Family First"]
 [signal arg="room creepateria"]
 join Monstromi (neutral) center
-[voice path="res://audio/voice/MON/MON_WELL_NOW.wav" volume="2.0" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_WELL_NOW.wav" bus="Voice"]
 Monstromi (neutral): Humans won't feed you what monsters need. If you're so eager to go back to them, I'm locking the pantry.
 leave Monstromi
 join Deuce (serious) center
-[voice path="res://audio/voice/DEU/DEU_WATCHIT_YO.wav" volume="-3.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_WATCHIT_YO.wav" bus="Voice"]
 Deuce (serious): Six bottles of iron juice. That's all that's left for Draculaura. I'm counting them, okay?
 leave Deuce
 The rest of the day was ours. Nothing to do but wait... or get to know everyone a little better.
