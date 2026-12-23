@@ -14,7 +14,7 @@ const POS := {
 	"chandelier_r": Vector2(2547, 167),
 	"seats1": Vector2(0, 1614),
 	"seats2": Vector2(515, 1421),
-	"seats3": Vector2(544, 1175),
+	"seats3": Vector2(543, 1175),
 	"seats4": Vector2(877, 1436),
 	"seats5": Vector2(1242, 1390),
 	"seats6": Vector2(2217, 1449),

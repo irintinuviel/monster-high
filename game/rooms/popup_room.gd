@@ -859,8 +859,14 @@ func _assemble() -> void:
 				groups[c.group] = t
 		for sh in c.shadows:
 			tw.tween_property(sh, "scale", Vector3.ONE, 0.01).set_delay(t + POP * 0.7)
-		if c.bg:                                # część tła: pojawia się razem ze ścianami
-			tw.tween_property(c.root, "scale", Vector3.ONE, 0.01).set_delay(0.15 + FOLD)
+		if c.bg:                                # część tła: wysuwa się spod podłogi razem ze ścianami
+			var base: Vector3 = c.root.position
+			var u := clampf((c.at.x + c.px.x / 2.0) / _img.x, 0.0, 1.0)
+			tw.tween_method(func(v: float):
+				var k := clampf(v * 1.6 - u * 0.6, 0.0, 1.0) - 1.0
+				var h := maxf(1.0 + 2.2 * k * k * k + 1.2 * k * k, 0.001)   # ta sama krzywa co ściany
+				c.root.scale = Vector3(1.0, h, 1.0)
+				c.root.position.y = -(EYE + 0.8) + (base.y + EYE + 0.8) * h, 0.0, 1.0, FOLD).set_delay(0.15)
 			continue
 		match c.kind:
 			"door", "ground":                   # jest już namalowana w tle
