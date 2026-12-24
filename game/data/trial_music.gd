@@ -29,6 +29,35 @@ const MOODS := {
 }
 const TALK := ["dawn", "sun", "resurrection"]
 
+## Pozostała muzyka z audio/music: sekunda, w której utwór zaczyna cichnąć.
+## Tam płynnie przechodzi w swój początek, więc gra w kółko bez wyciszenia i ciszy na końcu.
+## Nowy utwór: plik do audio/music, w Godocie Import -> Loop, i tu jego sekunda (bez wpisu: pętla od końca pliku).
+const LOOPS := {
+	"1-03.-Rise-of-the-Ultimates.mp3": 226.3,
+	"1-04.-EXISAL-TRIBE.mp3": 266.6,
+	"1-05-Beautiful-Death.ogg": 327.4,
+	"1-07.-Monstromi-After-Class.mp3": 163.7,
+	"1-07.-Our-Class-Trial.mp3": 101.7,
+	"1-07.-Re-Beautiful-Morning.ogg": 175.8,
+	"1-08.-Class-Trial-Dawn-Edition-Vol3.mp3": 297.4,
+	"1-09-100-Mile-Junk-Food-Dash.ogg": 249.3,
+	"1-09.-Homicide.ogg": 265.7,
+	"1-10.-Become-Friends.mp3": 247.7,
+	"1-10.-Class-Trial-Resurrection-Edition.mp3": 243.8,
+	"1-11.-Nightmare-in-the-Locker.mp3": 223.5,
+	"1-12.-Beautiful-Lie.mp3": 251.5,
+	"1-13.-Dead-Body-Found-A.mp3": 14.4,
+	"1-14.-V3-Argument-_Turn-Up-the-Heat_.mp3": 287.9,
+	"1-16.-Living-in-a-Lazy-Parallel-World.mp3": 230.5,
+	"1-18.-Cool-Morning.mp3": 187.4,
+	"2-03.-Finding-Peace-Party.mp3": 230.7,
+	"2-08.-Hope-Searching.mp3": 494.1,
+	"2-09.-Argument-Cross-Sword.mp3": 164.6,
+	"2-13.-Heartless-Journey.mp3": 134.3,
+	"2-17.-Wonderful-Story.mp3": 146.0,
+}
+
+
 
 ## Tempo utworów, przy których można walczyć (game/ui/trial_fight.gd):
 ## [uderzenia na minutę, sekunda pierwszego uderzenia] - zmierzone z plików.
@@ -46,4 +75,4 @@ static func end_of(path: String) -> float:
 	for m in MOODS.values():
 		if m[0] == path:
 			return m[1]
-	return 0.0
+	return LOOPS.get(path.get_file(), 0.0)

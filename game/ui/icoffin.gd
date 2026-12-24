@@ -95,7 +95,16 @@ func is_report_open() -> bool:
 
 
 static func unlocked() -> bool:
-	return GameState.demo or GameState.is_true("items.icoffin")    # w demo zawsze dostępny
+	return true       # Frankie ma iCoffina od początku gry (w prologu część aplikacji jest wyszarzona)
+
+
+## Prolog: Truth Bullets, Presents i Regulations są wyszarzone, mapa pokazuje tylko parter bez szybkiej podróży.
+static func prologue() -> bool:
+	return not GameState.demo and GameState.check("ch0.w_prologu")
+
+
+static func app_locked(app: String) -> bool:
+	return prologue() and app in ["bullets", "presents", "rules"]
 
 
 func toggle() -> void:
@@ -279,6 +288,8 @@ func _show_home() -> void:
 		glyph.position = tile.size * 0.09 - Vector2(0, 3)
 		glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.add_child(glyph)
+		if app_locked(APPS[i][0]):
+			tile.modulate = Color(0.45, 0.45, 0.5, 0.75)     # wyszarzona: jeszcze niedostępna
 		_body.add_child(tile)
 		_items.append(tile)
 	_select(0)
@@ -415,6 +426,13 @@ func _select(i: int) -> void:
 
 
 func _activate() -> void:
+	if _state == "home" and app_locked(APPS[_sel][0]):
+		Sfx.play("ui_back")
+		var t: Control = _items[_sel]
+		var tw := create_tween()
+		for dx in [-8.0, 8.0, -5.0, 0.0]:
+			tw.tween_property(t, "position:x", t.position.x + dx, 0.04)
+		return
 	Sfx.play("ui_click", 0.0, 0.04)
 	match _state:
 		"home":

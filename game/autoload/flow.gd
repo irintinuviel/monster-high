@@ -31,7 +31,7 @@ extends Node
 ##   results <nr>                       koniec rozprawy: wyniki każdej części, Report Card z oceną i monety (game/ui/trial_results.gd); dialog czeka
 ##   trial mistake                      błąd na procesie (zła odpowiedź) - mniej monet na koniec
 ##   trial reward [ile]                 koniec procesu: monety za wynik (domyślnie 10, -2 za błąd, +5 bez błędów)
-##   music <ścieżka.ogg> / music stop   muzyka w tle
+##   music <ścieżka.ogg> / music stop   muzyka w tle;  music area   wraca muzyka zwiedzania (area_music)
 ##   room <id> <ścieżka muzyki>         przejście do pokoju z inną muzyką niż jego własna (jednorazowo)
 ##   hud off / hud on                   schowaj / pokaż ramkę: pasek z głośnikiem, rozdział i pora dnia
 ##   menu                               powrót do menu głównego
@@ -335,7 +335,15 @@ func _on_signal(arg: Variant) -> void:
 		"present":
 			_give_present(parts[1] if parts.size() > 1 else "", int(parts[2]) if parts.size() > 2 else 1)
 		"music":
-			Hud.play_music(null if rest == "stop" else load(rest))
+			if rest == "area":                  # wraca muzyka zwiedzania (area_music)
+				var back: AudioStream = Router.area_music
+				var room := get_tree().current_scene
+				if back == null and room and room.get("music") is AudioStream:
+					back = room.get("music")       # bez muzyki zwiedzania: wraca muzyka pokoju
+				if back:
+					Hud.play_music(back, 1.2)
+			else:
+				Hud.play_music(null if rest == "stop" else load(rest))
 		"area_music":
 			# muzyka zamiast własnej muzyki pokoi, dopóki nie "area_music off" (np. zwiedzanie w prologu)
 			Router.area_music = null if rest in ["", "off"] else load(rest)
@@ -384,6 +392,12 @@ func _on_signal(arg: Variant) -> void:
 			var scene := get_tree().current_scene
 			if scene and scene.has_method("trial_command"):
 				scene.call("trial_command", parts.slice(1))
+		"prologue_end":
+			# wersja dla graczy z samym prologiem (eksport z cechą "prologue"):
+			# po planszy "Prologue End" od razu powrót do menu
+			if OS.has_feature("prologue"):
+				Dialogic.paused = true
+				_prologue_end()
 		"menu":
 			mode = Mode.MENU
 			Dialogic.end_timeline()
@@ -685,3 +699,11 @@ func _question_kind(id: String) -> String:
 	if q.has("evidence"):
 		return "evidence"
 	return "question"
+
+
+## Koniec wersji z samym prologiem: zaraz po planszy "Prologue End" powrót do menu.
+func _prologue_end() -> void:
+	mode = Mode.MENU
+	Dialogic.end_timeline()
+	Dialogic.paused = false
+	Router.go_to_menu()

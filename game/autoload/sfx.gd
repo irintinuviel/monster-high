@@ -248,7 +248,7 @@ func _free_player() -> AudioStreamPlayer:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
+	if Hud.dev_keys() and event is InputEventKey and event.pressed and not event.echo \
 			and event.keycode == KEY_F9:
 		var browser := get_tree().root.get_node_or_null("SfxBrowser")
 		if browser:

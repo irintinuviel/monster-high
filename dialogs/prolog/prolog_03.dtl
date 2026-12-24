@@ -6,7 +6,7 @@ Toralei (arms_crossed): A welcome ceremony. In a school with no windows. How fes
 [voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="0.0" bus="Voice"]
 Heath (scared): Guys? Maybe "welcome" is a good sign?
 leave --All--
-[signal arg="music res://audio/music/trial/monstromi_lesson.mp3"]
+[signal arg="music res://audio/music/1-09.-Monstromi-Appearance.mp3"]
 [signal arg="cutscene monstromi_appears"]
 [voice path="res://audio/voice/MON/MON_HEY_HEY.wav" volume="0.0" bus="Voice"]
 Monstromi: Ahem! Testing, testing... Is this thing on?
@@ -22,9 +22,9 @@ Monstromi: And from today, this school belongs to me. And so do you, my precious
 [signal arg="cutscene end"]
 [voice path="res://audio/voice/MON/MON_WOW.wav" volume="0.0" bus="Voice"]
 Monstromi (happy): Look at you all! Fifteen... {p 0.3}oh, give or take... beautiful faces!
-It's a ragdoll. Stitched together with **pink thread**.
+It's a plush rabbit toy... talking.
 join Cleo (outburst) center [animation="Bounce In" length="0.4"]
-[voice path="res://audio/voice/CLE/CLE_I_WILL_FIND_SOMEONE_TO_FIX_THIS.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_WHAT!.wav" volume="0.0" bus="Voice"]
 Cleo (outburst): {angry}A talking pincushion is NOT a headmistress! Where is Headmistress Bloodgood?!
 [voice path="res://audio/voice/MON/MON_PUHUHU_4.wav" volume="0.0" bus="Voice"]
 Monstromi (amused): Bloodgood? Oh, she's on a little vacation. I'm in charge now.
@@ -36,7 +36,7 @@ Monstromi (neutral): Rules! I love a girl who likes rules. We'll get to the rule
 update Monstromi (scary)
 [voice path="res://audio/voice/MON/MON_WELL_NOW_WELL_NOW_WELL.wav" volume="0.0" bus="Voice"]
 Monstromi (scary): {dread}But first... let's talk about the **outside**.
-[signal arg="music res://audio/music/1-05-Beautiful-Death.ogg"]
+[signal arg="music res://audio/music/1-04.-EXISAL-TRIBE.mp3"]
 Monstromi (scary): Out there, beyond these walls, are **humans**. Lots of them. With torches. And pitchforks. And very, very big guns.
 Monstromi (scary): They don't like monsters, you know. They think you're dangerous. Bloodthirsty. {p 0.4}**Killers**.
 [voice path="res://audio/voice/LAG/LAG_NO.wav" volume="0.0" bus="Voice"]
@@ -65,6 +65,7 @@ leave Clawdeen
 [voice path="res://audio/voice/MON/MON_HMM_4.wav" volume="0.0" bus="Voice"]
 Monstromi (amused): Well... {p 0.4}there IS one way to leave this school.
 Monstromi (amused): Every student graduates someday. And to graduate from my school...
+Monstromi (amused): you have to show that you're able to survive in this cruel world...
 update Monstromi (scary) [animation="Heartbeat" length="0.8"]
 [signal arg="sfx heartbeat"]
 Monstromi (scary): {dread}{shake 1.5}...you have to **kill one of your classmates**.
@@ -76,7 +77,7 @@ Monstromi (happy): Find the culprit, and only the culprit is punished!
 [voice path="res://audio/voice/MON/MON_PUHUHU_8.wav" volume="0.0" bus="Voice"]
 Monstromi (scary): But vote for the wrong monster... and the culprit **graduates** and goes home. And everyone else is punished instead!
 join Draculaura (terrified) center [animation="Bounce In" length="0.4"]
-[voice path="res://audio/voice/DRA/DRA_PANIC.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DRA/DRA_SCARED2.wav" volume="0.0" bus="Voice"]
 Draculaura (terrified): {shock}K-kill?! No. No, no, no. Nobody here is going to do that!
 leave Draculaura
 [voice path="res://audio/voice/MON/MON_PUHUHU_PUHUHUHU.wav" volume="0.0" bus="Voice"]
@@ -85,6 +86,12 @@ Monstromi (amused): {laugh}Oh, we'll see. We'll see.
 Monstromi (neutral): Now! Each of you found an **iCoffin** in your pocket. The school rules are inside.
 Monstromi (happy): Read them carefully! I may add new ones at any time.
 [signal arg="toast New in iCoffin: Regulations"]
+Monstromi (neutral): But that's not all! Your iCoffin also has a **Report Card** for every student here.
+Monstromi (amused): If I were you, I'd learn everything I can about my classmates. Who they are... what they like... what they're hiding.
+Monstromi (scary): It's always wise to know the monster sitting next to you.
+[signal arg="toast New in iCoffin: Report Cards"]
+Monstromi (happy): And when something nasty happens, every clue you find is saved as a **Truth Bullet**. You can look at all your evidence in your iCoffin anytime!
+[signal arg="toast Truth Bullets and Presents unlock in Chapter 1"]
 Monstromi (happy): That's all for today! Explore your new home. Find your rooms. Make friends!
 update Monstromi (scary)
 [voice path="res://audio/voice/MON/MON_PUHUHUHU_SEE_YOU_LATER.wav" volume="0.0" bus="Voice"]
@@ -104,6 +111,7 @@ Now every single one of them is... {p 0.5}someone who could kill me.
 And I'm someone who could kill them.
 join Draculaura (terrified) center
 Draculaura (terrified): Frankie... {p 0.4}she was joking. Right?
+[voice path="res://audio/voice/DRA/DRA_WAAAH.wav" volume="0.0"]
 Draculaura (crying): Right?
 leave --All--
 I open my mouth to say "of course she was."
@@ -118,5 +126,6 @@ My first day at Monster High.
 set {ch0.w_prologu} = false
 [signal arg="area_music off"]
 [signal arg="title Prologue|End"]
+[signal arg="prologue_end"]
 [background fade="1.5"]
 jump prolog_04/

@@ -42,6 +42,7 @@ func build(d: Dictionary, label_font: Font) -> void:
 	data = d
 	if d.get("style", "") == "grand":
 		_build_grand(d, label_font)
+		_header_sign(d)
 		return
 	if d.get("style", "") == "passage":
 		_build_passage(d, label_font)
@@ -260,6 +261,38 @@ func _build_plain(d: Dictionary) -> void:
 	body.position = Vector3(0, (arch_top + 0.1) / 2.0, 0.15)
 	body.set_meta("door3d", self)
 	add_child(body)
+
+
+## Szyld z nazwą sali nad drzwiami (np. ten sam, co wisi w środku sali): "header": ścieżka do PNG,
+## "header_width": szerokość w metrach (domyślnie 2/3 szerokości drzwi). Wisi przed szczytem łuku.
+func _header_sign(d: Dictionary) -> void:
+	if not d.has("header"):
+		return
+	var tex: Texture2D = load(d.header)
+	if tex == null:
+		return
+	var sw: float = d.get("header_width", width * 0.72)
+	var sh := sw * tex.get_height() / tex.get_width()
+	var q := QuadMesh.new()
+	q.size = Vector2(sw, sh)
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = tex
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	m.alpha_scissor_threshold = 0.4
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	m.albedo_color = Color(0.62, 0.58, 0.68)        # ciemniejszy, jak stary metal w półmroku korytarza
+	m.roughness = 0.8
+	var mi := MeshInstance3D.new()
+	mi.mesh = q
+	mi.material_override = m
+	mi.position = Vector3(0, arch_top - sh * 0.2, 0.44)
+	add_child(mi)
+	# dwa łańcuszki, na których wisi
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.14, 0.13, 0.16)
+	iron.metallic = 0.7
+	for sx in [-1.0, 1.0]:
+		_box(self, Vector3(0.03, 0.5, 0.03), Vector3(sx * sw * 0.38, arch_top - sh * 0.2 + sh / 2.0 + 0.22, 0.44), iron)
 
 
 ## Kwadratowa tabliczka z dwukolorową ikoną sali (art/ui/room_icons/) w srebrnej ramce.

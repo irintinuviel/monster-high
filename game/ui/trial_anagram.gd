@@ -22,7 +22,15 @@ const CELL := 152                # kratka arkusza z gotowymi guzikami
 const GOLD := Color("ffd23c")
 const RED := Color("ff3f5e")
 ## guziki w barwach Monster High: róż, błękit, fiolet, magenta, morski, lawenda
-const COLORS := [Color("ff2e8b"), Color("2fc4f0"), Color("9a3df0"), Color("d4157a"), Color("14a3b8"), Color("b07cff")]
+## Kolor guzika dla każdej litery A-Z (inny dla każdej), z palety Monster High z folderu inspo:
+## róże i magenty, fiolety, błękity i turkusy, limonka Frankie, koral, złoto.
+const COLORS := [
+	Color("ff2e8b"), Color("2fc4f0"), Color("9a3df0"), Color("8fd14f"), Color("e5442d"), Color("d4157a"),
+	Color("14a3b8"), Color("b07cff"), Color("f5a623"), Color("ff6fb5"), Color("2d72e5"), Color("6a1fb0"),
+	Color("3fd6b4"), Color("c2185b"), Color("5ec8ff"), Color("e52dce"), Color("a6c93a"), Color("ff8a5c"),
+	Color("7b52e0"), Color("0f8a9c"), Color("ff4f6d"), Color("c77dff"), Color("1e9be5"), Color("d9a520"),
+	Color("ad2bd6"), Color("4caf8a"),
+]
 const TITLE_TIME := 1.95
 const BURST := 1.05              # wtedy tytuł wybucha kolorem
 
@@ -555,7 +563,8 @@ func _flip_question() -> void:
 # ---------------------------------------------------------------- rysowanie planszy
 
 func _color_of(ch: String) -> Color:
-	return COLORS[ch.unicode_at(0) % COLORS.size()]
+	var c := ch.to_upper().unicode_at(0) - 65                  # A=0 ... Z=25
+	return COLORS[c] if c >= 0 and c < COLORS.size() else COLORS[ch.unicode_at(0) % COLORS.size()]
 
 
 func _draw_orbs(lit: bool) -> void:

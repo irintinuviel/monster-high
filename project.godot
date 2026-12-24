@@ -17,6 +17,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Monster High: Killing Scaremester"
 run/main_scene="res://game/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://art/ui/app/icon.png"
+config/windows_native_icon="res://art/ui/app/icon.ico"
 
 [autoload]
 

@@ -1,28 +1,27 @@
 The pool hall smells like chlorine and wet tiles. The water is perfectly still and glowing blue.
 And there's someone sitting at the edge with her feet in the water, kicking them back and forth.
 Blue-green skin with a scaly shimmer, long blonde hair with streaks of teal, and fins. Real fins, on her arms and legs.
-[voice path="res://audio/voice/LAG/LAG_VERY_EXCITED.wav" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_VERY_EXCITED.wav" volume="0.0" bus="Voice"]
 Lagoona (moved): {surprise}Oh! G'day! Are you lot lost too? Come in, come in, the water's beaut!
 Frankie (excited): Hi! Sorry for barging in. We're looking for the other students.
 Lagoona (nervous): Well, you found me! I woke up in the locker room on one of those benches. Head like a jellyfish sting.
-Lagoona (moved): Then I followed the smell of the water and... {p 0.3}a pool! A whole pool! Can you believe it?
+Lagoona (moved): Then I followed the smell of the water and... {p 0.3}a pool! A whole pool just for me! Can you believe it?
 Draculaura (nervous): You seem really... happy? For someone who woke up in a locker room.
 Lagoona (apologetic): I know, I know. It's all a bit dodgy, isn't it? Locked doors, no phones, no idea how we got here.
 Lagoona (kind): But I'm a sea monster. When I get scared, I go find water. And when I find water, I feel a whole lot less scared.
 Lagoona (kind): It's like a hug. A big, wet, chlorine-y hug.
 Frankie (thinking): I can't really swim. Electricity and water don't mix very well.
+[voice path="res://audio/voice/LAG/LAG_OH_NO!.wav" volume="0.0"]
 Lagoona (scolding): Strewth, no! Don't you dare jump in! You'd light up the whole pool like a Christmas tree!
-Draculaura (innocent): I'd only swim with a big hat. And SPF two thousand. And a floaty shaped like a bat.
+Draculaura (innocent): I'd only swim with a big hat and SPF two thousand. And a floaty shaped like a bat.
 Lagoona (kind): {laugh}Ha! Now that I'd pay to see.
-[voice path="res://audio/voice/LAG/LAG_GREETING.wav" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_INTRODUCTION.wav" volume="0.0" bus="Voice"]
 Lagoona (kind): I'm Lagoona Blue. Daughter of the Sea Monster, born and raised in the Great Scarrier Reef.
 [signal arg="intro Lagoona"]
 set {ch0.poznana_Lagoona} = true
 Frankie (excited): Frankie Stein! And this is Draculaura.
 Lagoona (moved): Lovely to meet you both! It's nice to see friendly faces. Everybody else I've met today was too spooked to say hello.
 Lagoona (nervous): Except... I haven't really met anybody else. You're the first.
-I look up. High on the wall above the bleachers there's a big metal **vent grate**. It's humming quietly.
-Probably to suck out the damp air. A pool this big must make the whole school soggy.
 Lagoona (kind): You go on and find the others. I'll stay here a bit longer. Just till my head stops spinning.
 leave --All--
 On the way out, I glance back. Lagoona is humming to herself, kicking at the water.

@@ -1,13 +1,13 @@
 The library is so quiet that our footsteps sound like drums.
-Rows and rows of tall bookshelves. Long reading tables. And in the corner, a few old computers glowing green.
+Rows and rows of tall bookshelves. Long reading tables. And in the corner, a few old computers.
 Someone is sitting at one of them, typing very, very fast.
 She has gray skin, long pale blue hair, big cat-eye glasses and a red-and-white striped outfit. A pencil is tucked behind her ear.
-Next to her, leaning against a shelf, is a girl with pale green skin and long black hair held back by a headband, in a simple green dress.
-[voice path="res://audio/voice/GHO/GHO_DISAPPOINTED.wav" bus="Voice"]
+Next to her, leaning against a shelf, is a girl with pale green skin and black hair held back by a headband, in a simple green dress.
+[voice path="res://audio/voice/GHO/GHO_DISAPPOINTED.wav" volume="0.0" bus="Voice"]
 Ghoulia (sigh): No network. No server. No local files. Even the solitaire is gone.
 Scarah (worried): That's the fourth computer, love. Maybe give it a rest?
 Ghoulia (thinking): Four out of four. That's not a coincidence. That's a pattern.
-[voice path="res://audio/voice/SCA/SCA_HI.wav" bus="Voice"]
+[voice path="res://audio/voice/SCA/SCA_HI.wav" volume="0.0" bus="Voice"]
 Scarah (happy): Oh! Hey you, lass! And another lass! Come in, come in. Don't mind the quiet, it's a library.
 Frankie (excited): Hi! We're trying to find everyone who woke up today.
 Scarah (neutral): Same story here. I woke up on the floor in the poetry section. Very poetic of me.
@@ -19,17 +19,18 @@ Ghoulia (explaining): It means it wasn't an accident. Somebody wanted us to have
 Frankie (troubled): Or what day it even is.
 Ghoulia (proud): Exactly. You're quick.
 Frankie (thinking): You know a lot about computers.
-[voice path="res://audio/voice/GHO/GHO_INTRODUCTION.wav" bus="Voice"]
+[voice path="res://audio/voice/GHO/GHO_INTRODUCTION.wav" volume="0.0" bus="Voice"]
 Ghoulia (smile): I know a lot about everything. It's a zombie thing. Our bodies are slow, so our brains work double. Ghoulia Yelps.
 [signal arg="intro Ghoulia"]
 set {ch0.poznana_Ghoulia} = true
+[voice path="res://audio/voice/SCA/SCA_INTRODUCTION.wav" volume="0.0"]
 Scarah (happy): And I'm Scarah Screams! Banshee, from the old country. Pleased to meet you both.
 [signal arg="intro Scarah"]
 set {ch0.poznana_Scarah} = true
 Frankie (excited): Frankie Stein! And this is Draculaura.
 Draculaura (neutral): A banshee? Don't banshees, like... scream?
 Scarah (neutral): Only when we have to.
-[voice path="res://audio/voice/SCA/SCA_YOU_DO_NOT.wav" bus="Voice"]
+[voice path="res://audio/voice/SCA/SCA_YOU_DO_NOT_WANT_TO_HEAR_ME_SCREAM.wav" volume="0.0" bus="Voice"]
 Scarah (hands_on_hips): And trust me, you do not want to hear me scream. Windows break. Ears bleed. Ghoulia's computers would never forgive me.
 Ghoulia (sigh): They're already dead. They wouldn't notice.
 Frankie (thinking): Have you two seen anyone else? We're kind of building a list.

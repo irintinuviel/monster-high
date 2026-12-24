@@ -53,6 +53,7 @@ const BACKSTAGE := preload("res://game/data/popup_backstage.gd")
 const INFIRMARY := preload("res://game/data/popup_infirmary.gd")
 const RECREATION := preload("res://game/data/popup_recreation_room.gd")
 const ATTIC := preload("res://game/data/popup_attic.gd")
+const TRIAL_FOYER := preload("res://game/data/popup_trial_foyer.gd")
 const CONCERT_HALL := preload("res://game/data/popup_concert_hall.gd")
 const STORAGE := preload("res://game/data/popup_storage.gd")
 
@@ -437,7 +438,7 @@ const ROOMS := {
 				"depth": [[1122, 8.2]]},
 			{"file": "shelf_rfar", "knock": true, "decor": true, "back": true, "kind": "floor",
 				"depth": [[3365, 7.8], [4054, 6.0]]},
-			{"file": "computers_hit", "label": "Computers", "kind": "floor", "timeline": "library_computers",
+			{"file": "computer_desks", "label": "Computers", "kind": "floor", "timeline": "library_computers",
 				"depth": [[2452, 9.5]]},
 			{"file": "tables_back", "kind": "floor", "decor": true,
 				"depth": [[1875, 6.6]]},
@@ -517,14 +518,20 @@ const ROOMS := {
 		"items": [
 			{"file": "poster", "knock": true, "decor": true, "kind": "wall",
 				"depth": [[2679, 7.55]]},
-			{"file": "fridge", "back": true, "label": "Fridge", "kind": "floor", "timeline": "prolog_kitchen", "timeline_repeat": "prolog_kitchen_again", "show_if": "!ch1.zbrodnia",
-				"depth": [[2256, 7.4]]},
-			{"file": "fridge", "id": "fridge_after", "back": true, "kind": "floor", "decor": true, "show_if": "ch1.zbrodnia",
-				"depth": [[2256, 7.4]]},
+			# blaty z narożnikami pod tylnymi blatami: tylne blaty rysują się na nich
+			{"file": "counter_l_far", "back": true, "kind": "floor", "decor": true,
+				"depth": [[961, 3.3], [1699, 6.75]]},
+			{"file": "counter_r_far", "back": true, "edge": [[2821, 1140], [3231, 1215]], "kind": "floor", "decor": true,
+				"depth": [[2884, 6.9], [3189, 4.2]]},
 			{"file": "counter_back_l", "back": true, "label": "Microwaves", "kind": "floor", "timeline": "kitchen_microwaves",
 				"depth": [[1891, 7.2]]},
 			{"file": "counter_back_r", "knock": true, "decor": true, "back": true, "kind": "floor",
 				"depth": [[2644, 7.2]]},
+			# lodówka po blatach: rysuje się na nich (kolejność z listy)
+			{"file": "fridge", "back": true, "label": "Fridge", "kind": "floor", "timeline": "prolog_kitchen", "timeline_repeat": "prolog_kitchen_again", "show_if": "!ch1.zbrodnia",
+				"depth": [[2256, 7.4]]},
+			{"file": "fridge", "id": "fridge_after", "back": true, "kind": "floor", "decor": true, "show_if": "ch1.zbrodnia",
+				"depth": [[2256, 7.4]]},
 			{"file": "lamp3", "kind": "hang", "decor": true,
 				"depth": [[1872, 7.2]]},
 			{"file": "lamp4", "kind": "hang", "decor": true,
@@ -545,10 +552,6 @@ const ROOMS := {
 				"depth": [[2270, 4.89]]},
 			{"file": "bowl_c", "knock": true, "group": "islands", "kind": "floor", "decor": true, "pass": true,
 				"depth": [[2354, 4.76]]},
-			{"file": "counter_l_far", "back": true, "kind": "floor", "decor": true,
-				"depth": [[961, 3.3], [1699, 6.75]]},
-			{"file": "counter_r_far", "back": true, "edge": [[2821, 1140], [3231, 1215]], "kind": "floor", "decor": true,
-				"depth": [[2884, 6.9], [3189, 4.2]]},
 			{"file": "monitor", "label": "Monitor", "kind": "wall", "timeline": "kitchen_monitor",
 				"depth": [[3269, 5.4], [3814, 3.3]]},
 			{"file": "counter_r_mid", "back": true, "edge": [[2990, 1215], [3682, 1427]], "kind": "floor", "decor": true,
@@ -736,7 +739,7 @@ const ROOMS := {
 		"vp": Vector2(2870, 985), "f": 2200.0, "ceiling": 4.2, "view": 0.78, "orbit": 0.2,
 		"walls": [[0, 3.24], [1800, 8.3], [3600, 8.3], [4128, 5.3]],
 		"items": [
-			{"file": "curtain", "label": "Stage", "kind": "door", "target": "aula",
+			{"file": "curtain", "label": "Stage", "kind": "door", "bg": true, "target": "aula",
 				"depth": [[0, 3.24], [470, 3.85]]},
 			{"file": "monitor", "label": "Monitor", "kind": "wall", "timeline": "backstage_monitor",
 				"depth": [[2440, 8.3]]},
@@ -958,6 +961,32 @@ const ROOMS := {
 				"depth": [[711, 4.04]]},
 			{"file": "crate", "label": "Rat Poison", "timeline": "storage_rat_poison", "kind": "floor",
 				"depth": [[1299, 3.43]]},
+		],
+	},
+	"trial_foyer": {
+		"dir": "res://art/rooms_3d/trial_foyer/", "img": Vector2(4032, 2268),
+		"pos": TRIAL_FOYER.POS, "size": TRIAL_FOYER.SIZE, "pop_step": 0.07,
+		"vp": Vector2(1840, 1150), "f": 2200.0, "ceiling": 5.0, "view": 0.78, "orbit": 0.14,
+		"walls": [[0, 3.52], [1200, 6.18], [2950, 6.18], [4032, 3.52]],
+		"items": [
+			{"file": "monitor", "label": "Monitor", "kind": "wall", "timeline": "cat_monitor",
+				"depth": [[2560, 5.99]]},
+			{"file": "shackles", "label": "Shackles", "kind": "wall", "timeline": "cat_chains",
+				"depth": [[2787, 5.99]]},
+			{"file": "door", "label": "Sealed Doors", "kind": "wall", "timeline": "cat_door",
+				"depth": [[1839, 5.99]]},
+			{"file": "window", "label": "Stained Glass", "kind": "wall", "timeline": "cat_window",
+				"depth": [[1109, 5.67]]},
+			{"file": "camera_l", "label": "Security Camera", "kind": "wall", "timeline": "cat_camera",
+				"depth": [[472, 3.90]]},
+			{"file": "camera_r", "label": "Security Camera", "kind": "wall", "timeline": "cat_camera",
+				"depth": [[3598, 3.90]]},
+			{"file": "urn", "label": "Stone Urn", "kind": "floor", "timeline": "cat_urn",
+				"depth": [[904, 4.71]]},
+			{"file": "gargoyle_r", "label": "Gargoyle", "kind": "floor", "timeline": "cat_gargoyle",
+				"depth": [[3878, 4.25]]},
+			{"file": "gargoyle_l", "label": "Gargoyle", "kind": "floor", "timeline": "cat_gargoyle",
+				"depth": [[115, 3.84]]},
 		],
 	},
 }

@@ -13,12 +13,29 @@
 ## "scale" poprawia ją tam, gdzie obrazek pokoju jest rysowany z wyżej niż oczy (np. aula: 0.5).
 
 const CAST := {
+	# ---------- przed rozprawą: wszyscy w przedsionku sali rozpraw ----------
+	"trial_foyer": [
+		{"who": "Rochelle", "at": Vector2(1375, 1790), "timeline": "talk_rochelle"},
+		{"who": "Ghoulia", "at": Vector2(950, 1790), "timeline": "talk_ghoulia"},
+		{"who": "Toralei", "at": Vector2(3062, 1790), "timeline": "talk_toralei"},
+		{"who": "Spectra", "at": Vector2(3575, 1790), "timeline": "talk_spectra"},
+		{"who": "Operetta", "at": Vector2(350, 1890), "timeline": "talk_operetta"},
+		{"who": "Jackson", "at": Vector2(1175, 1890), "timeline": "talk_jackson"},
+		{"who": "Heath", "at": Vector2(1975, 1890), "timeline": "talk_heath"},
+		{"who": "Scarah", "at": Vector2(2787, 1890), "timeline": "talk_scarah"},
+		{"who": "Clawd", "at": Vector2(3675, 1890), "timeline": "talk_clawd"},
+		{"who": "Clawdeen", "at": Vector2(775, 1990), "timeline": "talk_clawdeen"},
+		{"who": "Cleo", "at": Vector2(1562, 1990), "timeline": "talk_cleo"},
+		{"who": "Deuce", "at": Vector2(2375, 1990), "timeline": "talk_deuce"},
+		{"who": "Draculaura", "at": Vector2(3225, 1990), "timeline": "talk_draculaura"},
+		{"who": "Abbey", "at": Vector2(3850, 1990), "timeline": "talk_abbey"},
+	],
 	# ---------- PROLOG: wszyscy rozrzuceni po parterze ----------
 	"biteology": [
 		{"who": "Draculaura", "at": Vector2(2050, 1540), "timeline": "pro_dra_classroom", "show_if": "ch0.w_prologu&!ch0.wyjscie_z_klasy"},
 	],
 	"hall_south": [
-		{"who": "Toralei", "scale": 1.035, "z": -14.0, "x": 1.5, "timeline": "pro_toralei", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.72 m * 1.035 = 1.78 m, tyle co Frankie
+		{"who": "Toralei", "scale": 1.12, "z": -14.0, "x": 1.5, "timeline": "pro_toralei", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.72 m * 1.12 = 1.93 m
 	],
 	"hall_north": [
 		{"who": "Jackson", "scale": 1.12, "z": -11.0, "x": -1.2, "timeline": "pro_jackson", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.80 m * 1.12 = 2.0 m, wyższy od Frankie

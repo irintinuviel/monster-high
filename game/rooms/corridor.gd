@@ -214,9 +214,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _aimed:
 			_shoot(_aimed)
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_cancel") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not Pad.active:
-		_released = true
-		get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:
@@ -514,6 +511,9 @@ func _build_environment() -> void:
 func _build_shell() -> void:
 	var w := width
 	var floor_mat := _mat(floor_texture if floor_texture else TEX_FLOOR, Color.WHITE, 0.5, 0.95 if floor_texture and not floor_shiny else 0.18)
+	# płytki tylko lekko satynowe: przy gładkiej posadzce odblaski lamp wyglądały jak światło spod podłogi
+	floor_mat.roughness = maxf(floor_mat.roughness, 0.62)
+	floor_mat.metallic_specular = 0.25
 	var wall := _mat(TEX_WALL_GREY if cozy else TEX_WALL, Color(0.95, 0.95, 0.97) if cozy else Color(1.0, 0.97, 1.05), 0.33)
 	var vault := _mat(TEX_WALL_GREY if cozy else TEX_WALL, Color(0.6, 0.6, 0.62) if cozy else Color(0.6, 0.55, 0.7), 0.33)
 	if crypt:

@@ -1,3 +1,4 @@
+[signal arg="music res://audio/music/2-03.-Finding-Peace-Party.mp3"]
 The gym doors are open a crack. Voices are coming from inside. Loud ones.
 [voice path="res://audio/voice/CLD/CLD_ARE_YOU_KIDDING_ME.wav" volume="0.0" bus="Voice"]
 Clawdeen (angry): Are you kidding me?! You can't just smash a wall, Clawd! We don't even know where we are!
@@ -24,6 +25,7 @@ set {ch0.poznana_Clawd} = true
 Clawdeen (sassy): Okay, Clawd. Sit. {p 0.3}Good boy.
 Clawdeen (grin): Clawdeen Wolf. Middle child of a VERY big family, future fashion icon, and the only one with brains in this pack.
 [signal arg="intro Clawdeen"]
+[signal arg="music area"]
 set {ch0.poznana_Clawdeen} = true
 Draculaura (happy): Oh my ghoul, your earrings! And those nails! Where do you get your polish?
 Clawdeen (grin): Finally, somebody with taste! It's a custom mix. Midnight Grape. I'd lend it to you, but my whole bag is gone.

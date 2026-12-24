@@ -155,12 +155,40 @@ var _banner_talk := false
 ## Tryb auto (A w dialogu albo przycisk AUTO przy oknie dialogu): dialog przewija się sam.
 var auto_mode := false
 var _auto_button: Control       # napis AUTO w miejscu czaszki "dalej" (tylko gdy auto włączone)
+var _skull_off := Vector2.ZERO  # środek czaszki "dalej" względem prawego dolnego rogu okna dialogu
 var _ui_hidden := false        # interfejs schowany w dialogu (H / środkowy przycisk myszy / R3)
 var _ui_hidden_nodes: Array = []
 var _ui_paused_before := false
 
 
+## Skróty deweloperskie (F4-F11): tylko w wersji testowej i w trybie Demo - Free Roam
+## (oraz w menu głównym), nigdy w fabule (New Game / wczytany zapis).
+func dev_keys() -> bool:
+	return OS.is_debug_build() and (GameState.demo or Flow.mode == Flow.Mode.MENU)
+
+
+var _quit_asking := false
+
+## Zamknięcie okna gry (X, Alt+F4): w trakcie gry pyta, czy na pewno.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		ask_quit()
+
+
+func ask_quit() -> void:
+	if _quit_asking or is_confirm_open():
+		return
+	_quit_asking = true
+	var q := "Quit the game?" if Flow.mode == Flow.Mode.MENU \
+			else "Quit the game?\nUnsaved progress will be lost."
+	var yes: bool = await confirm(q)
+	_quit_asking = false
+	if yes:
+		get_tree().quit()
+
+
 func _ready() -> void:
+	get_tree().auto_accept_quit = false       # zamknięcie okna najpierw pyta (ask_quit)
 	layer = 5
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_talk_blur()
@@ -218,9 +246,13 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5):
+		_keyboard_used = false
+	elif (event is InputEventKey or event is InputEventMouseButton) and event.pressed and event.device != Pad.DEVICE_EMU:
+		_keyboard_used = true
 	# TEST (F7): zjazd trumnami przed rozprawą; łapany tu, zanim przechwyci go pokój lub dialog
 	# (F12 na Windowsie bywa zarezerwowany dla debuggera)
-	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
+	if dev_keys() and event is InputEventKey and event.pressed and not event.echo \
 			and event.keycode == KEY_F7:
 		get_viewport().set_input_as_handled()
 		preview_coffin_scene()
@@ -249,7 +281,7 @@ func _input(event: InputEvent) -> void:
 	if not _evidence.visible or is_confirm_open() or menu_open():
 		return
 	var right: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT
-	if right or event.is_action_pressed("ui_cancel") or event.is_action_pressed("open_evidence"):
+	if right or event.is_action_pressed("ui_cancel"):
 		toggle_evidence()
 	elif not _evidence.call("handle_input", event):
 		return
@@ -263,8 +295,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_icoffin()
 	elif event.is_action_pressed("open_map") and _hotkeys_on:
 		toggle_map()
-	elif event.is_action_pressed("open_evidence") and _hotkeys_on:
-		toggle_evidence()
+	# Truth Bullets nie mają już własnego klawisza: otwiera się je tylko z iCoffina
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_Q \
 			and _hotkeys_on and not overlay_open() and _scan_room():
 		get_viewport().set_input_as_handled()
@@ -275,6 +306,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_cancel") and overlay_open():
 		_map.hide()
 		_evidence.hide()
+	elif event.is_action_pressed("ui_cancel") and _hotkeys_on and not overlay_open() \
+			and Flow.mode == Flow.Mode.FREE and not Dialogic.current_timeline:
+		# Esc w korytarzu: duże menu (zapis, backlog, opcje, powrót do tytułu).
+		# W pokojach Esc dalej wychodzi z pokoju (pokój łapie go wcześniej).
+		get_viewport().set_input_as_handled()
+		if _map.visible:
+			_map.hide()
+		get_tree().root.add_child(load("res://game/ui/menus/pause_menu.gd").new())
 
 
 func _process(delta: float) -> void:
@@ -285,10 +324,17 @@ func _process(delta: float) -> void:
 	if auto_mode and _auto_button and _auto_button.visible:      # AUTO miga, gdy jest włączone
 		_auto_button.modulate.a = 0.55 + 0.45 * absf(sin(Time.get_ticks_msec() / 1000.0 * 2.6))
 		for n in _next_indicators():
+			n.modulate.a = 0.0
+			var panel: Control = n.get_parent() as Control
+			if panel == null or not panel.is_visible_in_tree():
+				continue                       # inny, schowany układ okna dialogu
 			var tr: Control = n.get_node_or_null("Texture")
 			var r: Rect2 = tr.get_global_rect() if tr else n.get_global_rect()
-			_auto_button.position = Vector2(r.end.x - _auto_button.size.x + 4, r.get_center().y - _auto_button.size.y / 2)
-			n.modulate.a = 0.0
+			var pr := panel.get_global_rect()
+			if _skull_off == Vector2.ZERO and n.is_visible_in_tree() and pr.has_point(r.get_center()):   # raz: czaszka podskakuje
+				_skull_off = r.get_center() - pr.end   # gdzie zwykle stoi czaszka "dalej", względem rogu okna
+			if _skull_off != Vector2.ZERO:
+				_auto_button.position = pr.end + _skull_off - _auto_button.size / 2.0
 	# przycisk iCoffin pojawia się dopiero po odblokowaniu w fabule
 	if _icoffin_button:
 		_icoffin_button.visible = ICOFFIN.unlocked()
@@ -559,8 +605,8 @@ func _build_confirm() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 34)
 	panel.add_child(box)
-	_confirm_label = _label(box, 46, Color.WHITE)
-	_confirm_label.add_theme_font_override("font", Fonts.MARKER)
+	_confirm_label = _label(box, 40, Color.WHITE)
+	_confirm_label.add_theme_font_override("font", Fonts.BOLD)      # prosta, czytelna (Nunito)
 	_confirm_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -576,7 +622,7 @@ func _confirm_button(parent: Control, text: String, yes: bool) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(200, 70)
-	b.add_theme_font_override("font", Fonts.NAME)
+	b.add_theme_font_override("font", Fonts.BOLD)
 	b.add_theme_font_size_override("font_size", 34)
 	for st in ["normal", "hover", "focus", "pressed"]:
 		var s := StyleBoxFlat.new()
@@ -819,7 +865,41 @@ func _draw_talk_icon(c: CanvasItem, at: Vector2) -> void:
 		c.draw_circle(at + Vector2(-9 + i * 9, 0), 3.2, Color("#ff2e9a"))
 
 
+## Przyciski w podpowiedziach: [scan], [map], [icoffin], [evidence], [confirm], [back] zamieniają się
+## na klawisz albo przycisk pada - zależnie od tego, czy pad jest podłączony i używany.
+const KEY_NAMES := {
+	"scan": ["Q", "X"],
+	"map": ["M", "View"],
+	"icoffin": ["Tab", "Menu"],
+	"confirm": ["Left Click", "A"],
+	"back": ["Esc", "B"],
+}
+
+func _key_names(text: String) -> String:
+	var pad := not Input.get_connected_joypads().is_empty() and not _keyboard_used
+	for k in KEY_NAMES:
+		text = text.replace("[%s]" % k, KEY_NAMES[k][1 if pad else 0])
+	return text
+
+
+var _keyboard_used := false     # pad podłączony, ale gracz gra klawiaturą/myszą
+
+var _toast_queue: Array[String] = []
+var _toast_busy := false
+
+## Podpowiedź u góry ekranu. Kilka naraz idzie po kolei, każda wyświetla się w całości.
 func toast(text: String) -> void:
+	_toast_queue.append(text)
+	if not _toast_busy:
+		_next_toast()
+
+
+func _next_toast() -> void:
+	if _toast_queue.is_empty():
+		_toast_busy = false
+		return
+	_toast_busy = true
+	var text: String = _key_names(_toast_queue.pop_front())
 	Sfx.play("toast")
 	_toast.text = text
 	_toast.modulate.a = 0.0
@@ -829,6 +909,7 @@ func toast(text: String) -> void:
 	tw.tween_interval(2.2)
 	tw.tween_property(_toast, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(_toast.hide)
+	tw.tween_callback(_next_toast)
 
 
 ## Okienko z przedmiotem w prawym górnym rogu (oglądanie dowodu); znika po końcu dialogu.
@@ -1062,7 +1143,7 @@ func preview_whos_left() -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
+	if dev_keys() and event is InputEventKey and event.pressed and not event.echo \
 			and event.keycode in [KEY_F4, KEY_F5, KEY_F6, KEY_F8, KEY_F10, KEY_F11]:
 		get_viewport().set_input_as_handled()
 		if event.keycode == KEY_F4:
@@ -1358,7 +1439,8 @@ func toggle_map(live_ok := true) -> void:
 	Sfx.play("map_open" if _map.visible else "ui_back")
 	if _map.visible:
 		var scene := get_tree().current_scene
-		_map.call("set_live", live_ok and scene != null and scene.has_method("map_position"))
+		# w korytarzach i pokojach 3D mapa jest półprzezroczysta i można dalej rozglądać się kamerą
+		_map.call("set_live", live_ok and scene is Node3D)
 		_map.call("refresh")
 
 
@@ -1393,7 +1475,7 @@ func _build() -> void:
 	root.add_child(_buttons)
 	_icoffin_button = _button(_buttons, "iCoffin [Tab]", toggle_icoffin)
 	_button(_buttons, "Map [M]", toggle_map)
-	_button(_buttons, "Truth Bullets [E]", toggle_evidence)
+	_button(_buttons, "Truth Bullets", toggle_evidence)
 
 	_tooltip = _label(root, 26, Color.WHITE)
 	_tooltip.add_theme_font_override("font", Fonts.BOLD)
@@ -1423,7 +1505,7 @@ func _build() -> void:
 	root.add_child(_scan_badge)
 	_auto_button = Control.new()
 	_auto_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_auto_button.size = Vector2(96, 34)
+	_auto_button.size = Vector2(84, 30)
 	_auto_button.position = Vector2(1800, 1014)
 	_auto_button.draw.connect(_draw_auto_button)
 	_auto_button.hide()
@@ -1431,8 +1513,8 @@ func _build() -> void:
 	_update_auto_button()
 
 	_toast = _label(root, 34, Color.WHITE)
-	_toast.add_theme_font_override("font", Fonts.MARKER)
-	_toast.position = Vector2(360, 110)
+	_toast.add_theme_font_override("font", Fonts.BOLD)       # prosta, czytelna (Nunito), jak tekst dialogów
+	_toast.position = Vector2(360, 190)     # pod panelem rozdziału w prawym górnym rogu
 	_toast.size = Vector2(1200, 60)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast.add_theme_color_override("font_outline_color", Color("#2b2f47"))

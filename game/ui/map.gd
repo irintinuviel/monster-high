@@ -116,6 +116,7 @@ func _build_header() -> void:
 		var f: Dictionary = DATA.FLOORS[i]
 		var b := _make_button("%s  %s" % [TAB_NAMES.get(f.key, f.key), f.title])
 		b.pressed.connect(show_floor.bind(i))
+		b.visible = false                  # mapa pokazuje tylko piętro, na którym jesteśmy
 		row.add_child(b)
 		_tabs.append(b)
 	var close := _make_button("Close [Esc]")
@@ -183,6 +184,8 @@ func _build_panel() -> void:
 	var x := 1430.0
 	_floor_big = _panel_label(Vector2(x, 130), TITLE_FONT, 150, PINK)
 	_floor_name = _panel_label(Vector2(x + 6, 300), Fonts.GOTHIC, 46, PALE)
+	_floor_big.visible = false             # bez numeru i nazwy piętra: nie zdradzamy, że są inne
+	_floor_name.visible = false
 	var line := ColorRect.new()
 	line.color = LILAC
 	line.position = Vector2(x + 6, 362)
@@ -194,10 +197,18 @@ func _build_panel() -> void:
 	_room_info = _panel_label(Vector2(x + 6, 480), SUB_FONT, 24, LILAC)
 	_room_info.size.x = 440
 	_room_info.autowrap_mode = TextServer.AUTOWRAP_WORD
-	var help := _panel_label(Vector2(x + 6, 900), Fonts.HAND, 24, Color(LILAC, 0.85))
-	help.position.y = 820
-	help.text = "Click a room to go there.\nStairs, tabs or Left / Right
-change the floor.\nMouse wheel: zoom, drag: move.\nPad: RT / LT zoom, right stick moves.\nPink room: you are here."
+	_help = _panel_label(Vector2(x + 6, 900), Fonts.HAND, 24, Color(LILAC, 0.85))
+	_help.position.y = 820
+	_update_help()
+
+
+var _help: Label
+
+func _update_help() -> void:
+	if _help == null:
+		return
+	var travel := "" if Hud.ICOFFIN.prologue() else "Click a room to go there.\n"
+	_help.text = travel + "Mouse wheel: zoom, drag: move.\nPad: RT / LT zoom, right stick moves.\nPink room: you are here."
 
 
 func _panel_label(pos: Vector2, font: Font, size: int, color: Color) -> Label:
@@ -237,6 +248,7 @@ func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes
 			continue
 		var pos: Vector2 = r.pos
 		if String(r.id).begins_with("@"):
+			continue                               # schody na inne piętra: bez napisu
 			# schody: napis obok, na ciemnym tle
 			var t := "to " + String(r.label)
 			var w := LABEL_FONT.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, base).x
@@ -466,6 +478,7 @@ func _fit(text: String, max_w: float, size: int) -> Array:
 # ---------- obsługa ----------
 
 func refresh() -> void:
+	_update_help()
 	_update_here()
 	for v in _views:
 		v.labels.queue_redraw()
@@ -477,6 +490,8 @@ func refresh() -> void:
 		cur.append_array([-1, -1])
 		_views[i].mat.set_shader_parameter("current", cur[0])
 		_views[i].mat.set_shader_parameter("current2", cur[1])
+	if Hud.ICOFFIN.prologue():
+		here = 0                           # prolog: tylko parter
 	show_floor(here if here >= 0 else _floor)
 
 
@@ -577,7 +592,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or live:
+	if not visible or live or true:        # bez przełączania pięter (mapa pokazuje tylko bieżące)
 		return
 	if event.is_action_pressed("ui_left"):
 		show_floor(_floor - 1)
@@ -618,7 +633,9 @@ func _on_floor_input(event: InputEvent, v: Dictionary) -> void:
 		accept_event()
 		var id := String(v.rooms[idx].id)
 		if id.begins_with("@"):
-			show_floor(int(id.substr(1)))
+			return                         # schody: inne piętra nie są pokazane na mapie
+		elif Hud.ICOFFIN.prologue():
+			return                         # prolog: mapa tylko do oglądania, bez szybkiej podróży
 		elif id == Router.current_room_id:
 			Hud.toggle_map()
 		elif Router.room_exists(id):
@@ -634,7 +651,7 @@ func _set_hover(v: Dictionary, idx: int) -> void:
 	_hover = idx
 	var r: Dictionary = v.rooms.get(idx, {})
 	var id := String(r.get("id", ""))
-	_hover_ok = idx >= 0 and (id.begins_with("@") or Router.room_exists(id))
+	_hover_ok = idx >= 0 and not Hud.ICOFFIN.prologue() and (id.begins_with("@") or Router.room_exists(id))
 	var same := _indices_of(v, id) if idx >= 0 else []
 	same.erase(idx)
 	v.mat.set_shader_parameter("hovered", idx)
@@ -656,7 +673,7 @@ func _set_hover(v: Dictionary, idx: int) -> void:
 	if id.begins_with("@"):
 		var target: Dictionary = DATA.FLOORS[int(id.substr(1))]
 		_room_name.text = "Stairs"
-		_room_info.text = "Go to %s - %s." % [TAB_NAMES.get(target.key, ""), target.title]
+		_room_info.text = ""
 		return
 	_room_name.text = _title(name)
 	if String(r.sub) != "":
@@ -711,8 +728,10 @@ func pad_on_target() -> bool:
 func set_live(on: bool) -> void:
 	live = on
 	_dim.color.a = 0.0 if on else 1.0
-	modulate.a = 0.72 if on else 1.0
+	modulate.a = 0.45 if on else 1.0      # półprzezroczysta: można chodzić z otwartą mapą
 	var filt := Control.MOUSE_FILTER_IGNORE if on else Control.MOUSE_FILTER_STOP
+	# na żywo żaden element mapy nie łapie myszy: ruch myszą obraca kamerę w korytarzu
+	_set_mouse_ignored(self, on)
 	_clip.mouse_filter = filt
 	for v in _views:
 		(v.tex as TextureRect).mouse_filter = filt
@@ -721,10 +740,27 @@ func set_live(on: bool) -> void:
 	_update_marker(0.0)
 
 
+var _saved_filters := {}
+
+func _set_mouse_ignored(n: Node, on: bool) -> void:
+	if n is Control:
+		var c := n as Control
+		if on:
+			if not _saved_filters.has(c):
+				_saved_filters[c] = c.mouse_filter
+			c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		elif _saved_filters.has(c):
+			c.mouse_filter = _saved_filters[c]
+	for ch in n.get_children():
+		_set_mouse_ignored(ch, on)
+	if not on and n == self:
+		_saved_filters.clear()
+
+
 func _update_marker(delta: float) -> void:
 	_blink += delta
 	var scene := get_tree().current_scene
-	if live and (scene == null or not scene.has_method("map_position")):
+	if live and not (scene is Node3D):
 		set_live(false)                # wyszliśmy z korytarza - zwykła mapa nie zostaje na ekranie
 		hide()
 		return

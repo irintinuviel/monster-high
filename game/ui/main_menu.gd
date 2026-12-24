@@ -63,6 +63,8 @@ var _faces: Array[Texture2D] = []
 var _tiles: Array[TextureRect] = []
 var _swap_t := 0.0
 
+const MENU_MUSIC := "res://audio/music/Fright-Song-Instrumental.ogg"   # bez śmiechu z początku
+
 
 func _ready() -> void:
 	Flow.mode = Flow.Mode.MENU
@@ -71,6 +73,7 @@ func _ready() -> void:
 	Hud.set_free_roam(false)
 	Hud.close_all()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Hud.play_music(load(MENU_MUSIC), 1.0)
 	_load_faces()
 	_build()
 	_refresh()
@@ -186,11 +189,12 @@ func _build() -> void:
 	box.add_theme_constant_override("separation", 22)
 	panel.add_child(box)
 	_add(box, "New Game", _on_new_game)
-	_add(box, "Demo - Free Roam", _on_demo)
+	if not OS.has_feature("prologue"):     # w wersji dla graczy bez trybu demo
+		_add(box, "Demo - Free Roam", _on_demo)
 	_continue = _add(box, "Continue", _on_continue)
 	_load = _add(box, "Load Game", _open.bind("res://game/ui/menus/save_menu.gd"))
 	_add(box, "Options", _open.bind("res://game/ui/menus/options_menu.gd"))
-	_add(box, "Quit", get_tree().quit)
+	_add(box, "Quit", Hud.ask_quit)
 
 
 func _logo_word(text: String) -> Label:

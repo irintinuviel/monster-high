@@ -22,5 +22,5 @@ void fragment() {
 		vec3 hi = pale ? vec3(0.72, 0.5, 1.0) : vec3(1.0, 0.93, 1.0);
 		c.rgb = hover_ok ? mix(c.rgb, hi, pale ? 0.6 : 0.45) : mix(c.rgb, vec3(0.55, 0.5, 0.6), 0.55);
 	}
-	COLOR = c;
+	COLOR = c * COLOR;               // COLOR niesie przezroczystość mapy (modulate)
 }

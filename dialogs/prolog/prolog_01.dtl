@@ -130,4 +130,5 @@ leave --All--
 I have already made a friend! Dad is going to be proud.
 {p 0.4}...If I ever get to tell him.
 [signal arg="toast Click Draculaura when you're ready to leave the classroom"]
+[signal arg="toast Press [scan] to scan the room and search for clues"]
 [signal arg="explore biteology"]

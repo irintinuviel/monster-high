@@ -1,4 +1,3 @@
 {surprise}Whoa. The shelves are packed. Canned food, bottled water, flour...
-And a whole crate of **"Monster" beetroot juice**. "Extra iron, for vampires."
 Someone stocked this place for a long, long time. {p 0.4}Like they were expecting a **siege**.
 set {ch0.kuchnia} = true

@@ -41,7 +41,10 @@ func open() -> void:
 	for i in maxi(DATA.SLOTS, DATA.LIST.size()):
 		if i < DATA.LIST.size():
 			var p: Array = DATA.LIST[i]
-			_entries.append([p[0], p[1], p[2], GameState.present_count(p[0])])
+			if GameState.presents.has(p[0]):       # dostany choć raz (nawet jeśli już oddany)
+				_entries.append([p[0], p[1], p[2], GameState.present_count(p[0])])
+			else:                                  # jeszcze nie wypadł z automatu: nazwa ukryta
+				_entries.append(["", "???", "", 0])
 		else:
 			_entries.append(["", "???", "", 0])
 	index = clampi(index, 0, _entries.size() - 1)

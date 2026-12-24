@@ -1,9 +1,9 @@
 The entrance hall again. The place where I fainted.
 When I fainted, there wasn't a soul here. Now there's one.
 A tiny girl is standing in front of the main doors, glaring at them like they personally insulted her.
-She's made of smooth gray **stone**. Silver-white hair with pink streaks, two little stone wings on her back, and a very serious frown.
+She's made of smooth gray **stone**. Pink hair with blue streaks, two little stone wings on her back, and a very serious frown.
 She's holding a notebook and writing in it, fast.
-[voice path="res://audio/voice/ROC/ROC_AGAINST_RULES.wav" bus="Voice"]
+[voice path="res://audio/voice/ROC/ROC_AGAINST_RULES.wav" volume="0.0" bus="Voice"]
 Rochelle (rule): Article twenty-three. Fire safety. "All exits must remain unobstructed at all times."
 Rochelle (point): And yet! A steel bar! Three padlocks! And the windows boarded with planks!
 Frankie (thinking): Um... hello?
@@ -14,17 +14,17 @@ Draculaura (nervous): I mean... we're monsters? Some of us are fireproof?
 Rochelle (point): And some of us are made of paper! And bandages! And very flammable hair!
 Draculaura (scared): {shock}...Okay, now I'm worried about my hair.
 Frankie (troubled): Did you try to open them?
-Rochelle (worried): I tried to push. I am made of granite. I am very heavy. I pushed for one hour.
+Rochelle (worried): I tried to push. I am made of granite, very heavy.
 Rochelle (disappointed): The doors did not move one millimeter.
-Rochelle (worried): And look at the windows. The planks.
-I go to the nearest window. The boards are thick and nailed tight. Every single nail head is on this side.
+Rochelle (worried): And look at the windows. Either fake windows with stained glass, or ones boarded up.
+The boards are thick and nailed tight. Every single nail head is on this side.
 Somebody hammered them in **from inside the school**.
 Rochelle (worried): It is very solid work. Every gap sealed. Every board doubled. It is not to keep us in, I think. It is like...
 Rochelle (worried): Like the walls of a keep before a **siege**. My family has guarded castles for centuries. I know what a siege looks like.
 Frankie (thinking): A siege? Against who?
 Rochelle (worried): I do not know. That is what I do not like.
-[voice path="res://audio/voice/ROC/ROC_INTRODUCTION.wav" bus="Voice"]
-Rochelle (salute): Pardon, I forget my manners. Rochelle Goyle. Gargoyle, from Scaris. Gargoyles protect their friends.
+[voice path="res://audio/voice/ROC/ROC_INTRODUCTION.wav" volume="0.0" bus="Voice"]
+Rochelle (salute): Pardon, I forget my manners. I'm Rochelle Goyle. Gargoyle, from Scaris.
 [signal arg="intro Rochelle"]
 set {ch0.poznana_Rochelle} = true
 Frankie (excited): Frankie Stein. And this is Draculaura. We're trying to find everyone.
@@ -32,6 +32,7 @@ Rochelle (salute): Then I will guard the entrance. If anyone tries to come in, o
 Draculaura (happy): That's so brave! You're like a tiny stone bodyguard!
 Rochelle (point): I am not tiny. I am compact. Granite is very dense.
 Draculaura (innocent): Sorry! Compact. Super compact.
+[voice path="res://audio/voice/ROC/ROC_HMPH.wav" volume="0.0" bus="Voice"]
 Rochelle (rule): I am writing a formal complaint to the headmistress. In triplicate. When I find her.
 leave --All--
 A gargoyle guarding the front door. {p 0.3}Weirdly, that makes me feel a tiny bit safer.

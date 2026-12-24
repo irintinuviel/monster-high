@@ -339,6 +339,10 @@ func _add_item(it: Dictionary) -> void:
 	c.knock = it.get("knock", false)
 	c.group = it.get("group", "")
 	c.action = it.get("action", "")
+	if it.get("hit_only", false):        # tylko obszar do kliknięcia: obrazek jest już na innym elemencie
+		for ch in c.root.get_children():
+			if ch is MeshInstance3D:
+				(ch as MeshInstance3D).visible = false      # klik działa po trójkątach karty, nie po siatce
 	if it.has("glint"):
 		var g: Rect2 = it.glint
 		var o := (g.position - at) / px

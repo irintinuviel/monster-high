@@ -1,10 +1,10 @@
 label again
 join Draculaura (neutral) center
-Draculaura (neutral): All done looking around? My pigtails are as perfect as they're gonna get in a creepy dungeon classroom.
+Draculaura (neutral): All done looking around? My look is as perfect as it can be in a creepy dungeon classroom.
 - Let's go find the others.
 	join Frankie (determined) center
 	Frankie (determined): Let's go. Stay close, okay?
-	[voice path="res://audio/voice/DRA/DRA_FANGTASTIC.wav" bus="Voice"]
+	[voice path="res://audio/voice/DRA/DRA_FANGTASTIC.wav" volume="0.0" bus="Voice"]
 	Draculaura (happy): Like a bat on a belfry! ...That's a vampire saying. I think I just made it up.
 	jump wyjscie
 - Not yet.
@@ -19,16 +19,15 @@ set {ch0.wyjscie_z_klasy} = true
 [signal arg="room hall_south"]
 [wait time="0.4"]
 The corridor outside is long and dim. Candles flicker on the walls, but there's not a single window here either.
-Draculaura hooks her arm through mine. Her hand is ice cold. {p 0.3}Probably a vampire thing. Probably.
+Draculaura hooks her arm through mine. Her hand is ice cold. {p 0.3}Probably a vampire thing.
 Our footsteps echo. Click, clack. Click, clack. Way too loud in all this quiet.
-Old portraits line the walls. Monsters in heavy frames, and every one of them seems to watch us walk by.
 I try to remember the way back. Left, right, left... I give up after the third turn.
 join Draculaura (nervous) center
 Draculaura (nervous): Okay. Where do we even start? This place is huge.
 join Frankie (thinking) center
 Frankie (thinking): If you woke up here, other students might have too. They can't have gone far.
 Frankie (determined): Let's check every room on this floor. Classrooms, the gym, the cafeteria... everything.
-Draculaura (happy): A school tour! With a brand-new friend! {p 0.3}...In a creepy locked school. It's fine. It's totally fine.
+Draculaura (happy): A school tour! With a brand-new friend! {p 0.3}...In a creepy locked school.
 leave --All--
 [signal arg="toast Explore the ground floor and find the other students"]
 [signal arg="explore hall_south prolog_02 ch0.poznana_Toralei,ch0.poznana_Jackson,ch0.poznana_Clawd,ch0.poznana_Clawdeen,ch0.poznana_Lagoona,ch0.poznana_Abbey,ch0.poznana_Heath,ch0.poznana_Deuce,ch0.poznana_Ghoulia,ch0.poznana_Scarah,ch0.poznana_Cleo,ch0.poznana_Operetta,ch0.poznana_Rochelle"]
