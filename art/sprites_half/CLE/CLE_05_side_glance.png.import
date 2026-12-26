@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cblva84h5ilys"
-path="res://.godot/imported/CLE_05_side_glance.png-bc015a61ac8199ea9642718b59de61d0.ctex"
+path.bptc="res://.godot/imported/CLE_05_side_glance.png-bc015a61ac8199ea9642718b59de61d0.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/CLE/CLE_05_side_glance.png"
-dest_files=["res://.godot/imported/CLE_05_side_glance.png-bc015a61ac8199ea9642718b59de61d0.ctex"]
+dest_files=["res://.godot/imported/CLE_05_side_glance.png-bc015a61ac8199ea9642718b59de61d0.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

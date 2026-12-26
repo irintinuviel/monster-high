@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cra3wmuijh6qp"
-path="res://.godot/imported/HEA_03_scared.png-f7a0d3c601c9f2a45fcf9c74a7e8d603.ctex"
+path.bptc="res://.godot/imported/HEA_03_scared.png-f7a0d3c601c9f2a45fcf9c74a7e8d603.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/HEA/HEA_03_scared.png"
-dest_files=["res://.godot/imported/HEA_03_scared.png-f7a0d3c601c9f2a45fcf9c74a7e8d603.ctex"]
+dest_files=["res://.godot/imported/HEA_03_scared.png-f7a0d3c601c9f2a45fcf9c74a7e8d603.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

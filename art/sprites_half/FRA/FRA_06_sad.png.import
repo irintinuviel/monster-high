@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brn6lbgdmi04"
-path="res://.godot/imported/FRA_06_sad.png-1426f3151a6791f5286e889d85352eea.ctex"
+path.bptc="res://.godot/imported/FRA_06_sad.png-1426f3151a6791f5286e889d85352eea.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/FRA/FRA_06_sad.png"
-dest_files=["res://.godot/imported/FRA_06_sad.png-1426f3151a6791f5286e889d85352eea.ctex"]
+dest_files=["res://.godot/imported/FRA_06_sad.png-1426f3151a6791f5286e889d85352eea.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

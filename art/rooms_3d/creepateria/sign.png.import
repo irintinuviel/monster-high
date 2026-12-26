@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyfrayijg47xj"
-path="res://.godot/imported/sign.png-7b00390ae09779b124cf769f804a2878.ctex"
+path.bptc="res://.godot/imported/sign.png-7b00390ae09779b124cf769f804a2878.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/creepateria/sign.png"
-dest_files=["res://.godot/imported/sign.png-7b00390ae09779b124cf769f804a2878.ctex"]
+dest_files=["res://.godot/imported/sign.png-7b00390ae09779b124cf769f804a2878.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

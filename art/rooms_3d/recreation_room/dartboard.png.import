@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3v7m1ieovgdl"
-path="res://.godot/imported/dartboard.png-e5923629b7ebbe090034774d9c50fe92.ctex"
+path.bptc="res://.godot/imported/dartboard.png-e5923629b7ebbe090034774d9c50fe92.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/recreation_room/dartboard.png"
-dest_files=["res://.godot/imported/dartboard.png-e5923629b7ebbe090034774d9c50fe92.ctex"]
+dest_files=["res://.godot/imported/dartboard.png-e5923629b7ebbe090034774d9c50fe92.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

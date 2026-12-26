@@ -1,4 +1,4 @@
-# Pytanie przy wyjściu z pokoju (Esc / B), uruchamiane przez Flow.ask_leave().
+# Pytanie przy wyjściu z pokoju (R / pad: B), uruchamiane przez Flow.ask_leave().
 # Wynik w {ft.answer}: "yes" albo "no".
 Would you like to leave the room?
 - Yes

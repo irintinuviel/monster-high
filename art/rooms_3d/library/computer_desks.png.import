@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2s1ss5gbiaxe"
-path="res://.godot/imported/computer_desks.png-8a3107746ad58a1fa553b2baf61b3aff.ctex"
+path.bptc="res://.godot/imported/computer_desks.png-8a3107746ad58a1fa553b2baf61b3aff.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/library/computer_desks.png"
-dest_files=["res://.godot/imported/computer_desks.png-8a3107746ad58a1fa553b2baf61b3aff.ctex"]
+dest_files=["res://.godot/imported/computer_desks.png-8a3107746ad58a1fa553b2baf61b3aff.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

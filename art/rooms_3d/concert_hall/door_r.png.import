@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhvnjkcabll40"
-path="res://.godot/imported/door_r.png-91ee5d3dbd55eccaf8a7462c8eb2d75b.ctex"
+path.bptc="res://.godot/imported/door_r.png-91ee5d3dbd55eccaf8a7462c8eb2d75b.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/concert_hall/door_r.png"
-dest_files=["res://.godot/imported/door_r.png-91ee5d3dbd55eccaf8a7462c8eb2d75b.ctex"]
+dest_files=["res://.godot/imported/door_r.png-91ee5d3dbd55eccaf8a7462c8eb2d75b.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

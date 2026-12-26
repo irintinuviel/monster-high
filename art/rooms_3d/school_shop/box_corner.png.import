@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh6jpic7r1tep"
-path="res://.godot/imported/box_corner.png-e7c7c98835f304c95dbb357f23c37299.ctex"
+path.bptc="res://.godot/imported/box_corner.png-e7c7c98835f304c95dbb357f23c37299.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/school_shop/box_corner.png"
-dest_files=["res://.godot/imported/box_corner.png-e7c7c98835f304c95dbb357f23c37299.ctex"]
+dest_files=["res://.godot/imported/box_corner.png-e7c7c98835f304c95dbb357f23c37299.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

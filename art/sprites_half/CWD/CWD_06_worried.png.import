@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://w2bmiu8tc3vp"
-path="res://.godot/imported/CWD_06_worried.png-dc4bde5e2f70613b91e94f7f838b0126.ctex"
+path.bptc="res://.godot/imported/CWD_06_worried.png-dc4bde5e2f70613b91e94f7f838b0126.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/CWD/CWD_06_worried.png"
-dest_files=["res://.godot/imported/CWD_06_worried.png-dc4bde5e2f70613b91e94f7f838b0126.ctex"]
+dest_files=["res://.godot/imported/CWD_06_worried.png-dc4bde5e2f70613b91e94f7f838b0126.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

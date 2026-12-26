@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7nscakvpibi6"
-path="res://.godot/imported/monitor.png-c44575a8a63976359a0203274fe6c032.ctex"
+path.bptc="res://.godot/imported/monitor.png-c44575a8a63976359a0203274fe6c032.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/dorm_frankie/monitor.png"
-dest_files=["res://.godot/imported/monitor.png-c44575a8a63976359a0203274fe6c032.ctex"]
+dest_files=["res://.godot/imported/monitor.png-c44575a8a63976359a0203274fe6c032.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

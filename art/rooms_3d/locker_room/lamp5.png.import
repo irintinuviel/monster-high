@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://10pw8jguoxmx"
-path="res://.godot/imported/lamp5.png-0db45fc58b5c922ec0c0ecd2aad4fd74.ctex"
+path.bptc="res://.godot/imported/lamp5.png-0db45fc58b5c922ec0c0ecd2aad4fd74.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/locker_room/lamp5.png"
-dest_files=["res://.godot/imported/lamp5.png-0db45fc58b5c922ec0c0ecd2aad4fd74.ctex"]
+dest_files=["res://.godot/imported/lamp5.png-0db45fc58b5c922ec0c0ecd2aad4fd74.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

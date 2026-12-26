@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmo2c0g6xsb7v"
-path="res://.godot/imported/vending.png-430b489ee85a2aa2f4253b0ab4ce0052.ctex"
+path.bptc="res://.godot/imported/vending.png-430b489ee85a2aa2f4253b0ab4ce0052.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/creepateria/vending.png"
-dest_files=["res://.godot/imported/vending.png-430b489ee85a2aa2f4253b0ab4ce0052.ctex"]
+dest_files=["res://.godot/imported/vending.png-430b489ee85a2aa2f4253b0ab4ce0052.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

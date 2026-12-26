@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddix341714tdv"
-path="res://.godot/imported/TOR_08_scheming.png-0d0367544be3d6d5d7878426c31f5f57.ctex"
+path.bptc="res://.godot/imported/TOR_08_scheming.png-0d0367544be3d6d5d7878426c31f5f57.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/TOR/TOR_08_scheming.png"
-dest_files=["res://.godot/imported/TOR_08_scheming.png-0d0367544be3d6d5d7878426c31f5f57.ctex"]
+dest_files=["res://.godot/imported/TOR_08_scheming.png-0d0367544be3d6d5d7878426c31f5f57.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

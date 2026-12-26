@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cob5d3p8hgr8e"
-path="res://.godot/imported/plants.png-765b80c87da63fb3b7c3c4ec7f5ac135.ctex"
+path.bptc="res://.godot/imported/plants.png-765b80c87da63fb3b7c3c4ec7f5ac135.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/biteology/plants.png"
-dest_files=["res://.godot/imported/plants.png-765b80c87da63fb3b7c3c4ec7f5ac135.ctex"]
+dest_files=["res://.godot/imported/plants.png-765b80c87da63fb3b7c3c4ec7f5ac135.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

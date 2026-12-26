@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://s6vsd1g4o6oc"
-path="res://.godot/imported/pool.png-e6bc90fed982ab9a8df345c67f7a6aa6.ctex"
+path.bptc="res://.godot/imported/pool.png-e6bc90fed982ab9a8df345c67f7a6aa6.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms/pool.png"
-dest_files=["res://.godot/imported/pool.png-e6bc90fed982ab9a8df345c67f7a6aa6.ctex"]
+dest_files=["res://.godot/imported/pool.png-e6bc90fed982ab9a8df345c67f7a6aa6.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

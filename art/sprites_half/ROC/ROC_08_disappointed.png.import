@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmak0iacxxpfm"
-path="res://.godot/imported/ROC_08_disappointed.png-5ef5e3cf22ef430f0b9e0c87187ea4ad.ctex"
+path.bptc="res://.godot/imported/ROC_08_disappointed.png-5ef5e3cf22ef430f0b9e0c87187ea4ad.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/ROC/ROC_08_disappointed.png"
-dest_files=["res://.godot/imported/ROC_08_disappointed.png-5ef5e3cf22ef430f0b9e0c87187ea4ad.ctex"]
+dest_files=["res://.godot/imported/ROC_08_disappointed.png-5ef5e3cf22ef430f0b9e0c87187ea4ad.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

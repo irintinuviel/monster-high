@@ -308,8 +308,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_evidence.hide()
 	elif event.is_action_pressed("ui_cancel") and _hotkeys_on and not overlay_open() \
 			and Flow.mode == Flow.Mode.FREE and not Dialogic.current_timeline:
-		# Esc w korytarzu: duże menu (zapis, backlog, opcje, powrót do tytułu).
-		# W pokojach Esc dalej wychodzi z pokoju (pokój łapie go wcześniej).
+		# Esc w korytarzu i w pokojach: duże menu (zapis, backlog, opcje, powrót do tytułu).
+		# Z pokoju wychodzi się R (pad: B - pokój łapie go wcześniej).
 		get_viewport().set_input_as_handled()
 		if _map.visible:
 			_map.hide()
@@ -873,6 +873,7 @@ const KEY_NAMES := {
 	"icoffin": ["Tab", "Menu"],
 	"confirm": ["Left Click", "A"],
 	"back": ["Esc", "B"],
+	"leave": ["R", "B"],
 }
 
 func _key_names(text: String) -> String:
@@ -1137,7 +1138,7 @@ func preview_whos_left() -> void:
 	GameState.trial_absent.clear()
 	if _last_chapter == "":
 		_last_chapter = "Chapter 1"
-		_last_chapter_sub = "Family First"
+		_last_chapter_sub = "First Bite, Last Sunrise"
 	await whos_left(["Lagoona", "Draculaura"])
 	GameState.trial_absent = saved
 
@@ -1255,7 +1256,8 @@ func investigation_banner() -> void:
 
 func chapter_card(title: String, subtitle := "") -> void:
 	_last_chapter = title
-	_last_chapter_sub = subtitle
+	if subtitle.strip_edges().to_lower() != "end":     # plansza END nie nadpisuje tytułu rozdziału
+		_last_chapter_sub = subtitle
 	_card_title.text = title
 	_card_sub.text = subtitle
 	var paused_before: bool = Dialogic.paused
@@ -1264,6 +1266,79 @@ func chapter_card(title: String, subtitle := "") -> void:
 	var splash: CanvasLayer = load("res://game/ui/chapter_splash.gd").new()
 	get_tree().root.add_child(splash)
 	await splash.play(title, subtitle, subtitle.strip_edges().to_lower() == "end")
+	Dialogic.paused = paused_before
+
+
+## Regulamin z iCoffina na pełnym ekranie: zasady przełączają się po kolei same (co RULE_TIME s),
+## klik / Enter od razu pokazuje następną; po ostatniej klik zamyka. Dialog czeka.
+const RULE_TIME := 5.0
+
+func show_rules() -> void:
+	var paused_before: bool = Dialogic.paused
+	Dialogic.paused = true
+	var layer := CanvasLayer.new()
+	layer.layer = 110
+	get_tree().root.add_child(layer)
+	var sheet: Control = load("res://game/ui/regulations.gd").new()
+	layer.add_child(sheet)
+	var rules: Array = load("res://game/ui/icoffin.gd").RULES
+	sheet.open(rules)
+	var hint := Label.new()
+	hint.add_theme_font_override("font", Fonts.BOLD)
+	hint.add_theme_font_size_override("font_size", 30)
+	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.8))
+	hint.add_theme_color_override("font_outline_color", Color.BLACK)
+	hint.add_theme_constant_override("outline_size", 8)
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(hint)
+	hint.text = "Click to continue"
+	hint.position = Vector2(1560, 1030)
+	var clicker := _RulesClicker.new()
+	layer.add_child(clicker)
+	Sfx.play("ui_click")
+	for i in rules.size():
+		if i > 0:
+			sheet.show_rule(i)
+		clicker.hit = false
+		var t := 0.0
+		var last := i == rules.size() - 1
+		while not clicker.hit and (last or t < RULE_TIME):
+			await get_tree().process_frame
+			t += get_process_delta_time()
+	Sfx.play("ui_back")
+	var tw := create_tween()
+	tw.tween_property(sheet, "modulate:a", 0.0, 0.3)
+	tw.parallel().tween_property(hint, "modulate:a", 0.0, 0.3)
+	await tw.finished
+	layer.queue_free()
+	Dialogic.paused = paused_before
+
+
+class _RulesClicker extends Node:
+	var hit := false
+	func _input(e: InputEvent) -> void:
+		if e.is_action_pressed("ui_accept") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
+			hit = true
+			get_viewport().set_input_as_handled()
+
+
+## Plansza fazy rozdziału: "daily" (DAILY LIFE) albo "deadly" (DEADLY LIFE), game/ui/life_banner.gd.
+func life_banner(kind: String) -> void:
+	var paused_before: bool = Dialogic.paused
+	Dialogic.paused = true
+	var b: CanvasLayer = load("res://game/ui/life_banner.gd").new()
+	get_tree().root.add_child(b)
+	await b.play(kind, _last_chapter if _last_chapter != "" else "Chapter " + str(int(get_chapter())), _last_chapter_sub)
+	Dialogic.paused = paused_before
+
+
+## Koniec rozdziału: plansza END, a zaraz po niej "Who's left?" (newly = kto odpada teraz).
+func chapter_end(newly: Array) -> void:
+	var paused_before: bool = Dialogic.paused
+	Dialogic.paused = true
+	var ch := _last_chapter if _last_chapter != "" else "Chapter " + str(int(get_chapter()))
+	await chapter_card(ch, "End")
+	await whos_left(newly)
 	Dialogic.paused = paused_before
 
 

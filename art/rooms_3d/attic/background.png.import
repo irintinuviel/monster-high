@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b16ec50iq3bji"
-path="res://.godot/imported/background.png-a29a0e9b3d36e03044b1324965ea8d91.ctex"
+path.bptc="res://.godot/imported/background.png-a29a0e9b3d36e03044b1324965ea8d91.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/attic/background.png"
-dest_files=["res://.godot/imported/background.png-a29a0e9b3d36e03044b1324965ea8d91.ctex"]
+dest_files=["res://.godot/imported/background.png-a29a0e9b3d36e03044b1324965ea8d91.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

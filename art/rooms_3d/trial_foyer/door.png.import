@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1jx10ec6wgiu"
-path="res://.godot/imported/door.png-da701e2d13e1cabd3aa938c45db06aed.ctex"
+path.bptc="res://.godot/imported/door.png-da701e2d13e1cabd3aa938c45db06aed.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/trial_foyer/door.png"
-dest_files=["res://.godot/imported/door.png-da701e2d13e1cabd3aa938c45db06aed.ctex"]
+dest_files=["res://.godot/imported/door.png-da701e2d13e1cabd3aa938c45db06aed.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

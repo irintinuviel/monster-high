@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://fwqf3ik7m234"
-path="res://.godot/imported/CLD_10_sassy.png-d9c41c657a22fbfde6c162e68ff54af2.ctex"
+path.bptc="res://.godot/imported/CLD_10_sassy.png-d9c41c657a22fbfde6c162e68ff54af2.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/CLD/CLD_10_sassy.png"
-dest_files=["res://.godot/imported/CLD_10_sassy.png-d9c41c657a22fbfde6c162e68ff54af2.ctex"]
+dest_files=["res://.godot/imported/CLD_10_sassy.png-d9c41c657a22fbfde6c162e68ff54af2.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

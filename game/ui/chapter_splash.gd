@@ -5,7 +5,7 @@ extends CanvasLayer
 ## migające paski zakłóceń, tytuł rozdziału wypisywany pionowo literka po literce.
 ##   start: na końcu świecący napis "CHAPTER 01" / "PROLOGUE", potem plansza znika i gra leci dalej.
 ##   end:   na środku wjeżdża świecące "END", ekran gaśnie do czerni, zostaje samo END i też gaśnie.
-## Użycie: await ChapterSplash.new().play("Chapter 1", "Family First", false) (robi to Hud.chapter_card).
+## Użycie: await ChapterSplash.new().play("Chapter 1", "First Bite, Last Sunrise", false) (robi to Hud.chapter_card).
 
 signal finished
 
@@ -13,12 +13,13 @@ const SKULETTE := preload("res://art/ui/present_machine/skulette.png")
 const FRANKIE := preload("res://art/sprites/FRA/FRA_00_neutral.png")
 const PINK := Color("#ff2e8b")
 const LILAC := Color("#e9ddff")
-const END_MUSIC := "res://audio/music/1-03.-Chapter-B.mp3"
+const END_MUSIC := "res://audio/music/1-03.-Chapter-B.mp3"        # koniec prologu
+const CHAPTER_END_MUSIC := "res://audio/music/chapter_end.ogg"    # koniec rozdziałów
 
 ## Pełne tytuły rozdziałów do planszy END (sygnał "title Prologue|End" nie niesie tytułu).
 const TITLES := {
 	"Prologue": "Welcome to Your New Home!",
-	"Chapter 1": "Family First",
+	"Chapter 1": "First Bite, Last Sunrise",
 }
 
 const DUOTONE := """
@@ -116,11 +117,13 @@ func play(chapter: String, subtitle: String, end: bool) -> void:
 	# plansza trwa dokładnie tyle, co jej muzyka (start: dżingiel chapter_card, koniec: "Chapter B")
 	var stream: AudioStream
 	if end:
-		stream = load(END_MUSIC)
+		stream = load(END_MUSIC if chapter == "Prologue" else CHAPTER_END_MUSIC)
 		Hud.play_music(stream)
 	else:
 		stream = Sfx.stream_for("chapter_card")
-		_sfx = Sfx.play("chapter_card")
+		# w rozdziałach plansza startu jest cicha - zaraz po niej Daily Life gra chapter_start
+		if chapter == "Prologue":
+			_sfx = Sfx.play("chapter_card")
 	var total := maxf(stream.get_length() if stream else 6.0, 6.0)
 	var root: Control = _canvas
 	root.modulate.a = 0.0

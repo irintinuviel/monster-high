@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ffwaa2qcpqhw"
-path="res://.godot/imported/ROC_00_neutral.png-67cb8361475bb28652269dd0fbee69ea.ctex"
+path.bptc="res://.godot/imported/ROC_00_neutral.png-67cb8361475bb28652269dd0fbee69ea.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/ROC/ROC_00_neutral.png"
-dest_files=["res://.godot/imported/ROC_00_neutral.png-67cb8361475bb28652269dd0fbee69ea.ctex"]
+dest_files=["res://.godot/imported/ROC_00_neutral.png-67cb8361475bb28652269dd0fbee69ea.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvxkqdquadbn2"
-path="res://.godot/imported/chandelier_right.png-ce80e6d7441604c07c9fce2f0094300b.ctex"
+path.bptc="res://.godot/imported/chandelier_right.png-ce80e6d7441604c07c9fce2f0094300b.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/casketball_court/chandelier_right.png"
-dest_files=["res://.godot/imported/chandelier_right.png-ce80e6d7441604c07c9fce2f0094300b.ctex"]
+dest_files=["res://.godot/imported/chandelier_right.png-ce80e6d7441604c07c9fce2f0094300b.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

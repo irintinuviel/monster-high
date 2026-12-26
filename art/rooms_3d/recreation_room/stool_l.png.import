@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dc7b5c1ss72cv"
-path="res://.godot/imported/stool_l.png-19a2d0ef341fcc1bc21e04bdbd2a5cd3.ctex"
+path.bptc="res://.godot/imported/stool_l.png-19a2d0ef341fcc1bc21e04bdbd2a5cd3.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/recreation_room/stool_l.png"
-dest_files=["res://.godot/imported/stool_l.png-19a2d0ef341fcc1bc21e04bdbd2a5cd3.ctex"]
+dest_files=["res://.godot/imported/stool_l.png-19a2d0ef341fcc1bc21e04bdbd2a5cd3.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

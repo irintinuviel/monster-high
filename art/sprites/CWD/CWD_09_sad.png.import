@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3nq2p8t8g63p"
-path="res://.godot/imported/CWD_09_sad.png-bbd9adf846d43cab844f8c6a6c6f2262.ctex"
+path.bptc="res://.godot/imported/CWD_09_sad.png-bbd9adf846d43cab844f8c6a6c6f2262.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/CWD/CWD_09_sad.png"
-dest_files=["res://.godot/imported/CWD_09_sad.png-bbd9adf846d43cab844f8c6a6c6f2262.ctex"]
+dest_files=["res://.godot/imported/CWD_09_sad.png-bbd9adf846d43cab844f8c6a6c6f2262.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

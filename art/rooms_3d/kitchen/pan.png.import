@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjr4q5xq7q8d6"
-path="res://.godot/imported/pan.png-bae6b0be212f803be736b32ce3391bdf.ctex"
+path.bptc="res://.godot/imported/pan.png-bae6b0be212f803be736b32ce3391bdf.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/kitchen/pan.png"
-dest_files=["res://.godot/imported/pan.png-bae6b0be212f803be736b32ce3391bdf.ctex"]
+dest_files=["res://.godot/imported/pan.png-bae6b0be212f803be736b32ce3391bdf.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

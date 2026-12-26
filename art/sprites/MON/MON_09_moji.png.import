@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cshrnihto0jju"
-path="res://.godot/imported/MON_09_moji.png-48b8f946463e132a74566e0844e85338.ctex"
+path.bptc="res://.godot/imported/MON_09_moji.png-48b8f946463e132a74566e0844e85338.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/MON/MON_09_moji.png"
-dest_files=["res://.godot/imported/MON_09_moji.png-48b8f946463e132a74566e0844e85338.ctex"]
+dest_files=["res://.godot/imported/MON_09_moji.png-48b8f946463e132a74566e0844e85338.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

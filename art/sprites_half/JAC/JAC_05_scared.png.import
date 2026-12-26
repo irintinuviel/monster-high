@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0c5xqes44ji4"
-path="res://.godot/imported/JAC_05_scared.png-6ae535bf91c517d8bb127451ba01a015.ctex"
+path.bptc="res://.godot/imported/JAC_05_scared.png-6ae535bf91c517d8bb127451ba01a015.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/JAC/JAC_05_scared.png"
-dest_files=["res://.godot/imported/JAC_05_scared.png-6ae535bf91c517d8bb127451ba01a015.ctex"]
+dest_files=["res://.godot/imported/JAC_05_scared.png-6ae535bf91c517d8bb127451ba01a015.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

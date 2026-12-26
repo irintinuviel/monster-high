@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dw1aies3d8meq"
-path="res://.godot/imported/HOL_00_neutral.png-4e4e9b8f813eb694183e1e23c83192b0.ctex"
+path.bptc="res://.godot/imported/HOL_00_neutral.png-4e4e9b8f813eb694183e1e23c83192b0.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/HOL/HOL_00_neutral.png"
-dest_files=["res://.godot/imported/HOL_00_neutral.png-4e4e9b8f813eb694183e1e23c83192b0.ctex"]
+dest_files=["res://.godot/imported/HOL_00_neutral.png-4e4e9b8f813eb694183e1e23c83192b0.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

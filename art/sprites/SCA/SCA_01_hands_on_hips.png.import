@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfb58cqkw0h7w"
-path="res://.godot/imported/SCA_01_hands_on_hips.png-76fdba09ab6a7acbbc92d9e2a4047228.ctex"
+path.bptc="res://.godot/imported/SCA_01_hands_on_hips.png-76fdba09ab6a7acbbc92d9e2a4047228.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/SCA/SCA_01_hands_on_hips.png"
-dest_files=["res://.godot/imported/SCA_01_hands_on_hips.png-76fdba09ab6a7acbbc92d9e2a4047228.ctex"]
+dest_files=["res://.godot/imported/SCA_01_hands_on_hips.png-76fdba09ab6a7acbbc92d9e2a4047228.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

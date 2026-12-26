@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8hnd2nht6n1r"
-path="res://.godot/imported/dryer.png-eb910fdd146c0ddb5b2fe8de7ed190d2.ctex"
+path.bptc="res://.godot/imported/dryer.png-eb910fdd146c0ddb5b2fe8de7ed190d2.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/bathrooms/dryer.png"
-dest_files=["res://.godot/imported/dryer.png-eb910fdd146c0ddb5b2fe8de7ed190d2.ctex"]
+dest_files=["res://.godot/imported/dryer.png-eb910fdd146c0ddb5b2fe8de7ed190d2.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmsllh3ldaxua"
-path="res://.godot/imported/lagoona_body.png-8864108864dabd6f4598fb33eeee7049.ctex"
+path.bptc="res://.godot/imported/lagoona_body.png-8864108864dabd6f4598fb33eeee7049.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/bathrooms/lagoona_body.png"
-dest_files=["res://.godot/imported/lagoona_body.png-8864108864dabd6f4598fb33eeee7049.ctex"]
+dest_files=["res://.godot/imported/lagoona_body.png-8864108864dabd6f4598fb33eeee7049.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

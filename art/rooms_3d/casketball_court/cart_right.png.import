@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4mxkftos4a5m"
-path="res://.godot/imported/cart_right.png-99af7c24f83e4100a93c6070581f6161.ctex"
+path.bptc="res://.godot/imported/cart_right.png-99af7c24f83e4100a93c6070581f6161.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/casketball_court/cart_right.png"
-dest_files=["res://.godot/imported/cart_right.png-99af7c24f83e4100a93c6070581f6161.ctex"]
+dest_files=["res://.godot/imported/cart_right.png-99af7c24f83e4100a93c6070581f6161.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy556fkyddgqv"
-path="res://.godot/imported/camera_room.png-d0178a82c89793efe734c89b56fbdaf6.ctex"
+path.bptc="res://.godot/imported/camera_room.png-d0178a82c89793efe734c89b56fbdaf6.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms/camera_room.png"
-dest_files=["res://.godot/imported/camera_room.png-d0178a82c89793efe734c89b56fbdaf6.ctex"]
+dest_files=["res://.godot/imported/camera_room.png-d0178a82c89793efe734c89b56fbdaf6.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

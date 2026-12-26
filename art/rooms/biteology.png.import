@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsc4isu8nq6fb"
-path="res://.godot/imported/biteology.png-411214ec47e250dfd873b996842912bf.ctex"
+path.bptc="res://.godot/imported/biteology.png-411214ec47e250dfd873b996842912bf.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms/biteology.png"
-dest_files=["res://.godot/imported/biteology.png-411214ec47e250dfd873b996842912bf.ctex"]
+dest_files=["res://.godot/imported/biteology.png-411214ec47e250dfd873b996842912bf.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

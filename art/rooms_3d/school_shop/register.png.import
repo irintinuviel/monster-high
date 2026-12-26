@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsoaj8by144th"
-path="res://.godot/imported/register.png-ca71f0ba65d481f6751baa1ef067178a.ctex"
+path.bptc="res://.godot/imported/register.png-ca71f0ba65d481f6751baa1ef067178a.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/school_shop/register.png"
-dest_files=["res://.godot/imported/register.png-ca71f0ba65d481f6751baa1ef067178a.ctex"]
+dest_files=["res://.godot/imported/register.png-ca71f0ba65d481f6751baa1ef067178a.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

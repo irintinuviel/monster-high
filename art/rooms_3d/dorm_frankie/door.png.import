@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7a7oxufjnlgx"
-path="res://.godot/imported/door.png-1a35a9e19369c2c48fa813c5cd6aab1e.ctex"
+path.bptc="res://.godot/imported/door.png-1a35a9e19369c2c48fa813c5cd6aab1e.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/dorm_frankie/door.png"
-dest_files=["res://.godot/imported/door.png-1a35a9e19369c2c48fa813c5cd6aab1e.ctex"]
+dest_files=["res://.godot/imported/door.png-1a35a9e19369c2c48fa813c5cd6aab1e.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

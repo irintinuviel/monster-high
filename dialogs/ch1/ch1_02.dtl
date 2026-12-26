@@ -20,6 +20,7 @@ Monstromi: A body has been discovered! Everyone, please gather in the bathrooms 
 Monstromi: After a certain amount of time for investigating, the Class Trial will begin! Puhuhu...
 [signal arg="cutscene end"]
 [signal arg="sfx monitor_off"]
+[signal arg="life deadly"]
 label file_test
 join Monstromi (amused) center
 [voice path="res://audio/voice/MON/MON_PUHUHU_5.wav" bus="Voice"]

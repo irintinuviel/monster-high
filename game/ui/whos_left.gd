@@ -4,7 +4,7 @@ extends Control
 ## na dole "Surviving Students" i liczba. Kto odpadł wcześniej (GameState.trial_absent), jest od razu
 ## różowy; wymienieni w play() zmieniają kolor teraz, po kolei, a liczba spada.
 ## play() czeka na kliknięcie / Enter. W osi czasu:  [signal arg="whos_left Lagoona Draculaura"]
-## Rozdział i tytuł: z ostatniej planszy rozdziału ([signal arg="title Chapter 1|Family First"]).
+## Rozdział i tytuł: z ostatniej planszy rozdziału ([signal arg="title Chapter 1|First Bite, Last Sunrise"]).
 
 const SPRITES := "res://art/sprites/"
 const BAND := preload("res://art/ui/free_time/band.png")

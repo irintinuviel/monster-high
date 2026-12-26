@@ -143,6 +143,28 @@ func _ready() -> void:
 	_build_geometry()
 	_build_player()
 	_build_ui()
+	_bake_static()
+
+
+## Po zbudowaniu korytarza nieruchome elementy łączą się w kilkadziesiąt siatek (MeshBaker).
+## Ruchome zostają osobno: skrzydła drzwi (zawiasy), postacie, gracz.
+func _bake_static() -> void:
+	await get_tree().process_frame      # bryły CSG liczą się dopiero w następnej klatce
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	var skip: Array = [_player]
+	var hinges: Array = []
+	for d in find_children("*", "Door3D", true, false):
+		for h in d._hinges:
+			skip.append(h.node)
+			hinges.append(h.node)
+	for n in find_children("*", "", true, false):
+		if n.has_meta("npc_who"):
+			skip.append(n)
+	MeshBaker.bake(self, skip)
+	for h in hinges:              # skrzydło drzwi scalone osobno - dalej obraca się na zawiasie
+		MeshBaker.bake(h)
 
 
 func _build_geometry() -> void:
@@ -195,6 +217,7 @@ func _process(delta: float) -> void:
 		if look != Vector2.ZERO:
 			_player.rotate_y(-look.x * pad_look_speed * delta)
 			_head.rotation.x = clampf(_head.rotation.x - look.y * pad_look_speed * 0.7 * delta, -1.3, 1.3)
+	_move(minf(delta, 0.05))         # przy przycięciu (np. ładowanie) bez skoku przez ścianę
 	_update_aim()
 
 
@@ -216,7 +239,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func _physics_process(delta: float) -> void:
+## Ruch liczy się co klatkę obrazu (z _process), razem z obrotem myszą. Wcześniej szedł w krokach
+## fizyki (60/s), a obrót co klatkę - na monitorach > 60 Hz obraz szarpał przy chodzeniu z myszą.
+## move_and_slide sam bierze wtedy czas klatki zamiast kroku fizyki.
+func _move(delta: float) -> void:
 	var input := Vector2.ZERO
 	if _can_move():
 		input = Vector2(

@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qyplyinsa1fy"
-path="res://.godot/imported/HEA_04_crying.png-a902d3fe81d4a633835b50c3b0efe6da.ctex"
+path.bptc="res://.godot/imported/HEA_04_crying.png-a902d3fe81d4a633835b50c3b0efe6da.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/HEA/HEA_04_crying.png"
-dest_files=["res://.godot/imported/HEA_04_crying.png-a902d3fe81d4a633835b50c3b0efe6da.ctex"]
+dest_files=["res://.godot/imported/HEA_04_crying.png-a902d3fe81d4a633835b50c3b0efe6da.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

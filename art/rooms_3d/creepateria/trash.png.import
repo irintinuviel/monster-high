@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4acw7g25w2c3"
-path="res://.godot/imported/trash.png-1f3d737f4ed76a7cc0444d6589178b84.ctex"
+path.bptc="res://.godot/imported/trash.png-1f3d737f4ed76a7cc0444d6589178b84.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/creepateria/trash.png"
-dest_files=["res://.godot/imported/trash.png-1f3d737f4ed76a7cc0444d6589178b84.ctex"]
+dest_files=["res://.godot/imported/trash.png-1f3d737f4ed76a7cc0444d6589178b84.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

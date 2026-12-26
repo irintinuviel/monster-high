@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://y2re4j64oaci"
-path="res://.godot/imported/banners.png-5673d13e3756d4b781f51e1e59e03dca.ctex"
+path.bptc="res://.godot/imported/banners.png-5673d13e3756d4b781f51e1e59e03dca.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/pool/banners.png"
-dest_files=["res://.godot/imported/banners.png-5673d13e3756d4b781f51e1e59e03dca.ctex"]
+dest_files=["res://.godot/imported/banners.png-5673d13e3756d4b781f51e1e59e03dca.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

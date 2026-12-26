@@ -1,0 +1,75 @@
+[signal arg="title Chapter 1|First Bite, Last Sunrise"]
+[signal arg="life daily"]
+[background arg="res://art/scenes/2_rules.png" fade="1.2"]
+Something buzzes against my hip.
+The iCoffin. I'd almost forgotten it was there.
+My fingers are shaking so badly I nearly drop it.
+The screen lights up on its own. A pink crest... and one word. **REGULATIONS.**
+"Read them carefully," she said.
+{p 0.4}So I do.
+[signal arg="rules"]
+[background fade="1.2"]
+I read them twice. Then a third time, in case the words change.
+{p 0.4}They don't.
+[signal arg="music res://audio/music/1-07.-Monstromi-After-Class.mp3"]
+All around the auditorium, the same blue glow is lighting up fourteen frightened faces.
+For a long time, nobody says a word.
+[voice path="res://audio/voice/JAC/JAC_PANICKING_I_I.wav" volume="0.0" bus="Voice"]
+Jackson (scared): Sh-she's joking. Right? It's some kind of... sick prank?
+[voice path="res://audio/voice/TOR/TOR_OH_RIGHT.wav" volume="0.0" bus="Voice"]
+Toralei (scheming): A prank with boarded windows, a talking stuffed rabbit and a rulebook? Sure.
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
+Rochelle (rule): Rule number five. "If a student takes the life of a classmate, a Class Trial will be held."
+Rochelle (worried): It is written like a school code of conduct. As if murder were... an extracurricular activity.
+leave --All--
+[voice path="res://audio/voice/CWD/CWD_I_MEAN.wav" volume="0.0" bus="Voice"]
+Clawd (serious): And "punished"? What does that even mean? Detention?
+[voice path="res://audio/voice/DEU/DEU_UH.wav" volume="0.0" bus="Voice"]
+Deuce (serious): I don't think she means detention, man.
+leave --All--
+[voice path="res://audio/voice/CLE/CLE_HOW_DARE_YOU.wav" volume="0.0" bus="Voice"]
+Cleo (outburst): This is outrageous. I am a princess of the Nile. I do not get "punished".
+leave --All--
+[voice path="res://audio/voice/GHO/GHO_DISAGREE.wav" volume="0.0" bus="Voice"]
+Ghoulia (explaining): Look at rule six. Vote for the wrong monster, and the killer walks free while everyone else pays for it.
+Ghoulia (thinking): It isn't built to make us kill. It's built so nobody can trust anybody.
+[voice path="res://audio/voice/ABB/ABB_TO_BE_CLEAR.wav" volume="0.0" bus="Voice"]
+Abbey (chin): So the game is not the killing. The game is the doubt.
+leave --All--
+[voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="0.0" bus="Voice"]
+Heath (scared): Wait, wait, wait. So if somebody gets me and nobody figures it out... they just walk out the front door?
+[voice path="res://audio/voice/CLD/CLD_NOT_FUNNY.wav" volume="0.0" bus="Voice"]
+Clawdeen (angry): Nobody's "getting" anybody, Heath.
+leave --All--
+[voice path="res://audio/voice/LAG/LAG_SOMETHING_FISHY.wav" volume="0.0" bus="Voice"]
+Lagoona (nervous): And rule two. "Some areas are off-limits at night." Which areas? She didn't say.
+[voice path="res://audio/voice/OPE/OPE_IM_SERIOUS.wav" volume="0.0" bus="Voice"]
+Operetta (determined): And we can't touch the cameras. So she watches us every second, and we can't do a thing about it.
+leave --All--
+Scarah (worried): Everyone in this room is thinking the same thing right now. You can see it on their faces.
+leave --All--
+[voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): Sure. Like who here would be the easiest to get rid of.
+[voice path="res://audio/voice/CWD/CWD_GRR.wav" volume="0.0" bus="Voice"]
+Clawd (defiant): Say that again, kitty.
+[voice path="res://audio/voice/DEU/DEU_EASY_BRO.wav" volume="0.0" bus="Voice"]
+Deuce (defensive): Easy, bro. That's exactly what she wants.
+leave --All--
+[voice path="res://audio/voice/DRA/DRA_PANIC.wav" volume="0.0" bus="Voice"]
+Draculaura (terrified): Can everybody please stop reading it out loud like a menu?!
+leave --All--
+I look down at the screen again.
+Rule one. "The outside world is not safe."
+{p 0.4}Not safe... how? Safe from what?
+When I left the house this morning, everything looked normal.
+And rule seven. "Monstromi may add new rules at any time."
+She can change the game whenever she wants. We can't change anything.
+Ghoulia (thinking): If nobody kills, nobody leaves. But nobody dies either. It's simple math.
+[voice path="res://audio/voice/ABB/ABB_I_UNDERSTAND.wav" volume="0.0" bus="Voice"]
+Abbey (chin): Ghoulia is right. Then nobody kills. Done.
+leave --All--
+Cleo (haughty): Fine. Nobody kills anybody, we find a way out, and my father sues this school into dust.
+leave Cleo
+leave --All--
+jump ch1_daily_01/

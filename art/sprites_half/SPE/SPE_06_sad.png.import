@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfgupvtonk36k"
-path="res://.godot/imported/SPE_06_sad.png-3539d185bd7cf5df3158575fa903e343.ctex"
+path.bptc="res://.godot/imported/SPE_06_sad.png-3539d185bd7cf5df3158575fa903e343.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/SPE/SPE_06_sad.png"
-dest_files=["res://.godot/imported/SPE_06_sad.png-3539d185bd7cf5df3158575fa903e343.ctex"]
+dest_files=["res://.godot/imported/SPE_06_sad.png-3539d185bd7cf5df3158575fa903e343.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

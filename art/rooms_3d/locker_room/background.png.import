@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3bfx5fwdad5q"
-path="res://.godot/imported/background.png-9f278d96788259f0301cd5b00d1d0c11.ctex"
+path.bptc="res://.godot/imported/background.png-9f278d96788259f0301cd5b00d1d0c11.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/locker_room/background.png"
-dest_files=["res://.godot/imported/background.png-9f278d96788259f0301cd5b00d1d0c11.ctex"]
+dest_files=["res://.godot/imported/background.png-9f278d96788259f0301cd5b00d1d0c11.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

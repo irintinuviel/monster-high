@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://y5rd0m85ln3c"
-path="res://.godot/imported/GHO_04_smile.png-7cdd711546a24564c155ad0253be5992.ctex"
+path.bptc="res://.godot/imported/GHO_04_smile.png-7cdd711546a24564c155ad0253be5992.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/GHO/GHO_04_smile.png"
-dest_files=["res://.godot/imported/GHO_04_smile.png-7cdd711546a24564c155ad0253be5992.ctex"]
+dest_files=["res://.godot/imported/GHO_04_smile.png-7cdd711546a24564c155ad0253be5992.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

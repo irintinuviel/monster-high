@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbsvj51nowo8x"
-path="res://.godot/imported/OPE_03_jump.png-f6298a8447d7fe14085bb06809a4f7d4.ctex"
+path.bptc="res://.godot/imported/OPE_03_jump.png-f6298a8447d7fe14085bb06809a4f7d4.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/OPE/OPE_03_jump.png"
-dest_files=["res://.godot/imported/OPE_03_jump.png-f6298a8447d7fe14085bb06809a4f7d4.ctex"]
+dest_files=["res://.godot/imported/OPE_03_jump.png-f6298a8447d7fe14085bb06809a4f7d4.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

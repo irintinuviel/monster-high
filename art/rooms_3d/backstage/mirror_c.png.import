@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b62r8kgcu0m27"
-path="res://.godot/imported/mirror_c.png-1a8427a496974df0ec2a046c659ca745.ctex"
+path.bptc="res://.godot/imported/mirror_c.png-1a8427a496974df0ec2a046c659ca745.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/backstage/mirror_c.png"
-dest_files=["res://.godot/imported/mirror_c.png-1a8427a496974df0ec2a046c659ca745.ctex"]
+dest_files=["res://.godot/imported/mirror_c.png-1a8427a496974df0ec2a046c659ca745.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

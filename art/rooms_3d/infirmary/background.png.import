@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wyicbxqf5w3t"
-path="res://.godot/imported/background.png-cc5be334a0b27dff66a46555bb56ce84.ctex"
+path.bptc="res://.godot/imported/background.png-cc5be334a0b27dff66a46555bb56ce84.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/infirmary/background.png"
-dest_files=["res://.godot/imported/background.png-cc5be334a0b27dff66a46555bb56ce84.ctex"]
+dest_files=["res://.godot/imported/background.png-cc5be334a0b27dff66a46555bb56ce84.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

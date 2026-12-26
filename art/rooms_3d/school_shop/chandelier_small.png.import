@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4dcvahmgc604"
-path="res://.godot/imported/chandelier_small.png-c560abcca29d5de78f015d6551daa312.ctex"
+path.bptc="res://.godot/imported/chandelier_small.png-c560abcca29d5de78f015d6551daa312.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/school_shop/chandelier_small.png"
-dest_files=["res://.godot/imported/chandelier_small.png-c560abcca29d5de78f015d6551daa312.ctex"]
+dest_files=["res://.godot/imported/chandelier_small.png-c560abcca29d5de78f015d6551daa312.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

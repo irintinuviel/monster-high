@@ -128,4 +128,4 @@ set {ch0.w_prologu} = false
 [signal arg="title Prologue|End"]
 [signal arg="prologue_end"]
 [background fade="1.5"]
-jump prolog_04/
+jump ch1_00/

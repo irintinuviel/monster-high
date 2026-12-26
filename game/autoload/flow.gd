@@ -306,6 +306,15 @@ func _on_signal(arg: Variant) -> void:
 			Hud.chapter_card(t[0], t[1] if t.size() > 1 else "")
 		"toast":
 			Hud.toast(rest)
+		"rules":
+			# zasady z iCoffina przewijają się po kolei na pełnym ekranie (start rozdziału 1)
+			Hud.show_rules()
+		"life":
+			# plansza DAILY LIFE / DEADLY LIFE:  life daily  albo  life deadly
+			Hud.life_banner(rest.strip_edges())
+		"chapter_end":
+			# plansza END rozdziału i od razu "Who's left?":  chapter_end Lagoona Draculaura
+			Hud.chapter_end(Array(rest.split(" ", false)))
 		"item":
 			# okienko z przedmiotem: id Kuli Prawdy, ścieżka obrazka albo "off"
 			if rest == "off" or rest == "":
@@ -476,6 +485,14 @@ func _owns_any_present() -> bool:
 		if GameState.present_count(p[0]) > 0:
 			return true
 	return false
+
+
+## Klawisz wyjścia z pokoju: R na klawiaturze, B na padzie (pad emuluje wtedy Esc).
+## Sam Esc z klawiatury w pokoju otwiera menu pauzy, jak w korytarzu.
+func is_leave_key(event: InputEvent) -> bool:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_R:
+		return true
+	return Pad.active and event.is_action_pressed("ui_cancel")
 
 
 ## Pytanie "Would you like to leave the room?" w oknie dialogowym z wyborem Yes / No

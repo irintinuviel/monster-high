@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsqn7xe8so7y4"
-path="res://.godot/imported/CLD_07_serious.png-a63026152a3187512f006f33bd5d0173.ctex"
+path.bptc="res://.godot/imported/CLD_07_serious.png-a63026152a3187512f006f33bd5d0173.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/CLD/CLD_07_serious.png"
-dest_files=["res://.godot/imported/CLD_07_serious.png-a63026152a3187512f006f33bd5d0173.ctex"]
+dest_files=["res://.godot/imported/CLD_07_serious.png-a63026152a3187512f006f33bd5d0173.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctw7dyatcb3g"
-path="res://.godot/imported/gears.png-6778a716ba76a2f4614f78b42e493cef.ctex"
+path.bptc="res://.godot/imported/gears.png-6778a716ba76a2f4614f78b42e493cef.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/attic/gears.png"
-dest_files=["res://.godot/imported/gears.png-6778a716ba76a2f4614f78b42e493cef.ctex"]
+dest_files=["res://.godot/imported/gears.png-6778a716ba76a2f4614f78b42e493cef.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

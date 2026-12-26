@@ -24,7 +24,7 @@ extends Node2D
 @export var music: AudioStream
 ## Oś czasu odtwarzana przy pierwszym wejściu do pokoju (tylko w swobodnym zwiedzaniu).
 @export var first_visit_timeline := ""
-## Esc / B pyta "Leave the room?" i przenosi do tego pokoju. Pusty = drzwi na korytarz
+## R (pad: B) pyta "Leave the room?" i przenosi do tego pokoju. Pusty = drzwi na korytarz
 ## (hall_*); gdy pokój ich nie ma: drzwi, którymi się przyszło, albo pierwsze drzwi pokoju.
 ## Pokój bez żadnych drzwi i bez exit_room nie ma wyjścia przez Esc.
 @export var exit_room := ""
@@ -165,8 +165,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# wyjście z pokoju (Esc / B)
-	if exit_room != "" and event.is_action_pressed("ui_cancel") and Flow.can_interact():
+	# wyjście z pokoju (R / pad: B)
+	if exit_room != "" and Flow.is_leave_key(event) and Flow.can_interact():
 		get_viewport().set_input_as_handled()
 		Hud.hide_tooltip()
 		if await Flow.ask_leave():

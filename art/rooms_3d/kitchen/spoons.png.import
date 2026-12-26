@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ns5mwjxnjqlu"
-path="res://.godot/imported/spoons.png-6f52ed27aeadc17c3beefcbc37332072.ctex"
+path.bptc="res://.godot/imported/spoons.png-6f52ed27aeadc17c3beefcbc37332072.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/kitchen/spoons.png"
-dest_files=["res://.godot/imported/spoons.png-6f52ed27aeadc17c3beefcbc37332072.ctex"]
+dest_files=["res://.godot/imported/spoons.png-6f52ed27aeadc17c3beefcbc37332072.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

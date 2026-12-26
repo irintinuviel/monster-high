@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crjx7xj4rhs6f"
-path="res://.godot/imported/ROC_06_waterfall_tears.png-a88c4970f3cef271b8d3f146db4470bd.ctex"
+path.bptc="res://.godot/imported/ROC_06_waterfall_tears.png-a88c4970f3cef271b8d3f146db4470bd.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/ROC/ROC_06_waterfall_tears.png"
-dest_files=["res://.godot/imported/ROC_06_waterfall_tears.png-a88c4970f3cef271b8d3f146db4470bd.ctex"]
+dest_files=["res://.godot/imported/ROC_06_waterfall_tears.png-a88c4970f3cef271b8d3f146db4470bd.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

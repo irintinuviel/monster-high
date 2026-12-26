@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bi4q7g272ikuc"
-path="res://.godot/imported/TOR_01_arms_crossed.png-48ebc5941518f31d62af8560342362fc.ctex"
+path.bptc="res://.godot/imported/TOR_01_arms_crossed.png-48ebc5941518f31d62af8560342362fc.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/TOR/TOR_01_arms_crossed.png"
-dest_files=["res://.godot/imported/TOR_01_arms_crossed.png-48ebc5941518f31d62af8560342362fc.ctex"]
+dest_files=["res://.godot/imported/TOR_01_arms_crossed.png-48ebc5941518f31d62af8560342362fc.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqd7vr2c2pa63"
-path="res://.godot/imported/MON_04_scared.png-26c28e35143d18b19984f4d51a81d8e2.ctex"
+path.bptc="res://.godot/imported/MON_04_scared.png-26c28e35143d18b19984f4d51a81d8e2.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/MON/MON_04_scared.png"
-dest_files=["res://.godot/imported/MON_04_scared.png-26c28e35143d18b19984f4d51a81d8e2.ctex"]
+dest_files=["res://.godot/imported/MON_04_scared.png-26c28e35143d18b19984f4d51a81d8e2.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

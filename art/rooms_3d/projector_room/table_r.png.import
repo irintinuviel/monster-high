@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxkum4m28dsk4"
-path="res://.godot/imported/table_r.png-9ba692c5c36487a22bbecc24fbaa6e5f.ctex"
+path.bptc="res://.godot/imported/table_r.png-9ba692c5c36487a22bbecc24fbaa6e5f.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/projector_room/table_r.png"
-dest_files=["res://.godot/imported/table_r.png-9ba692c5c36487a22bbecc24fbaa6e5f.ctex"]
+dest_files=["res://.godot/imported/table_r.png-9ba692c5c36487a22bbecc24fbaa6e5f.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

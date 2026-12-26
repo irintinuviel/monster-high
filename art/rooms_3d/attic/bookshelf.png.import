@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqpsbn80f7f7q"
-path="res://.godot/imported/bookshelf.png-53af28acc5933c37bec27aea88d4ef0b.ctex"
+path.bptc="res://.godot/imported/bookshelf.png-53af28acc5933c37bec27aea88d4ef0b.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/attic/bookshelf.png"
-dest_files=["res://.godot/imported/bookshelf.png-53af28acc5933c37bec27aea88d4ef0b.ctex"]
+dest_files=["res://.godot/imported/bookshelf.png-53af28acc5933c37bec27aea88d4ef0b.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

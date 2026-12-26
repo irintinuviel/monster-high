@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqsvoap5lbb8i"
-path="res://.godot/imported/HEA_07_flirt.png-f7c8e72abc6949ec6512e0a7e43ddfae.ctex"
+path.bptc="res://.godot/imported/HEA_07_flirt.png-f7c8e72abc6949ec6512e0a7e43ddfae.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/HEA/HEA_07_flirt.png"
-dest_files=["res://.godot/imported/HEA_07_flirt.png-f7c8e72abc6949ec6512e0a7e43ddfae.ctex"]
+dest_files=["res://.godot/imported/HEA_07_flirt.png-f7c8e72abc6949ec6512e0a7e43ddfae.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

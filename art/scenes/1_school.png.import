@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1ax6c5matd16"
-path="res://.godot/imported/1_school.png-6f3829e5e04efcb4f5e8fcd68b13b4dd.ctex"
+path.bptc="res://.godot/imported/1_school.png-6f3829e5e04efcb4f5e8fcd68b13b4dd.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/scenes/1_school.png"
-dest_files=["res://.godot/imported/1_school.png-6f3829e5e04efcb4f5e8fcd68b13b4dd.ctex"]
+dest_files=["res://.godot/imported/1_school.png-6f3829e5e04efcb4f5e8fcd68b13b4dd.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

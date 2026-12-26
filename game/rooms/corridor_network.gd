@@ -126,6 +126,7 @@ func _ready() -> void:
 	_build_player()
 	_build_ui()
 	_update_segment(true)
+	_bake_static()
 
 
 func _process(delta: float) -> void:

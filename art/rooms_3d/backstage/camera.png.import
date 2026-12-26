@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5sdtwlqohfb4"
-path="res://.godot/imported/camera.png-a8c9a52108ea0bd6d048eb43396d149b.ctex"
+path.bptc="res://.godot/imported/camera.png-a8c9a52108ea0bd6d048eb43396d149b.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/backstage/camera.png"
-dest_files=["res://.godot/imported/camera.png-a8c9a52108ea0bd6d048eb43396d149b.ctex"]
+dest_files=["res://.godot/imported/camera.png-a8c9a52108ea0bd6d048eb43396d149b.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

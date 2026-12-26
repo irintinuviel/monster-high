@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bihckjwouwo0f"
-path="res://.godot/imported/sofa_front.png-7f2d7ca70a952564029a997a6cf3eccb.ctex"
+path.bptc="res://.godot/imported/sofa_front.png-7f2d7ca70a952564029a997a6cf3eccb.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/recreation_room/sofa_front.png"
-dest_files=["res://.godot/imported/sofa_front.png-7f2d7ca70a952564029a997a6cf3eccb.ctex"]
+dest_files=["res://.godot/imported/sofa_front.png-7f2d7ca70a952564029a997a6cf3eccb.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

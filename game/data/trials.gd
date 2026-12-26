@@ -7,7 +7,7 @@ extends RefCounted
 
 const TRIALS := {
 	"01": {
-		"title": "Family First",
+		"title": "First Bite, Last Sunrise",
 		"text": "Nobody wanted to believe it could really happen. Then Lagoona Blue was found by the pool... and one of us did it.",
 		"back": "res://art/rooms/pool.png",
 		"victim": "res://art/sprites/LAG/LAG_00_neutral.png",

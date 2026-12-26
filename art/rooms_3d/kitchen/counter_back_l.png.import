@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3fu20426s87"
-path="res://.godot/imported/counter_back_l.png-5d725bed48707db3662b776ac7a985d0.ctex"
+path.bptc="res://.godot/imported/counter_back_l.png-5d725bed48707db3662b776ac7a985d0.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/kitchen/counter_back_l.png"
-dest_files=["res://.godot/imported/counter_back_l.png-5d725bed48707db3662b776ac7a985d0.ctex"]
+dest_files=["res://.godot/imported/counter_back_l.png-5d725bed48707db3662b776ac7a985d0.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

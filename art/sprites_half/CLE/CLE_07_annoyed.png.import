@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6ayqwcryo0wb"
-path="res://.godot/imported/CLE_07_annoyed.png-0e2b7ca5caae1f2dea0f60f144d32930.ctex"
+path.bptc="res://.godot/imported/CLE_07_annoyed.png-0e2b7ca5caae1f2dea0f60f144d32930.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/CLE/CLE_07_annoyed.png"
-dest_files=["res://.godot/imported/CLE_07_annoyed.png-0e2b7ca5caae1f2dea0f60f144d32930.ctex"]
+dest_files=["res://.godot/imported/CLE_07_annoyed.png-0e2b7ca5caae1f2dea0f60f144d32930.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

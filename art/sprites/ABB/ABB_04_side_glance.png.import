@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnexoqhiglh60"
-path="res://.godot/imported/ABB_04_side_glance.png-557b5ef50d22b23d9f9a4364f4ef7a13.ctex"
+path.bptc="res://.godot/imported/ABB_04_side_glance.png-557b5ef50d22b23d9f9a4364f4ef7a13.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/ABB/ABB_04_side_glance.png"
-dest_files=["res://.godot/imported/ABB_04_side_glance.png-557b5ef50d22b23d9f9a4364f4ef7a13.ctex"]
+dest_files=["res://.godot/imported/ABB_04_side_glance.png-557b5ef50d22b23d9f9a4364f4ef7a13.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://speonb5ad3wg"
-path="res://.godot/imported/heart_monitor.png-e00b6dcf1d64319f5daf0748fec6cc41.ctex"
+path.bptc="res://.godot/imported/heart_monitor.png-e00b6dcf1d64319f5daf0748fec6cc41.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/infirmary/heart_monitor.png"
-dest_files=["res://.godot/imported/heart_monitor.png-e00b6dcf1d64319f5daf0748fec6cc41.ctex"]
+dest_files=["res://.godot/imported/heart_monitor.png-e00b6dcf1d64319f5daf0748fec6cc41.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

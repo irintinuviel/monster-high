@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://yeb4ci6worja"
-path="res://.godot/imported/locker_closed.png-9bab53161fc13d83366eb2be99c81a07.ctex"
+path.bptc="res://.godot/imported/locker_closed.png-9bab53161fc13d83366eb2be99c81a07.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/cutscenes/coffins/locker_closed.png"
-dest_files=["res://.godot/imported/locker_closed.png-9bab53161fc13d83366eb2be99c81a07.ctex"]
+dest_files=["res://.godot/imported/locker_closed.png-9bab53161fc13d83366eb2be99c81a07.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

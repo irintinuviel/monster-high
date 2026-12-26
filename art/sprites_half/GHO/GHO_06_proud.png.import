@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4im1k7rr51f4"
-path="res://.godot/imported/GHO_06_proud.png-23841b2e8cecfeeca2fa17d36e55feab.ctex"
+path.bptc="res://.godot/imported/GHO_06_proud.png-23841b2e8cecfeeca2fa17d36e55feab.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/GHO/GHO_06_proud.png"
-dest_files=["res://.godot/imported/GHO_06_proud.png-23841b2e8cecfeeca2fa17d36e55feab.ctex"]
+dest_files=["res://.godot/imported/GHO_06_proud.png-23841b2e8cecfeeca2fa17d36e55feab.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

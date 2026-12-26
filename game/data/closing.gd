@@ -70,7 +70,7 @@ const CLOSING := {
 					"ask": "Abbey guarded the only door. So how did the culprit get into the pool room?",
 					"narration": ["Abbey was guarding the only door, so nobody could just walk in.",
 						"But the culprit didn't walk. For the very first time in her life, she turned into a bat...",
-						"...and flew in through the vent that carries the damp air out of the pool."]},
+						"...and flew in through the vent grate in the bathrooms."]},
 			]},
 			{"panels": [
 				{"rect": Rect2(0.0, 0.0, 0.36, 1.0), "piece": "pipe",

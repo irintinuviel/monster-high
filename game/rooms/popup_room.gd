@@ -862,7 +862,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_knock(c, event.position)
 			else:
 				_click(c)
-	elif exit_room != "" and event.is_action_pressed("ui_cancel"):
+	elif exit_room != "" and Flow.is_leave_key(event):
 		get_viewport().set_input_as_handled()
 		_set_hover(null)
 		# zamknięte drzwi są zamknięte także dla Esc: wyjście innymi otwartymi drzwiami,
@@ -877,7 +877,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			Router.go_to(way, false, true)
 
 
-## Dokąd można wyjść przez Esc: exit_room, jeśli jego drzwi są otwarte, inaczej inne otwarte drzwi.
+## Dokąd można wyjść przez R (pad: B): exit_room, jeśli jego drzwi są otwarte, inaczej inne otwarte drzwi.
 func _open_exit() -> String:
 	var open_targets := []
 	var exit_locked := false

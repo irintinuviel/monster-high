@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://baepkt86g3x6g"
-path="res://.godot/imported/DEU_06_sad.png-d519cf0aa17cdc68a32a8f1b1c529e30.ctex"
+path.bptc="res://.godot/imported/DEU_06_sad.png-d519cf0aa17cdc68a32a8f1b1c529e30.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites_half/DEU/DEU_06_sad.png"
-dest_files=["res://.godot/imported/DEU_06_sad.png-d519cf0aa17cdc68a32a8f1b1c529e30.ctex"]
+dest_files=["res://.godot/imported/DEU_06_sad.png-d519cf0aa17cdc68a32a8f1b1c529e30.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

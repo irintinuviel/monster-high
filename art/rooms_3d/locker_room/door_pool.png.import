@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1dioam5nv3ro"
-path="res://.godot/imported/door_pool.png-c48df6d4d3ae63905b89946ecbd78f6f.ctex"
+path.bptc="res://.godot/imported/door_pool.png-c48df6d4d3ae63905b89946ecbd78f6f.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/locker_room/door_pool.png"
-dest_files=["res://.godot/imported/door_pool.png-c48df6d4d3ae63905b89946ecbd78f6f.ctex"]
+dest_files=["res://.godot/imported/door_pool.png-c48df6d4d3ae63905b89946ecbd78f6f.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

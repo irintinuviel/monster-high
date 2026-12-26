@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cydbbbbehueia"
-path="res://.godot/imported/box_front.png-97ceb3e09a7cf5b5ea31a8a729b35c28.ctex"
+path.bptc="res://.godot/imported/box_front.png-97ceb3e09a7cf5b5ea31a8a729b35c28.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/rooms_3d/school_shop/box_front.png"
-dest_files=["res://.godot/imported/box_front.png-97ceb3e09a7cf5b5ea31a8a729b35c28.ctex"]
+dest_files=["res://.godot/imported/box_front.png-97ceb3e09a7cf5b5ea31a8a729b35c28.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
