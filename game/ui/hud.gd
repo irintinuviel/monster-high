@@ -33,6 +33,7 @@ const PICK_CANCEL := "#cancel"
 
 ## Pory dnia: identyfikator -> [ikona, napis na tabliczce].
 const TIMES := {
+	"morning": ["res://art/ui/time_day.png", "MORNING"],
 	"day": ["res://art/ui/time_day.png", "DAYTIME"],
 	"evening": ["res://art/ui/time_evening.png", "EVENING"],
 	"night": ["res://art/ui/time_night.png", "NIGHTTIME"],
@@ -159,6 +160,7 @@ var _skull_off := Vector2.ZERO  # środek czaszki "dalej" względem prawego doln
 var _ui_hidden := false        # interfejs schowany w dialogu (H / środkowy przycisk myszy / R3)
 var _ui_hidden_nodes: Array = []
 var _ui_paused_before := false
+var _dlg_menu_pause := false       # dialog czeka na zamknięcie iCoffina / menu otwartego w trakcie rozmowy
 
 
 ## Skróty deweloperskie (F4-F11): tylko w wersji testowej i w trybie Demo - Free Roam
@@ -288,10 +290,33 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+## W trakcie zwykłego dialogu (bez animacji, rozprawy, planszy) można otworzyć iCoffin i menu
+## z zapisem - dialog wtedy czeka, a zapis wraca dokładnie do tej kwestii.
+func dialog_menu_ok() -> bool:
+	return Flow.mode == Flow.Mode.DIALOG and Dialogic.current_timeline != null and not Dialogic.paused \
+			and not _cutscene_on and not _trial_on and not overlay_open() and not _ui_hidden \
+			and Router.current_room_id != "" and not Router.is_busy()
+
+
+## Czy dialog czeka, bo gracz otworzył iCoffin / menu (wtedy wolno zapisać grę).
+func dialog_paused_for_menu() -> bool:
+	return _dlg_menu_pause
+
+
+func _pause_dialog_for_menu() -> void:
+	if not _dlg_menu_pause:
+		_dlg_menu_pause = true
+		Dialogic.paused = true
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _icoffin.is_open() or _machine.visible:
 		return          # skróty M / E nie otwierają nic pod iCoffinem
-	if event.is_action_pressed("open_icoffin") and _hotkeys_on and ICOFFIN.unlocked() and not overlay_open():
+	if event.is_action_pressed("open_icoffin") and ICOFFIN.unlocked() and not overlay_open() \
+			and (_hotkeys_on or dialog_menu_ok()):
+		get_viewport().set_input_as_handled()
+		if not _hotkeys_on:
+			_pause_dialog_for_menu()
 		toggle_icoffin()
 	elif event.is_action_pressed("open_map") and _hotkeys_on:
 		toggle_map()
@@ -306,8 +331,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_cancel") and overlay_open():
 		_map.hide()
 		_evidence.hide()
-	elif event.is_action_pressed("ui_cancel") and _hotkeys_on and not overlay_open() \
-			and Flow.mode == Flow.Mode.FREE and not Dialogic.current_timeline:
+	elif event.is_action_pressed("ui_cancel") and not overlay_open() \
+			and ((_hotkeys_on and Flow.mode == Flow.Mode.FREE and not Dialogic.current_timeline) or dialog_menu_ok()):
+		SaveGame.capture_scene()             # miniatura zapisu: kadr gry sprzed otwarcia menu
+		if Flow.mode == Flow.Mode.DIALOG:
+			_pause_dialog_for_menu()
 		# Esc w korytarzu i w pokojach: duże menu (zapis, backlog, opcje, powrót do tytułu).
 		# Z pokoju wychodzi się R (pad: B - pokój łapie go wcześniej).
 		get_viewport().set_input_as_handled()
@@ -317,6 +345,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	if _dlg_menu_pause and not _icoffin.is_open() and not menu_open() and not is_confirm_open():
+		_dlg_menu_pause = false            # iCoffin / menu zamknięte: dialog rusza dalej
+		Dialogic.paused = false
 	_loop_music()
 	_shake_step(delta)
 	_check_textbox()
@@ -435,9 +466,9 @@ func in_cutscene() -> bool:
 
 
 func _update_frame_parts() -> void:
-	_badge.visible = not _trial_on and not _cutscene_on
-	_trial_badge.visible = _trial_on and not _cutscene_on
-	_corner.visible = not _trial_on and not _cutscene_on     # na rozprawie bez głośnika z tytułem piosenki
+	_badge.visible = not _trial_on and not _cutscene_on and not _cg_on
+	_trial_badge.visible = _trial_on and not _cutscene_on and not _cg_on
+	_corner.visible = not _trial_on and not _cutscene_on and not _cg_on    # na rozprawie bez głośnika z tytułem piosenki
 
 
 func _draw_trial_badge() -> void:
@@ -1323,12 +1354,33 @@ class _RulesClicker extends Node:
 
 
 ## Plansza fazy rozdziału: "daily" (DAILY LIFE) albo "deadly" (DEADLY LIFE), game/ui/life_banner.gd.
+## Tytuł rozdziału bez osobnej planszy (bierze go plansza DAILY/DEADLY LIFE i plansza END).
+## Czy na ekranie jest pełnoekranowa ilustracja (wtedy bez sprite'ów postaci).
+func cg_on() -> bool:
+	return _cg_on
+
+
+func set_chapter_title(title: String, subtitle := "") -> void:
+	_last_chapter = title
+	_last_chapter_sub = subtitle
+
+
+## Tytuły rozdziałów - gdy sygnał "life" przyjdzie bez tytułu (np. po zapisie w edytorze Dialogica).
+const CHAPTER_TITLES := {"Chapter 1": "First Bite, Last Sunrise"}
+
+
 func life_banner(kind: String) -> void:
 	var paused_before: bool = Dialogic.paused
 	Dialogic.paused = true
+	# po planszy "Prologue End" pamiętany jest jeszcze prolog - baner rozdziału bierze wtedy numer rozdziału
+	var ch := _last_chapter
+	var sub := _last_chapter_sub
+	if ch == "" or ch == "Prologue":
+		ch = "Chapter " + str(int(get_chapter()))
+		sub = CHAPTER_TITLES.get(ch, "")
 	var b: CanvasLayer = load("res://game/ui/life_banner.gd").new()
 	get_tree().root.add_child(b)
-	await b.play(kind, _last_chapter if _last_chapter != "" else "Chapter " + str(int(get_chapter())), _last_chapter_sub)
+	await b.play(kind, ch, sub)
 	Dialogic.paused = paused_before
 
 
@@ -1845,6 +1897,7 @@ func _check_textbox() -> void:
 func _on_background_changed(info: Dictionary) -> void:
 	_cg_on = str(info.get("scene", "")) != "" or str(info.get("argument", "")) != ""
 	_update_bar()
+	_update_frame_parts()        # na ilustracji bez tabliczki rozdziału i głośnika z piosenką
 
 
 func _update_bar() -> void:

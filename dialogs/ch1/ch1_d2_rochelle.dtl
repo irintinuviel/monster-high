@@ -1,0 +1,35 @@
+# Scene 9 (optional): Rochelle and Toralei, main corridor
+[voice path="res://audio/voice/ROC/ROC_HALT.wav" volume="0.0" bus="Voice"]
+Rochelle (salute): Name, destination, and purpose of walking!
+leave --All--
+Frankie: Frankie. Breakfast. {p 0.3}Breakfast?
+[voice path="res://audio/voice/ROC/ROC_CORRECT.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): Correct. You may pass. I have patrolled all night. I heard two doors, two snores and, behind the door of Biteology, three frogs. Nobody was murdered. I had already filled in the form, so I will keep it for another day.
+Rochelle (neutral): And there were steps at the end of the dormitory, but there was nobody making them.
+leave --All--
+Frankie: Steps with nobody in them?
+[voice path="res://audio/voice/TOR/TOR_HEH.wav" volume="0.0" bus="Voice"]
+Toralei (neutral): She means her own echo. She weighs about the same as a church.
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_OCH!.wav" volume="0.0" bus="Voice"]
+Rochelle (shout): {angry}I weigh exactly what a lady of granite should weigh!
+[voice path="res://audio/voice/ROC/ROC_HMPH.wav" volume="0.0" bus="Voice"]
+Rochelle (rule): Also, I was not the one asleep on top of the lockers.
+leave --All--
+[voice path="res://audio/voice/TOR/TOR_UGH.wav" volume="0.0" bus="Voice"]
+Toralei (blush): I was thinking. With my eyes shut. Up high. Where dogs aren't.
+leave --All--
+Frankie: Whose doors were they?
+[voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): Lagoona, eleven o'clock. Flip-flops. Deuce, ten minutes to five. He goes to make the bread. He closes the door with both hands, so that nobody wakes up.
+leave --All--
+[voice path="res://audio/voice/TOR/TOR_SO.wav" volume="0.0" bus="Voice"]
+Toralei (arms_crossed): And how do I close mine?
+leave --All--
+Rochelle (neutral): ...With the handle.
+leave --All--
+[end_timeline]
+label again
+Rochelle (salute): You have already been cleared for breakfast, Frankie. Proceed.
+leave --All--
+[end_timeline]

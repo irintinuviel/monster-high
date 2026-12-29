@@ -10,8 +10,9 @@
 ##      (Yes / No; No = nic, tura zostaje), po Yes uczeń mówi jeszcze jedno zdanie
 ##   2. czarne tło: co robimy razem i "I feel like we grew a little closer together.", powrót do sceny
 ##   3. pytanie "Should I give X a present?" (tylko gdy gracz ma prezenty) i wybór prezentu
-##   4. reakcja na prezent; love / like / okay = długa rozmowa, potem fragment przyjaźni
-##      (+1 kawałek serca w Report Card); dislike / hate albo bez prezentu = koniec
+##   4. reakcja na prezent; love / like / okay = kolejny event i fragment przyjaźni
+##      (+1 kawałek serca w Report Card); dislike / hate albo bez prezentu = koniec,
+##      a tura i tak przepada
 ## Każde "Tak" na pierwsze pytanie zużywa jedną turę wolnego czasu.
 ##
 ## Dialogi: dialogs/freetime/ft_<imię małymi literami>.dtl, etykiety:
@@ -32,20 +33,22 @@ const CAST := ["Abbey", "Clawd", "Clawdeen", "Cleo", "Deuce", "Draculaura", "Gho
 		"Jackson", "Lagoona", "Operetta", "Rochelle", "Scarah", "Toralei"]
 
 const PREFS := {
-	"Abbey": {"love": ["snow_globe", "ice_skates", "mammoth_plush", "lagoona_frog_charm"], "like": ["bone_chess", "ice_pop", "tartan_scarf", "fluffy_earmuffs", "mountain_tea", "clawd_jacket"], "dislike": ["lace_parasol", "pop_cd", "fur_dryer"], "hate": ["hot_sauce", "space_heater"]},
-	"Clawd": {"love": ["raw_steak", "casketball", "bone_dumbbells"], "like": ["heart_locket", "cool_shades", "monster_cookbook", "coffin_bento"], "dislike": ["sewing_kit", "squeaky_bone", "flea_shampoo"], "hate": ["garlic_knots", "dog_treats"]},
-	"Clawdeen": {"love": ["fashion_sketchbook", "sewing_kit", "designer_clawbag", "clawd_jacket"], "like": ["raw_steak", "golden_scarab", "fur_dryer", "claw_polish", "gossip_mag", "lagoona_frog_charm", "operetta_pick"], "dislike": ["pocket_rulebook", "yarn_ball", "monstromi_keychain"], "hate": ["squeaky_bone", "rhinestone_collar"]},
-	"Cleo": {"love": ["golden_scarab", "linen_wraps", "jeweled_tiara"], "like": ["hand_mirror", "sphinx_figurine", "gossip_mag", "perfume", "lip_gloss", "lagoona_frog_charm"], "dislike": ["surf_wax", "casketball", "desert_sand"], "hate": ["dried_fish", "feeder_mice"]},
-	"Deuce": {"love": ["casketball", "monster_cookbook", "snake_shampoo", "clawd_jacket"], "like": ["raw_steak", "hot_sauce", "cool_shades", "chef_apron", "feeder_mice", "lagoona_frog_charm"], "dislike": ["pocket_rulebook", "fluffy_earmuffs", "sheet_music"], "hate": ["hand_mirror", "laser_pointer"]},
-	"Draculaura": {"love": ["lace_parasol", "heart_locket", "bat_plushie"], "like": ["pop_cd", "black_rose", "vegan_cupcakes", "sunscreen", "pink_bow"], "dislike": ["hand_mirror", "dried_fish", "feeder_mice"], "hate": ["garlic_knots", "raw_steak"]},
-	"Ghoulia": {"love": ["dead_fast_comic", "bone_chess", "graphing_calculator"], "like": ["chemistry_set", "pocket_rulebook", "brain_muffins", "owl_quill", "crossword_book", "lagoona_frog_charm"], "dislike": ["casketball", "pop_cd", "gossip_mag"], "hate": ["hot_sauce", "bone_dumbbells"]},
-	"Heath": {"love": ["hot_sauce", "box_of_matches", "firecrackers", "lagoona_frog_charm"], "like": ["garlic_knots", "casketball", "cool_shades", "space_heater", "clawd_jacket", "operetta_pick"], "dislike": ["snow_globe", "pocket_rulebook", "pink_bow"], "hate": ["ice_pop", "water_pistol"]},
-	"Jackson": {"love": ["chemistry_set", "argyle_bow_tie", "noise_headphones", "operetta_pick"], "like": ["dead_fast_comic", "bone_chess", "monster_cookbook", "lavender_tea", "crossword_book", "clawd_jacket"], "dislike": ["casketball", "rockabilly_vinyl", "drumsticks"], "hate": ["pop_cd", "firecrackers"]},
-	"Lagoona": {"love": ["surf_wax", "frog_plushie", "seaweed_salad"], "like": ["ice_pop", "cool_shades", "water_pistol", "singing_seashell", "coral_bracelet"], "dislike": ["hot_sauce", "fluffy_earmuffs", "fur_dryer"], "hate": ["dried_fish", "desert_sand"]},
-	"Operetta": {"love": ["rockabilly_vinyl", "black_rose", "vintage_microphone"], "like": ["sewing_kit", "hot_sauce", "drumsticks", "porcelain_mask", "sheet_music"], "dislike": ["lace_parasol", "pocket_rulebook", "candy_hearts"], "hate": ["pop_cd", "bagpipes"]},
-	"Rochelle": {"love": ["scaris_guide", "pocket_rulebook", "stone_polish"], "like": ["heart_locket", "black_rose", "eekffel_model", "crossword_book"], "dislike": ["yarn_ball", "firecrackers", "gossip_mag"], "hate": ["surf_wax", "pigeon_feed"]},
-	"Scarah": {"love": ["tartan_scarf", "fluffy_earmuffs", "shortbread_tin"], "like": ["bone_chess", "scaris_guide", "black_rose", "bagpipes", "lavender_tea"], "dislike": ["garlic_knots", "casketball", "firecrackers"], "hate": ["pop_cd", "gossip_mag"]},
-	"Toralei": {"love": ["dried_fish", "yarn_ball", "catnip_pouch"], "like": ["golden_scarab", "cool_shades", "laser_pointer", "rhinestone_collar", "monstromi_keychain", "operetta_pick"], "dislike": ["surf_wax", "frog_plushie", "water_pistol"], "hate": ["pocket_rulebook", "flea_shampoo"]},
+	"Abbey": {"love": ["yak_cheese", "snowboard_wax", "snow_globe", "lagoona_frog_charm"], "like": ["box_of_sushi", "geometry_set", "interesting_rock", "safety_whistle", "clawd_jacket"], "dislike": ["bottle_of_hot_sauce", "book_of_chat_up_lines", "theatre_mask"], "hate": ["hair_dryer", "electric_blanket"]},
+	"Clawd": {"love": ["rare_steak", "casketball", "tennis_ball"], "like": ["bag_of_fries", "fried_peanut_butter_and_banana_sandwich", "coconut_conditioner", "squeaky_dog_toy"], "dislike": ["vegan_cookbook", "second_place_medal", "smoke_alarm"], "hate": ["flea_collar", "fractions_for_beginners"]},
+	"Clawdeen": {"love": ["rare_steak", "fashion_magazine", "spool_of_gold_thread", "clawd_jacket"], "like": ["coconut_conditioner", "gold_bangle", "hair_dryer", "velvet_hair_bow", "lagoona_frog_charm", "operetta_pick"], "dislike": ["vegan_cookbook", "tennis_ball", "safety_whistle"], "hate": ["flea_collar", "second_hand_sweater"]},
+	"Cleo": {"love": ["bunch_of_grapes", "gold_bangle", "scented_candle"], "like": ["fashion_magazine", "pocket_mirror", "spool_of_gold_thread", "geometry_set", "lagoona_frog_charm"], "dislike": ["instant_noodles", "second_hand_sweater", "book_of_chat_up_lines"], "hate": ["second_place_medal", "blackout_sleep_mask"]},
+	"Deuce": {"love": ["jar_of_olives", "spare_sunglasses", "good_vegetable_peeler", "clawd_jacket"], "like": ["bottle_of_hot_sauce", "vegan_cookbook", "casketball", "chisel_set", "lagoona_frog_charm"], "dislike": ["school_rulebook", "squeaky_dog_toy", "worlds_okayest_chef_apron"], "hate": ["instant_noodles", "pocket_mirror"]},
+	"Draculaura": {"love": ["frilly_parasol", "velvet_hair_bow", "vegan_cookbook"], "like": ["bunch_of_grapes", "spare_sunglasses", "surprise_party_kit", "scented_candle"], "dislike": ["box_of_sushi", "pocket_mirror", "world_atlas"], "hate": ["rare_steak", "sunlamp"]},
+	"Ghoulia": {"love": ["bag_of_fries", "book_of_unsolved_puzzles", "deadfast_comic"], "like": ["chemistry_set", "fact_or_fib", "geometry_set", "world_atlas", "lagoona_frog_charm"], "dislike": ["dodgeball", "fortune_cards", "smoke_alarm"], "hate": ["surprise_party_kit", "stopped_watch"]},
+	"Heath": {"love": ["bag_of_marshmallows", "bottle_of_hot_sauce", "book_of_chat_up_lines", "lagoona_frog_charm"], "like": ["pocket_mirror", "firecrackers", "snowboard_wax", "worlds_okayest_chef_apron", "clawd_jacket", "operetta_pick"], "dislike": ["geometry_set", "swimming_goggles", "scented_candle"], "hate": ["pocket_fire_extinguisher", "smoke_alarm"]},
+	"Jackson": {"love": ["macaroni_and_cheese", "chemistry_set", "fountain_pen", "operetta_pick"], "like": ["second_hand_sweater", "book_of_unsolved_puzzles", "deadfast_comic", "casketball", "clawd_jacket"], "dislike": ["vintage_record", "dodgeball", "stopped_watch"], "hate": ["party_mixtape", "wireless_speaker"]},
+	"Lagoona": {"love": ["box_of_sushi", "seaweed_hand_cream", "piece_of_sea_glass"], "like": ["pot_of_herbal_tea", "frilly_parasol", "swimming_goggles", "bag_of_birdseed"], "dislike": ["hair_dryer", "interesting_rock", "sunlamp"], "hate": ["chlorine_tablets", "six_pack_rings"]},
+	"Operetta": {"love": ["fried_peanut_butter_and_banana_sandwich", "blank_music_book", "vintage_record"], "like": ["hair_dryer", "spare_sunglasses", "party_mixtape", "theatre_mask"], "dislike": ["any_accent_in_a_day", "chemistry_set", "pair_of_earmuffs"], "hate": ["school_rulebook", "easy_listening_album"]},
+	"Rochelle": {"love": ["hard_rock_candy", "chisel_set", "safety_whistle"], "like": ["school_rulebook", "interesting_rock", "pocket_fire_extinguisher", "smoke_alarm"], "dislike": ["somebodys_lost_diary", "surprise_party_kit", "swimming_goggles"], "hate": ["firecrackers", "bag_of_birdseed"]},
+	"Scarah": {"love": ["flask_of_coddie", "book_of_folk_tales", "pair_of_earmuffs"], "like": ["pot_of_herbal_tea", "blank_music_book", "blackout_sleep_mask", "piece_of_sea_glass"], "dislike": ["somebodys_lost_diary", "wireless_speaker", "safety_whistle"], "hate": ["any_accent_in_a_day", "fortune_cards"]},
+	"Toralei": {"love": ["tin_of_anchovies", "ball_of_string", "electric_blanket"], "like": ["vanilla_milkshake", "somebodys_lost_diary", "theatre_mask", "blackout_sleep_mask", "operetta_pick"], "dislike": ["geometry_set", "tennis_ball", "safety_whistle"], "hate": ["flea_collar", "squeaky_dog_toy"]},
+	"Spectra": {"love": ["angel_food_cake", "somebodys_lost_diary", "typewriter_ribbon"], "like": ["book_of_folk_tales", "fountain_pen", "fortune_cards", "scented_candle"], "dislike": ["gold_bangle", "geometry_set", "dodgeball"], "hate": ["fact_or_fib", "length_of_chain"]},
+	"Holt": {"love": ["extra_hot_wings", "party_mixtape", "wireless_speaker"], "like": ["bottle_of_hot_sauce", "vintage_record", "firecrackers", "length_of_chain"], "dislike": ["second_hand_sweater", "fountain_pen", "school_rulebook"], "hate": ["easy_listening_album", "pair_of_earmuffs"]},
 }
 
 
@@ -58,7 +61,8 @@ static func rating(who: String, present_id: String) -> String:
 	return "okay"
 
 
-## Czy reakcja otwiera wspólny czas (okay i lepiej).
+## Czy reakcja otwiera event (okay i lepiej). Nie lubi / nienawidzi: bez eventu
+## i bez fragmentu przyjaźni, a tura wolnego czasu i tak przepada.
 static func opens_hangout(r: String) -> bool:
 	return r in ["love", "like", "okay"]
 

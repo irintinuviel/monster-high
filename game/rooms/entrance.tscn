@@ -42,7 +42,7 @@ offset = Vector2(-775.0, -2738.0)
 script = ExtResource("npc")
 label = "Rochelle"
 timeline = "talk_rochelle"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Ghoulia" type="Sprite2D" parent="Characters"]
 position = Vector2(1127, 1042)
@@ -53,7 +53,7 @@ offset = Vector2(-781.0, -2716.0)
 script = ExtResource("npc")
 label = "Ghoulia"
 timeline = "talk_ghoulia"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Toralei" type="Sprite2D" parent="Characters"]
 position = Vector2(1842, 1042)
@@ -64,7 +64,7 @@ offset = Vector2(-747.0, -2738)
 script = ExtResource("npc")
 label = "Toralei"
 timeline = "talk_toralei"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Lagoona" type="Sprite2D" parent="Characters"]
 position = Vector2(346, 1280)
@@ -75,7 +75,7 @@ offset = Vector2(-859.0, -2752.0)
 script = ExtResource("npc")
 label = "Lagoona"
 timeline = "talk_lagoona"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Operetta" type="Sprite2D" parent="Characters"]
 position = Vector2(726, 1280)
@@ -86,7 +86,7 @@ offset = Vector2(-770.0, -2724.0)
 script = ExtResource("npc")
 label = "Operetta"
 timeline = "talk_operetta"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Jackson" type="Sprite2D" parent="Characters"]
 position = Vector2(1366, 1280)
@@ -97,7 +97,7 @@ offset = Vector2(-862.0, -2734)
 script = ExtResource("npc")
 label = "Jackson"
 timeline = "talk_jackson"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Heath" type="Sprite2D" parent="Characters"]
 position = Vector2(1946, 1280)
@@ -108,7 +108,7 @@ offset = Vector2(-782.0, -2744.0)
 script = ExtResource("npc")
 label = "Heath"
 timeline = "talk_heath"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Scarah" type="Sprite2D" parent="Characters"]
 position = Vector2(2467, 1280)
@@ -119,7 +119,7 @@ offset = Vector2(-732.0, -2752.0)
 script = ExtResource("npc")
 label = "Scarah"
 timeline = "talk_scarah"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Clawd" type="Sprite2D" parent="Characters"]
 position = Vector2(153, 1604)
@@ -130,7 +130,7 @@ offset = Vector2(-853.3, -2694)
 script = ExtResource("npc")
 label = "Clawd"
 timeline = "talk_clawd"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Clawdeen" type="Sprite2D" parent="Characters"]
 position = Vector2(517, 1604)
@@ -141,7 +141,7 @@ offset = Vector2(-528.5, -3310)
 script = ExtResource("npc")
 label = "Clawdeen"
 timeline = "talk_clawdeen"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Cleo" type="Sprite2D" parent="Characters"]
 position = Vector2(964, 1604)
@@ -152,7 +152,7 @@ offset = Vector2(-874.2, -2700.0)
 script = ExtResource("npc")
 label = "Cleo"
 timeline = "talk_cleo"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Deuce" type="Sprite2D" parent="Characters"]
 position = Vector2(1663, 1604)
@@ -163,7 +163,7 @@ offset = Vector2(-867.8, -2676)
 script = ExtResource("npc")
 label = "Deuce"
 timeline = "talk_deuce"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Draculaura" type="Sprite2D" parent="Characters"]
 position = Vector2(2169, 1604)
@@ -174,7 +174,7 @@ offset = Vector2(-995.0, -2752)
 script = ExtResource("npc")
 label = "Draculaura"
 timeline = "talk_draculaura"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"
 
 [node name="Abbey" type="Sprite2D" parent="Characters"]
 position = Vector2(2727, 1604)
@@ -185,4 +185,4 @@ offset = Vector2(-884.0, -2746.0)
 script = ExtResource("npc")
 label = "Abbey"
 timeline = "talk_abbey"
-show_if = "!ch0.w_prologu"
+show_if = "!ch0.w_prologu&!ch0.zebranie"

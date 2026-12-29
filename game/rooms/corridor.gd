@@ -137,7 +137,7 @@ func _ready() -> void:
 		_build_geometry()
 		return
 	Hud.set_room_name(display_name)
-	Router.play_room_music(music)
+	Router.play_room_music(music, true)
 	_build_environment()
 	CorridorProps.water_materials.clear()
 	_build_geometry()
@@ -189,6 +189,105 @@ func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
+# ---------- kamera rozmowy (jak w DRV3) ----------
+# Gdy mówi postać stojąca w korytarzu: Frankie odwraca się do niej, widok się przybliża,
+# tło rozmywa, a jej figurka chowa się pod portretem. Przy zmianie mówiącego kamera
+# obraca się do nowej osoby.
+
+const TALK_FOV := 50.0             # kąt widzenia w rozmowie (zwykły: 70)
+const TALK_DIST := 1.6             # z jakiej odległości (m) Frankie stoi naprzeciw rozmówcy
+const TALK_BLUR := 7.0             # promień rozmycia tła w px (ekran 1080p)
+const TALK_CHEST := 1.25           # na jakiej wysokości (m) kamera celuje w postać
+const WIDE_BLUR := preload("res://game/rooms/wide_blur.gdshader")
+var _tc_on := false
+var _tc_target: Node3D             # postać, na którą patrzy kamera
+var _tc_hidden: Node3D             # figurka mówiącego (schowana pod portretem)
+var _tc_blur: ShaderMaterial
+var _tc_rect: ColorRect
+
+
+func _build_talk_cam() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = -1                   # nad korytarzem 3D, pod portretami i oknem dialogu
+	add_child(layer)
+	_tc_rect = ColorRect.new()
+	_tc_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_tc_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tc_blur = ShaderMaterial.new()
+	_tc_blur.shader = WIDE_BLUR
+	_tc_blur.set_shader_parameter("radius", 0.0)
+	_tc_blur.set_shader_parameter("light", 1.0)
+	_tc_rect.material = _tc_blur
+	_tc_rect.visible = false
+	layer.add_child(_tc_rect)
+	Dialogic.event_handled.connect(_on_talk_event)
+	Dialogic.timeline_ended.connect(_end_talk_cam)
+
+
+## Postać o tym imieniu stojąca teraz w korytarzu (także w odcinkach sieci korytarzy).
+func _npc_node(who: String) -> Node3D:
+	for n in find_children("npc_*", "Node3D", true, false):
+		if n.has_meta("npc_who") and str(n.get_meta("npc_who")) == who and n.is_visible_in_tree():
+			return n
+	if _tc_hidden and str(_tc_hidden.get_meta("npc_who")) == who:
+		return _tc_hidden
+	return null
+
+
+func _on_talk_event(ev: DialogicEvent) -> void:
+	if not is_inside_tree() or not (ev is DialogicTextEvent) or ev.character == null or Hud.cg_on():
+		return
+	var n := _npc_node(ev.character.get_identifier())
+	if n == null:
+		n = _npc_node(ev.character.get_character_name())
+	if n == null:
+		return                         # mówi ktoś, kogo tu nie ma (albo Frankie): kamera zostaje
+	_tc_on = true
+	_tc_target = n
+	if _tc_hidden != n:
+		_show_npc_sprite(_tc_hidden, true)
+		_tc_hidden = n
+		_show_npc_sprite(n, false)
+
+
+func _show_npc_sprite(n: Node3D, on: bool) -> void:
+	if n and is_instance_valid(n):
+		for c in n.get_children():
+			if c is Sprite3D or c is MeshInstance3D:
+				c.visible = on
+
+
+func _end_talk_cam() -> void:
+	if not _tc_on:
+		return
+	_tc_on = false
+	_show_npc_sprite(_tc_hidden, true)
+	_tc_hidden = null
+	_tc_target = null
+
+
+func _update_talk_cam(delta: float) -> void:
+	if _cam == null or _tc_rect == null:
+		return
+	var k := 1.0 - exp(-6.0 * delta)
+	_cam.fov = lerpf(_cam.fov, TALK_FOV if _tc_on else 70.0, k)
+	if _tc_on and is_instance_valid(_tc_target):
+		var aim := _tc_target.global_position + Vector3(0, TALK_CHEST, 0)
+		var d := aim - _head.global_position
+		var yaw := atan2(-d.x, -d.z)
+		var pitch := atan2(d.y, Vector2(d.x, d.z).length())
+		_player.rotation.y = lerp_angle(_player.rotation.y, yaw, k)
+		_head.rotation.x = lerpf(_head.rotation.x, pitch, k)
+		# kamera podchodzi do rozmówcy, jakby Frankie stała naprzeciw niej
+		var step := maxf(d.length() - TALK_DIST, 0.0)
+		_cam.position.z = lerpf(_cam.position.z, -step, k)
+	else:
+		_cam.position.z = lerpf(_cam.position.z, 0.0, k)
+	var blur := clampf((70.0 - _cam.fov) / (70.0 - TALK_FOV), 0.0, 1.0) * TALK_BLUR
+	_tc_blur.set_shader_parameter("radius", blur)
+	_tc_rect.visible = blur > 0.05
+
+
 # ---------- sterowanie ----------
 
 func _can_move() -> bool:
@@ -196,6 +295,7 @@ func _can_move() -> bool:
 
 
 func _process(delta: float) -> void:
+	_update_talk_cam(delta)
 	for m in CorridorProps.water_materials:            # woda w fontannach powoli faluje
 		m.uv1_offset += Vector3(delta * 0.04, delta * 0.025, 0)
 	if not _torches.is_empty():                        # pochodnie w katakumbach migoczą
@@ -355,8 +455,11 @@ func ray_npc() -> Node3D:
 func _talk(npc: Node3D) -> void:
 	_set_door_glow(npc, false)
 	_aimed = null
-	Sfx.play_item_click()
+	Sfx.play("talk")
 	var who := str(npc.get_meta("npc_who"))
+	if Flow.is_hangout_target(who):
+		Flow.hang_out(who)              # wolny czas: spędzanie czasu i prezent (jak w pokojach)
+		return
 	var key := "%s/%s" % [str(npc.get_meta("npc_room")), who]
 	var again_label := str(npc.get_meta("npc_again"))
 	var again := GameState.examined.has(key) and again_label != ""
@@ -403,6 +506,9 @@ const NPC_TINT := Color(0.86, 0.82, 0.94)
 
 ## Postacie jako płaskie figury zwrócone do gracza; kliknięcie = rozmowa (_talk).
 func _build_npcs() -> void:
+	# samodzielny korytarz (np. akademik) bierze postacie z story_cast.gd po swoim room_id
+	if npcs.is_empty() and not segment_mode:
+		npcs.assign(STORY_CAST.CAST.get(room_id, []))
 	for e in npcs:
 		var who: String = e.get("who", "")
 		var tex := STORY_CAST.texture(who)
@@ -1662,6 +1768,7 @@ func _place_at_previous_door() -> void:
 
 
 func _build_ui() -> void:
+	_build_talk_cam()
 	var layer := CanvasLayer.new()
 	layer.layer = 4
 	add_child(layer)

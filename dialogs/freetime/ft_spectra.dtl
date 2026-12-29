@@ -1,0 +1,103 @@
+## Wolny czas: Spectra. Eventy ze scenariusza (talk1..talk5).
+## Uwaga: Spectra nie ma jeszcze greet/together/gift_ask ani prezentów i nie jest w GIFTS.CAST.
+[end_timeline]
+label talk1
+# Event 1. Sources
+[voice path="res://audio/voice/SPE/SPE_I_SEE.wav" volume="0.0" bus="Voice"]
+Spectra (polite): May I ask you something, for the record? There isn't a record. I just like saying it.
+Frankie: Go on.
+[voice path="res://audio/voice/SPE/SPE_I_SMELL_A_SCOOP.wav" volume="0.0" bus="Voice"]
+Spectra (curious): What do you do if you find a notebook in your own desk, and it's full of notes about people you've never met? Which one snores. Who's in love. Who cries in the girls' bathroom on Thursdays.
+Frankie: I'd ask who wrote it.
+[voice path="res://audio/voice/SPE/SPE_AS_SUCH.wav" volume="0.0" bus="Voice"]
+Spectra (neutral): I did. I compared the writing.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: And?
+Spectra (neutral): And I'm afraid I've lost the notebook. Isn't that a shame? I do make things up, you know. It says so on my card.
+Frankie: Was there anything in it about me?
+Spectra (polite): Only one line. "Hums when she sews." It was underlined.
+Frankie: But we've only just met!
+Spectra (neutral): Yes. That's what I thought, too.
+She smiles. She's fading at the edges. I don't think she's lost it at all.
+leave --All--
+[end_timeline]
+label talk2
+# Event 2. Headlines
+[voice path="res://audio/voice/SPE/SPE_ISNT_IT_TRUE.wav" volume="0.0" bus="Voice"]
+Spectra (curious): "Stitched Student in Sandwich Scandal."
+[voice path="res://audio/voice/FRA/FRA_HEY_WAIT.wav" volume="0.0" bus="Voice"]
+Frankie: I only ate a sandwich!
+Spectra (polite): It was somebody's.
+Frankie: Whose?
+Spectra (neutral): I'm still filling that in.
+Frankie: But what if it was mine?
+Spectra (curious): "Stitched Student Robs Herself." Oh, that's much better. People will read that twice.
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+Frankie: Do you ever write what actually happened?
+Spectra (neutral): I start with it.
+Frankie: And when do you stop?
+Spectra (polite): When it's good. The truth's so badly built, you see. It's got no middle, and people leave before the end.
+Frankie: Maybe that's the interesting bit.
+Spectra (curious): "People Leave Before the End." ...Oh, no. That one's sad. I'll give them a horse.
+leave --All--
+[end_timeline]
+label talk3
+# Event 3. A Small Spark
+# [FRANKIE holds out her hand. SPECTRA looks at it for a long time.]
+Spectra (polite): I'd love to. But I'll go through. I always do, with people. Cups are easy. Cups don't flinch.
+Frankie: What does it feel like?
+Spectra (neutral): Like walking through somebody else's house while they're asleep.
+Frankie: You can try with me. I don't flinch. I'm mostly spare parts.
+# [SPECTRA's hand passes into FRANKIE's. SFX: a small, bright crackle.]
+[voice path="res://audio/voice/SPE/SPE_SCARED.wav" volume="0.0" bus="Voice"]
+Spectra (scared): ...Oh!
+[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
+Frankie: Sorry! That's just static!
+Spectra (curious): I felt that. It was warm. Do it again. For the record.
+# [SFX: the crackle again.]
+Frankie: Does it hurt?
+Spectra (neutral): No. It's like being out in the cold for ages, and then somebody says your name.
+Spectra (sad): I'd forgotten that I've got edges.
+leave --All--
+[end_timeline]
+label talk4
+# Event 4. Corrections
+# [UI: a thick pile of small grey envelopes, tied up with string. Each one has a name on it.]
+Frankie: You've got a lot of post.
+[voice path="res://audio/voice/SPE/SPE_SORRY.wav" volume="0.0" bus="Voice"]
+Spectra (sad): They're corrections. "Dear Miss Webb, you weren't raised by geese. I'm sorry I said so. It fitted."
+Frankie: How many are there?
+Spectra (neutral): A hundred and forty.
+Frankie: Did you send any of them?
+Spectra (sad): I write them so nicely. And then I think, if she reads it, she'll know that it was me. So far she only thinks that it was somebody.
+Frankie: Why do you make things up, if you're sorry afterwards?
+Spectra (neutral): There's always a hole in the story. And I can't bear holes. I have to put something in.
+Spectra (sad): I think it's because I'm mostly hole myself.
+Frankie: Maybe she'd like to know that somebody's sorry.
+# [SPECTRA takes the top envelope off the pile. She doesn't post it. But she doesn't put it back.]
+leave --All--
+[end_timeline]
+label talk5
+# Event 5. Exclusive (from Chapter 2)
+Spectra (neutral): I'd like to try something new. Tell me one true thing. I'll print it exactly as you say it.
+Frankie: Any true thing?
+Spectra (curious): The biggest one you've got.
+# [FRANKIE thinks about it for a long time.]
+Frankie: I liked the sandwich.
+# [SPECTRA writes it down. She waits. Her pencil twitches.]
+Spectra (polite): It's a bit short. Was there perhaps a stranger near the sandwich?
+Frankie: No.
+[voice path="res://audio/voice/SPE/SPE_HOWDYOU_FEEL.wav" volume="0.0" bus="Voice"]
+Spectra (neutral): A storm?
+Frankie: It was just nice.
+# [Pause. SPECTRA puts the pencil down.]
+Spectra (neutral): ...How restful. There's nothing to hold up.
+Frankie: What's the headline?
+[voice path="res://audio/voice/SPE/SPE_I_SEE.wav" volume="0.0" bus="Voice"]
+Spectra (polite): "Sandwich."
+She says it so carefully. As if it was made of glass.
+leave --All--
+[end_timeline]
+label talk
+leave --All--
+[end_timeline]

@@ -121,7 +121,7 @@ func _ready() -> void:
 		c.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(s.yaw)), s.pos)
 		add_child(c)
 		_segs.append(c)
-	Router.play_room_music(music)
+	Router.play_room_music(music, true)
 	_build_environment()
 	_build_player()
 	_build_ui()

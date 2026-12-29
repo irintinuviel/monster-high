@@ -9,6 +9,14 @@
 ## Pierwsza pasująca reguła wygrywa.
 
 const LOCKS := [
+	# ROZDZIAŁ 1, po scenie 2: Frankie idzie sama z auli do swojego pokoju w akademiku
+	{"if": "ch1.akademik", "timeline": "ch1_go_dorm_locked",
+		"allow": ["aula", "hall_west", "hall_north", "hall_east", "hall_south", "dorms",
+			"dorm_frankie"]},
+	# ROZDZIAŁ 1, dzień 2 rano (scena 9): tylko korytarze, pokój Frankie i Creepateria
+	{"if": "ch1.d2_rano", "timeline": "ch1_d2_locked",
+		"allow": ["entrance", "hall_west", "hall_north", "hall_east", "hall_south", "dorms",
+			"dorm_frankie", "creepateria"]},
 	# PROLOG: przebudzenie w Biteology - najpierw rozmowa z Draculaurą
 	{"if": "ch0.w_prologu&!ch0.wyjscie_z_klasy", "timeline": "pro_bite_door", "allow": ["biteology"]},
 	# PROLOG: tylko parter; akademik, katakumby i piętra dopiero po ceremonii

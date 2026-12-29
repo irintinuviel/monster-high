@@ -183,6 +183,7 @@ var _view := 0.8
 var _orbit := 0.3
 var _orbit_right := -1.0           # osobny zasięg w prawo (gdy < 0: jak _orbit)
 var _look_down := 1.0               # jak daleko (0..1) widok może zjechać w dół
+var _look_left := 1.0               # jak daleko (0..1) widok może się wychylić w lewo
 var _walls := []
 var _items := []
 var _sizes := {}
@@ -195,10 +196,24 @@ var _hover: Card
 var _look := Vector2.ZERO
 var _busy := false
 
+# ---------- kamera rozmowy (jak w DRV3) ----------
+# Gdy w pokoju mówi postać, która tu stoi: widok przybliża się i przesuwa na nią,
+# tło się rozmywa, a jej mała figurka chowa się pod portretem. Przy zmianie mówiącego
+# kamera przesuwa się na bok, tam, gdzie stoi nowa osoba.
+const TALK_ZOOM := 0.42            # jaka część zwykłego kadru zostaje (mniej = bliżej)
+const TALK_BLUR := 7.0             # promień rozmycia tła w px (ekran 1080p)
+const WIDE_BLUR := preload("res://game/rooms/wide_blur.gdshader")
+var _zoom := 1.0
+var _talk := false                 # trwa rozmowa z postacią z tego pokoju
+var _talk_look := Vector2.ZERO
+var _talk_hidden: Card             # figurka mówiącego (schowana pod portretem)
+var _blur_mat: ShaderMaterial
+var _blur_rect: ColorRect
+
 
 func _ready() -> void:
 	Hud.set_room_name(display_name)
-	Router.play_room_music(music)
+	Router.play_room_music(music, true)     # pokoje grają to samo co korytarze (ten sam utwór gra dalej)
 	_load_data()
 	_build_shell()
 	for it in _items:
@@ -214,6 +229,9 @@ func _ready() -> void:
 		Flow._on_timeline_ended()
 	_refresh()
 	Dialogic.VAR.variable_changed.connect(_on_variable_changed)
+	_build_talk_blur()
+	Dialogic.event_handled.connect(_on_dialog_event)
+	Dialogic.timeline_ended.connect(_end_talk)
 	await _assemble()
 	if first_visit_timeline != "" and not _visited.has(room_id) and Flow.mode == Flow.Mode.FREE:
 		_visited[room_id] = true
@@ -230,6 +248,7 @@ func _load_data() -> void:
 	_view = d.view
 	_orbit = d.orbit
 	_look_down = d.get("look_down", 1.0)
+	_look_left = d.get("look_left", 1.0)
 	_orbit_right = d.get("orbit_right", -1.0)
 	_walls = d.walls
 	_items = d.items
@@ -254,7 +273,7 @@ func _on_variable_changed(_info: Dictionary) -> void:
 ## Pokazuje i chowa przedmioty zależnie od zmiennych fabularnych (show_if).
 func _refresh() -> void:
 	for c in _cards:
-		c.root.visible = GameState.check(c.show_if)
+		c.root.visible = GameState.check(c.show_if) and c != _talk_hidden
 		for sh in c.shadows:
 			sh.visible = c.root.visible
 
@@ -643,12 +662,14 @@ func _active() -> bool:
 func _process(delta: float) -> void:
 	_update_scan(delta)
 	var mouse := get_viewport().get_mouse_position()
-	if _active():
+	_update_talk(delta)
+	if _active() and not _talk:
 		var view := get_viewport().get_visible_rect().size
 		var want := (mouse / view * 2.0 - Vector2.ONE).clamp(-Vector2.ONE, Vector2.ONE)
 		_look = _look.lerp(want, 1.0 - exp(-4.0 * delta))
 		_update_camera(_look)
-	_set_hover(_card_at(mouse) if _active() and not Hud.mouse_over_ui() else null)
+	var under := _card_at(mouse) if _active() and not Hud.mouse_over_ui() else null
+	_set_hover(under if under and not under.knock else null)   # drobiazgi: bez łapki i nazwy
 	# tryb skanowania: znaczniki na przedmiotach (postacie nie)
 	if _scan_marks == null:
 		var layer := CanvasLayer.new()
@@ -757,8 +778,9 @@ func _draw_scan_marks() -> void:
 ## Widok przesuwa się po obrazie, a kamera jednocześnie lekko krąży, co daje głębię.
 func _update_camera(look: Vector2) -> void:
 	look.y = minf(look.y, _look_down)
+	look.x = maxf(look.x, -_look_left)
 	var near := 0.1
-	var view := _img * _view
+	var view := _img * _view * _zoom
 	var slack := (_img - view) / 2.0 - Vector2(85, 35)      # zapas na ruch kamery przy krawędziach
 	var orb := _orbit_right if look.x > 0.0 and _orbit_right >= 0.0 else _orbit
 	_cam.position = Vector3(look.x * orb, -look.y * ORBIT_Y, 0)
@@ -812,6 +834,20 @@ func _exit_tree() -> void:
 
 # ---------- drobiazgi do strącania (jak w Danganronpie V3) ----------
 
+## Uderzenie w punkt ekranu: trafiony drobiazg podskakuje, inaczej dźwięk pudła.
+func _slap(pos: Vector2) -> void:
+	var c := _card_at(pos)
+	if c and c.knock:
+		_knock(c, pos)
+	else:
+		Sfx.play("object_miss")
+
+
+## E albo Spacja na klawiaturze, RB na padzie (pad wysyła wtedy PageDown).
+func _is_slap_key(event: InputEvent) -> bool:
+	return event is InputEventKey and event.pressed and not event.echo \
+		and event.physical_keycode in [KEY_E, KEY_SPACE, KEY_PAGEDOWN]
+
 const KNOCK_PER_COIN := 5               # co tyle różnych strąconych drobiazgów (w rozdziale) jedna moneta
 
 ## Przedmiot podskakuje, przechyla się i spada z powrotem na miejsce. Liczy się pierwsze
@@ -823,8 +859,7 @@ func _knock(c: Card, screen: Vector2) -> void:
 	var key := "knock/%s/%s/%s" % [Hud.get_chapter(), room_id, c.id]
 	var first := not GameState.examined.has(key)
 	GameState.examined[key] = true
-	if Sfx.play("object_knock") == null:
-		Sfx.play_item_click()
+	Sfx.play("object_knock")
 	var root := c.root
 	var base := root.position
 	var side := 1.0 if randf() < 0.5 else -1.0
@@ -854,14 +889,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var c := _card_at(event.position)
-		if c:
+		if c and not c.knock:                # drobiazgów do strącania nie klika się myszą
 			get_viewport().set_input_as_handled()
 			if c.npc:
 				_shoot(c, event.position)
-			elif c.knock:
-				_knock(c, event.position)
 			else:
 				_click(c)
+	elif _is_slap_key(event):
+		# uderzenie jak w DRV3: E / Spacja (pad: RB) w miejscu kursora
+		get_viewport().set_input_as_handled()
+		_slap(get_viewport().get_mouse_position())
 	elif exit_room != "" and Flow.is_leave_key(event):
 		get_viewport().set_input_as_handled()
 		_set_hover(null)
@@ -916,6 +953,15 @@ func _click(c: Card) -> void:
 		Router.go_to(c.target, false, true)
 		return
 	_busy = true
+	var key := "%s/%s" % [room_id, c.id]
+	var t := c.timeline
+	if GameState.examined.has(key) and c.timeline_repeat != "":
+		t = c.timeline_repeat
+	var story_lock := GameState.room_lock(c.target) if c.kind == "door" else ""
+	if story_lock != "" and not (c.locked_if != "" and GameState.check(c.locked_if)):
+		t = story_lock                      # zamknięte przez fabułę: kwestia z story_locks.gd
+	# przedmiot bez dialogu: osobny dźwięk (slot "examine_empty"), nie zwykłe "examine"
+	var has_talk := t != "" or c.action != ""
 	var tw := create_tween()
 	if c.kind == "door" and c.target != "": # zamknięte drzwi: szarpnięcie
 		Sfx.play("door_locked")
@@ -923,32 +969,107 @@ func _click(c: Card) -> void:
 		for a in [0.02, -0.02, 0.015, 0.0]:
 			tw.tween_property(c.root, "position:x", x + a, 0.05)
 	elif c.kind in ["ground", "door"] or c.still:   # część tła albo "still": tylko błysk
-		Sfx.play_item_click()
+		_item_sound(has_talk)
 		tw.tween_method(func(v): c.mat.set_shader_parameter("flash", v), 0.35, 0.0, 0.2)
 	else:
-		Sfx.play_item_click()
+		_item_sound(has_talk)
 		for a in [0.06, -0.04, 0.0]:
 			tw.tween_property(c.root, "rotation:z", a, 0.07).set_trans(Tween.TRANS_SINE)
 	await tw.finished
 	_busy = false
-	var key := "%s/%s" % [room_id, c.id]
 	if c.action == "present_machine":
 		GameState.examined[key] = true
 		Hud.open_present_machine()
 		return
-	var t := c.timeline
-	if GameState.examined.has(key) and c.timeline_repeat != "":
-		t = c.timeline_repeat
-	var story_lock := GameState.room_lock(c.target) if c.kind == "door" else ""
-	if story_lock != "" and not (c.locked_if != "" and GameState.check(c.locked_if)):
-		t = story_lock                      # zamknięte przez fabułę: kwestia z story_locks.gd
 	GameState.first_look(key, t != "")
 	if t != "":
 		Flow.play(t)
 
 
+func _item_sound(has_talk: bool) -> void:
+	if has_talk:
+		Sfx.play_item_click()
+	else:
+		Sfx.play("examine_empty")
+
+
+# ---------- kamera rozmowy ----------
+
+func _build_talk_blur() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = -1                     # nad pokojem 3D, pod portretami i oknem dialogu
+	add_child(layer)
+	_blur_rect = ColorRect.new()
+	_blur_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_blur_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_blur_mat = ShaderMaterial.new()
+	_blur_mat.shader = WIDE_BLUR
+	_blur_mat.set_shader_parameter("radius", 0.0)
+	_blur_mat.set_shader_parameter("light", 1.0)
+	_blur_rect.material = _blur_mat
+	_blur_rect.visible = false
+	layer.add_child(_blur_rect)
+
+
+## Postać w tym pokoju o tym imieniu (null, gdy jej tu nie ma).
+func _npc_card(who: String) -> Card:
+	for c in _cards:
+		if c.npc and c.npc.label == who and GameState.check(c.show_if):
+			return c
+	return null
+
+
+func _on_dialog_event(ev: DialogicEvent) -> void:
+	if not is_inside_tree() or not (ev is DialogicTextEvent) or ev.character == null:
+		return
+	if Hud.cg_on():
+		return
+	var c := _npc_card(ev.character.get_identifier())
+	if c == null:
+		c = _npc_card(ev.character.get_character_name())
+	if c == null:
+		return                           # mówi ktoś, kogo tu nie ma (albo Frankie): kamera zostaje
+	_talk = true
+	_talk_look = _aim_at(c)
+	if _talk_hidden != c:
+		_talk_hidden = c
+		_refresh()
+
+
+## Ustawienie kamery (look), przy którym postać stoi na środku przybliżonego kadru.
+func _aim_at(c: Card) -> Vector2:
+	var view := _img * _view * TALK_ZOOM
+	var slack := (_img - view) / 2.0 - Vector2(85, 35)
+	var cx := c.at.x + c.px.x / 2.0
+	var cy := c.at.y + c.px.y * 0.35               # wysokość piersi
+	return Vector2((cx - _img.x / 2.0) / maxf(slack.x, 1.0),
+		(cy - _img.y / 2.0) / maxf(slack.y, 1.0)).clamp(-Vector2.ONE, Vector2.ONE)
+
+
+func _end_talk() -> void:
+	if not _talk:
+		return
+	_talk = false
+	_talk_hidden = null
+	_refresh()
+
+
+func _update_talk(delta: float) -> void:
+	var want_zoom := TALK_ZOOM if _talk else 1.0
+	var k := 1.0 - exp(-6.0 * delta)
+	_zoom = lerpf(_zoom, want_zoom, k)
+	if _talk:
+		_look = _look.lerp(_talk_look, k)
+	if _talk or absf(_zoom - 1.0) > 0.002:
+		_update_camera(_look)
+	var blur := (1.0 - _zoom) / (1.0 - TALK_ZOOM) * TALK_BLUR
+	_blur_mat.set_shader_parameter("radius", blur)
+	_blur_rect.visible = blur > 0.05
+
+
 ## Strzał w postać: celownik zaciska się, widok obraca się ku niej i zaczyna się rozmowa.
 func _shoot(c: Card, screen: Vector2) -> void:
+	Sfx.play("talk")
 	_set_hover(null)
 	_busy = true
 	var layer := CanvasLayer.new()

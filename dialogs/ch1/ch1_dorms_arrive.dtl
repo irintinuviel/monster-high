@@ -1,0 +1,5 @@
+# Scene 3 (start): Frankie dochodzi sama z auli do akademika
+A dormitory. There are no names on the doors, but above each one hangs a skullette, and I know straight away which one's mine.
+Somebody made one for every single one of us. Whoever did this wasn't planning on one night.
+{p 0.5}No. Stop it. **Decorate the cage.**
+[signal arg="toast Find your room"]

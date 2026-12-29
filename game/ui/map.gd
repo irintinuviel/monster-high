@@ -39,6 +39,10 @@ const ROOM_ICON_MAX := 96.0     # największa ikona sali na planie (px)
 const ZOOM_MAX := 4.0
 const ZOOM_STEP := 1.18         # jeden ząbek kółka
 const DRAG_START := 8.0         # px ruchu, po którym klik staje się przeciąganiem
+## Szybka podróż: tylko do tych miejsc (pinezki na mapie, po najechaniu napis GO).
+const FAST_TRAVEL := ["entrance", "dorms", "creepateria", "library", "school_shop",
+		"recreation_room", "infirmary", "concert_hall"]
+const PIN_HIT := 26.0           # promień klikania pinezki (px planu)
 
 ## room_id -> [{"name", "show_if"}] - kto stoi w którym pokoju (ze scen, raz na grę)
 static var _cast := {}
@@ -51,6 +55,8 @@ var _views: Array = []          # per piętro: {"tex": TextureRect, "img": Image
 var _tabs: Array[Button] = []
 var _hover := -1
 var _hover_ok := false
+var _pin_hover := ""            # id miejsca, nad którego pinezką jest kursor
+var _pins := []                 # per piętro: [{"id", "at"}] w pikselach planu
 
 var _floor_big: Label
 var _floor_name: Label
@@ -169,14 +175,22 @@ func _build_floor(f: Dictionary) -> Dictionary:
 	for r in f.rooms:
 		if r.has("icon") and not _room_icons.has(r.icon) and ResourceLoader.exists(r.icon):
 			_room_icons[r.icon] = load(r.icon)
+	var pins := []
+	for r in f.rooms:
+		var rid := String(r.id)
+		if rid in FAST_TRAVEL and boxes.has(int(r.index)) and pins.filter(func(p): return p.id == rid).is_empty():
+			var bx: Rect2 = boxes[int(r.index)]
+			var c: Vector2 = r.pos if r.pos != null else bx.get_center()
+			pins.append({"id": rid, "at": c - Vector2(0, minf(bx.size.y * 0.28, 46.0))})
+	_pins.append(pins)
 	var labels := Control.new()
 	labels.set_anchors_preset(Control.PRESET_FULL_RECT)
 	labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	labels.draw.connect(_draw_labels.bind(labels, f, tex.get_size(), tex.get_width() / float(ids.get_width()), boxes))
 	view.add_child(labels)
-	var v := {"tex": view, "img": ids.get_image(), "mat": mat, "rooms": rooms, "labels": labels}
+	var v := {"tex": view, "img": ids.get_image(), "mat": mat, "rooms": rooms, "labels": labels, "pins": pins}
 	view.gui_input.connect(_on_floor_input.bind(v))
-	view.mouse_exited.connect(_set_hover.bind(v, -1))
+	view.mouse_exited.connect(func(): _set_pin_hover(v, ""); _set_hover(v, -1))
 	return v
 
 
@@ -207,7 +221,7 @@ var _help: Label
 func _update_help() -> void:
 	if _help == null:
 		return
-	var travel := "" if Hud.ICOFFIN.prologue() else "Click a room to go there.\n"
+	var travel := "" if Hud.ICOFFIN.prologue() else "Fast travel: click GO on a pin.\n"
 	_help.text = travel + "Mouse wheel: zoom, drag: move.\nPad: RT / LT zoom, right stick moves.\nPink room: you are here."
 
 
@@ -283,6 +297,39 @@ func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes
 				y += size * 1.1
 		if not names.is_empty():
 			_draw_icons(c, names, Rect2(box.position.x + 4, top + side + 6, box.size.x - 8, icons_h - 4), grid)
+	if not Hud.ICOFFIN.prologue():
+		for p in _pins[DATA.FLOORS.find(f)]:
+			_draw_pin(c, p.at, p.id == _pin_hover)
+
+
+## Pinezka szybkiej podróży; po najechaniu nad nią dymek GO.
+func _draw_pin(c: Control, tip: Vector2, hot: bool) -> void:
+	var k := 1.25 if hot else 1.0
+	var head := tip - Vector2(0, 26) * k
+	c.draw_colored_polygon(PackedVector2Array([tip, head + Vector2(-9, 4) * k, head + Vector2(9, 4) * k]), Color("#1d0a2a"))
+	c.draw_circle(head, 13.0 * k, Color("#1d0a2a"))
+	c.draw_colored_polygon(PackedVector2Array([tip + Vector2(0, -3), head + Vector2(-7, 4) * k, head + Vector2(7, 4) * k]), PINK)
+	c.draw_circle(head, 10.5 * k, PINK)
+	c.draw_circle(head, 4.0 * k, Color.WHITE)
+	if hot:
+		var t := "GO"
+		var fs := 26
+		var w := LABEL_FONT.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var r := Rect2(head - Vector2(w / 2.0 + 12, 13.0 * k + 44), Vector2(w + 24, 36))
+		c.draw_rect(r.grow(3), Color("#1d0a2a"))
+		c.draw_rect(r, PINK)
+		c.draw_string(LABEL_FONT, Vector2(r.position.x, r.position.y + 28), t, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, fs, Color.WHITE)
+
+
+func _pin_at(v: Dictionary, pos: Vector2) -> String:
+	if Hud.ICOFFIN.prologue():
+		return ""
+	var hit := PIN_HIT / maxf(_zoom, 1.0) * 1.0
+	for p in v.pins:
+		var head: Vector2 = p.at - Vector2(0, 26)
+		if pos.distance_to(head) <= maxf(hit, 16.0) or pos.distance_to(p.at - Vector2(0, 10)) <= 14.0:
+			return p.id
+	return ""
 
 
 ## Ikona sali: art/ui/map_icons/<id>.png, a jeśli jej nie ma - tabliczka z drzwi (art/ui/room_icons/).
@@ -487,9 +534,7 @@ func refresh() -> void:
 		var cur := _indices_of(_views[i], _map_id(Router.current_room_id))
 		if not cur.is_empty() and here < 0:
 			here = i
-		cur.append_array([-1, -1])
-		_views[i].mat.set_shader_parameter("current", cur[0])
-		_views[i].mat.set_shader_parameter("current2", cur[1])
+		_views[i].mat.set_shader_parameter("current", _id_list(cur))
 	if Hud.ICOFFIN.prologue():
 		here = 0                           # prolog: tylko parter
 	show_floor(here if here >= 0 else _floor)
@@ -558,6 +603,7 @@ func _input(event: InputEvent) -> void:
 	if not _dragging and event.global_position.distance_to(_drag_from) > DRAG_START:
 		_dragging = true
 		_press_idx = -1
+		_press_pin = ""
 	if _dragging:
 		_pan += event.relative
 		_apply_zoom()
@@ -620,23 +666,19 @@ func _on_floor_input(event: InputEvent, v: Dictionary) -> void:
 		return
 	if event is InputEventMouseMotion:
 		if not _dragging:
+			_set_pin_hover(v, _pin_at(v, event.position))
 			_set_hover(v, _room_at(v, event.position))
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		# klik działa przy puszczeniu przycisku, o ile plan nie był przeciągany
+		# szybka podróż tylko przez pinezki; klik działa przy puszczeniu, jeśli plan nie był przeciągany
 		if event.pressed:
-			_press_idx = _room_at(v, event.position)
+			_press_pin = _pin_at(v, event.position)
 			return
-		var idx := _room_at(v, event.position)
-		if idx < 0 or idx != _press_idx:
+		var id := _pin_at(v, event.position)
+		if id == "" or id != _press_pin:
 			return
-		_press_idx = -1
+		_press_pin = ""
 		accept_event()
-		var id := String(v.rooms[idx].id)
-		if id.begins_with("@"):
-			return                         # schody: inne piętra nie są pokazane na mapie
-		elif Hud.ICOFFIN.prologue():
-			return                         # prolog: mapa tylko do oglądania, bez szybkiej podróży
-		elif id == Router.current_room_id:
+		if id == _map_id(Router.current_room_id):
 			Hud.toggle_map()
 		elif Router.room_exists(id):
 			Hud.toggle_map()
@@ -647,17 +689,33 @@ func _on_floor_input(event: InputEvent, v: Dictionary) -> void:
 				Router.go_to(id)
 
 
+var _press_pin := ""
+
+func _set_pin_hover(v: Dictionary, id: String) -> void:
+	if id == _pin_hover:
+		return
+	_pin_hover = id
+	v.labels.queue_redraw()
+
+
+## Lista numerów części planu dla shadera (stała długość 16, reszta -1).
+func _id_list(a: Array) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	out.resize(16)
+	out.fill(-1)
+	for i in mini(a.size(), 16):
+		out[i] = int(a[i])
+	return out
+
+
 func _set_hover(v: Dictionary, idx: int) -> void:
 	_hover = idx
 	var r: Dictionary = v.rooms.get(idx, {})
 	var id := String(r.get("id", ""))
 	_hover_ok = idx >= 0 and not Hud.ICOFFIN.prologue() and (id.begins_with("@") or Router.room_exists(id))
-	var same := _indices_of(v, id) if idx >= 0 else []
-	same.erase(idx)
-	v.mat.set_shader_parameter("hovered", idx)
-	v.mat.set_shader_parameter("hovered2", same[0] if not same.is_empty() else -1)
-	v.mat.set_shader_parameter("hover_ok", _hover_ok)
-	v.tex.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _hover_ok else Control.CURSOR_ARROW
+	v.mat.set_shader_parameter("hovered", _id_list(_indices_of(v, id) if idx >= 0 else []))
+	v.mat.set_shader_parameter("hover_ok", true)
+	v.tex.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _pin_hover != "" else Control.CURSOR_ARROW
 	if idx < 0:
 		_room_name.text = ""
 		_room_info.text = ""
@@ -675,29 +733,35 @@ func _set_hover(v: Dictionary, idx: int) -> void:
 		_room_name.text = "Stairs"
 		_room_info.text = ""
 		return
-	_room_name.text = _title(name)
-	if String(r.sub) != "":
+	_room_name.text = "Hallways" if _is_hall(id) else _title(name)
+	if String(r.sub) != "" and not _is_hall(id):
 		_room_name.text += "\n(" + String(r.sub) + ")"
-	if id == _map_id(Router.current_room_id):
+	if _indices_of(v, id).has(_indices_of(v, _map_id(Router.current_room_id)).front() if not _indices_of(v, _map_id(Router.current_room_id)).is_empty() else -2):
 		_room_info.text = "You are here."
-	elif _hover_ok:
-		_room_info.text = "Click to go there."
+	elif _pin_hover != "":
+		_room_info.text = "Click GO to go there."
 	else:
-		_room_info.text = "You can't go there right now."
+		_room_info.text = ""
 	var who: Array = _here.get(id, []).filter(func(n): return n != PLAYER)
 	if not who.is_empty():
 		_room_info.text += "\n\nHere: " + ", ".join(who) + "."
 
 
-## Wszystkie części planu należące do pokoju id (np. pokoje i korytarz akademika).
+## Wszystkie części planu należące do miejsca id (np. pokoje i korytarz akademika).
+## Korytarze piętra (hall_*) liczą się jako jedno miejsce.
 func _indices_of(v: Dictionary, id: String) -> Array:
 	var out := []
 	if id == "":
 		return out
 	for idx in v.rooms:
-		if String(v.rooms[idx].id) == id:
+		var rid := String(v.rooms[idx].id)
+		if rid == id or (_is_hall(id) and _is_hall(rid)):
 			out.append(idx)
 	return out
+
+
+static func _is_hall(id: String) -> bool:
+	return id.begins_with("hall_")
 
 
 func _current_name() -> String:
@@ -705,7 +769,7 @@ func _current_name() -> String:
 		for idx in v.rooms:
 			var r: Dictionary = v.rooms[idx]
 			if r.id != "" and r.id == _map_id(Router.current_room_id):
-				return _title(String(r.label))
+				return "Hallways" if _is_hall(String(r.id)) else _title(String(r.label))
 	return ""
 
 
@@ -719,7 +783,7 @@ func _title(s: String) -> String:
 
 ## Dla pada: czy celownik jest nad klikalnym pokojem (zwalnia celownik).
 func pad_on_target() -> bool:
-	return visible and _hover >= 0 and _hover_ok
+	return visible and _pin_hover != ""
 
 
 # ---------- mapa na żywo (korytarze) ----------

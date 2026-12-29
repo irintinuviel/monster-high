@@ -7,8 +7,14 @@
 ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-Lagoona (kind): G'day, Frankie! Fancy a chat? I could use a mate right about now.
-Lagoona (nervous): I can't stop thinking about what Monstromi said. Kill to get out. Who even jokes about something like that?
+if {ch1.ft2} == true:
+	[voice path="res://audio/voice/LAG/LAG_SOO.wav" volume="0.0" bus="Voice"]
+	Lagoona (kind): Shh. They're settling in.
+elif {ch1.ft1} == true:
+	Lagoona (kind): I'm only checking that it's still there. {p 0.4}It's still there.
+else:
+	Lagoona (kind): G'day, Frankie! Fancy a chat? I could use a mate right about now.
+	Lagoona (nervous): I can't stop thinking about what Monstromi said. Kill to get out. Who even jokes about something like that?
 Should I spend time with Lagoona?
 - Yes
 	set {ft.answer} = "yes"
@@ -37,36 +43,107 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/LAG/LAG_VERY_EXCITED.wav" volume="0.0" bus="Voice"]
 Lagoona (kind): {surprise}Strewth! Frankie, that's beaut! How'd you know?
 Lagoona (kind): You're a real mate, you know that? I'm gonna treasure this.
 [end_timeline]
 label like
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/LAG/LAG_WOW_THANKS.wav" volume="0.0" bus="Voice"]
 Lagoona (kind): Aw, cheers, Frankie! That's ace.
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/LAG/LAG_SOO.wav" volume="0.0" bus="Voice"]
 Lagoona (kind): Thanks heaps! That's real nice of you.
 [end_timeline]
 label dislike
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/LAG/LAG_GEE.wav" volume="0.0" bus="Voice"]
 Lagoona (nervous): Oh... cheers, I guess. Not really my thing, if I'm honest.
 Lagoona (apologetic): Sorry, mate. Maybe we catch up another time, yeah?
 leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/LAG/LAG_THIS_IS_SO_WRONG.wav" volume="0.0" bus="Voice"]
 Lagoona (scolding): {angry}Frankie! Some of those little fellas could've been my friends!
 Lagoona (crying): How could you even... I need to be alone for a bit.
 leave --All--
 [end_timeline]
 label talk1
-Lagoona (kind): Frankie! Wanna hear a secret? Promise you won't laugh.
-Lagoona (apologetic): I snuck my frogs into the pool room. Just a few little ones. They were drying out in my bag.
-Frankie: Frogs? In the pool?
-Lagoona (nervous): Well, not IN the pool. In the corner, by the drain. It's damp there. I go and check on them at night, when nobody's around.
-Lagoona (kind): Everyone else thinks it's creepy down there after dark. Suits me fine. More quiet for me and the little guys.
-Lagoona (kind): You should come say hi sometime. They're dead friendly. Well. Not dead. Just friendly.
+# Event 1. Low Tide
+[voice path="res://audio/voice/LAG/LAG_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Lagoona (kind): Everyone brings me their troubles. I like it. It's like collecting shells.
+Frankie: Who do you bring yours to?
+[voice path="res://audio/voice/LAG/LAG_OH_NO!.wav" volume="0.0" bus="Voice"]
+Lagoona (nervous): ...Hah. Good question, that.
+Lagoona (neutral): When I was little I fell asleep on a rock, and the tide went out. I woke up and the sea was over there. My skin was cracking. I could see my mum looking for me, and I thought, I'd better not shout too loud, I'll worry her.
+Frankie: You were stuck on a rock, and you didn't shout?
+[voice path="res://audio/voice/LAG/LAG_SOO.wav" volume="0.0" bus="Voice"]
+Lagoona (apologetic): I waved. Politely.
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+Frankie: How did you get down?
+[voice path="res://audio/voice/LAG/LAG_HI.wav" volume="0.0" bus="Voice"]
+Lagoona (neutral): An old turtle came past, in the end. He looked at me and said, "You're in the wrong place, love." And I said, "Yes, sorry," and he gave me a lift.
+Frankie: You said sorry to the turtle?
+Lagoona (apologetic): Well, he was on his way somewhere.
+Frankie: Lagoona. If you're ever on a rock again, you have to shout. Promise.
+Lagoona (kind): You drive a hard bargain for someone who's two weeks old. All right. Promise.
+leave --All--
+[end_timeline]
+label talk2
+# Event 2. Dry Land Swimming
+[voice path="res://audio/voice/LAG/LAG_GEE.wav" volume="0.0" bus="Voice"]
+Lagoona (kind): Arms out. Now kick. Lovely. And breathe.
+Frankie: I'm lying on the floor of a corridor.
+Lagoona (kind): Best place to learn. Nobody's ever sunk in a corridor.
+Frankie: I can't go in the water, though. I'd electrocute everyone.
+Lagoona (neutral): Then you'll have the whole pool to yourself, and I'll stand at the side in rubber boots and shout. That's what a captain's for.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: Did your team learn on the floor too?
+Lagoona (kind): A whole week of it! They were furious. Then we got to the water, and not one of them was scared. Kick from the hip, love.
+Frankie: What do you think about, when you're swimming?
+Lagoona (neutral): Nothing at all. That's what's so good about it. On land I've always got a list. Who's had a row, who hasn't eaten. In there it's only breathe, kick, breathe.
+Frankie: Breathe, kick, breathe.
+Lagoona (kind): There you go! You've just done a length!
+Abbey steps over me without a word. I think I'm getting faster.
+leave --All--
+[end_timeline]
+label talk3
+# Event 3. The Piano
+[voice path="res://audio/voice/LAG/LAG_HOLD_UP.wav" volume="0.0" bus="Voice"]
+Lagoona (scolding): Who throws away a perfectly good bottle top? It was behind the lockers. Give us your hand, I'm starting a pile.
+Frankie: Do you always pick things up?
+Lagoona (neutral): Every Sunday, at home. Mum, me and the little ones, all along the reef with a net bag. Cans, straws, one shoe. It's always one shoe. Last year we found a piano.
+Frankie: A piano? What did you do with it?
+Lagoona (kind): Left it. An octopus had moved in. He plays it now.
+Frankie: Is he good?
+Lagoona (apologetic): He's very keen.
+Frankie: And what do you do with the shoes?
+Lagoona (neutral): They're in a row outside our cave. Forty-six of them, all left ones. Mum wanted to chuck them out.
+Frankie: Why didn't you?
+Lagoona (kind): Somebody might come back for one.
+Lagoona (neutral): You can't get all of it, you know. There's more every week. But the bit you've cleaned is clean. The fish don't mind that it's only a bit.
+leave --All--
+[end_timeline]
+label talk4
+# Event 4. Forty Waves (Day 3)
+# [By the pool door. They sit side by side on the floor. SFX: the pump behind the wall, slow and regular.]
+Lagoona (neutral): ...Six hundred and twelve. Six hundred and thirteen.
+Frankie: What are you counting?
+Lagoona (nervous): Waves. It's how I get to sleep. I've never needed more than forty.
+Frankie: There aren't any waves in here.
+Lagoona (neutral): No. I'm doing the old ones.
+She's looking at the wall as if it was a long way off. I don't ask about the film.
+Lagoona (neutral): My little brother can't get to sleep either. So we do it together. I do the odd ones and he does the even ones. He always cheats and jumps straight to ten.
+Frankie: What happens at ten?
+Lagoona (kind): Nothing, love. He's only proud that he knows it.
+Frankie: Can I count with you?
+Lagoona (kind): ...We'll have to start again, then. I've lost my place.
+Frankie: One.
+Lagoona (kind): Two.
+We get to ninety. Then a frog joins in behind the door, exactly on the beat, and she laughs so hard that we have to go back to one.
 leave --All--
 [end_timeline]
 label talk

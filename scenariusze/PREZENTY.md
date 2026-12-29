@@ -5,743 +5,748 @@ Ten plik jest źródłem listy prezentów w grze. Po zmianach uruchom:
     python tools/presents_sync.py
 
 Skrypt przepisze go do `game/data/presents.gd` (nazwy, opisy) i `game/data/gifts.gd` (gusta).
+Lista zwykłych prezentów i gusta: "Monster High lista prezentów" (PDF), 81 prezentów.
 
 Zasady:
 - Każdy prezent zaczyna się od `### numer Nazwa` (nazwa po angielsku, tak jak w grze).
 - `id` - małe litery i podkreślenia; obrazek: `art/presents/<id>.png`. Nie zmieniaj id, jeśli prezent jest już użyty w dialogach.
 - `opis` - po angielsku, jedno-dwa zdania.
 - `kocha`, `lubi`, `nie lubi`, `nienawidzi` - imiona po przecinku (puste = nikt). Kogo nie ma = OK.
-- Postacie: Abbey, Clawd, Clawdeen, Cleo, Deuce, Draculaura, Ghoulia, Heath, Jackson, Lagoona, Operetta, Rochelle, Scarah, Toralei.
-- Kocha / lubi / OK otwiera rozmowę i daje fragment przyjaźni; nie lubi / nienawidzi - nie.
+- Każda postać: 3 kocha, 4 lubi, 3 nie lubi, 2 nienawidzi.
+- Postacie: Abbey, Clawd, Clawdeen, Cleo, Deuce, Draculaura, Ghoulia, Heath, Jackson, Lagoona, Operetta, Rochelle, Scarah, Toralei, a także Spectra i Holt (mają gusta, choć nie ma ich jeszcze w wolnym czasie).
+- Kocha / lubi / OK: reakcja, potem event i fragment przyjaźni. Nie lubi / nienawidzi: sama reakcja, bez eventu, a tura wolnego czasu przepada.
 - Prezenty specjalne (na końcu) nie wypadają z automatu; daje się je w osi czasu: `[signal arg="present <id>"]`.
 
 ## Prezenty zwykłe (automat w sklepie)
 
-### 001 Lace Parasol
-- id: lace_parasol
-- opis: A frilly black-and-pink parasol. Keeps the sun off pale skin, in style.
-- kocha: Draculaura
-- lubi: 
-- nie lubi: Abbey, Operetta
-- nienawidzi: 
 
-### 002 Heart Locket
-- id: heart_locket
-- opis: A pink heart-shaped locket with a tiny bat engraved on the lid.
-- kocha: Draculaura
-- lubi: Clawd, Rochelle
+<!-- Jedzenie i picie -->
+
+### 001 Angel Food Cake
+- id: angel_food_cake
+- opis: So light that you have to hold it down.
+- kocha: Spectra
+- lubi: 
 - nie lubi: 
 - nienawidzi: 
 
-### 003 Garlic Knots
-- id: garlic_knots
-- opis: Buttery, extra-garlicky bread knots. Smells amazing. To most monsters.
-- kocha: 
-- lubi: Heath
-- nie lubi: Scarah
-- nienawidzi: Clawd, Draculaura
+### 002 Bag of Fries
+- id: bag_of_fries
+- opis: Still warm. Nobody knows where they came from, and nobody's asking.
+- kocha: Ghoulia
+- lubi: Clawd
+- nie lubi: 
+- nienawidzi: 
 
-### 004 Raw Steak
-- id: raw_steak
-- opis: A thick, juicy cut wrapped in butcher paper. Big appetites only.
-- kocha: Clawd
-- lubi: Clawdeen, Deuce
+### 003 Bag of Marshmallows
+- id: bag_of_marshmallows
+- opis: Best toasted. Second best eaten in the dark before anybody notices.
+- kocha: Heath
+- lubi: 
+- nie lubi: 
+- nienawidzi: 
+
+### 004 Bottle of Hot Sauce
+- id: bottle_of_hot_sauce
+- opis: The label is mostly warnings.
+- kocha: Heath
+- lubi: Deuce, Holt
+- nie lubi: Abbey
+- nienawidzi: 
+
+### 005 Box of Sushi
+- id: box_of_sushi
+- opis: Twelve pieces. It comes with a very small plastic hedge.
+- kocha: Lagoona
+- lubi: Abbey
+- nie lubi: Draculaura
+- nienawidzi: 
+
+### 006 Bunch of Grapes
+- id: bunch_of_grapes
+- opis: Peeling them is extra.
+- kocha: Cleo
+- lubi: Draculaura
+- nie lubi: 
+- nienawidzi: 
+
+### 007 Extra-Hot Wings
+- id: extra_hot_wings
+- opis: They come with a form that you have to sign.
+- kocha: Holt
+- lubi: 
+- nie lubi: 
+- nienawidzi: 
+
+### 008 Flask of Coddie
+- id: flask_of_coddie
+- opis: A thick, warm stew. It smells of somebody else's grandmother.
+- kocha: Scarah
+- lubi: 
+- nie lubi: 
+- nienawidzi: 
+
+### 009 Fried Peanut Butter and Banana Sandwich
+- id: fried_peanut_butter_and_banana_sandwich
+- opis: It's a lot. It knows that it's a lot.
+- kocha: Operetta
+- lubi: Clawd
+- nie lubi: 
+- nienawidzi: 
+
+### 010 Hard Rock Candy
+- id: hard_rock_candy
+- opis: Harder than it sounds. It chipped the bowl.
+- kocha: Rochelle
+- lubi: 
+- nie lubi: 
+- nienawidzi: 
+
+### 011 Instant Noodles
+- id: instant_noodles
+- opis: Ready in three minutes. Sorry about it for thirty.
+- kocha: 
+- lubi: 
+- nie lubi: Cleo
+- nienawidzi: Deuce
+
+### 012 Jar of Olives
+- id: jar_of_olives
+- opis: Green ones, with the stones in. They look back at you.
+- kocha: Deuce
+- lubi: 
+- nie lubi: 
+- nienawidzi: 
+
+### 013 Macaroni and Cheese
+- id: macaroni_and_cheese
+- opis: A yellow hug in a box.
+- kocha: Jackson
+- lubi: 
+- nie lubi: 
+- nienawidzi: 
+
+### 014 Pot of Herbal Tea
+- id: pot_of_herbal_tea
+- opis: Mint, mostly. It's good for nerves, and for having something to hold.
+- kocha: 
+- lubi: Lagoona, Scarah
+- nie lubi: 
+- nienawidzi: 
+
+### 015 Rare Steak
+- id: rare_steak
+- opis: Very rare. It's only been told about the fire.
+- kocha: Clawdeen, Clawd
+- lubi: 
 - nie lubi: 
 - nienawidzi: Draculaura
 
-### 005 Fashion Sketchbook
-- id: fashion_sketchbook
-- opis: A sketchbook full of blank figures, waiting for the next fierce design.
-- kocha: Clawdeen
+### 016 Tin of Anchovies
+- id: tin_of_anchovies
+- opis: Small, salty and opened with a key.
+- kocha: Toralei
 - lubi: 
 - nie lubi: 
 - nienawidzi: 
 
-### 006 Sewing Kit
-- id: sewing_kit
-- opis: Needles, thread and pins in a coffin-shaped tin. Stitches for every occasion.
-- kocha: Clawdeen
-- lubi: Operetta
-- nie lubi: Clawd
-- nienawidzi: 
-
-### 007 Golden Scarab Brooch
-- id: golden_scarab
-- opis: A glittering scarab of real gold. Fit for royalty, or someone who thinks she is.
-- kocha: Cleo
-- lubi: Clawdeen, Toralei
-- nie lubi: 
-- nienawidzi: 
-
-### 008 Fresh Linen Wraps
-- id: linen_wraps
-- opis: Soft, bleached linen bandages. Five thousand years of tradition, freshly ironed.
-- kocha: Cleo
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 009 Hand Mirror
-- id: hand_mirror
-- opis: An ornate silver hand mirror. Not everyone sees something in it.
+### 017 Vanilla Milkshake
+- id: vanilla_milkshake
+- opis: Thick enough to stand the straw up in.
 - kocha: 
+- lubi: Toralei
+- nie lubi: 
+- nienawidzi: 
+
+### 018 Yak Cheese
+- id: yak_cheese
+- opis: It's travelled a long way, and it would like you to know that.
+- kocha: Abbey
+- lubi: 
+- nie lubi: 
+- nienawidzi: 
+
+
+<!-- Moda i uroda -->
+
+### 019 Coconut Conditioner
+- id: coconut_conditioner
+- opis: Smells like a holiday that somebody else went on.
+- kocha: 
+- lubi: Clawdeen, Clawd
+- nie lubi: 
+- nienawidzi: 
+
+### 020 Fashion Magazine
+- id: fashion_magazine
+- opis: "Forty Looks for Under Forty Moans." Most of the pages are adverts for bags.
+- kocha: Clawdeen
 - lubi: Cleo
+- nie lubi: 
+- nienawidzi: 
+
+### 021 Flea Collar
+- id: flea_collar
+- opis: Adjustable. That doesn't help.
+- kocha: 
+- lubi: 
+- nie lubi: 
+- nienawidzi: Clawdeen, Clawd, Toralei
+
+### 022 Frilly Parasol
+- id: frilly_parasol
+- opis: Black lace, pink ribbon. Keeps off the sun and most conversations.
+- kocha: Draculaura
+- lubi: Lagoona
+- nie lubi: 
+- nienawidzi: 
+
+### 023 Gold Bangle
+- id: gold_bangle
+- opis: Heavy, shiny and slightly too big for anybody modest.
+- kocha: Cleo
+- lubi: Clawdeen
+- nie lubi: Spectra
+- nienawidzi: 
+
+### 024 Hair Dryer
+- id: hair_dryer
+- opis: Three settings: warm, hot and desert.
+- kocha: 
+- lubi: Clawdeen, Operetta
+- nie lubi: Lagoona
+- nienawidzi: Abbey
+
+### 025 Pocket Mirror
+- id: pocket_mirror
+- opis: Small and round. It only tells the truth.
+- kocha: 
+- lubi: Cleo, Heath
 - nie lubi: Draculaura
 - nienawidzi: Deuce
 
-### 010 Surfboard Wax
-- id: surf_wax
-- opis: A bar of coconut-scented wax, so your board grips the waves.
+### 026 Seaweed Hand Cream
+- id: seaweed_hand_cream
+- opis: For very dry skin. Smells like low tide, in a good way.
 - kocha: Lagoona
 - lubi: 
-- nie lubi: Cleo, Toralei
-- nienawidzi: Rochelle
-
-### 011 Frog Plushie
-- id: frog_plushie
-- opis: A squishy green frog wearing a tiny crown. Ribbit.
-- kocha: Lagoona
-- lubi: 
-- nie lubi: Toralei
+- nie lubi: 
 - nienawidzi: 
 
-### 012 Dried Fish Snack
-- id: dried_fish
-- opis: A crunchy bag of dried sardines. Cats go wild for these.
-- kocha: Toralei
-- lubi: 
-- nie lubi: Draculaura
-- nienawidzi: Cleo, Lagoona
+### 027 Second-Hand Sweater
+- id: second_hand_sweater
+- opis: Soft at the elbows. Somebody's sewn a name into it, and it isn't yours.
+- kocha: 
+- lubi: Jackson
+- nie lubi: Cleo, Holt
+- nienawidzi: Clawdeen
 
-### 013 Dead Fast Comic
-- id: dead_fast_comic
-- opis: A rare first issue of the zombie superhero comic. Mint condition.
+### 028 Spare Sunglasses
+- id: spare_sunglasses
+- opis: You can never have only one pair.
+- kocha: Deuce
+- lubi: Draculaura, Operetta
+- nie lubi: 
+- nienawidzi: 
+
+### 029 Spool of Gold Thread
+- id: spool_of_gold_thread
+- opis: Fine as hair, and strong enough to hang a door on.
+- kocha: Clawdeen
+- lubi: Cleo
+- nie lubi: 
+- nienawidzi: 
+
+### 030 Velvet Hair Bow
+- id: velvet_hair_bow
+- opis: Very soft and very, very pink.
+- kocha: Draculaura
+- lubi: Clawdeen
+- nie lubi: 
+- nienawidzi: 
+
+
+<!-- Książki i nauka -->
+
+### 031 "Any Accent in a Day"
+- id: any_accent_in_a_day
+- opis: Chapter one: "How to Offend Six Countries before Lunch".
+- kocha: 
+- lubi: 
+- nie lubi: Operetta
+- nienawidzi: Scarah
+
+### 032 Book of Chat-Up Lines
+- id: book_of_chat_up_lines
+- opis: Two hundred pages. None of them has ever worked.
+- kocha: Heath
+- lubi: 
+- nie lubi: Cleo, Abbey
+- nienawidzi: 
+
+### 033 Book of Folk Tales
+- id: book_of_folk_tales
+- opis: Everybody in it was warned, and nobody listened.
+- kocha: Scarah
+- lubi: Spectra
+- nie lubi: 
+- nienawidzi: 
+
+### 034 Book of Unsolved Puzzles
+- id: book_of_unsolved_puzzles
+- opis: There aren't any answers in the back. There's only an apology.
 - kocha: Ghoulia
 - lubi: Jackson
 - nie lubi: 
 - nienawidzi: 
 
-### 014 Bone Chess Set
-- id: bone_chess
-- opis: A chess set carved from... it's best not to ask.
-- kocha: Ghoulia
-- lubi: Abbey, Jackson, Scarah
-- nie lubi: 
-- nienawidzi: 
-
-### 015 Snow Globe
-- id: snow_globe
-- opis: A snowy mountain peak in a glass dome. Shake it for a blizzard.
-- kocha: Abbey
-- lubi: 
-- nie lubi: Heath
-- nienawidzi: 
-
-### 016 Ice Pop
-- id: ice_pop
-- opis: A frozen blue raspberry ice pop. Melts fast in warm hands.
-- kocha: 
-- lubi: Abbey, Lagoona
-- nie lubi: 
-- nienawidzi: Heath
-
-### 017 Ghost Pepper Hot Sauce
-- id: hot_sauce
-- opis: So spicy it's measured in screams. Handle with fireproof gloves.
-- kocha: Heath
-- lubi: Deuce, Operetta
-- nie lubi: Lagoona
-- nienawidzi: Abbey, Ghoulia
-
-### 018 Casketball
-- id: casketball
-- opis: A regulation casketball, still waiting for its first slam dunk.
-- kocha: Clawd, Deuce
-- lubi: Heath
-- nie lubi: Cleo, Ghoulia, Jackson, Scarah
-- nienawidzi: 
-
-### 019 Cool Shades
-- id: cool_shades
-- opis: Mirrored sunglasses. Look cool and keep your stare to yourself.
-- kocha: 
-- lubi: Clawd, Deuce, Heath, Lagoona, Toralei
-- nie lubi: 
-- nienawidzi: 
-
-### 020 Monster Cookbook
-- id: monster_cookbook
-- opis: A hundred recipes for picky eaters with fangs, tentacles and claws.
-- kocha: Deuce
-- lubi: Clawd, Jackson
-- nie lubi: 
-- nienawidzi: 
-
-### 021 Chemistry Set
+### 035 Chemistry Set
 - id: chemistry_set
-- opis: Beakers, burners and bubbling flasks. Some assembly required.
+- opis: Ages twelve and up. Eyebrows not included.
 - kocha: Jackson
 - lubi: Ghoulia
-- nie lubi: 
+- nie lubi: Operetta
 - nienawidzi: 
 
-### 022 Rockabilly Vinyl
-- id: rockabilly_vinyl
-- opis: A scratched old record full of twangy guitar and stomping bass.
-- kocha: Operetta
-- lubi: 
-- nie lubi: Jackson
-- nienawidzi: 
-
-### 023 Bubblegum Pop CD
-- id: pop_cd
-- opis: The catchiest, sweetest, most sugary pop hits of the year. On repeat.
-- kocha: 
-- lubi: Draculaura
-- nie lubi: Abbey, Ghoulia
-- nienawidzi: Jackson, Operetta, Scarah
-
-### 024 Scaris Travel Guide
-- id: scaris_guide
-- opis: A guidebook to the City of Frights, full of gothic rooftops and cafes.
-- kocha: Rochelle
-- lubi: Scarah
-- nie lubi: 
-- nienawidzi: 
-
-### 025 Pocket Rulebook
-- id: pocket_rulebook
-- opis: A tiny book of school rules, with plenty of room for footnotes.
-- kocha: Rochelle
-- lubi: Ghoulia
-- nie lubi: Clawdeen, Deuce, Heath, Operetta
-- nienawidzi: Toralei
-
-### 026 Tartan Scarf
-- id: tartan_scarf
-- opis: A warm wool scarf in a green-and-black clan plaid.
-- kocha: Scarah
-- lubi: Abbey
-- nie lubi: 
-- nienawidzi: 
-
-### 027 Fluffy Earmuffs
-- id: fluffy_earmuffs
-- opis: Big, soft, fluffy earmuffs. The whole world goes quiet.
-- kocha: Scarah
-- lubi: Abbey
-- nie lubi: Deuce, Lagoona
-- nienawidzi: 
-
-### 028 Ball of Yarn
-- id: yarn_ball
-- opis: A big ball of fluffy pink yarn. Very tempting to bat at.
-- kocha: Toralei
-- lubi: 
-- nie lubi: Clawdeen, Rochelle
-- nienawidzi: 
-
-### 029 Squeaky Bone Toy
-- id: squeaky_bone
-- opis: A rubber bone that squeaks. Made for dogs. Definitely not for werewolves.
-- kocha: 
-- lubi: 
-- nie lubi: Clawd
-- nienawidzi: Clawdeen
-
-### 030 Black Rose
-- id: black_rose
-- opis: A single velvety black rose. Romantic, and a little bit gloomy.
-- kocha: Operetta
-- lubi: Draculaura, Rochelle, Scarah
-- nie lubi: 
-- nienawidzi: 
-
-### 031 Coffin Bento Box
-- id: coffin_bento
-- opis: A lunchbox shaped like a little coffin, packed with rice, veggies and one very surprised sausage.
-- kocha: 
-- lubi: Clawd
-- nie lubi: 
-- nienawidzi: 
-
-### 032 Bat Plushie
-- id: bat_plushie
-- opis: A pink velvet bat with felt fangs and floppy wings. Squeeze it and it squeaks 'Fangs!'
-- kocha: Draculaura
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 033 Vegan Scream Cupcakes
-- id: vegan_cupcakes
-- opis: Six frosted cupcakes, no eggs, no butter, no blood. Sprinkles shaped like tiny hearts.
-- kocha: 
-- lubi: Draculaura
-- nie lubi: 
-- nienawidzi: 
-
-### 034 SPF 1000 Sunscreen
-- id: sunscreen
-- opis: The strongest sunblock money can buy. Smells like coconut and survival.
-- kocha: 
-- lubi: Draculaura
-- nie lubi: 
-- nienawidzi: 
-
-### 035 Flea Shampoo
-- id: flea_shampoo
-- opis: Medicated shampoo for pets with itchy fur. An insult in a bottle, depending on who you give it to.
-- kocha: 
-- lubi: 
-- nie lubi: Clawd
-- nienawidzi: Toralei
-
-### 036 Designer Clawbag
-- id: designer_clawbag
-- opis: A limited-edition handbag with claw-mark stitching and a fur trim. Totally fierce.
-- kocha: Clawdeen
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 037 Fur Dryer 3000
-- id: fur_dryer
-- opis: A turbo hair dryer with a diffuser for thick manes. Three heat settings: warm, hot, howling.
-- kocha: 
-- lubi: Clawdeen
-- nie lubi: Abbey, Lagoona
-- nienawidzi: 
-
-### 038 Claw Polish Set
-- id: claw_polish
-- opis: Twelve shades of nail polish, from Midnight Plum to Full Moon Silver. Chip-proof.
-- kocha: 
-- lubi: Clawdeen
-- nie lubi: 
-- nienawidzi: 
-
-### 039 Sphinx Figurine
-- id: sphinx_figurine
-- opis: A small sandstone sphinx. It looks like it knows a riddle you can't answer.
-- kocha: 
-- lubi: Cleo
-- nie lubi: 
-- nienawidzi: 
-
-### 040 Jar of Desert Sand
-- id: desert_sand
-- opis: A glass jar of fine golden sand from the dunes. Gets absolutely everywhere.
-- kocha: 
-- lubi: 
-- nie lubi: Cleo
-- nienawidzi: Lagoona
-
-### 041 Jeweled Tiara
-- id: jeweled_tiara
-- opis: A golden tiara set with lapis and turquoise. Only for the most royal of heads.
-- kocha: Cleo
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 042 Scale-Shine Shampoo
-- id: snake_shampoo
-- opis: Shampoo for hair that hisses back. Leaves scales glossy and snakes in a good mood.
-- kocha: Deuce
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 043 Chef's Apron
-- id: chef_apron
-- opis: A black apron with 'Kiss the Cook (if you dare)' printed in green.
-- kocha: 
-- lubi: Deuce
-- nie lubi: 
-- nienawidzi: 
-
-### 044 Box of Feeder Mice
-- id: feeder_mice
-- opis: A small box of frozen mice. A treat for snakes, a horror for nearly everyone else.
-- kocha: 
-- lubi: Deuce
-- nie lubi: Draculaura
-- nienawidzi: Cleo
-
-### 045 Brain Muffins
-- id: brain_muffins
-- opis: Pink, squishy, strawberry-filled muffins shaped like brains. Food for thought.
-- kocha: 
-- lubi: Ghoulia
-- nie lubi: 
-- nienawidzi: 
-
-### 046 Owl Feather Quill
-- id: owl_quill
-- opis: A writing quill made from a soft grey owl feather, with a silver nib.
-- kocha: 
-- lubi: Ghoulia
-- nie lubi: 
-- nienawidzi: 
-
-### 047 Graphing Calculator
-- id: graphing_calculator
-- opis: The newest model, with 3D plotting and a coffin-black case. Nerd royalty.
+### 036 Deadfast Comic
+- id: deadfast_comic
+- opis: The world's fastest zombie, in his slowest issue so far.
 - kocha: Ghoulia
-- lubi: 
+- lubi: Jackson
 - nie lubi: 
 - nienawidzi: 
 
-### 048 Box of Matches
-- id: box_of_matches
-- opis: A big box of long kitchen matches. One strike and things get interesting.
-- kocha: Heath
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 049 Firecrackers
-- id: firecrackers
-- opis: A string of red firecrackers. Loud, bright, and definitely against the school rules.
-- kocha: Heath
-- lubi: 
-- nie lubi: Rochelle, Scarah
-- nienawidzi: Jackson
-
-### 050 Water Pistol
-- id: water_pistol
-- opis: A neon green water blaster with a huge tank. Summer in your hands.
+### 037 "Fact or Fib?"
+- id: fact_or_fib
+- opis: Five hundred questions. It's very smug about the answers.
 - kocha: 
-- lubi: Lagoona
-- nie lubi: Toralei
-- nienawidzi: Heath
+- lubi: Ghoulia
+- nie lubi: 
+- nienawidzi: Spectra
 
-### 051 Argyle Bow Tie
-- id: argyle_bow_tie
-- opis: A neat bow tie in a brown-and-teal argyle pattern. Smart, sensible, slightly dorky.
+### 038 Fountain Pen
+- id: fountain_pen
+- opis: Blue ink. It makes everything that you write look like you meant it.
 - kocha: Jackson
-- lubi: 
-- nie lubi: 
+- lubi: Spectra
+- nie lubi: Holt
 - nienawidzi: 
 
-### 052 Noise-Cancelling Headphones
-- id: noise_headphones
-- opis: Big padded headphones that block out every sound. Perfect for studying. Or for keeping things calm.
-- kocha: Jackson
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 053 Drumsticks
-- id: drumsticks
-- opis: A pair of hickory drumsticks with scorch marks on the tips. Someone played hard.
-- kocha: 
-- lubi: Operetta
-- nie lubi: Jackson
-- nienawidzi: 
-
-### 054 Seaweed Salad
-- id: seaweed_salad
-- opis: Fresh, salty, crunchy seaweed with sesame seeds. Tastes like the ocean.
-- kocha: Lagoona
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 055 Singing Seashell
-- id: singing_seashell
-- opis: A pearly conch. Hold it to your ear and you'll hear the waves... and someone humming.
-- kocha: 
-- lubi: Lagoona
-- nie lubi: 
-- nienawidzi: 
-
-### 056 Coral Bracelet
-- id: coral_bracelet
-- opis: A bracelet of sea glass and coral-colored beads, made from washed-up treasures.
-- kocha: 
-- lubi: Lagoona
-- nie lubi: 
-- nienawidzi: 
-
-### 057 Vintage Microphone
-- id: vintage_microphone
-- opis: A chrome microphone straight out of the fifties. Needs a big voice.
-- kocha: Operetta
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 058 Porcelain Half Mask
-- id: porcelain_mask
-- opis: A delicate white half mask with gold trim, made for the opera.
-- kocha: 
-- lubi: Operetta
-- nie lubi: 
-- nienawidzi: 
-
-### 059 Sheet Music
-- id: sheet_music
-- opis: A thick stack of handwritten sheet music. Some of the notes are dramatically underlined.
-- kocha: 
-- lubi: Operetta
-- nie lubi: Deuce
-- nienawidzi: 
-
-### 060 Granite Polish
-- id: stone_polish
-- opis: Premium polish for stone surfaces. Keeps granite glossy and chip-free.
-- kocha: Rochelle
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 061 Eek-ffel Tower Model
-- id: eekffel_model
-- opis: A metal model of Scaris's most famous landmark, complete with tiny bats.
-- kocha: 
-- lubi: Rochelle
-- nie lubi: 
-- nienawidzi: 
-
-### 062 Bag of Pigeon Feed
-- id: pigeon_feed
-- opis: A sack of seeds that attracts pigeons. Lots and lots of pigeons.
-- kocha: 
-- lubi: 
-- nie lubi: 
-- nienawidzi: Rochelle
-
-### 063 Bagpipes
-- id: bagpipes
-- opis: A full set of bagpipes in clan tartan. Some say they sound like a wail.
-- kocha: 
-- lubi: Scarah
-- nie lubi: 
-- nienawidzi: Operetta
-
-### 064 Shortbread Tin
-- id: shortbread_tin
-- opis: A tartan tin of buttery Scottish shortbread. Crumbly and perfect with tea.
-- kocha: Scarah
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 065 Lavender Tea
-- id: lavender_tea
-- opis: A box of calming lavender tea. For quiet evenings and quieter minds.
-- kocha: 
-- lubi: Jackson, Scarah
-- nie lubi: 
-- nienawidzi: 
-
-### 066 Catnip Pouch
-- id: catnip_pouch
-- opis: A little velvet pouch stuffed with premium catnip. Use responsibly.
-- kocha: Toralei
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 067 Laser Pointer
-- id: laser_pointer
-- opis: A tiny pen that shoots a red dot. Some monsters cannot resist chasing it.
-- kocha: 
-- lubi: Toralei
-- nie lubi: 
-- nienawidzi: Deuce
-
-### 068 Rhinestone Collar
-- id: rhinestone_collar
-- opis: A glittering collar with a bell. Fashion statement or pet accessory? Depends who's wearing it.
-- kocha: 
-- lubi: Toralei
-- nie lubi: 
-- nienawidzi: Clawdeen
-
-### 069 Ice Skates
-- id: ice_skates
-- opis: White skates with silver blades, sharp enough to carve the iciest pond.
-- kocha: Abbey
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 070 Woolly Mammoth Plush
-- id: mammoth_plush
-- opis: A shaggy little mammoth with tiny tusks. Very huggable, very fluffy.
-- kocha: Abbey
-- lubi: 
-- nie lubi: 
-- nienawidzi: 
-
-### 071 Mountain Herb Tea
-- id: mountain_tea
-- opis: Bitter herbal tea from the high peaks. Warms you up from the inside.
-- kocha: 
-- lubi: Abbey
-- nie lubi: 
-- nienawidzi: 
-
-### 072 Space Heater
-- id: space_heater
-- opis: A portable heater that turns any room into a sauna in minutes.
-- kocha: 
-- lubi: Heath
-- nie lubi: 
-- nienawidzi: Abbey
-
-### 073 Bone Dumbbells
-- id: bone_dumbbells
-- opis: A pair of heavy dumbbells shaped like bones. No pain, no gain.
-- kocha: Clawd
-- lubi: 
-- nie lubi: 
-- nienawidzi: Ghoulia
-
-### 074 Dog Treats
-- id: dog_treats
-- opis: A bag of bacon-flavored biscuits for good boys. A very bad present for some.
+### 039 "Fractions for Beginners"
+- id: fractions_for_beginners
+- opis: With a smiling pizza on the cover.
 - kocha: 
 - lubi: 
 - nie lubi: 
 - nienawidzi: Clawd
 
-### 075 Pink Hair Bow
-- id: pink_bow
-- opis: A big satin bow in bubblegum pink. Adds a little sweetness to any look.
+### 040 Geometry Set
+- id: geometry_set
+- opis: A ruler, a compass and a protractor. All the angles are covered.
+- kocha: 
+- lubi: Cleo, Ghoulia, Abbey
+- nie lubi: Heath, Toralei, Spectra
+- nienawidzi: 
+
+### 041 School Rulebook
+- id: school_rulebook
+- opis: Four hundred pages. Page one: "No running." Page two: "No, really."
+- kocha: 
+- lubi: Rochelle
+- nie lubi: Deuce, Holt
+- nienawidzi: Operetta
+
+### 042 Somebody's Lost Diary
+- id: somebodys_lost_diary
+- opis: It's got a little lock. The lock's open. That isn't your fault.
+- kocha: Spectra
+- lubi: Toralei
+- nie lubi: Rochelle, Scarah
+- nienawidzi: 
+
+### 043 Typewriter Ribbon
+- id: typewriter_ribbon
+- opis: Black and red. Every word on it has already been typed once.
+- kocha: Spectra
+- lubi: 
+- nie lubi: 
+- nienawidzi: 
+
+### 044 Vegan Cookbook
+- id: vegan_cookbook
+- opis: "Ninety-Nine Things to Do with a Beetroot."
+- kocha: Draculaura
+- lubi: Deuce
+- nie lubi: Clawdeen, Clawd
+- nienawidzi: 
+
+### 045 World Atlas
+- id: world_atlas
+- opis: Some of the countries have been coloured in by hand.
+- kocha: 
+- lubi: Ghoulia
+- nie lubi: Draculaura
+- nienawidzi: 
+
+
+<!-- Muzyka i scena -->
+
+### 046 Blank Music Book
+- id: blank_music_book
+- opis: Empty lines from cover to cover. It's waiting.
+- kocha: Operetta
+- lubi: Scarah
+- nie lubi: 
+- nienawidzi: 
+
+### 047 Easy Listening Album
+- id: easy_listening_album
+- opis: Forty minutes of nothing in particular, on a saxophone.
+- kocha: 
+- lubi: 
+- nie lubi: 
+- nienawidzi: Operetta, Holt
+
+### 048 Pair of Earmuffs
+- id: pair_of_earmuffs
+- opis: Fluffy, green and wonderfully quiet inside.
+- kocha: Scarah
+- lubi: 
+- nie lubi: Operetta
+- nienawidzi: Holt
+
+### 049 Party Mixtape
+- id: party_mixtape
+- opis: The label says "LOUD SIDE" on both sides.
+- kocha: Holt
+- lubi: Operetta
+- nie lubi: 
+- nienawidzi: Jackson
+
+### 050 Theatre Mask
+- id: theatre_mask
+- opis: Half of it's laughing. The other half's missing.
+- kocha: 
+- lubi: Toralei, Operetta
+- nie lubi: Abbey
+- nienawidzi: 
+
+### 051 Vintage Record
+- id: vintage_record
+- opis: It crackles before every song, as if it was clearing its throat.
+- kocha: Operetta
+- lubi: Holt
+- nie lubi: Jackson
+- nienawidzi: 
+
+### 052 Wireless Speaker
+- id: wireless_speaker
+- opis: Small enough for a pocket, loud enough for a complaint.
+- kocha: Holt
+- lubi: 
+- nie lubi: Scarah
+- nienawidzi: Jackson
+
+
+<!-- Sport i zabawa -->
+
+### 053 Ball of String
+- id: ball_of_string
+- opis: It's string. In a ball. It's oddly hard to look away.
+- kocha: Toralei
+- lubi: 
+- nie lubi: 
+- nienawidzi: 
+
+### 054 Casketball
+- id: casketball
+- opis: Regulation size. It's been signed by nobody famous.
+- kocha: Clawd
+- lubi: Deuce, Jackson
+- nie lubi: 
+- nienawidzi: 
+
+### 055 Dodgeball
+- id: dodgeball
+- opis: It's only fun for the person holding it.
+- kocha: 
+- lubi: 
+- nie lubi: Ghoulia, Spectra, Jackson
+- nienawidzi: 
+
+### 056 Firecrackers
+- id: firecrackers
+- opis: "Light, throw, run." Somebody's underlined "run".
+- kocha: 
+- lubi: Heath, Holt
+- nie lubi: 
+- nienawidzi: Rochelle
+
+### 057 Fortune Cards
+- id: fortune_cards
+- opis: Every card in the pack looks a bit like bad news.
+- kocha: 
+- lubi: Spectra
+- nie lubi: Ghoulia
+- nienawidzi: Scarah
+
+### 058 Second-Place Medal
+- id: second_place_medal
+- opis: Silver. It's very nice. Everybody says so, in that voice.
+- kocha: 
+- lubi: 
+- nie lubi: Clawd
+- nienawidzi: Cleo
+
+### 059 Snowboard Wax
+- id: snowboard_wax
+- opis: Smells of pine and broken bones.
+- kocha: Abbey
+- lubi: Heath
+- nie lubi: 
+- nienawidzi: 
+
+### 060 Squeaky Dog Toy
+- id: squeaky_dog_toy
+- opis: A rubber bone. It goes "eep".
+- kocha: 
+- lubi: Clawd
+- nie lubi: Deuce
+- nienawidzi: Toralei
+
+### 061 Surprise Party Kit
+- id: surprise_party_kit
+- opis: Hats, streamers and a banner that says "GOTCHA!"
 - kocha: 
 - lubi: Draculaura
+- nie lubi: Rochelle
+- nienawidzi: Ghoulia
+
+### 062 Swimming Goggles
+- id: swimming_goggles
+- opis: They leave a ring round your eyes for two days.
+- kocha: 
+- lubi: Lagoona
+- nie lubi: Heath, Rochelle
+- nienawidzi: 
+
+### 063 Tennis Ball
+- id: tennis_ball
+- opis: Very green and very bouncy. Your hand wants to throw it.
+- kocha: Clawd
+- lubi: 
+- nie lubi: Clawdeen, Toralei
+- nienawidzi: 
+
+
+<!-- Przydatne i dziwne -->
+
+### 064 Bag of Birdseed
+- id: bag_of_birdseed
+- opis: "Attracts up to two hundred pigeons." It's written like a promise.
+- kocha: 
+- lubi: Lagoona
+- nie lubi: 
+- nienawidzi: Rochelle
+
+### 065 Blackout Sleep Mask
+- id: blackout_sleep_mask
+- opis: Not one bit of light gets in. Not one.
+- kocha: 
+- lubi: Toralei, Scarah
+- nie lubi: 
+- nienawidzi: Cleo
+
+### 066 Chisel Set
+- id: chisel_set
+- opis: Six sizes, from "eyebrow" to "cathedral".
+- kocha: Rochelle
+- lubi: Deuce
+- nie lubi: 
+- nienawidzi: 
+
+### 067 Chlorine Tablets
+- id: chlorine_tablets
+- opis: Keeps a pool perfectly clean, and perfectly empty.
+- kocha: 
+- lubi: 
+- nie lubi: 
+- nienawidzi: Lagoona
+
+### 068 Electric Blanket
+- id: electric_blanket
+- opis: Goes up to nine. Nobody's ever needed nine.
+- kocha: Toralei
+- lubi: 
+- nie lubi: 
+- nienawidzi: Abbey
+
+### 069 Good Vegetable Peeler
+- id: good_vegetable_peeler
+- opis: A serious tool for serious potatoes.
+- kocha: Deuce
+- lubi: 
+- nie lubi: 
+- nienawidzi: 
+
+### 070 Interesting Rock
+- id: interesting_rock
+- opis: It's more interesting on the other side.
+- kocha: 
+- lubi: Abbey, Rochelle
+- nie lubi: Lagoona
+- nienawidzi: 
+
+### 071 Length of Chain
+- id: length_of_chain
+- opis: Two metres, iron. It rattles even when nobody's touching it.
+- kocha: 
+- lubi: Holt
+- nie lubi: 
+- nienawidzi: Spectra
+
+### 072 Piece of Sea Glass
+- id: piece_of_sea_glass
+- opis: Somebody's broken bottle, forgiven by the sea.
+- kocha: Lagoona
+- lubi: Scarah
+- nie lubi: 
+- nienawidzi: 
+
+### 073 Pocket Fire Extinguisher
+- id: pocket_fire_extinguisher
+- opis: Fits in any bag. Good for exactly one fire.
+- kocha: 
+- lubi: Rochelle
+- nie lubi: 
+- nienawidzi: Heath
+
+### 074 Safety Whistle
+- id: safety_whistle
+- opis: Loud, shiny and approved by a committee.
+- kocha: Rochelle
+- lubi: Abbey
+- nie lubi: Clawdeen, Toralei, Scarah
+- nienawidzi: 
+
+### 075 Scented Candle
+- id: scented_candle
+- opis: Lotus and honey. Burns for eleven hours.
+- kocha: Cleo
+- lubi: Draculaura, Spectra
 - nie lubi: Heath
 - nienawidzi: 
 
-### 076 Candy Hearts
-- id: candy_hearts
-- opis: Chalky little heart candies with messages like 'BOO MINE' and 'FANG YOU'.
+### 076 Six-Pack Rings
+- id: six_pack_rings
+- opis: Plastic. It'll still be here when everybody else has gone.
 - kocha: 
 - lubi: 
-- nie lubi: Operetta
-- nienawidzi: 
-
-### 077 Monstromi Keychain
-- id: monstromi_keychain
-- opis: A tiny stitched Monstromi on a keyring. Its button eyes seem to follow you.
-- kocha: 
-- lubi: Toralei
-- nie lubi: Clawdeen
-- nienawidzi: 
-
-### 078 Monster Gossip Mag
-- id: gossip_mag
-- opis: This week: shocking secrets, scandalous breakups and the season's hottest looks.
-- kocha: 
-- lubi: Clawdeen, Cleo
-- nie lubi: Ghoulia, Rochelle
-- nienawidzi: Scarah
-
-### 079 Scream de Nuit Perfume
-- id: perfume
-- opis: A crystal bottle of perfume with notes of black orchid and midnight jasmine.
-- kocha: 
-- lubi: Cleo
 - nie lubi: 
-- nienawidzi: 
+- nienawidzi: Lagoona
 
-### 080 Crossword Book
-- id: crossword_book
-- opis: Two hundred fiendishly hard crosswords. Pen not pencil, for the brave.
+### 077 Smoke Alarm
+- id: smoke_alarm
+- opis: It's already flashing. It's probably fine.
 - kocha: 
-- lubi: Ghoulia, Jackson, Rochelle
-- nie lubi: 
-- nienawidzi: 
+- lubi: Rochelle
+- nie lubi: Clawd, Ghoulia
+- nienawidzi: Heath
 
-### 081 Glow-in-the-Dark Stars
-- id: glow_stars
-- opis: Stick-on stars that glow green at night. Your ceiling, now with a sky.
-- kocha: 
+### 078 Snow Globe
+- id: snow_globe
+- opis: A tiny mountain. Shake it, and it's Tuesday there.
+- kocha: Abbey
 - lubi: 
 - nie lubi: 
 - nienawidzi: 
 
-### 082 Glitter Lip Gloss
-- id: lip_gloss
-- opis: Shimmery lip gloss in Graveyard Pink. Sparkles even in the dark.
-- kocha: 
-- lubi: Cleo
-- nie lubi: 
-- nienawidzi: 
-
-### 083 Haunted Music Box
-- id: music_box
-- opis: A wind-up box with a tiny dancing skeleton. The tune plays a little off-key.
+### 079 Stopped Watch
+- id: stopped_watch
+- opis: It says ten past four. It's been saying that for years.
 - kocha: 
 - lubi: 
-- nie lubi: 
+- nie lubi: Jackson
+- nienawidzi: Ghoulia
+
+### 080 Sunlamp
+- id: sunlamp
+- opis: "All the joy of noon, at any hour!"
+- kocha: 
+- lubi: 
+- nie lubi: Lagoona
+- nienawidzi: Draculaura
+
+### 081 "World's Okayest Chef" Apron
+- id: worlds_okayest_chef_apron
+- opis: With a frill. The frill isn't optional.
+- kocha: 
+- lubi: Heath
+- nie lubi: Deuce
 - nienawidzi: 
 
-## Prezenty specjalne (koniec rozdziału)
 
-### 084 Lagoona's Frog Charm
+## Prezenty specjalne (koniec rozdziałów, bez automatu)
+
+### 082 Lagoona's Frog Charm
 - id: lagoona_frog_charm
 - rozdział: 1
 - opis: A little green frog charm Lagoona kept clipped to her bag. It still smells faintly of chlorine.
 - kocha: Abbey, Heath
 - lubi: Clawdeen, Cleo, Ghoulia, Deuce
 - nie lubi: 
-- nienawidzi: 
+- nienawidzi:
 
-### 085 Clawd's Varsity Jacket
+### 083 Clawd's Varsity Jacket
 - id: clawd_jacket
 - rozdział: 2
 - opis: A worn casketball jacket, far too big for anyone else. The pockets are full of gum wrappers.
 - kocha: Clawdeen, Deuce
 - lubi: Heath, Jackson, Abbey
 - nie lubi: 
-- nienawidzi: 
+- nienawidzi:
 
-### 086 Operetta's Guitar Pick
+### 084 Operetta's Guitar Pick
 - id: operetta_pick
 - rozdział: 3
 - opis: A black guitar pick with a tiny skull. She never played a song without it.
 - kocha: Jackson
 - lubi: Heath, Toralei, Clawdeen
 - nie lubi: 
-- nienawidzi: 
+- nienawidzi:
 
-### 087 ???
+### 085 ???
 - id: special_ch4
 - rozdział: 4
 - opis: (do uzupełnienia - pamiątka z rozdziału 4)
 - kocha: 
 - lubi: 
 - nie lubi: 
-- nienawidzi: 
+- nienawidzi:
 
-### 088 ???
+### 086 ???
 - id: special_ch5
 - rozdział: 5
 - opis: (do uzupełnienia - pamiątka z rozdziału 5)
 - kocha: 
 - lubi: 
 - nie lubi: 
-- nienawidzi: 
+- nienawidzi:
 
-### 089 ???
+### 087 ???
 - id: special_ch6
 - rozdział: 6
 - opis: (do uzupełnienia - pamiątka z rozdziału 6)
 - kocha: 
 - lubi: 
 - nie lubi: 
-- nienawidzi: 
+- nienawidzi:
 
-### 090 ???
+### 088 ???
 - id: special_ch7
 - rozdział: 7
 - opis: (do uzupełnienia - pamiątka z rozdziału 7)
 - kocha: 
 - lubi: 
 - nie lubi: 
-- nienawidzi: 
+- nienawidzi:

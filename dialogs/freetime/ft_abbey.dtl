@@ -7,8 +7,11 @@
 ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-Abbey (neutral): Frankie. You are here. Abbey is also here. We can be here together.
-Abbey (chin): Pantry is locked. Abbey does not need human food. Abbey needs only ice. And maybe yak cheese.
+if {ch1.ft1} == true:
+	Abbey (neutral): I am sitting. You may also sit.
+else:
+	Abbey (neutral): Frankie. You are here. Abbey is also here. We can be here together.
+	Abbey (chin): Pantry is locked. Abbey does not need human food. Abbey needs only ice. And maybe yak cheese.
 Should I spend time with Abbey?
 - Yes
 	set {ft.answer} = "yes"
@@ -37,37 +40,124 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/ABB/ABB_I_LOVE_IT.wav" volume="0.0" bus="Voice"]
 Abbey (surprised): {surprise}This is... for Abbey? This is good gift. Very good gift.
 Abbey (embarassed_blush): In mountains, we say friend who brings cold is friend for life. You are now friend for life.
 [end_timeline]
 label like
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/ABB/ABB_THIS_I_WOULD_LIKE.wav" volume="0.0" bus="Voice"]
 Abbey (slight_smile): Is nice. Abbey likes. Thank you.
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/ABB/ABB_HM_DEADPAN.wav" volume="0.0" bus="Voice"]
 Abbey (neutral): Hm. Is gift. Abbey accepts gift.
 [end_timeline]
 label dislike
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/ABB/ABB_IS_NOT_NECESSARY.wav" volume="0.0" bus="Voice"]
 Abbey (side_glance): Why would Abbey want this? Is useless.
 Abbey (neutral): Today, Abbey is busy. Go.
 leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/ABB/ABB_ANGRY.wav" volume="0.0" bus="Voice"]
 Abbey (facepalm): {angry}Too hot! Is too hot! You want to melt Abbey?!
 Abbey (side_glance): This is not friend behavior. Go away.
 leave --All--
 [end_timeline]
 label talk1
-Abbey (neutral): You are staring. Why?
-Frankie: Sorry! It's just, there's frost on the window next to you.
-Abbey (presenting): Yes. Abbey makes frost when Abbey is thinking. Or angry. Or happy. Mostly happy.
-Abbey (chin): In mountains, I had Shiver. Little mammoth. Very fluffy. She is waiting for me. So Abbey must go home.
-Abbey (encourage): Until then, Abbey will protect friends. If Abbey stands in front of door, nobody passes. Nobody.
-Frankie: I believe you.
-Abbey (slight_smile): Good. Is true.
+# Event 1. What the Mountain Says
+[voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): You ask many questions.
+Frankie: Is that bad?
+[voice path="res://audio/voice/ABB/ABB_HAH.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): In my village we say: yak who asks where path goes is slow. Yak who does not ask is at bottom of mountain.
+Frankie: So it's good?
+[voice path="res://audio/voice/ABB/ABB_CONFUSED.wav" volume="0.0" bus="Voice"]
+Abbey (chin): Is slow.
+Abbey (neutral): I will answer one. Pick.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: Why did you ask about the headmistress?
+[voice path="res://audio/voice/ABB/ABB_OH!.wav" volume="0.0" bus="Voice"]
+Abbey (surprised): ...She is friend of my family. She wrote letter, asked for me to come. She promised my mother she would meet me at the door with hot tea. I hate hot tea. She knows this. It was joke.
+Abbey (side_glance): I woke up and nobody was at the door. She doesn't break promise. So something is broken, and it isn't her.
+Frankie: What's she like?
+Abbey (chin): When she thinks, she takes off her head and puts it on the table. Then she walks up and down. When I was small, I thought that all adults do this.
+Frankie: I can do it with my hands!
+Abbey (neutral): Yes. This is why I answer you.
+leave --All--
+[end_timeline]
+label talk2
+# Event 2. How Are You
+Abbey (chin): People here say "how are you" and walk away before answer. Is this a test?
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+Frankie: It's just friendly. You say "fine, thanks, and you?" Let's practise. How are you, Abbey?
+Abbey (neutral): Left knee is stiff. I miss snow. At breakfast somebody was chewing, and I thought about it for long time.
+Frankie: ...Or that. That's good too.
+[voice path="res://audio/voice/ABB/ABB_HUH.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): And you?
+Frankie: Fine, thanks.
+[voice path="res://audio/voice/ABB/ABB_VERY_FUNNY_SACRASTIC.wav" volume="0.0" bus="Voice"]
+Abbey (side_glance): This is not answer. This is door closing. Try again.
+Frankie: ...I'm a bit scared, and my elbow's on backwards.
+Abbey (neutral): Good. Now we have talked.
+Frankie: Is that it?
+Abbey (neutral): No. Now I ask about elbow. And you tell me, and I wait until you are finished. In mountains we wait.
+So I tell her about the elbow. It takes quite a long time. She nods in all the right places. And then she turns it round for me, with one click.
+leave --All--
+[end_timeline]
+label talk3
+# Event 3. Until Lunch
+# [ABBEY closes her hand round a cup of water. SFX: crackling. She turns it over, taps it, and takes a teaspoon out of her boot.]
+Frankie: What are you making?
+Abbey (neutral): Goat.
+It takes her about a minute. It's got a beard. It looks as if it disapproves of me.
+[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
+Frankie: It's beautiful! But it'll melt.
+Abbey (neutral): Yes. At lunch.
+Frankie: Doesn't that make you sad?
+Abbey (surprised): Why? Is very good goat until lunch. You want it to be good goat for two weeks? Then nobody looks at it.
+Frankie: Do you always give them away?
+Abbey (neutral): Of course. If I keep it, I am only cold person with goat.
+Frankie: Who got the last one?
+Abbey (side_glance): Heath. He held it for four seconds. He tried very hard. There was some crying.
+# [She puts the goat into FRANKIE's hand.]
+Abbey (neutral): Look now.
+leave --All--
+[end_timeline]
+label talk4
+# Event 4. Under the Snow
+Abbey (neutral): I will teach you avalanche. It is useful.
+Frankie: There's no snow in here.
+Abbey (neutral): There is no snow until there is snow. First: breathe out. Second: hands in front of face, make small room. Third: don't shout. Snow eats it. Wait until you hear feet.
+Frankie: Has it ever happened to you?
+Abbey (chin): I was seven. It was dark, and quiet, and I made small room. Then I slept.
+Frankie: You slept? What if nobody came?
+Abbey (surprised): Somebody always comes. This is what village is.
+Frankie: How long did it take?
+Abbey (neutral): Nine hours. My uncle found my hat. Then he found me, under hat. He said, "You are late for supper."
+Frankie: That's all he said?
+Abbey (neutral): He said it very loudly. And his face was wet. He told me it was snow.
+She says it to me. But she's looking at her iCoffin, and she isn't blinking.
+leave --All--
+[end_timeline]
+label talk5
+# Event 5. Hot Tea (from Chapter 2)
+# [ABBEY sits facing the big front doors. There are two cups on the floor. Both are steaming.]
+Frankie: I thought you hated hot tea.
+Abbey (neutral): It is disgusting. It tastes like wet jumper.
+Frankie: Then who's it for?
+Abbey (neutral): Headmistress promised: I come, she stands at the door with tea. I came. She isn't here. So one half of promise is empty.
+Abbey (side_glance): I can stand at a door. I can make tea. If she comes, somebody is there. Nobody said who must do which half.
+Frankie: What will you say to her? When she comes?
+Abbey (chin): I will say: you are late.
+Frankie: And then?
+Abbey (surprised): Then we drink tea. You make everything complicated.
+# [FRANKIE sits down next to her.]
+Abbey (side_glance): You may drink second cup. Don't enjoy it.
 leave --All--
 [end_timeline]
 label talk

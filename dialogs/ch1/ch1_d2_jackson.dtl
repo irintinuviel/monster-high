@@ -1,0 +1,23 @@
+# Scene 9 (optional): Jackson, dormitory corridor
+[voice path="res://audio/voice/JAC/JAC_HEY_UM.wav" volume="0.0" bus="Voice"]
+Jackson (nervous): Frankie! Morning! Quick question, very normal question. Did you see me yesterday?
+leave --All--
+Frankie: You ran out of the movie.
+[voice path="res://audio/voice/JAC/JAC_WELL....wav" volume="0.0" bus="Voice"]
+Jackson (nervous): Yes. I know about that bit. I mean the bit between that and dinner. Did anyone say anything? About me being loud? Or tall? Or... warm?
+leave --All--
+Frankie: Warm?
+[voice path="res://audio/voice/JAC/JAC_STUPID_HUH.wav" volume="0.0" bus="Voice"]
+Jackson (self_deprecating): Forget it! It's only the passing-out thing. It's on my card. I woke up at my desk, and my shoes were on the wrong feet. Ha. Who does that?
+leave --All--
+He's written the time on the back of his hand in biro, and he hasn't washed it off. 6\:14. Next to it there's a question mark.
+Frankie: You could come and sit with us at breakfast. No music. I'll check first.
+[voice path="res://audio/voice/JAC/JAC_THANKS_UM.wav" volume="0.0" bus="Voice"]
+Jackson (shy): ...You'd check first?
+Jackson (self_deprecating): That's the nicest thing anyone's said to me here. Yesterday Toralei told me that I was two to one. I said thank you. I thought that was good.
+leave --All--
+[end_timeline]
+label again
+Jackson (shy): Breakfast. No music. Right. I'll be there. Probably. I'll write it on my hand.
+leave --All--
+[end_timeline]

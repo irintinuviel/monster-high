@@ -18,6 +18,9 @@ const SKULETTE := preload("res://art/ui/present_machine/skulette.png")
 const MON_DAILY := preload("res://art/sprites/MON/MON_03_happy.png")
 const MON_DEADLY := preload("res://art/sprites/MON/MON_08_threatening.png")
 const MON_SCARY := preload("res://art/sprites/MON/MON_04_scary.png")
+## Własna ilustracja rozdziału zamiast Monstromi (przycięta, powiększona, przy lewej krawędzi).
+const CHAPTER_ART := {"Chapter 1": "res://art/ui/chapter_art/ch1.png"}
+const ART_SCALE := 1.45
 ## dżingle: plansza trwa tyle, ile słychać muzykę (potem już tylko cichnie)
 const MUSIC_DAILY := "res://audio/music/chapter_start.ogg"
 const MUSIC_DEADLY := "res://audio/music/chapter_murder.ogg"
@@ -48,6 +51,9 @@ var _skip := false
 var _canvas: Control
 var _front: Control
 var _frankie: TextureRect
+var _art_y := 90.0
+var _custom_art := false
+var _title_tiles: Array = []      # literki tytułu rozdziału: {ch, font, paper, ink, rot, dy}
 var _screen: ColorRect
 
 
@@ -84,7 +90,7 @@ func _ready() -> void:
 	add_child(_screen)
 	for i in 14:
 		_tiles.append([Vector2(randf_range(600, 1880), randf_range(0, 1080)), randf_range(36, 86),
-				randf_range(12, 36), i % 3 == 0])
+				randf_range(12, 36), false])
 
 
 func play(kind: String, chapter: String, title: String) -> void:
@@ -92,6 +98,13 @@ func play(kind: String, chapter: String, title: String) -> void:
 	_chapter = chapter
 	_title = title if title != "" else String(CS.TITLES.get(chapter, ""))
 	_frankie.texture = MON_DEADLY if _deadly else MON_DAILY
+	if CHAPTER_ART.has(chapter):
+		var art: Texture2D = load(CHAPTER_ART[chapter])
+		_frankie.texture = art
+		_frankie.size = art.get_size() * ART_SCALE
+		_art_y = 0.0                   # górna krawędź ekranu tuż nad uszami Monstromi
+		_custom_art = true
+	_build_title_tiles()
 	_set_palette(0.0)
 	# tylko dżingiel, żadnych innych dźwięków
 	var stream: AudioStream = load(MUSIC_DEADLY if _deadly else MUSIC_DAILY)
@@ -102,7 +115,7 @@ func play(kind: String, chapter: String, title: String) -> void:
 	var tw := create_tween().set_parallel()
 	tw.tween_property(_canvas, "modulate:a", 1.0, 0.35)
 	tw.tween_property(_frankie, "modulate:a", 1.0, 0.6)
-	tw.tween_property(_frankie, "position:x", 60.0, total).from(-60.0)
+	tw.tween_property(_frankie, "position:x", 0.0 if _custom_art else 60.0, total).from(-120.0 if _custom_art else -60.0)
 	tw.tween_method(func(v): _ribbon = v, 0.0, 1.0, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(0.25)
 	tw.tween_method(func(v): _typed = v, 0.0, float(_title.length()) + 0.5, 0.9).set_delay(0.4)
 	_layout_word("DAILY", 0, 0.55)
@@ -125,7 +138,8 @@ func play(kind: String, chapter: String, title: String) -> void:
 
 ## DAILY odpada, wskakuje DEADLY: błysk, wstrząs, zmiana barw.
 func _turn_deadly() -> void:
-	_frankie.texture = MON_SCARY
+	if not _custom_art:
+		_frankie.texture = MON_SCARY
 	_flash = 1.0
 	_shake = 1.0
 	for L in _letters:
@@ -151,7 +165,7 @@ func _set_palette(v: float) -> void:
 
 ## Litery słowa jako wycięte karteczki wzdłuż wstęgi. word: 0 = DAILY, 1 = LIFE, 2 = DEADLY.
 func _layout_word(word_text: String, word: int, t0: float) -> void:
-	var fonts: Array[Font] = [Fonts.STAMP, Fonts.VARSITY, Fonts.FASHION, Fonts.MARKER, Fonts.HEADER]
+	var fonts: Array[Font] = [Fonts.FASHION]       # jedna, czytelna czcionka
 	var cell := 104.0
 	# DAILY/DEADLY kończy się przed spacją, LIFE stoi zawsze w tym samym miejscu
 	var life_x := 1395.0
@@ -176,7 +190,7 @@ func _layout_word(word_text: String, word: int, t0: float) -> void:
 			paper = p[0]
 			ink = p[1]
 		_letters.append({"ch": word_text[i], "pos": pos, "rot": TILT + randf_range(-0.2, 0.2),
-				"font": fonts[randi() % fonts.size()], "fs": randi_range(108, 128), "paper": paper,
+				"font": fonts[randi() % fonts.size()], "fs": 112, "paper": paper,
 				"ink": ink, "t0": t0 + i * 0.09, "word": word, "fall_v": Vector2.ZERO, "fall_r": 0.0,
 				"off": Vector2.ZERO, "spin": 0.0})
 
@@ -216,7 +230,7 @@ func _process(delta: float) -> void:
 	var sh := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * 26.0 * _shake
 	_canvas.position = sh * 0.4
 	_front.position = sh
-	_frankie.position.y = 90.0 + sh.y
+	_frankie.position.y = _art_y + sh.y
 	_canvas.queue_redraw()
 	_front.queue_redraw()
 
@@ -293,26 +307,36 @@ func _draw_front() -> void:
 		c.draw_rect(Rect2(r.position + Vector2(10, 14), r.size), Color(0, 0, 0, 0.5))
 		c.draw_rect(r, INK)
 		c.draw_rect(r.grow(-10), Color(_mix(PINK, BLOOD), 0.9), false, 4.0)
-		# szew Frankie: różowe krzyżyki wzdłuż dołu wstęgi
-		var n := int(46 * _stitch)
-		for i in n:
-			var sx := -rw / 2.0 + 30 + i * ((rw - 60) / 45.0)
-			var col := Color(_mix(Color("#ff8cc6"), Color("#ff4d5e")), 1.0)
-			c.draw_line(Vector2(sx - 9, 118 - 9), Vector2(sx + 9, 118 + 9), col, 4.0)
-			c.draw_line(Vector2(sx - 9, 118 + 9), Vector2(sx + 9, 118 - 9), col, 4.0)
-		if _stitch > 0.0:
-			c.draw_line(Vector2(-rw / 2.0 + 20, 118), Vector2(-rw / 2.0 + 20 + (rw - 40) * _stitch, 118), Color(1, 1, 1, 0.35), 2.0)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# mały nagłówek: CHAPTER 01 i tytuł rozdziału
 	var head := _chapter_label()
-	var hp := Vector2(1000, 330)
+	var hp := Vector2(930, 330)
 	c.draw_set_transform(hp, TILT, Vector2.ONE)
 	var a := clampf(_t * 3.0, 0.0, 1.0)
 	c.draw_string_outline(Fonts.DISPLAY, Vector2.ZERO, head, HORIZONTAL_ALIGNMENT_LEFT, -1, 64, 10, Color(INK, a))
 	c.draw_string(Fonts.DISPLAY, Vector2.ZERO, head, HORIZONTAL_ALIGNMENT_LEFT, -1, 64, Color(_mix(Color("#ffd1ea"), Color("#ffb3b3")), a))
-	var shown := _title.substr(0, int(_typed))
-	c.draw_string_outline(Fonts.MARKER, Vector2(4, 70), shown, HORIZONTAL_ALIGNMENT_LEFT, -1, 52, 10, Color(INK, a))
-	c.draw_string(Fonts.MARKER, Vector2(4, 70), shown, HORIZONTAL_ALIGNMENT_LEFT, -1, 52, _mix(PINK, Color("#ff4d5e")))
+	# tytuł rozdziału: wycinane literki jak dawniej DAILY LIFE, pojawiają się po kolei
+	var tx := 4.0
+	for i in mini(int(_typed), _title_tiles.size()):
+		var T: Dictionary = _title_tiles[i]
+		var fs := 42
+		if T.ch == " ":
+			tx += 18.0
+			continue
+		var f: Font = T.font
+		var sz := f.get_string_size(T.ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+		var w := sz.x + 12.0
+		c.draw_set_transform(hp + Vector2(tx + w / 2.0, 66 + T.dy).rotated(TILT) - Vector2(0, 0), TILT + T.rot, Vector2.ONE)
+		var tile := Rect2(-w / 2.0, -fs * 0.62, w, fs * 1.0)
+		c.draw_rect(Rect2(tile.position + Vector2(4, 5), tile.size), Color(0, 0, 0, 0.5 * a))
+		var paper: Color = T.paper
+		var ink: Color = T.ink
+		if _red > 0.0:
+			paper = paper.lerp(Color(paper.v * 0.85, paper.v * 0.12, paper.v * 0.2), _red * 0.8)
+			ink = ink.lerp(Color(ink.v, ink.v * 0.3, ink.v * 0.35), _red * 0.6)
+		c.draw_rect(tile, Color(paper, a))
+		c.draw_string(f, Vector2(-sz.x / 2.0, fs * 0.28), T.ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(ink, a))
+		tx += w + 2.0
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# literki DAILY / LIFE / DEADLY
 	for L in _letters:
@@ -340,6 +364,16 @@ func _draw_front() -> void:
 	# błysk
 	if _flash > 0.0:
 		c.draw_rect(Rect2(-40, -40, 2000, 1160), Color(1, 0.85, 0.85, _flash * 0.55))
+
+
+func _build_title_tiles() -> void:
+	var fonts: Array[Font] = [Fonts.CREEPY]         # Creepster
+	var pick := [[PINK, Color.WHITE], [INK, Color("#ff5fae")], [Color.WHITE, INK], [BLUE, INK], [Color("#ffd1ea"), Color("#c2105f")]]
+	_title_tiles.clear()
+	for ch in _title:
+		var p: Array = pick[randi() % pick.size()]
+		_title_tiles.append({"ch": ch, "font": fonts[randi() % fonts.size()], "paper": p[0], "ink": p[1],
+				"rot": randf_range(-0.12, 0.12), "dy": randf_range(-5, 5)})
 
 
 func _chapter_label() -> String:

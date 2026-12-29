@@ -48,8 +48,8 @@ Monstromi (happy): That's why I'm keeping you here. Safe. Inside. Forever and ev
 Monstromi (neutral): There's food in the kitchen, beds in the dormitories, and classrooms for all of you.
 Monstromi (happy): You'll spend **the rest of your lives** here. Isn't that cozy?
 [voice path="res://audio/voice/CLE/CLE_WHAT_DID_YOU_SAY!!.wav" volume="0.0" bus="Voice"]
-Cleo (outburst): {angry}{shake 1.0}The rest of our - absolutely NOT! **MY mummy will know about this!!!**
-Cleo (outburst): And my father! And our lawyers! And their lawyers!
+Cleo (outburst): {angry}{shake 1.0}The rest of our - absolutely NOT! **MY mummy** will know about this!!!
+Cleo (outburst): And our lawyers! And their lawyers!
 [voice path="res://audio/voice/MON/MON_PUHUHU_4.wav" volume="0.0" bus="Voice"]
 Monstromi (amused): Oh, I don't think so. No phones, no letters, no internet. Nothing goes out, and nothing comes in.
 Monstromi (happy): Your little iCoffins? Wiped clean! A fresh start for everyone! Isn't that thoughtful?

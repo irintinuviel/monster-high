@@ -2,22 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rv3x2f50uyg2"
-path.bptc="res://.godot/imported/OPE_00_neutral.png-6d58b8b68543241cda7853f7182c9a63.bptc.ctex"
+uid="uid://v8r01qeq2y64"
+path="res://.godot/imported/OPE_00_neutral.png-6d58b8b68543241cda7853f7182c9a63.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/sprites_half/OPE/OPE_00_neutral.png"
-dest_files=["res://.godot/imported/OPE_00_neutral.png-6d58b8b68543241cda7853f7182c9a63.bptc.ctex"]
+dest_files=["res://.godot/imported/OPE_00_neutral.png-6d58b8b68543241cda7853f7182c9a63.ctex"]
 
 [params]
 
-compress/mode=2
-compress/high_quality=true
+compress/mode=0
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

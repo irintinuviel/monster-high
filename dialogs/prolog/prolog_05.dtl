@@ -3,14 +3,14 @@ set {ch0.noc} = true
 [signal arg="sfx announce_chime"]
 [wait time="0.6"]
 [signal arg="sfx monitor_on"]
-[signal arg="cutscene monitor"]
-[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" bus="Voice"]
+[signal arg="cutscene announcement"]
+[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="0.0" bus="Voice"]
 Monstromi: Ding-dong! It is now ten o'clock. **Night-time** has officially begun!
 [signal arg="cutscene pose happy"]
-[voice path="res://audio/voice/MON/MON_PUHUHU_9.wav" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_9.wav" volume="0.0" bus="Voice"]
 Monstromi: Lights out, my little monsters. Sweet dreams... and don't let the bedbugs bite!
 [signal arg="cutscene pose scary"]
-[voice path="res://audio/voice/MON/MON_PUHUHU_5.wav" bus="Voice"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_5.wav" volume="0.0" bus="Voice"]
 Monstromi: I'll be watching you. {p 0.3}All. {p 0.3}Night. {p 0.3}Long.
 [signal arg="cutscene end"]
 [signal arg="sfx monitor_off"]
@@ -21,7 +21,5 @@ The bed is soft. The pillow smells like nothing at all, like nobody has ever sle
 Fifteen monsters. One school. And a rule that says one of us has to...
 No. Nobody's going to do it. {p 0.3}Not if I can help it.
 I think about Dad. Is he looking for me right now? {p 0.3}Does he even know I'm gone?
-[wait time="0.8"]
-...Pink thread. {p 0.5}Why do I keep thinking about **pink thread**?
 [signal arg="music stop"]
 jump ch1_01/

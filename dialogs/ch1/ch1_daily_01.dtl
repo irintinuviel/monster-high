@@ -1,231 +1,294 @@
-[signal arg="room aula"]
 [signal arg="music stop"]
-[wait time="1.0"]
-I've only been alive for fifteen days. Is this what a first day of school is usually like?
+I've only been alive for fifteen days, and I've just read seven rules about how to stop. Is this what a first day of school is usually like?
 [signal arg="sfx screen_shake"]
-Draculaura (scared): Eek! Oh. It's just my phone. It has one thing on it. One! They deleted four thousand selfies and gave me a report card.
+[voice path="res://audio/voice/DEU/DEU_HOLDUP_ASEC.wav" volume="0.0"]
+Deuce (neutral): Check it out, there's something else on our iCoffins. The report cards. Everybody got one?
 leave --All--
-Deuce (neutral): Same here. Everybody got one?
+[voice path="res://audio/voice/GHO/GHO_DISAGREE.wav" volume="0.0" bus="Voice"]
+Ghoulia (thinking): Everybody got everybody's. Fifteen profiles.
+I scroll to mine. My photo looks surprised to see me. It's the kind of photo they put next to the flowers, afterwards.
+Frankie: "Frankie Stein. Freaky Flaw\: stitches coming loose."
+Well. That's fair. My left hand fell off on Tuesday and crawled back on its own.
 leave --All--
-Ghoulia (thinking): Everybody got everybody's. Fifteen profiles. Name, monster type, favourite food, and a line at the bottom in pink.
-I scroll to mine. My photo looks surprised to see me.
-Frankie: "Frankie Stein. Freaky Flaw: comes apart under pressure. Literally."
-Well. That's fair. My left hand fell off on Tuesday.
+[voice path="res://audio/voice/CLD/CLD_ANGRY.wav" volume="0.0" bus="Voice"]
+Clawdeen (angry): {shake}Hold up. Who wrote this? Who wrote this?!
+[signal arg="music res://audio/music/2-17.-Wonderful-Story.mp3"]
 leave --All--
-Clawdeen (angry): Hold up. Who wrote this? Who wrote this?!
-leave --All--
+[voice path="res://audio/voice/CWD/CWD_HEY_SIS.wav" volume="0.0" bus="Voice"]
 Clawd (worried): What does yours say?
 leave --All--
-Clawdeen (angry): None of your business!
+Clawdeen (angry): {shake 0.6}None of your business!
 leave --All--
-Toralei (smirk): "Shaves her legs twice a day. Lies about the second time." Aw. Twice?
+[voice path="res://audio/voice/TOR/TOR_WOW.wav" volume="0.0"]
+Toralei (smirk): "Hair overgrowth." Wow. So you shave twice a day?
 leave --All--
-Clawdeen (angry): Say it again, whiskers. Come closer and say it again.
+[voice path="res://audio/voice/CLD/CLD_UGH.wav" volume="0.0" bus="Voice"]
+Clawdeen (angry): {shake}Say it again, whiskers. Come closer and say it again, and we'll all find out what a Class Trial looks like.
 leave --All--
-Toralei (arms_crossed): I'm fine over here.
+[voice path="res://audio/voice/TOR/TOR_UGH.wav" volume="0.0" bus="Voice"]
+Toralei (arms_crossed): I'm fine over here. Out of reach. That's how you survive these things.
 leave --All--
-Ghoulia (neutral): Hers is one word. "Curiosity." There's a note. "See also: what it did to the cat."
+[voice path="res://audio/voice/GHO/GHO_AGREE.wav" volume="0.0" bus="Voice"]
+Ghoulia (neutral): Hers is one word. "Curiosity."
 leave --All--
-Toralei (gritted): ...Who asked you?
+[voice path="res://audio/voice/TOR/TOR_HISS.mp3" volume="0.0"]
+Toralei (gritted): {surprise}...Who asked you?
 leave --All--
-Lagoona (apologetic): Easy, you two. Nobody's got a nice one. Mine says I dry out, which, fair enough. Then it says "tells everyone 'no worries' when there are worries." That's a bit personal, isn't it?
+[voice path="res://audio/voice/LAG/LAG_CMON.wav" volume="0.0"]
+Lagoona (scolding): Easy, you two. Nobody's got a nice one. Mine says I constantly need moisturizing, which, fair enough.
 leave --All--
-Heath (scared): "Catches fire when nervous, excited, embarrassed or awake." That's all of the times! That's every time there is!
+[voice path="res://audio/voice/ABB/ABB_HAH.wav" volume="0.0"]
+Abbey (neutral): Mine says "being untactful". This is not flaw. This is everyone else's flaw.
 leave --All--
-Abbey (neutral): Mine says I speak too honest. This is not flaw. This is everyone else's flaw.
+[voice path="res://audio/voice/DEU/DEU_HM.wav" volume="0.0" bus="Voice"]
+Deuce (neck_rub): "Sight that turns into stone." Okay, yeah. That's why the shades. I turned my goldfish to stone once. We still have him. He's a paperweight now.
 leave --All--
-Deuce (neck_rub): "Turned his own goldfish to stone. Twice." Okay, he was fine. It wears off by the next day. He swam it off.
-leave --All--
+[voice path="res://audio/voice/DRA/DRA_OH.wav" volume="0.0" bus="Voice"]
 Draculaura (nervous): Poor little guy!
 leave --All--
-Deuce (neck_rub): But that's the thing. I never told anybody about the goldfish. Not even my mom.
-The room goes quiet again. It's a different quiet this time.
+[voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
+Clawdeen (serious): Okay, but here's the thing. Everybody knows Deuce has a stare. Nobody knows about mine. I never told anybody.
 leave --All--
-Rochelle (neutral): I also have not told anyone mine. How can a school know a thing that I have not told it?
+The room goes quiet again.[signal=sfx heartbeat] It's a different quiet this time.
 leave --All--
-Operetta (determined): Same way a snake knows you're barefoot, sugar. It's been lookin' at you a while.
+[voice path="res://audio/voice/ROC/ROC_CORRECT.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): Mine is also correct. "Being heavy." Four hundred and twelve kilos. I have not been weighed since 1609. How can a school know a thing that I have not told it?
+leave --All--
+Operetta (neutral): Same way a snake knows you're barefoot, sugar. It's been lookin' at you a while.
 leave --All--
 Cleo hasn't looked up from her iCoffin once.
+[voice path="res://audio/voice/FRA/FRA_ARE_YOU_OKAY.wav" volume="0.0"]
 Frankie: Cleo? Are you okay?
 leave --All--
 Cleo (annoyed): Perfectly.
 leave --All--
+[voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
 Heath (excited): What's hers say? Ooh, I bet it's "too pretty". Lemme just...
-Heath (scared): "Afraid of the dark. Sleeps with eleven night-lights."
+[voice path="res://audio/voice/HEA/HEA_PHEW.wav" volume="0.0"]
+Heath (scared): "Fear of dark."
 [signal arg="sfx dlg_shock"]
 [wait time="0.8"]
 leave --All--
-Cleo (outburst): THAT IS A PRIVATE AND ROYAL MATTER!
+[voice path="res://audio/voice/CLE/CLE_YOUVE_GOT_SOME_NERVE.wav" volume="0.0"]
+Cleo (outburst): {shake 1.4}THAT IS A PRIVATE AND ROYAL MATTER!
 leave --All--
-Heath (scared): I didn't write it! I just read it! Out loud! To everyone! Oh, I see it now.
+[voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
+Heath (scared): {surprise}I didn't write it! I just read it! Out loud! To everyone! Oh, I see it now.
 leave --All--
-Cleo (haughty): They are lamps. Decorative lamps. A de Nile does not own a night-light. And if I hear that word in these halls again, I will have the speaker wrapped, boxed and buried beside someone boring.
+[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0"]
+Cleo (haughty): A de Nile fears nothing. I simply prefer my rooms lit. By decorative lamps. And if I hear the word "dark" in these halls again, I will have the speaker wrapped, boxed and buried beside someone boring.
 leave --All--
-Toralei (smirk): Good night-light, Cleo.
+[voice path="res://audio/voice/TOR/TOR_MEOW_PLAYFUL.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): Sweet dreams, Cleo. Leave a lamp on.
 leave --All--
 Cleo (side_glance): I don't know what it is about you. We met today, and I already can't stand you.
 leave --All--
-Toralei (smirk): Funny. I was thinking the same thing. Feels like I've been thinking it for years.
+[voice path="res://audio/voice/TOR/TOR_HEH.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): Funny. I was thinking the same thing.
+[signal arg="music stop"]
 Fifteen strangers, and somebody knows the one thing each of them wanted to hide.
+In a game like this, a secret is just a knife with your name on the handle.
 Frankie: What about you, Jackson? What does yours say?
 leave --All--
-Jackson (self_deprecating): Oh, mine's boring! "Passes out without warning. Wakes up somewhere else." It isn't even a secret. It's very hard to keep a secret when you're on the floor.
+[signal arg="music res://audio/music/1-11.-Nightmare-in-the-Locker.mp3"]
+[voice path="res://audio/voice/JAC/JAC_NOTHING.wav" volume="0.0"]
+Jackson (self_deprecating): Oh, mine's boring! "Memory loss." I lose whole hours sometimes and wake up somewhere else. It isn't even a secret. I keep forgetting to keep it.
 leave --All--
-Draculaura (happy): You faint too?! We should start a club!
+Draculaura (happy): {surprise}You black out too?! I faint all the time! We should start a club!
 leave --All--
 Jackson (shy): ...I'd like that, actually.
 leave --All--
+[voice path="res://audio/voice/TOR/TOR_OKAY_AMUSED.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): Great. A club for monsters who can't remember what they did last night. Very reassuring, given the rules.
+leave --All--
+[voice path="res://audio/voice/CLD/CLD_HUH.wav" volume="0.0" bus="Voice"]
 Clawdeen (confused): Hang on. Go back up a line.
 leave --All--
 Jackson (nervous): Which line? There are so many lines.
 leave --All--
 Clawdeen (serious): "Monster Type." Everybody's got one. Vampire, gorgon, mummy. And yours says...
-Under his name, where everybody else's card says what they are, Jackson's says **MONSTER TYPE: ???**
+Under his name, where everybody else's card says what they are, Jackson's says **MONSTER TYPE\: ???**
 leave --All--
-Jackson (nervous): Printing error!
+[voice path="res://audio/voice/JAC/JAC_HUUUH.wav" volume="0.0"]
+Jackson (nervous): {surprise}Printing error!
 Clawdeen walks all the way round him, sniffing.
 leave --All--
+[voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0"]
 Clawdeen (arms_crossed): No fur. No scales. No stitches. You smell of soap and library books. You know what you look like? You look like a normie.
 [signal arg="sfx dlg_shock"]
 Everybody turns round.
 leave --All--
-Jackson (scared): A NORMIE?! Me?! Ha! In a school for monsters? That would be so... ha!
+Jackson (scared): {shake 0.6}A NORMIE?! Me?! Ha! In a school for monsters? That would be so... ha!
 leave --All--
-Clawdeen (grin): So what are you, then?
+Clawdeen (arms_crossed): So what are you, then?
 leave --All--
+[voice path="res://audio/voice/JAC/JAC_PANICKING_I_I.wav" volume="0.0"]
 Jackson (nervous): I'm a... well, it's a bit... I can...
 He's looking round the room as if somebody might have written the answer on a wall.
-Jackson (scared): I READ MINDS!
+Jackson (scared): {shake}I READ MINDS!
 leave --All--
-join Scarah (neutral) center
-Behind him, Scarah turns her head very, very slowly.
+Behind him, Scarah looks down at her hands.
+[signal arg="music stop"]
 leave --All--
-leave --All--
-Clawdeen (grin): No way. Okay. Prove it. What am I thinking right now?
+[voice path="res://audio/voice/CLD/CLD_OH_COME_ON.wav" volume="0.0" bus="Voice"]
+Clawdeen (arms_crossed): No way. Okay. Prove it. What am I thinking right now?
 Jackson shuts his eyes, puts two fingers to his temples and hums.
 leave --All--
-Jackson (confused): You're thinking... "I don't believe him."
+[voice path="res://audio/voice/JAC/JAC_UGH.wav" volume="0.0" bus="Voice"]
+Jackson (self_deprecating): You're thinking... "I don't believe him."
 [wait time="1.0"]
 leave --All--
-Clawdeen (confused): ...Whoa.
+[signal arg="music res://audio/music/1-10.-Become-Friends.mp3"]
+[voice path="res://audio/voice/CLD/CLD_WAIT.wav" volume="0.0"]
+Clawdeen (stunned): ...Whoa.
 [signal arg="sfx fight_hit"]
 leave --All--
+[voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
 Abbey (facepalm): Everybody is thinking this.
 leave --All--
+[voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
 Heath (excited): Now me! Now me!
 leave --All--
 Jackson (nervous): You're thinking... "now me"?
 leave --All--
-Heath (excited): HE'S SO GOOD!
+[voice path="res://audio/voice/HEA/HEA_SO_COOL.wav" volume="0.0"]
+Heath (excited): {surprise}HE'S SO GOOD!
 leave --All--
-Abbey (facepalm): I want to go home to goats.
+Abbey (facepalm): I want to go home.
 leave --All--
 Clawdeen (arms_crossed): Wait. Wait. One more. What am I thinking now?
 leave --All--
+[voice path="res://audio/voice/JAC/JAC_WELL....wav" volume="0.0" bus="Voice"]
 Jackson (scared): That you're... going to keep asking me about this?
 leave --All--
 Clawdeen (grin): Oh, I am so going to keep asking you about this.
-Everybody's laughing, and so is he. But he's holding the phone flat against his chest, so that nobody can read that line again.
+Everybody's laughing, and so is he. But he's holding his iCoffin flat against his chest, so that nobody can read that line again.
 leave --All--
-[wait time="0.6"]
-[signal arg="music res://audio/music/1-12.-Beautiful-Lie.mp3"]
-We sit down on the edge of the stage and in the first two rows.
 leave --All--
+[voice path="res://audio/voice/CWD/CWD_COME_ON!.wav" volume="0.0"]
 Clawd (serious): All right, team, huddle up. Cards later. Let's talk about the other thing.
 leave --All--
-Heath (scared): The murder thing?
+[voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="0.0" bus="Voice"]
+Heath (scared): [signal=sfx heartbeat]The murder thing?
 leave --All--
 Clawd (serious): The murder thing. I'll say it so nobody else has to. Is there anyone here who'd actually kill somebody to get out that door?
 [wait time="1.0"]
 leave --All--
+[voice path="res://audio/voice/LAG/LAG_NO.wav" volume="0.0"]
 Lagoona (scolding): 'Course not! What a question!
 leave --All--
+[voice path="res://audio/voice/DRA/DRA_SCARED.wav" volume="0.0" bus="Voice"]
 Draculaura (scared): I can't even kill a spider. I have a spider at home and he has a birthday.
 leave --All--
-Rochelle (rule): It would be against every safety rule I know, and I know all of them.
+[voice path="res://audio/voice/ROC/ROC_HMPH.wav" volume="0.0" bus="Voice"]
+Rochelle (rule): It would be against every safety rule I know.
 Frankie: So that's a no. Everyone?
 leave --All--
 I look along the row. Cleo studies her nails. Clawdeen looks at the floor.
+[voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
 Frankie: ...Cleo? Clawdeen?
 leave --All--
+[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0"]
 Cleo (side_glance): Obviously I would never. I only want it noted that I do intend to leave.
 leave --All--
 Clawdeen (serious): Yeah. What she said.
 leave --All--
 Clawd (worried): Deenie.
 leave --All--
-Clawdeen (angry): What? I'm being honest! I've got a house full of siblings, and right now somebody's putting out one plate too many. Two plates. They'll turn the whole town over looking for us. I'm not hurting anyone. I just want out, and I'm not gonna sit here smiling like I don't.
+[voice path="res://audio/voice/CLD/CLD_OH_COME_ON.wav" volume="0.0"]
+Clawdeen (angry): {shake}What? I'm being honest! I've got a house full of siblings, and right now somebody's putting out one plate too many. Two plates.
+Clawdeen (angry): They'll turn the whole town over looking for us. I'm not hurting anyone. I just want out, and I'm not gonna sit here smiling like I don't.
 Nobody says anything to that. I think it's because everybody has a plate somewhere.
 leave --All--
+[voice path="res://audio/voice/ABB/ABB_HM_DEADPAN.wav" volume="0.0" bus="Voice"]
 Abbey (side_glance): Is good she says it. The one to worry about is one who does not say it.
 leave --All--
-Toralei (scheming): So, what are the odds? I'm giving three to one we're all still here on Friday. Any takers?
+[voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Toralei (scheming): So, what are the odds? I'm giving three to one somebody's dead by Friday. Any takers?
 leave --All--
-Rochelle (shout): One does not place bets on this!
+[voice path="res://audio/voice/ROC/ROC_YOU_CANT.wav" volume="0.0"]
+Rochelle (shout): {shake}One does not place bets on this!
 leave --All--
-Toralei (smirk): Five to one, then. You drive a hard bargain.
+Toralei (smirk): Five to one, then. You drive a hard bargain. I'll put you down as "not before Friday".
 leave --All--
+[voice path="res://audio/voice/DEU/DEU_WELL....wav" volume="0.0" bus="Voice"]
 Deuce (serious): Okay, but think about it for a second. Clawdeen's right. What time is it?
 leave --All--
 Ghoulia (neutral): Four fifty-two in the afternoon.
 leave --All--
 Deuce (neutral): So school's not even properly out. Nobody's missed us yet. But tonight? When fifteen kids don't come home for dinner?
 leave --All--
+[voice path="res://audio/voice/DRA/DRA_EEE.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): Daddy panics when I'm ten minutes late! He turns into mist and does the whole neighbourhood!
 leave --All--
 Cleo (elegant_smile): My father has moved armies because my tea was cold.
 leave --All--
 Clawd (thumbs_up): And our mom's nose can find a sock across state lines. They'll be here by morning.
 leave --All--
+[voice path="res://audio/voice/LAG/LAG_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Lagoona (kind): There you go. So it's just one night. It's like... like a sleepover at school!
 leave --All--
+[voice path="res://audio/voice/HEA/HEA_SCORCHIN.wav" volume="0.0" bus="Voice"]
 Heath (excited): A midnight snack sleepover!
 leave --All--
 Lagoona (scolding): With a bedtime.
 leave --All--
-Operetta (peace): Ain't the worst dressing room I've slept in.
+[voice path="res://audio/voice/OPE/OPE_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Operetta (peace): Ain't the worst dressing room I've slept in. Only one I've slept in with a murder clause, though.
 You can feel it happen. Shoulders come down. Somebody laughs. One night. Anybody can do one night.
 It's such a small, sensible thing to believe.
 leave --All--
+[voice path="res://audio/voice/GHO/GHO_DISAPPOINTED.wav" volume="0.0"]
 Ghoulia (thinking): There is a flaw in that.
 leave --All--
-Cleo (annoyed): Ghoulia, darling. Not now.
+Cleo (annoyed): Ghoulia, not now.
 leave --All--
-Ghoulia (neutral): Someone covered every window, erased every phone and knew about the goldfish. They would have thought about parents.
-[signal arg="music stop"]
+Ghoulia (neutral): Someone covered every window, erased every phone and knew everything about us. They would have thought about parents.
 [wait time="2.0"]
 leave --All--
+[voice path="res://audio/voice/CLE/CLE_LOOK....wav" volume="0.0" bus="Voice"]
 Cleo (lecturing): ...And that is why you're having a nap at five, dinner at six and quiet reading at seven. You get gloomy without a schedule.
 leave --All--
+[voice path="res://audio/voice/GHO/GHO_YES.wav" volume="0.0" bus="Voice"]
 Ghoulia (sleepy): I do. How did you know?
 leave --All--
 Cleo (neutral): I... you just have that sort of face.
-Cleo looks at her own hand. She's already written half a timetable on her bandage. She looks as surprised as anyone.
-[signal arg="music res://audio/music/1-12.-Beautiful-Lie.mp3"]
+[signal arg="music stop"]
+[voice path="res://audio/voice/FRA/FRA_HEY_WAIT.wav" volume="0.0"]
 Frankie: Can I say something?
-Fifteen faces turn round. No. Fourteen. I'm the fifteenth. My bolts are fizzing.
-Frankie: I waited my whole life to come to this school. All fifteen days of it. And I know it's not what anyone was promised. But Monstromi's plan only works if we hate it here. Right? If everybody wants to leave so badly that they'd do anything.
-Frankie: So let's make it a place nobody's desperate to leave. Just until our parents come. If we're having a nice time, there's no game.
 leave --All--
+Fifteen faces turn round. No. Fourteen. I'm the fifteenth. My bolts are fizzing.
+join Frankie (neutral) center
+Frankie (neutral): I waited my whole life to come to this school. All fifteen days of it. And I know it's not what anyone was promised.
+Frankie (determined): But Monstromi's plan only works if we hate it here. Right? If everybody wants to leave so badly that they'd do anything.
+Frankie (determined): So let's make it a place nobody's desperate to leave. Just until our parents come. If we're having a nice time, there's no game.
+leave --All--
+[signal arg="music res://audio/music/1-10.-Become-Friends.mp3"]
 Lagoona (kind): Now that's the best thing I've heard all day. Good on ya, Frankie.
 leave --All--
+[voice path="res://audio/voice/JAC/JAC_WELL....wav" volume="0.0" bus="Voice"]
 Jackson (shy): It's... actually sort of logical.
 leave --All--
+[voice path="res://audio/voice/CWD/CWD_THATS_WHAT_IM_HOWLIN_ABOUT.wav" volume="0.0"]
 Clawd (flex): Team spirit! I love it!
 leave --All--
 Abbey (side_glance): You want to decorate the cage.
 Frankie: I want to... yeah. I guess I do. Is that stupid?
+[voice path="res://audio/voice/ABB/ABB_HM_DEADPAN.wav" volume="0.0"]
 Abbey (neutral): I did not say stupid. In my village, winter is eight months. We decorate.
 leave --All--
 Draculaura (idol_wink): Okay so what do we do? We need a theme. We need snacks. We need a look.
 leave --All--
+[voice path="res://audio/voice/LAG/LAG_SOO.wav" volume="0.0" bus="Voice"]
 Lagoona (kind): Well... there's a pool.
 [signal arg="sfx dlg_surprise"]
 Everyone looks at her.
 Lagoona (nervous): A big one. Heated. I woke up next to it. I've sort of been thinking about it ever since. We could have a pool party? If you like? Only if everyone wants to.
 leave --All--
-Draculaura (happy): POOL PARTY! Yes! Yes yes yes! Clawdeen, what are we wearing?! We've known each other for three hours, and I already need your opinion on everything!
+[voice path="res://audio/voice/DRA/DRA_LAUGH.wav" volume="0.0" bus="Voice"]
+Draculaura (happy): {shake 0.5}POOL PARTY! Yes! Yes yes yes! Clawdeen, what are we wearing?! We've known each other for three hours, and I already need your opinion on everything!
 leave --All--
+[voice path="res://audio/voice/CLD/CLD_LAUGH_YEAH.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): Pink. Obviously. With a skirt.
 leave --All--
 Clawd (worried): I could carry something! If you need anything carried! Towels. Or, like, the pool.
@@ -233,37 +296,66 @@ leave --All--
 Clawdeen (confused): The pool, Clawd?
 Clawd looks at his shoes. Draculaura giggles. He looks as if somebody had given him a cup.
 leave --All--
+[voice path="res://audio/voice/TOR/TOR_SHEEESH.wav" volume="0.0" bus="Voice"]
 Toralei (arms_crossed): Pass.
 leave --All--
-Draculaura (nervous): You didn't even think about it!
+[voice path="res://audio/voice/DRA/DRA_HEY.wav" volume="0.0"]
+Draculaura (nervous): Hey, you didn't even think about it!
 leave --All--
 Toralei (arms_crossed): Cat. Water. Do I need to draw it?
 leave --All--
-Cleo (haughty): Chlorine, on these wrappings? They are older than your continent. I shall supervise from somewhere dry.
+Cleo (haughty): I'll pass too. Queen needs her rest. I have to assure that the room is... proper for me.
 leave --All--
-Rochelle (neutral): I must also decline. I am made of stone. I would go to the bottom, and I would stay there, and someone would have to fill in a form.
+Rochelle (neutral): I must also decline. I am made of stone. I would go to the bottom and then someone would have to fill in a form.
 leave --All--
-Abbey (neutral): If I go in pool, is not pool. Is ice rink. Also, I do not know you people.
+[voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): If I go in pool, is not pool. Is ice rink.
 leave --All--
+[voice path="res://audio/voice/OPE/OPE_SHORT_LAUGH.wav" volume="0.0"]
 Operetta (amused): Me, I just ain't a splashin'-about kinda girl. No reason. Y'all have fun.
-Frankie: And I'd electrocute everybody. Which would sort of end the party.
+[voice path="res://audio/voice/FRA/FRA_NERVOUS_LAUGH.wav" volume="0.0" bus="Voice"]
+Frankie: And I'd electrocute everybody. Which would sort of end the party. And start a Class Trial.
 leave --All--
 Heath (flirt): Well, ladies, more room for me! I'll get my snorkel!
 leave --All--
+[voice path="res://audio/voice/CLD/CLD_UGH.wav" volume="0.0" bus="Voice"]
 Clawdeen (arms_crossed): Ghouls only.
 leave --All--
-Heath (crying): WHAT?! Discrimination! Clawd! Deuce! Back me up!
+[voice path="res://audio/voice/HEA/HEA_WAY_TO_EXTINGUISH_ALL_MY_FUN.wav" volume="0.0"]
+Heath (crying): {shake}WHAT?! Discrimination! Clawd! Deuce! Back me up!
 leave --All--
 Clawd (serious): My little sister's gonna be there in a swimsuit. You're staying where I can see you.
 leave --All--
+[voice path="res://audio/voice/DEU/DEU_WHATEVERDUDE.wav" volume="0.0" bus="Voice"]
 Deuce (cool): I'm good, dude. A room full of reflections is kind of my worst nightmare.
-So that's four for the pool: Lagoona, Draculaura, Clawdeen and Scarah, who hasn't said a word but has her hand half up.
 leave --All--
+Heath (crying): So what are we supposed to do until dinner?!
+leave --All--
+Toralei (arms_crossed): Leave.
+leave --All--
+[voice path="res://audio/voice/FRA/FRA_I_KNOW.wav" volume="0.0"]
+Frankie (idea): What about a movie? There's a projector in the History classroom. I saw it when I was looking for everyone.
+Clawd (thumbs_up): Now you're talking! Something with sports!
+leave --All--
+Operetta (neutral): Somethin' with a soundtrack.
+leave --All--
+Deuce (neutral): Something short. Somebody's gotta make dinner, and I've seen how Heath looks at a stove.
+So that's four for the pool\: Lagoona, Draculaura, Clawdeen and Scarah, who hasn't said a word but has her hand half up.
+leave --All--
+[voice path="res://audio/voice/SCA/SCA_CHUCKLE.wav" volume="0.0"]
 Scarah (neutral): If there's room. I'd like to.
 She says it so quietly that it takes everybody a second to notice someone's spoken.
 leave --All--
-Draculaura (happy): There's so much room! Come on! Everyone find your dorm, find a towel, meet in ten!
+Draculaura (happy): There's so much room! Okay! It's decided! Pool in ten minutes! Everyone go and find your dorm and a towel!
 leave --All--
-[signal arg="music res://audio/music/1-07.-Re-Beautiful-Morning.ogg"]
-[signal arg="toast The school is open. Check the kitchen, the pool and your room"]
-[signal arg="explore aula prolog_05 ch0.kuchnia,ch0.basen,ch0.szpulka"]
+Clawd (flex): Pool people, pool! Movie people, History classroom! Same time! Nobody's left on their own!
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_ALWAYS_VIGILANT.wav" volume="0.0" bus="Voice"]
+Rochelle (salute): I will do neither. Somebody must remain unhappy and alert.
+leave --All--
+set {ch1.akademik} = true
+[signal arg="music res://audio/music/1-12.-Beautiful-Lie.mp3"]
+[signal arg="arrive dorms ch1_dorms_arrive"]
+[signal arg="explore aula ch1_daily_02 ch1.s3_lozko"]
+Everybody's drifting off in twos and threes. Nobody says where they're going. I suppose I should find my room in the dormitory.
+[signal arg="toast Find your room in the dormitory"]

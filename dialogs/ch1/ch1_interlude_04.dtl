@@ -1,0 +1,87 @@
+# Interlude 4. The Smallest Mousetrap
+[signal arg="room creepateria"]
+[background fade="1.0"]
+[signal arg="music stop"]
+[signal arg="sfx story_clock"]
+# [Creepateria, early afternoon. Nobody has cleared away breakfast. Everyone's off somewhere, being loud about doors. Only SCARAH is still at the end of the long table, next to the empty place. She's got two fingers at her temple, and she's leaning towards the chair.
+leave --All--
+I came to clear the plates. Scarah's here already. She isn't clearing anything. She's listening to a chair.
+Frankie: Are you waiting for somebody?
+[voice path="res://audio/voice/SCA/SCA_OH.wav" volume="0.0" bus="Voice"]
+Scarah (shocked): Bother! ...No. I was only sitting.
+leave --All--
+She sat here this morning too, between me and nobody. And she told me I'd been going to say something else.
+I had. But I never said so.
+Yesterday she opened the pool door before I'd knocked. And when Jackson said that he could read minds, everybody laughed. Scarah looked at him as if he'd taken her coat.
+It's a silly idea. It's also very easy to test.
+# [FRANKIE picks up a plate. She doesn't say a word.]
+[i]Scarah. There's a spider in your hair.[/i]
+# [SCARAH's hand flies to her head. Halfway there, it stops. The clock ticks. Very slowly, she puts the hand back on the table.]
+[signal arg="sfx story_clock"]
+[wait time="1.0"]
+[voice path="res://audio/voice/SCA/SCA_HMM.wav" volume="0.0" bus="Voice"]
+Scarah (annoyed): ...That was a mean trick.
+leave --All--
+Frankie: I didn't say anything.
+[voice path="res://audio/voice/SCA/SCA_UHH.wav" volume="0.0" bus="Voice"]
+Scarah (worried): No. You didn't. And there isn't a spider, is there?
+leave --All--
+Frankie: No.
+Scarah (worried): Grand. Then I've only the one problem.
+leave --All--
+Frankie: So you really can. And Jackson...
+Scarah (neutral): Jackson was thinking "please, please, please". I was standing right behind him. I nearly clapped.
+leave --All--
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: What do you hear? Everything?
+Scarah (hands_on_hips): It isn't a book. I get one line, the one at the very top, and only from somebody close enough to touch. No beginning, no end, and nobody ever signs it.
+leave --All--
+Frankie: Why didn't you tell us?
+Scarah (worried): I'm a banshee. When I say good morning to people, they make a will. And now we're in a building where somebody's supposed to murder somebody. Who'd sit beside the girl who can hear them thinking about it?
+leave --All--
+Frankie: ...Is anybody thinking about it?
+Scarah (neutral): Everybody I've sat next to. Once each. Then they get a fright, and then they think about lunch.
+leave --All--
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+Frankie: Me too?
+Scarah (neutral): You said sorry afterwards. I don't know who to.
+leave --All--
+That sounds like me. I wish it didn't.
+Frankie: But why are you listening to a chair?
+# [SCARAH looks at the empty place. She moves her own chair a little further away from it.]
+Scarah (worried): Because at breakfast it was thinking.
+Scarah (worried): Cleo said, "That is our mastermind." And I heard somebody. Right here, as close as you are. And there was nobody in the chair.
+leave --All--
+Frankie: What were they thinking?
+[signal arg="sfx dlg_dread"]
+Scarah (mind_read): "Oh dear. They've worked it out."
+# [They both look at the chair. It's a chair. The clock ticks.]
+leave --All--
+[signal arg="sfx story_clock"]
+[wait time="1.2"]
+leave --All--
+So they sat at our table. They listened to us working out who they are. And Cleo was right.
+[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
+Frankie: We've got to tell Ghoulia!
+Scarah (worried): And when she asks how you know?
+leave --All--
+Frankie: ...
+Scarah (worried): She knows already that they listen. It's on her napkin. You wouldn't change her plan. You'd only change where everybody sits.
+leave --All--
+She isn't begging me. She's telling it to a plate.
+Frankie: All right. It's your secret. I won't tell anyone. But if you hear something bad, you come and get me. Whoever it is.
+Scarah (neutral): ...You're not going to move your chair?
+leave --All--
+Frankie: Where to? That one's taken.
+# [SCARAH laughs. Then she looks up at the ceiling, in case she's broken anything.]
+Scarah (neutral): One more thing, so, and then I'll mind my own business. This morning everybody near me was thinking, "Who is it?" You weren't. You were working out where you'd hide, if it was you.
+leave --All--
+Frankie: I was only...
+Scarah (worried): I know. It's only that you were very good at it.
+leave --All--
+I decide that it was a compliment. I clear the plates. There are sixteen.
+leave --All--
+[signal arg="music stop 3"]
+[background arg="res://art/scenes/black.png" fade="1.2"]
+[wait time="1.2"]
+jump ch1_ft_02/

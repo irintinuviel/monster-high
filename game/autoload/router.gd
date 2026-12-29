@@ -98,12 +98,52 @@ func _collect(paths: Array) -> PackedScene:
 	return scene
 
 
+## Muzyka korytarzy wg pory dnia; w czasie wolnym wszędzie Become Friends.
+const MUSIC_CORRIDOR := "res://audio/music/1-12.-Beautiful-Lie.mp3"
+const MUSIC_MORNING := "res://audio/music/1-18.-Cool-Morning.mp3"
+const MUSIC_EVENING := "res://audio/music/1-05-Beautiful-Death.ogg"
+const MUSIC_FREE_TIME := "res://audio/music/1-10.-Become-Friends.mp3"
+var in_corridor := false
+
+
 ## Wołane przez pokój na starcie: jego własna muzyka albo ta zamówiona w next_music.
-func play_room_music(own: AudioStream) -> void:
-	var stream := next_music if next_music else (area_music if area_music else own)
+## Korytarz (corridor = true) gra muzykę wg pory dnia zamiast własnej.
+func play_room_music(own: AudioStream, corridor := false) -> void:
+	in_corridor = corridor
+	var stream: AudioStream = next_music
 	next_music = null
+	if stream == null:
+		stream = area_music               # muzyka ustawiona przez dialog (area_music)
+	if stream == null:
+		stream = _rule_music()
+	if stream == null:
+		stream = own
 	if stream:
 		Hud.play_music(stream)
+
+
+## Po scenie w korytarzu (albo zmianie pory / czasu wolnego) wraca muzyka wg zasad.
+func refresh_rule_music() -> void:
+	var stream := _rule_music()
+	if stream:
+		Hud.play_music(stream, 1.0)
+
+
+## Czas wolny: Become Friends wszędzie. Korytarz: rano Cool Morning, wieczorem i w nocy
+## Beautiful Death, w dzień Beautiful Lie. Pokój poza czasem wolnym: null (jego własna).
+func _rule_music() -> AudioStream:
+	if area_music:
+		return null                       # dialog ustawił muzykę zwiedzania: zostaje
+	if GameState.free_time_left > 0:
+		return load(MUSIC_FREE_TIME)
+	if not in_corridor:
+		return null
+	match str(Hud.get_time_state()[0]):
+		"morning":
+			return load(MUSIC_MORNING)
+		"evening", "night":
+			return load(MUSIC_EVENING)
+	return load(MUSIC_CORRIDOR)
 
 
 func go_to_menu() -> void:

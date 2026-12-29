@@ -50,7 +50,7 @@ var _bg_main: Texture2D
 
 func _ready() -> void:
 	Hud.set_room_name(display_name)
-	Router.play_room_music(music)
+	Router.play_room_music(music, true)     # pokoje grają to samo co korytarze (ten sam utwór gra dalej)
 	Dialogic.VAR.variable_changed.connect(_on_variable_changed)
 	_setup_camera()
 	if exit_room == "":

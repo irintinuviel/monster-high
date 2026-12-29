@@ -1,1 +1,10 @@
-Frankie: My new bed. Purple sheets, at least!
+if {ch1.akademik} == true:
+	My room. There's a bed, a charging socket next to it, and a desk.
+	A charging socket right at pillow height. That's thoughtful. {p 0.4}That's... really thoughtful. Even at home I have to lean.
+	I lie down for one second. The mattress already has a dent in it, and I fit it exactly. Like a coffin somebody measured.
+	{p 0.4}Lucky me.
+	[wait time="0.6"]
+	Right. **Towels.** I said I'd bring the towels.
+	set {ch1.s3_lozko} = true
+else:
+	Frankie: My new bed. Purple sheets, at least!

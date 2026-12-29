@@ -1,0 +1,347 @@
+# Scene 14. The Worst Actors in the World
+[signal arg="room creepateria"]
+[background fade="1.0"]
+[signal arg="music res://audio/music/1-16.-Living-in-a-Lazy-Parallel-World.mp3"]
+# [Creepateria, dinner. BGM: tiptoe spy theme. A note is passed round under the tables. Each student reads it, nods too hard, and passes it on.]
+Ghoulia's plan is one page long. It has a drawing of a mouse on it. Nobody's told the mouse what happens in step three.
+Step one\: whoever they are, they can't resist finding things out. Step two\: give them something to find out.
+Scarah isn't sitting next to the empty place tonight. I am. She did apologise.
+# [GHOULIA stands up, holding a sealed envelope. She speaks clearly, slightly to the left of everybody.]
+[voice path="res://audio/voice/GHO/GHO_TOLD_YOU.wav" volume="0.0" bus="Voice"]
+Ghoulia (explaining): Attention. I have worked out who the mastermind is.
+leave --All--
+[signal arg="sfx dlg_surprise"]
+[voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
+Heath (scared): OH NO. WHAT A SURPRISE. I AM SURPRISED BY THIS.
+leave --All--
+[voice path="res://audio/voice/DRA/DRA_OH.wav" volume="0.0" bus="Voice"]
+Draculaura (innocent): Gasp!
+leave --All--
+[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
+Cleo (side_glance): She said "gasp". Out loud. As a word.
+leave --All--
+[voice path="res://audio/voice/GHO/GHO_AGREE.wav" volume="0.0" bus="Voice"]
+Ghoulia (neutral): The name is in this envelope. I won't read it tonight, because I'm sleepy. I'll read it at breakfast.
+leave --All--
+[voice path="res://audio/voice/CWD/CWD_COME_ON!.wav" volume="0.0" bus="Voice"]
+Clawd (shout): BUT GHOULIA! WHERE WILL YOU KEEP IT, SO THAT IT IS SAFE?
+leave --All--
+He's written his line on his palm. I can see it from here.
+Ghoulia (neutral): In the cold store behind the kitchen. It has steel walls, a steel door and no windows. Nobody could possibly get in.
+leave --All--
+[voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): Wow. I sure hope no one goes and looks in there. All alone. At midnight.
+leave --All--
+[voice path="res://audio/voice/CLD/CLD_PLEASE_SARCASTIC.wav" volume="0.0" bus="Voice"]
+Clawdeen (sassy): Don't oversell it!
+leave --All--
+[voice path="res://audio/voice/OPE/OPE_FINE.wav" volume="0.0" bus="Voice"]
+Operetta (neutral): Well, I'll be.
+# [That's all. She doesn't even look up from her plate. It's perfect. Everybody turns round and stares at her.]
+leave --All--
+That's all. She doesn't even look up from her plate. It's perfect. Everybody turns round and stares at her.
+leave --All--
+[voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
+Heath (excited): SHE'S SO GOOD!
+leave --All--
+[voice path="res://audio/voice/OPE/OPE_IM_SERIOUS.wav" volume="0.0" bus="Voice"]
+Operetta (determined): [i]Eat your soup, sugar.[/i]
+leave --All--
+[voice path="res://audio/voice/LAG/LAG_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Lagoona (kind): Well, I think that was lovely, everyone. Very natural.
+leave --All--
+[voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): I have seen goats lie better. Dead goats.
+# [SFX: at the empty place at the end of the table, a fork moves by itself. Only the player sees it. FRANKIE is looking the other way.]
+leave --All--
+[signal arg="sfx story_fork"]
+[color=#9a8fb0][i]At the empty place at the end of the table, a fork moves by itself.[/i][/color]
+leave --All--
+[background arg="res://art/scenes/black.png" fade="1.0"]
+[wait time="0.8"]
+# Scene 15. A Better Mousetrap
+[signal arg="room kitchen"]
+[signal arg="time night"]
+[background fade="1.0"]
+[signal arg="music res://audio/music/2-03.-Finding-Peace-Party.mp3"]
+# [Kitchen, nine in the evening. DEUCE, CLAWD and ROCHELLE are carrying crates out of the cold store. The cooling is switched off and the steel door is propped open. GHOULIA directs with a pencil.]
+[voice path="res://audio/voice/DEU/DEU_UH.wav" volume="0.0" bus="Voice"]
+Deuce (neutral): Milk goes there. Fish goes there, on the ice, Heath, not near you. Juice up on the shelf by the window.
+Deuce (cool): Whoa, Rochelle. That's, like, four crates.
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): Is it? I had not noticed.
+# [She picks up a fifth.]
+leave --All--
+[voice path="res://audio/voice/DRA/DRA_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Draculaura (happy): I'll take the juice! ...Oof. I'll take one juice!
+leave --All--
+[voice path="res://audio/voice/DEU/DEU_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Deuce (feeding): Nine, ten, eleven. Cool. All there. If you want one, tell me, okay? I chalk it up. Then we know what we've got.
+leave --All--
+Draculaura (idol_wink): Aye-aye, chef!
+leave --All--
+[signal arg="shake"]
+[voice path="res://audio/voice/ROC/ROC_OCH!.wav" volume="0.0" bus="Voice"]
+Rochelle (shout): Wait! There is no handle on the inside of this door! There is a hole where a handle should be!
+leave --All--
+[voice path="res://audio/voice/GHO/GHO_YES.wav" volume="0.0" bus="Voice"]
+Ghoulia (neutral): Yes. I unscrewed it.
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_NO.wav" volume="0.0" bus="Voice"]
+Rochelle (shout): But this is a SAFETY HANDLE! It is the most beautiful handle in the building!
+leave --All--
+[voice path="res://audio/voice/GHO/GHO_TOLD_YOU.wav" volume="0.0" bus="Voice"]
+Ghoulia (explaining): That is how a trap works. The air will last till morning. I did the sum twice, because I didn't like the first answer. The cooling is off. There's a cushion.
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_HM_QUESTION.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): ...You put in a cushion?
+leave --All--
+Ghoulia (neutral): If the first answer was right, they'll want to lie down.
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_AH.wav" volume="0.0" bus="Voice"]
+Rochelle (bow): ...It is a considerate murder. I will permit it. But at seven o'clock I am putting back that handle with my own hands.
+# [GHOULIA ties a string from the envelope to the wedge that's holding the door open.]
+leave --All--
+Lift the envelope, the wedge slips, the door shuts. It's a lot of responsibility for one piece of string.
+# [OPERETTA has been leaning in the doorway for a while. She reaches over and plucks the string. SFX: a dull twang.]
+[signal arg="sfx story_twang"]
+[voice path="res://audio/voice/OPE/OPE_SAME.wav" volume="0.0" bus="Voice"]
+Operetta (neutral): Too slack. She'll only sulk. Give her another inch.
+# [GHOULIA pulls. OPERETTA plucks it again. SFX: ping.]
+Operetta (peace): There. Now she'll go.
+leave --All--
+[voice path="res://audio/voice/GHO/GHO_AGREE.wav" volume="0.0" bus="Voice"]
+Ghoulia (neutral): I would have got to that. In step nine.
+# [CLAWDEEN dusts the floor with flour.]
+leave --All--
+[voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
+Clawdeen (serious): If they've got feet, we'll know. If they haven't, we'll know that.
+leave --All--
+[voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="0.0" bus="Voice"]
+Heath (scared): Uh, Clawdeen? Your bandage is coming off in the flour. It's all...
+leave --All--
+Clawdeen (neutral): It's fine. It's from the door, this morning. It's gone brown. It always goes brown.
+leave --All--
+[voice path="res://audio/voice/HEA/HEA_WHATSUP.wav" volume="0.0" bus="Voice"]
+Heath (neutral): Huh. Like gravy.
+leave --All--
+[voice path="res://audio/voice/CLD/CLD_PLEASE_SARCASTIC.wav" volume="0.0" bus="Voice"]
+Clawdeen (arms_crossed): Don't say gravy.
+leave --All--
+# (with both hands over her eyes)
+[voice path="res://audio/voice/DRA/DRA_SCARED.wav" volume="0.0" bus="Voice"]
+Draculaura (scared): Is it over?
+# [GHOULIA puts the envelope on the cushion.]
+leave --All--
+Frankie: What's really in it?
+[voice path="res://audio/voice/GHO/GHO_YES.wav" volume="0.0" bus="Voice"]
+Ghoulia (smile): A drawing of a mouse.
+leave --All--
+[voice path="res://audio/voice/CWD/CWD_I_MEAN.wav" volume="0.0" bus="Voice"]
+Clawd (serious): Me and Deenie have got first watch. We'll be behind the oven with the lights off.
+leave --All--
+[voice path="res://audio/voice/CLD/CLD_LAUGH.wav" volume="0.0" bus="Voice"]
+Clawdeen (grin): I haven't bitten anything in two days.
+leave --All--
+[voice path="res://audio/voice/CWD/CWD_PLEASE.wav" volume="0.0" bus="Voice"]
+Clawd (worried): We're not biting them, Deenie.
+leave --All--
+[voice path="res://audio/voice/CLD/CLD_WAIT.wav" volume="0.0" bus="Voice"]
+Clawdeen (serious): I'm just saying it's been two days.
+leave --All--
+[voice path="res://audio/voice/DRA/DRA_UMM.wav" volume="0.0" bus="Voice"]
+Draculaura (nervous): You're staying in here all night? In the dark?
+leave --All--
+[voice path="res://audio/voice/CWD/CWD_HOWL.wav" volume="0.0" bus="Voice"]
+Clawd (flex): No big deal! I'm not scared of anything!
+# [SFX: a ladle falls off its hook. CLAWD is standing behind CLAWDEEN.]
+[signal arg="sfx story_ladle"]
+[signal arg="shake"]
+Clawd (worried): ...That was a reflex.
+leave --All--
+[voice path="res://audio/voice/DRA/DRA_LAUGH.wav" volume="0.0" bus="Voice"]
+Draculaura (happy): You're so quick! Here, take my pillow. If they kill you, you'll at least look comfortable!
+# [She gives him her pillow. It's pink. It's got a frill. CLAWD takes it with both hands.]
+leave --All--
+Clawd (serious): That's the most beautiful thing that anybody's ever said to me.
+leave --All--
+[voice path="res://audio/voice/CLD/CLD_OH_COME_ON.wav" volume="0.0" bus="Voice"]
+Clawdeen (sassy): If you sniff that pillow, the mastermind won't have to kill you.
+leave --All--
+[signal arg="sfx dlg_impact"]
+[voice path="res://audio/voice/CWD/CWD_COME_ON!.wav" volume="0.0" bus="Voice"]
+Clawd (shout): I WASN'T GONNA!
+leave --All--
+Frankie: Can I stay too? I want to help.
+[voice path="res://audio/voice/GHO/GHO_DISAGREE.wav" volume="0.0" bus="Voice"]
+Ghoulia (neutral): What's your battery?
+leave --All--
+Frankie: ...Nine per cent.
+Ghoulia (neutral): Then in an hour you'll be a coat stand. Go to bed. If it works, someone will ring your bell.
+leave --All--
+[voice path="res://audio/voice/JAC/JAC_EMBARASSED.wav" volume="0.0" bus="Voice"]
+Jackson (shy): I could do a shift. I'm a light sleeper. Usually. It depends what's on.
+leave --All--
+Heath (neutral): Nah, dude. You look wrecked. I'll walk you back.
+# [HEATH steers Jackson towards the door. Then he stops and looks at him from the side.]
+Heath (neutral): Have we met? Like, before here?
+leave --All--
+[signal arg="sfx dlg_surprise"]
+[voice path="res://audio/voice/JAC/JAC_PANIC.wav" volume="0.0" bus="Voice"]
+Jackson (scared): NO! I mean, no. I've just got one of those faces!
+leave --All--
+It's the first time I've seen Heath think about something for longer than a second.
+leave --All--
+[background arg="res://art/scenes/black.png" fade="1.0"]
+[wait time="0.8"]
+# Scene 16. The Empty House
+[signal arg="room aula"]
+[background fade="1.0"]
+[signal arg="music stop"]
+A little after ten. I'm on my way to bed. The stage is dark, but there's light underneath the curtain.
+[signal arg="sfx story_organ_key"]
+[wait time="0.8"]
+[signal arg="sfx story_organ_key"]
+[wait time="0.6"]
+Then somebody uses a bad word.
+# [The aula, a little after ten. FRANKIE is on her way to bed. The stage is dark, but there's light underneath the curtain. SFX: one organ key. Then the same one again. Then somebody uses a bad word.]
+Operetta (neutral): If you're the mastermind, sugar, you're early. If you ain't, hold this.
+[signal arg="room backstage"]
+# [Backstage. Ropes, hatboxes, an old organ with its front off, and six tall mirrors on wheels. OPERETTA is lying underneath the organ. Only her boots are showing. A hand comes out and gives FRANKIE a spring.]
+leave --All--
+[color=#9a8fb0][i]Ropes, hatboxes, an old organ with its front off, and six tall mirrors on wheels. Operetta is lying underneath the organ. Only her boots are showing. A hand comes out and gives Frankie a spring.[/i][/color]
+leave --All--
+I hold the spring. It's nice to be useful.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: What's wrong with it?
+[voice path="res://audio/voice/OPE/OPE_IM_TELLIN_YALL.wav" volume="0.0" bus="Voice"]
+Operetta (determined): Nothin'. That's what's wrong with it. It's a hundred years old, it's been standin' in a school full of monsters, and there ain't one mouse in it. Somebody's been lookin' after this. Regular.
+# [A hatbox sneezes.]
+leave --All--
+[color=#9a8fb0][i]A hatbox sneezes.[/i][/color]
+[voice path="res://audio/voice/OPE/OPE_SWEETIE.wav" volume="0.0" bus="Voice"]
+Operetta (neutral): Don't mind them. I've got squatters.
+# [LAGOONA and DRACULAURA are sitting on a costume trunk behind the hatboxes, under one blanket. ABBEY is standing by the stage door, because of the draught. TORALEI is lying on top of the curtain rail.]
+leave --All--
+[color=#9a8fb0][i]Lagoona and Draculaura are sitting on a costume trunk behind the hatboxes, under one blanket. Abbey is standing by the stage door, because of the draught. Toralei is lying on top of the curtain rail.[/i][/color]
+leave --All--
+[voice path="res://audio/voice/LAG/LAG_SOO.wav" volume="0.0" bus="Voice"]
+Lagoona (apologetic): We couldn't sleep. Not with somebody about to walk into a fridge.
+leave --All--
+[voice path="res://audio/voice/TOR/TOR_SO.wav" volume="0.0" bus="Voice"]
+Toralei (neutral): I was here first. They came in underneath me.
+leave --All--
+[voice path="res://audio/voice/OPE/OPE_AMUSED.wav" volume="0.0" bus="Voice"]
+Operetta (amused): Y'all are in my dressin' room, so you're talent. Sit up straight.
+# [She switches on a row of light bulbs. The mirrors light up. There are six TORALEIs, six ABBEYs and six LAGOONAs. Next to every LAGOONA there's a blanket, sitting up all by itself.]
+leave --All--
+[color=#9a8fb0][i]She switches on a row of light bulbs. The mirrors light up. There are six Toraleis, six Abbeys and six Lagoonas. Next to every Lagoona there's a blanket, sitting up all by itself.[/i][/color]
+leave --All--
+[voice path="res://audio/voice/DRA/DRA_I_UMM.wav" volume="0.0" bus="Voice"]
+Draculaura (nervous): How's my hair?
+leave --All--
+[voice path="res://audio/voice/TOR/TOR_OKAY_AMUSED.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): What hair?
+leave --All--
+[voice path="res://audio/voice/DRA/DRA_WELL_III.wav" volume="0.0" bus="Voice"]
+Draculaura (nervous): That's so mean! Frankie, would you do my eyeliner? I've been doing it by feel since breakfast. You were the first person I saw here. I've decided that counts for something.
+leave --All--
+So I do her eyeliner. Small, even strokes. In the mirror I'm painting the air, very carefully.
+[voice path="res://audio/voice/LAG/LAG_GEE.wav" volume="0.0" bus="Voice"]
+Lagoona (kind): That's a cracker, that is.
+leave --All--
+[voice path="res://audio/voice/ABB/ABB_CONFUSED.wav" volume="0.0" bus="Voice"]
+Abbey (chin): And now? We stand here until murder?
+leave --All--
+Lagoona (kind): Operetta could sing us something!
+# [OPERETTA is cleaning her hands on a rag. They've been clean for a while.]
+leave --All--
+[color=#9a8fb0][i]Operetta is cleaning her hands on a rag. They've been clean for a while.[/i][/color]
+leave --All--
+Operetta (neutral): I don't take requests.
+leave --All--
+[voice path="res://audio/voice/LAG/LAG_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Lagoona (kind): Go on. Just the one. Something nice.
+leave --All--
+[voice path="res://audio/voice/OPE/OPE_IM_SERIOUS.wav" volume="0.0" bus="Voice"]
+Operetta (determined): I said no.
+leave --All--
+She doesn't say it loudly. But all seven of her stop smiling at the same time.
+[voice path="res://audio/voice/TOR/TOR_UGH.wav" volume="0.0" bus="Voice"]
+Toralei (arms_crossed): So what's a singer who doesn't sing?
+leave --All--
+[voice path="res://audio/voice/OPE/OPE_IM_TELLIN_YALL.wav" volume="0.0" bus="Voice"]
+Operetta (determined): Considerate.
+# [Pause. She throws the rag into a hatbox.]
+leave --All--
+[color=#9a8fb0][i]She throws the rag into a hatbox.[/i][/color]
+[signal arg="music res://audio/music/1-09-100-Mile-Junk-Food-Dash.ogg"]
+[voice path="res://audio/voice/OPE/OPE_UGHH.wav" volume="0.0" bus="Voice"]
+Operetta (horns): You want a show? I'll give you a show. Snowflake! What've you got?
+leave --All--
+[voice path="res://audio/voice/ABB/ABB_HAH.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): I can lift things.
+leave --All--
+[voice path="res://audio/voice/OPE/OPE_DANGIT.wav" volume="0.0" bus="Voice"]
+Operetta (horns): LADIES AND GENTLEMEN! THE STRONGEST GIRL IN THE WORLD!
+# [What follows is a talent show for four hundred empty seats. Quick cuts. After every act there's applause from an old record. ABBEY lifts the costume trunk, with LAGOONA and DRACULAURA still on it. TORALEI falls off the curtain rail and lands on her feet. She says that it was on purpose. FRANKIE juggles both of her own hands. She drops one. It takes a bow.]
+[signal arg="sfx story_applause"]
+leave --All--
+[color=#9a8fb0][i]What follows is a talent show for four hundred empty seats. Abbey lifts the costume trunk, with Lagoona and Draculaura still on it. Toralei falls off the curtain rail and lands on her feet. She says that it was on purpose. Frankie juggles both of her own hands. She drops one. It takes a bow.[/i][/color]
+leave --All--
+[voice path="res://audio/voice/LAG/LAG_OH_NO!.wav" volume="0.0" bus="Voice"]
+Lagoona (nervous): I've only got the diving.
+leave --All--
+[voice path="res://audio/voice/OPE/OPE_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Operetta (peace): Then dive, sugar.
+# [LAGOONA shuts her eyes, takes three steps, and jumps off the stage into a heap of old curtains. SFX: a soft thump, and a cloud of dust. She comes up with a cardboard crown on her head.]
+[signal arg="sfx story_thump"]
+[signal arg="sfx story_applause"]
+leave --All--
+[color=#9a8fb0][i]Lagoona shuts her eyes, takes three steps, and jumps off the stage into a heap of old curtains. She comes up with a cardboard crown on her head.[/i][/color]
+leave --All--
+We clap until our hands hurt. Mine are still on the floor, so I stamp.
+Lagoona (kind): Right. I've got frogs. They get grumpy if I'm late. Night, all!
+leave --All--
+[voice path="res://audio/voice/OPE/OPE_FINE.wav" volume="0.0" bus="Voice"]
+Operetta (neutral): Tell the tenor to watch his breathin'.
+# [They drift off, one after the other. OPERETTA shuts the lid of the organ.]
+[signal arg="music stop 3"]
+leave --All--
+[color=#9a8fb0][i]They drift off, one after the other. Operetta shuts the lid of the organ.[/i][/color]
+Operetta (neutral): Best show I ever did. Nobody got hurt.
+leave --All--
+Frankie: Is that how you count?
+Operetta (determined): It's the only way I count.
+# [FRANKIE is already at the curtain, holding on to the wall.]
+leave --All--
+[color=#9a8fb0][i]Frankie is already at the curtain, holding on to the wall.[/i][/color]
+Operetta (determined): Hey, Stein. That picture yesterday, with the organ. You ever hear that tune before?
+leave --All--
+Frankie: No. Why?
+Operetta (determined): Me neither.
+# [She plays four bars, very quietly, with her eyes shut. It's the tune from "The Last Row". She doesn't get a single note wrong.]
+[signal arg="sfx story_organ"]
+leave --All--
+[color=#9a8fb0][i]She plays four bars, very quietly, with her eyes shut. It's the tune from "The Last Row". She doesn't get a single note wrong.[/i][/color]
+Operetta (determined): So who's been teachin' it to my hands?
+leave --All--
+It's only when she stops that I notice I've been humming along.
+# [Corridor. FRANKIE walks back to her room. The lights hum. As she passes Room 16, the light underneath the door goes out.]
+[signal arg="room dorms"]
+leave --All--
+[color=#9a8fb0][i]Frankie walks back to her room. The lights hum. As she passes Room 16, the light underneath the door goes out.[/i][/color]
+...It was on. I'm sure it was on.
+Four per cent. Bed. Bed, bed, bed.
+# [FADE TO BLACK. In the dark, SFX: at the other end of the school, a heavy steel door slams shut.]
+leave --All--
+[background arg="res://art/scenes/black.png" fade="1.5"]
+[wait time="1.5"]
+[signal arg="sfx story_steel_door"]
+[signal arg="shake"]
+[wait time="2.0"]
+# [CARD: "Day 3".] - bez planszy dnia (brak licznika dni)
+# (dalej: Day 3 "Letters From Home" - jeszcze nie wczytane; na razie stara część rozdziału)
+[background fade="0.8"]
+jump ch1_02/

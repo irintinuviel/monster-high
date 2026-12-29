@@ -1,3 +1,4 @@
+[voice path="res://audio/voice/FRA/FRA_HUH_QUIET.wav" volume="0.0" bus="Voice"]
 Frankie: There are two empty bottles of beet juice in the trash can.
 set {ch1.butelki} = true
 if {ch1.lodowka} == true:

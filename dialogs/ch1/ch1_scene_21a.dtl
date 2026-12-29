@@ -1,0 +1,43 @@
+# Scene 21a. Nine Lives  (dzień 3, noc morderstwa, przed Scene 22)
+# Dzień 3 nie jest jeszcze wczytany do gry: ta scena czeka, aż ją podłączymy w łańcuchu.
+[signal arg="room dorms"]
+[signal arg="time night"]
+[signal arg="music stop 1"]
+[background fade="1.0"]
+# [Dormitory corridor, half past ten at night. The lights are on their lowest. FRANKIE can't sleep. Two yellow eyes are shining on top of the lockers.]
+Half past ten. The lights are on their lowest. I can't sleep. {p 0.4}Two yellow eyes are shining on top of the lockers.
+[voice path="res://audio/voice/TOR/TOR_MEOW_BORED.wav" volume="0.0" bus="Voice"]
+Toralei (neutral): Can't sleep, Stein? Join the club. The club's me.
+leave --All--
+[signal arg="sfx story_claw_file"]
+She's filing her claws on the edge of a locker door. Rasp. Rasp. Little curls of metal drop onto the floor.
+Frankie: You'll wreck that locker.
+[voice path="res://audio/voice/TOR/TOR_SO_I_DONT_CARE.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): It's not my locker.
+leave --All--
+Frankie: Did you watch yours?
+Toralei (arms_crossed): Deleted it.
+leave --All--
+She holds up her iCoffin. The envelope's still there.
+Toralei (arms_crossed): Okay. I'm [i]going[/i] to delete it.
+[voice path="res://audio/voice/TOR/TOR_ANNOYED.wav" volume="0.0" bus="Voice"]
+Toralei (gritted): "What would you do to save them." Everybody went all quiet at dinner. Like it was a hard question.
+leave --All--
+Frankie: Isn't it?
+Toralei (neutral): It's the easiest question in the world. The hard one is "who to".
+leave --All--
+She blows the metal dust off her claws. She's looking down the corridor. Towards the pool.
+[voice path="res://audio/voice/TOR/TOR_CURIOUS_KITTY.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): You know what cats are good at, Stein? Waiting. Sitting very still somewhere high up, till something walks past. At the same time it walks past every night.
+leave --All--
+Frankie: Toralei.
+[voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Toralei (scheming): Two to one it's somebody stupid. Evens it's somebody nice. The nice ones always go first. Nobody ever bets on the nice ones.
+leave --All--
+She drops off the lockers and lands without a sound.
+Toralei (neutral): Night, Stein. Don't wait up.
+leave --All--
+She walks off towards the dark end of the corridor. Not towards her room. I watch until I can't see the tail any more.
+Room 10's the other way.
+[background arg="res://art/scenes/black.png" fade="1.0"]
+[wait time="0.8"]

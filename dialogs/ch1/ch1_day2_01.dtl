@@ -1,0 +1,23 @@
+# Day 2: The Sixteenth Door
+# Scene 9. Good Morning, Lovely Students
+set {ch1.d2_rano} = true
+[signal arg="time morning"]
+[signal arg="room dorm_frankie"]
+[signal arg="sfx announce_chime"]
+[wait time="0.6"]
+[signal arg="sfx monitor_on"]
+[signal arg="cutscene announcement"]
+[voice path="res://audio/voice/MON/MON_GOOD_MORNING.wav" volume="0.0" bus="Voice"]
+Monstromi: Good morning, my lovely students! It's seven o'clock!
+[signal arg="cutscene pose happy"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_3.wav" volume="0.0" bus="Voice"]
+Monstromi: Everybody who was alive last night still is! Everybody who wasn't is also doing fine! Rise and shine!
+[signal arg="cutscene end"]
+[signal arg="sfx monitor_off"]
+[wait time="0.5"]
+Fully charged. For about two seconds I don't remember where I am, and it's wonderful.
+{p 0.4}Then I do.
+{p 0.4}Nobody came.
+[signal arg="music area"]
+[signal arg="toast Breakfast is in the Creepateria."]
+[signal arg="arrive creepateria ch1_day2_02"]

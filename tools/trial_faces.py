@@ -13,10 +13,10 @@ CAST = {
     "Abbey": ("ABB/ABB_00_neutral", .547, .272, .23), "Clawdeen": ("CLD/CLD_00_neutral", .495, .39, .29),
     "Cleo": ("CLE/CLE_00_neutral", .534, .29, .23), "Clawd": ("CWD/CWD_00_neutral", .524, .285, .21),
     "Deuce": ("DEU/DEU_00_neutral", .524, .277, .21), "Draculaura": ("DRA/DRA_00_neutral", .454, .24, .26),
-    "Frankie": ("FRA/FRA_00_neutral", .524, .267, .23), "Ghoulia": ("GHO/GHO_00_neutral", .545, .325, .25),
+    "Frankie": ("FRA/FRA_00_neutral", .517, .287, .23), "Ghoulia": ("GHO/GHO_00_neutral", .545, .325, .25),
     "Heath": ("HEA/HEA_00_neutral", .466, .282, .21), "Holt": ("HOL/HOL_00_neutral", .484, .292, .22),
     "Jackson": ("JAC/JAC_00_neutral", .504, .262, .21), "Lagoona": ("LAG/LAG_00_neutral", .509, .287, .25),
-    "Monstromi": ("MON/MON_00_neutral", .49, .50, .62), "Operetta": ("OPE/OPE_00_neutral", .504, .275, .23),
+    "Monstromi": ("MON/MON_00_neutral", .49, .50, .62), "Operetta": ("OPE/OPE_00_neutral", .512, .316, .22),
     "Rochelle": ("ROC/ROC_00_neutral", .5, .27, .23), "Scarah": ("SCA/SCA_00_neutral", .49, .255, .22),
     "Spectra": ("SPE/SPE_00_neutral", .507, .295, .24), "Toralei": ("TOR/TOR_00_neutral", .585, .295, .21),
 }

@@ -1,0 +1,172 @@
+set {ch1.akademik} = false
+[signal arg="room locker_room"]
+[wait time="0.8"]
+Frankie: Abbey? I thought you were coming to the movie.
+[voice path="res://audio/voice/ABB/ABB_IS_SO.wav" volume="0.0" bus="Voice"]
+Abbey (side_glance): I am. Until then I am in corridor. Corridor is coldest place in building. I sit.
+Frankie: So you're guarding the door?
+leave --All--
+[voice path="res://audio/voice/ABB/ABB_HAH.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): No. I sit, and there is door. If boy tries to pass, he must pass me. This is only coincidence.
+[voice path="res://audio/voice/ABB/ABB_IN_MY_VILLAGE.wav" volume="0.0"]
+Abbey (neutral): In my village, many boys try to pass me. We find them in spring.
+I think that's a joke. I'm going to treat it as a joke.
+leave --All--
+# SFX: squeaky wheels
+[voice path="res://audio/voice/HEA/HEA_YO_YO.wav" volume="0.0" bus="Voice"]
+Heath (neutral): {surprise}Laundry!
+leave --All--
+[voice path="res://audio/voice/ABB/ABB_VERY_FUNNY_SACRASTIC.wav" volume="0.0" bus="Voice"]
+Abbey (side_glance): Laundry is other corridor.
+leave --All--
+[voice path="res://audio/voice/HEA/HEA_PHEW.wav" volume="0.0" bus="Voice"]
+Heath (scared): ...Wrong laundry!
+leave --All--
+I bend down to tie my boot. When I look up, a laundry cart is parked right beside the pool door, piled high with towels.
+No Heath.
+The door opens a crack, and Lagoona's wet arm comes out.
+[voice path="res://audio/voice/LAG/LAG_THANKS.wav" volume="0.0" bus="Voice"]
+Lagoona (kind): {surprise}Oh, ta for the towels, Frankie! You're a gem!
+leave --All--
+The arm pulls the cart in. The door shuts.
+Frankie: ...That wasn't my cart.
+[voice path="res://audio/voice/ABB/ABB_NO.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): No.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: Should we tell them?
+[voice path="res://audio/voice/ABB/ABB_NO.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): They will find out.
+[voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): I go and get ice for movie. There is too much talking here. Corridor is getting warm.
+leave --All--
+Abbey leaves. I'm alone.
+I put my hand near the door. A little blue spark jumps from my finger, all by itself, towards the smell of water.
+Right. That's why I'm out here.
+Laughter behind the door, muffled. A splash.
+It sounds so nice in there.
+The door opens a hand's width. Scarah looks out, wrapped in a big towel, her hair dripping.
+[voice path="res://audio/voice/SCA/SCA_HELLO_SOFT.wav" volume="0.0" bus="Voice"]
+Scarah (neutral): Hello, Frankie. I thought it might be you.
+Frankie: I didn't knock.
+[voice path="res://audio/voice/SCA/SCA_OH.wav" volume="0.0" bus="Voice"]
+Scarah (neutral): You didn't have to. There was a little blue light under the door. Nobody else in this school sparks.
+[voice path="res://audio/voice/FRA/FRA_I_KNOW.wav" volume="0.0" bus="Voice"]
+Frankie: I know, I know. That's exactly why I'm out here.
+[voice path="res://audio/voice/SCA/SCA_UHH.wav" volume="0.0" bus="Voice"]
+Scarah (worried): It's a pity. It's nicer in here than it sounds.
+I never said it sounded nice. {p 0.4}I suppose I didn't have to. I'm standing in a corridor, listening at a door, like a dog outside a butcher's.
+Frankie: Can I ask you something? Do you think Jackson can really read minds?
+[voice path="res://audio/voice/SCA/SCA_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Scarah (neutral): No.
+Frankie: That was quick.
+Scarah (neutral): I was standing behind him. He was shaking like a leaf. If you could hear what everyone in that room was thinking...
+Scarah (worried): ...you wouldn't be frightened of us. {p 0.4}You'd be frightened for us.
+She says it lightly. Then she smiles, as if she's made a joke, and so I laugh. It doesn't feel like a joke.
+Scarah (neutral): Come here. You can't go in, but there's no rule against looking. Stand there, on the dry bit. I'll hold the door.
+leave --All--
+She pushes the door wide open with her foot. Pink light falls into the corridor.
+[background arg="res://art/scenes/3_pool.png" fade="1.2"]
+[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+[wait time="1.0"]
+[voice path="res://audio/voice/CLD/CLD_EXCITED_HOWL.wav" volume="0.0" bus="Voice"]
+Clawdeen: CANNONBALL!
+[signal arg="sfx screen_shake"]
+[voice path="res://audio/voice/DRA/DRA_SCARED.wav" volume="0.0" bus="Voice"]
+Draculaura: My HAIR! I can't check it! Somebody tell me how my hair is!
+[voice path="res://audio/voice/CLD/CLD_SMIRK_HA.wav" volume="0.0" bus="Voice"]
+Clawdeen: Wet!
+[voice path="res://audio/voice/DRA/DRA_OH.wav" volume="0.0" bus="Voice"]
+Draculaura: Wet how?!
+[voice path="res://audio/voice/CLD/CLD_LAUGH.wav" volume="0.0" bus="Voice"]
+Clawdeen: Like an otter! But a really expensive one!
+[voice path="res://audio/voice/DRA/DRA_OMYGOTH.wav" volume="0.0" bus="Voice"]
+Draculaura: I'll take it!
+[voice path="res://audio/voice/CLD/CLD_HEY.wav" volume="0.0" bus="Voice"]
+Clawdeen: Hey, Lagoona. That dive before. Your eyes were shut.
+[voice path="res://audio/voice/LAG/LAG_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Lagoona: Were they? I s'pose so. Block four, three steps, up and over. Once I know a pool, I don't need to look. I could do it in the dark.
+[voice path="res://audio/voice/CLD/CLD_LAUGH_YEAH.wav" volume="0.0" bus="Voice"]
+Clawdeen: Show-off.
+[voice path="res://audio/voice/LAG/LAG_GHOUL!.wav" volume="0.0" bus="Voice"]
+Lagoona: Little bit!
+[voice path="res://audio/voice/DRA/DRA_PANIC.wav" volume="0.0" bus="Voice"]
+A splash. Draculaura shrieks and hides behind her tiny umbrella.
+[voice path="res://audio/voice/DRA/DRA_EEE.wav" volume="0.0" bus="Voice"]
+Draculaura: No fair! I can't get away!
+[voice path="res://audio/voice/CLD/CLD_HEY.wav" volume="0.0" bus="Voice"]
+Clawdeen: You're a vampire! Turn into a bat!
+[voice path="res://audio/voice/DRA/DRA_I_UMM.wav" volume="0.0" bus="Voice"]
+Draculaura: It's not that simple!
+[voice path="res://audio/voice/LAG/LAG_SOO.wav" volume="0.0" bus="Voice"]
+Lagoona: You know what's funny? I've been scared since I woke up. Proper scared. And right now I'm not.
+Scarah: [i](whispering) She means it, too. You can always tell when Lagoona means something. That's rarer than you'd imagine.[/i]
+[voice path="res://audio/voice/DRA/DRA_OOH.wav" volume="0.0" bus="Voice"]
+Draculaura: Me neither! And do you know why? It's five in the afternoon, the sun's still up, and I'm at a pool party! No windows! I always have to sit under six towels and listen.
+[voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
+Clawdeen: Then this one's yours. We're doing it every day, and I'm making you a new swimsuit for each one.
+[voice path="res://audio/voice/DRA/DRA_THATSSO_SWEET.wav" volume="0.0" bus="Voice"]
+Draculaura: ...You're going to make me cry, and I don't know if this mascara's waterproof, and I can't check!
+[voice path="res://audio/voice/CLD/CLD_HEY.wav" volume="0.0" bus="Voice"]
+Clawdeen: SCARAH! Are you coming back in, or are you a door now?
+[voice path="res://audio/voice/SCA/SCA_GRAND.wav" volume="0.0" bus="Voice"]
+Scarah: I'm a door! It's grand!
+Scarah: [i](whispering) Do you see, Frankie? You made that. It was your idea to be happy.[/i]
+It's only a doorway, and I'm on the wrong side of it. But for a minute I'm warm all over, and nothing sparks.
+I decide to remember this. Everybody loud, and wet, and laughing, and here.
+A squeak of wheels. {p 0.4}The laundry cart sneezes.
+[voice path="res://audio/voice/CLD/CLD_WAIT.wav" volume="0.0" bus="Voice"]
+Clawdeen: ...What was that?
+[voice path="res://audio/voice/LAG/LAG_QUESTION.wav" volume="0.0" bus="Voice"]
+Lagoona: The towels sneezed.
+[voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
+Heath: {shake 0.7}No they didn't!
+A snorkel rises slowly out of the towels.
+[voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
+Heath: Okay, hear me out. I heard "party", I heard "snacks", and I thought, what if there's a fire? You'd need an expert!
+[voice path="res://audio/voice/LAG/LAG_I_CANT_BELIEVE_IT.wav" volume="0.0" bus="Voice"]
+Lagoona: {shake 0.8}Heath Burns! It says GHOULS ONLY on the door! In GLITTER!
+[voice path="res://audio/voice/CLD/CLD_ANGRY.wav" volume="0.0" bus="Voice"]
+Clawdeen: You've got till three. Then this school gets its first Class Trial. One. Two.
+[voice path="res://audio/voice/HEA/HEA_AW_NO.wav" volume="0.0" bus="Voice"]
+Heath: I never even got to the snacks... Tell my mom I died hungry...
+Clawdeen: THREE.
+[signal arg="sfx fight_hit"]
+[signal arg="sfx screen_shake"]
+[background fade="0.6"]
+[signal arg="music stop"]
+Heath flies out of the door in the laundry cart and stops at my feet. One towel is on fire.
+Scarah waves to me and lets the door fall shut. Abbey comes back round the corner, chewing an ice cube.
+[voice path="res://audio/voice/HEA/HEA_AW_NO.wav" volume="0.0" bus="Voice"]
+Heath (crying): They were so mean! And the dip was right there!
+[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
+Frankie: How did you even get in? Abbey was sitting right there!
+Heath (neutral): Lagoona pulled me in! She thought I was towels! Nobody ever looks at towels!
+leave --All--
+Abbey (neutral): You are on fire.
+leave --All--
+[voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
+Heath (scared): {shock}I'm WHAT?!
+leave --All--
+Abbey touches the towel with one finger. Frost. The flames go out. {p 0.4}So, oddly, does the flicker in Heath's hair.
+[voice path="res://audio/voice/HEA/HEA_HUH.wav" volume="0.0" bus="Voice"]
+Heath (neutral): ...Huh. That usually takes a bucket.
+leave --All--
+[voice path="res://audio/voice/ABB/ABB_OH!.wav" volume="0.0" bus="Voice"]
+Abbey (surprised): {surprise}Usually I freeze the whole person.
+leave --All--
+[voice path="res://audio/voice/HEA/HEA_CHECK_ME_OUT.wav" volume="0.0" bus="Voice"]
+Heath (flirt): So what you're saying is, we have chemistry.
+leave --All--
+[voice path="res://audio/voice/ABB/ABB_HM_DEADPAN.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): No. This is physics.
+leave --All--
+[voice path="res://audio/voice/FRA/FRA_UMM.wav" volume="0.0" bus="Voice"]
+Frankie: Um. The movie starts in two minutes.
+[voice path="res://audio/voice/HEA/HEA_SO_COOL.wav" volume="0.0" bus="Voice"]
+Heath (excited): Is there dip?
+leave --All--
+Abbey gives the cart a push with one foot. Heath and the cart roll away down the corridor, and she walks after them.
+I stay for one more second. Laughter behind the door. A splash.
+It's for the best. {p 0.4}I'd only have killed them all.
+[wait time="0.8"]
+jump ch1_movie/

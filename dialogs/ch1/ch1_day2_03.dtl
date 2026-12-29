@@ -1,0 +1,42 @@
+# Scene 12. Room 16
+[signal arg="room dorms"]
+[background fade="1.0"]
+[signal arg="music res://audio/music/2-08.-Hope-Searching.mp3"]
+Room Sixteen. Ghoulia asked Clawdeen and me to "walk past" it. Just walk past. Very slowly. Three times.
+# [Dormitory corridor. GHOULIA asked FRANKIE and CLAWDEEN to "walk past" the door. Short investigation, a tutorial for examining things. Three points to examine.]
+[voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
+Clawdeen (serious): (sniff) Okay. That's weird. Somebody's in and out of here all the time. Lavender. Old newspaper. Ink. But it's all up here.
+# [She holds her hand flat at the height of her own nose.]
+Clawdeen (confused): There's nothing on the floor. No feet. It's like someone carried the smell in on a tray.
+[signal arg="sfx examine"]
+# [UI: close-up of Spectra's skullette above the door.]
+[voice path="res://audio/voice/CLD/CLD_UMM.wav" volume="0.0" bus="Voice"]
+Clawdeen (confused): I've asked everybody. Nobody's ever seen that one before.
+leave --All--
+It isn't any of ours. But it's just like ours. It was made by the same hand, with the same care. Whoever hung it up knew exactly who was going to live here.
+leave --All--
+[signal arg="sfx examine"]
+In front of every other door the carpet's already flat from walking. Here it's fluffy. Nobody has stood on it. Heath stood on it. There are Heath's two footprints and a scorch mark.
+leave --All--
+[signal arg="sfx examine"]
+[voice path="res://audio/voice/GHO/GHO_HMM.wav" volume="0.0" bus="Voice"]
+Ghoulia (thinking): I put a strip of tape across the gap last night, before bed. I had a feeling.
+leave --All--
+Frankie: It isn't broken. So nobody's opened the door.
+[voice path="res://audio/voice/GHO/GHO_TOLD_YOU.wav" volume="0.0" bus="Voice"]
+Ghoulia (explaining): And yet the food is gone. So they don't use doors. That's not a problem. It is a clue.
+leave --All--
+The skullette nobody knows. The carpet nobody stands on. The tape nobody broke. That's everything.
+[voice path="res://audio/voice/GHO/GHO_AGREE.wav" volume="0.0" bus="Voice"]
+Ghoulia (neutral): Frankie. Hold still. Your left bolt is loose.
+[signal arg="sfx story_bolt_click"]
+# [GHOULIA reaches out and turns the bolt a quarter of the way, then half a turn back. SFX: click. The hum in the background, which the player may not have noticed since the prologue, stops.]
+leave --All--
+Frankie: Oh! Oh, that's so much better! How did you know to go back half a turn? Even my dad forgets that!
+Ghoulia (thinking): I... don't know.
+# [She looks at her fingers for a moment too long.]
+Ghoulia (neutral): I'll be in the library. I need a pencil, a plan of the kitchen and nobody talking.
+leave --All--
+[background arg="res://art/scenes/black.png" fade="1.0"]
+[wait time="1.0"]
+jump ch1_day2_04/

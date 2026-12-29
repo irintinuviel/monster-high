@@ -1,3 +1,4 @@
+[voice path="res://audio/voice/FRA/FRA_HUH_QUIET.wav" volume="0.0" bus="Voice"]
 Frankie: A red puddle under post number 4. But Lagoona's blood is green...
 set {ch1.kaluza} = true
 [signal arg="bullet ch1_sok"]

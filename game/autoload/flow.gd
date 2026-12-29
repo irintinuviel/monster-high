@@ -5,6 +5,7 @@ extends Node
 ## „Signal” z tekstowym argumentem. Dostępne polecenia:
 ##
 ##   room <id>                          przejdź do pokoju (dialog trwa dalej)
+##   arrive <pokój> <następna_oś>       swobodne zwiedzanie; gdy Frankie wejdzie do <pokój>, startuje <następna_oś>
 ##   explore <id> <następna_oś> <a,b,c> swobodne zwiedzanie; gdy zmienne a,b,c
 ##                                      będą true, sama startuje następna oś
 ##   free                               swobodne zwiedzanie bez celu
@@ -31,7 +32,7 @@ extends Node
 ##   results <nr>                       koniec rozprawy: wyniki każdej części, Report Card z oceną i monety (game/ui/trial_results.gd); dialog czeka
 ##   trial mistake                      błąd na procesie (zła odpowiedź) - mniej monet na koniec
 ##   trial reward [ile]                 koniec procesu: monety za wynik (domyślnie 10, -2 za błąd, +5 bez błędów)
-##   music <ścieżka.ogg> / music stop   muzyka w tle;  music area   wraca muzyka zwiedzania (area_music)
+##   music <ścieżka.ogg> / music stop [sek.]   muzyka w tle (stop 3 = wycisza przez 3 s);  music area   wraca muzyka zwiedzania (area_music)
 ##   room <id> <ścieżka muzyki>         przejście do pokoju z inną muzyką niż jego własna (jednorazowo)
 ##   hud off / hud on                   schowaj / pokaż ramkę: pasek z głośnikiem, rozdział i pora dnia
 ##   menu                               powrót do menu głównego
@@ -80,6 +81,9 @@ const DEMO_VARS := ["ch0.ogloszenie", "attic.secret_door"]
 var mode := Mode.MENU
 var explore_next := ""
 var explore_vars := PackedStringArray()
+var _ft_banner_pending := false   # FREE TIME: plansza dopiero po zamknięciu okienka dialogu
+var arrive_room := ""             # arrive: pokój, którego wejście uruchamia arrive_next
+var arrive_next := ""
 ## Chwila wejścia w swobodne zwiedzanie: kliknięcie, które zamknęło dialog,
 ## nie może od razu kliknąć postaci lub hotspotu pod kursorem.
 var _free_since_ms := 0
@@ -97,6 +101,14 @@ func _ready() -> void:
 	Dialogic.Text.about_to_show_text.connect(_on_text)
 	Dialogic.Text.speaker_updated.connect(_on_speaker)
 	Dialogic.event_handled.connect(_on_event_handled)
+	Router.room_changed.connect(_on_room_arrived)
+	# dźwięk przeklikiwania dialogu (slot dlg_advance; pusty slot = cisza) - tylko gdy klik
+	# naprawdę przechodzi do następnej kwestii: nie przy pomijaniu pisania, czekaniu ani wyborach
+	Dialogic.Inputs.dialogic_action.connect(func():
+		if Dialogic.current_timeline and not Dialogic.paused \
+				and Dialogic.current_state == DialogicGameHandler.States.IDLE \
+				and Dialogic.Inputs.manual_advance.is_enabled():
+			Sfx.play("dlg_advance"))
 	# głosy zawsze na szynie Voice (suwak "Voices"), także gdy karta Voice ma domyślne Master
 	Dialogic.Voice.voiceline_started.connect(func(_i): Dialogic.Voice.set_bus("Voice"))
 	# skróty {shock}, **słowo** itd. - przed zmiennymi Dialogic (kolejność 30)
@@ -142,6 +154,8 @@ func _reset_game() -> void:
 	GameState.backlog.clear()
 	explore_next = ""
 	explore_vars = PackedStringArray()
+	arrive_room = ""
+	arrive_next = ""
 
 
 ## Uruchom oś czasu po nazwie (np. "ch1_01") albo po ścieżce res://.
@@ -230,10 +244,34 @@ func _on_timeline_ended() -> void:
 	mode = Mode.FREE
 	_free_since_ms = Time.get_ticks_msec()
 	Hud.set_free_roam(true)
+	if _ft_banner_pending:
+		_ft_banner_pending = false
+		_free_time_banner_later.call_deferred()
+	_rule_music_later.call_deferred()
 	if explore_next != "" and GameState.all_true(explore_vars):
 		var next := explore_next
 		explore_next = ""
 		play.call_deferred(next)
+
+
+## FREE TIME: plansza po tym, jak okienko dialogu zdąży zniknąć.
+func _free_time_banner_later() -> void:
+	await get_tree().create_timer(0.5).timeout
+	if Dialogic.current_timeline == null:
+		Hud.free_time_banner()
+
+
+## arrive: wejście do wskazanego pokoju uruchamia następną scenę (gdy nic innego nie trwa).
+func _on_room_arrived(room_id: String) -> void:
+	if arrive_room == "" or room_id != arrive_room:
+		return
+	var next := arrive_next
+	arrive_room = ""
+	arrive_next = ""
+	await get_tree().create_timer(0.4).timeout
+	while Dialogic.current_timeline != null:
+		await get_tree().create_timer(0.2).timeout
+	play(next)
 
 
 func _on_signal(arg: Variant) -> void:
@@ -258,6 +296,10 @@ func _on_signal(arg: Variant) -> void:
 			explore_next = parts[2] if parts.size() > 2 else ""
 			explore_vars = parts[3].split(",", false) if parts.size() > 3 else PackedStringArray()
 			_go_room(parts[1])
+		"arrive":
+			if parts.size() > 2:
+				arrive_room = parts[1]
+				arrive_next = parts[2]
 		"free":
 			explore_next = ""
 		"debate":
@@ -298,9 +340,16 @@ func _on_signal(arg: Variant) -> void:
 			if parts.size() > 1 and parts[1].is_valid_int():
 				GameState.free_time_left = int(parts[1])
 				GameState.free_time_next = parts[2] if parts.size() > 2 else ""
-			Hud.free_time_banner()
+			if Dialogic.current_timeline != null:
+				_ft_banner_pending = true        # pokaże się po końcu dialogu (_on_timeline_ended)
+			else:
+				Hud.free_time_banner()
 		"investigation":
 			Hud.investigation_banner()
+		"clock":
+			# prawdziwa godzina z komputera gracza (zegar na filmie w ch1_movie)
+			var tm := Time.get_time_dict_from_system()
+			GameState.set_var("ch1.film_clock", "%d:%02d" % [tm.hour, tm.minute])
 		"title":
 			var t := rest.split("|")
 			Hud.chapter_card(t[0], t[1] if t.size() > 1 else "")
@@ -309,9 +358,16 @@ func _on_signal(arg: Variant) -> void:
 		"rules":
 			# zasady z iCoffina przewijają się po kolei na pełnym ekranie (start rozdziału 1)
 			Hud.show_rules()
+		"time":
+			# pora dnia w rogu HUD:  time day | time evening | time night
+			Hud.set_time(rest.strip_edges())
 		"life":
 			# plansza DAILY LIFE / DEADLY LIFE:  life daily  albo  life deadly
-			Hud.life_banner(rest.strip_edges())
+			# z tytułem rozdziału (wtedy bez osobnej planszy "Chapter"):  life daily|Chapter 1|Tytuł
+			var lp := rest.split("|")
+			if lp.size() > 1:
+				Hud.set_chapter_title(lp[1].strip_edges(), lp[2].strip_edges() if lp.size() > 2 else "")
+			Hud.life_banner(lp[0].strip_edges())
 		"chapter_end":
 			# plansza END rozdziału i od razu "Who's left?":  chapter_end Lagoona Draculaura
 			Hud.chapter_end(Array(rest.split(" ", false)))
@@ -351,8 +407,10 @@ func _on_signal(arg: Variant) -> void:
 					back = room.get("music")       # bez muzyki zwiedzania: wraca muzyka pokoju
 				if back:
 					Hud.play_music(back, 1.2)
+			elif rest.begins_with("stop"):     # music stop [sekundy wyciszania]
+				Hud.play_music(null, float(rest.substr(4).strip_edges()) if rest.length() > 4 else 0.0)
 			else:
-				Hud.play_music(null if rest == "stop" else load(rest))
+				Hud.play_music(load(rest))
 		"area_music":
 			# muzyka zamiast własnej muzyki pokoi, dopóki nie "area_music off" (np. zwiedzanie w prologu)
 			Router.area_music = null if rest in ["", "off"] else load(rest)
@@ -468,6 +526,13 @@ func _hang_out(who: String) -> void:
 func _friendship(who: String) -> int:
 	var v = GameState.get_var("friendship." + who)
 	return clampi(int(v) if (v is int or v is float) else 0, 0, REPORT_CARDS.MAX_LEVEL)
+
+
+## Po scenie: jeśli żadna nowa oś nie wystartowała, wraca muzyka wg pory dnia / czasu wolnego.
+func _rule_music_later() -> void:
+	await get_tree().process_frame
+	if Dialogic.current_timeline == null and mode == Mode.FREE:
+		Router.refresh_rule_music()
 
 
 func _use_free_time() -> void:
@@ -616,11 +681,19 @@ var _re_sound := RegEx.create_from_string(r"\{(" + DLG_SOUNDS + r")\}")
 var _re_shake := RegEx.create_from_string(r"\{shake((?: [0-9.]+){0,2})\}")
 var _re_flash := RegEx.create_from_string(r"\{flash((?: \S+?){0,2})\}")
 var _re_pause := RegEx.create_from_string(r"\{p(?: ([0-9.]+))?\}")
+## {telepathy} na początku (albo w środku) kwestii: reszta tekstu to myśl przesłana
+## telepatycznie przez Scarah - Nunito pochylona, lawendowa, z poświatą i lekką falą.
+var _re_telepathy := RegEx.create_from_string(r"\{telepathy\}\s*(.*)$")
+const TELEPATHY_OPEN := "[font=res://game/ui/dialog/font_telepathy.tres][color=#e6dbff][outline_size=10][outline_color=#9b6dff70][wave amp=10.0 freq=2.5 connected=1]"
+const TELEPATHY_CLOSE := "[/wave][/outline_color][/outline_size][/color][/font]"
 
 
 func modifier_shortcuts(text: String) -> String:
 	if not ("{" in text or "**" in text):
 		return text
+	var tm := _re_telepathy.search(text)
+	if tm:
+		text = text.substr(0, tm.get_start()) + TELEPATHY_OPEN + tm.get_string(1) + TELEPATHY_CLOSE
 	text = _re_word.sub(text, "[signal=sfx dlg_word][color=" + WORD_COLOR + "]$1[/color]", true)
 	text = _re_sound.sub(text, "[signal=sfx dlg_$1]", true)
 	for m in _re_shake.search_all(text):
@@ -649,6 +722,11 @@ func _on_event_handled(ev: DialogicEvent) -> void:
 	# sala rozpraw ma własne postacie 3D - bez portretów Dialogic
 	var scene := get_tree().current_scene
 	if scene and scene.has_method("trial_command"):
+		if not Dialogic.Portraits.get_joined_characters().is_empty():
+			Dialogic.Portraits.leave_all_characters("Instant Out", 0.0, false)
+		return
+	# pełnoekranowa ilustracja: rozmowa toczy się na samym obrazku, bez sprite'ów
+	if Hud.cg_on():
 		if not Dialogic.Portraits.get_joined_characters().is_empty():
 			Dialogic.Portraits.leave_all_characters("Instant Out", 0.0, false)
 		return

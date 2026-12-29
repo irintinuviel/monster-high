@@ -1,11 +1,16 @@
-if {ch0.szpulka} == false:
-	My room. I found it without even looking at the map.
-	My feet just... knew the way. Left at the fountain, second stairs, third door.
-	Must be beginner's luck.
-	And here's my moving box. Clothes, bolts, spare stitches, Dad's photo...
-	{question}And a whole **spool of pink surgical thread**. And a curved needle.
-	I don't remember packing this much thread. {p 0.4}I don't even like pink thread.
-	...Maybe Dad slipped it in. He worries.
-	set {ch0.szpulka} = true
+if {ch1.akademik} == true:
+	A sewing kit! Good. I go through a lot of thread.
+	Needles, a thimble, little scissors. {p 0.4}One spool is missing. There's a round empty place where it used to be.
+	**Black thread**, going by the fluff.
 else:
-	A quill, some books, a skull and my moving box. The pink thread is still in there.
+	if {ch0.szpulka} == false:
+		My room. I found it without even looking at the map.
+		My feet just... knew the way. Left at the fountain, second stairs, third door.
+		Must be beginner's luck.
+		And here's my moving box. Clothes, bolts, spare stitches, Dad's photo...
+		{question}And a whole **spool of pink surgical thread**. And a curved needle.
+		I don't remember packing this much thread. {p 0.4}I don't even like pink thread.
+		...Maybe Dad slipped it in. He worries.
+		set {ch0.szpulka} = true
+	else:
+		A quill, some books, a skull and my moving box. The pink thread is still in there.

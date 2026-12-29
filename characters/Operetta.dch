@@ -113,6 +113,15 @@
 "offset": Vector2(0, 0),
 "scale": 1,
 "scene": ""
+},
+"serious": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/OPE/OPE_11_serious.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
 }
 },
 "scale": 1.529

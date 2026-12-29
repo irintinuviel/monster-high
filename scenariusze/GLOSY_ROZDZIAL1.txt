@@ -1,0 +1,394 @@
+=====================================================================
+ ROZDZIAŁ 1 – BRAKUJĄCE NAGRANIA GŁOSU (stan na 2026-12-28)
+=====================================================================
+
+JAK CZĘSTO GRA GŁOS (jak w Danganronpie V3)
+  Krótki okrzyk / pół zdania gra na początku kwestii, gdy zmienia się mówiący
+  albo jego emocja. Kolejne zdania tej samej osoby zwykle są już bez głosu.
+  Myśli i narracja Frankie są bez głosu; jej wypowiedzi na głos – rzadziej
+  niż reszty (co 2.–3. raz).
+  W grze teraz: 271 z 346 kwestii postaci w rozdziale 1 ma głos (ok. 78%),
+  wcześniej 86 (ok. 24%). Ten sam klip nie powtarza się w obrębie ~10 kwestii.
+
+FORMAT NAGRAŃ: jak w GLOSY.txt (audio/voice/<KOD>/<KOD>_<OPIS>.wav, mono,
+  0,3–1,5 s). Nowe klipy z folderu Wideo wczytuję tak jak dotąd.
+
+!!! Scarah: żadnych nagrań o czytaniu w myślach przed procesem 1
+    (lista zakazanych w GLOSY.txt).
+
+---------------------------------------------------------------------
+JAK CZYTAĆ WPISY (Fish Audio)
+---------------------------------------------------------------------
+  PLIK
+     TEKST DO FISH AUDIO   <- wklej dokładnie tak, ze znacznikami w nawiasach kwadratowych
+     ton: wysokość / tempo / głośność – na co uważać przy wyborze wersji
+
+  Znaczniki w nawiasach kwadratowych [ ] to znaczniki emocji Fish Audio (model S1):
+    emocje:   [happy] [sad] [angry] [excited] [surprised] [scared] [worried]
+              [nervous] [embarrassed] [confused] [curious] [sarcastic]
+              [disdainful] [serious] [sincere] [comforting] [panicked]
+              [furious] [astonished] [amused] [hesitating] [proud] [awkward]
+    ton:      [whispering] [soft tone] [shouting] [screaming] [in a hurry tone]
+    dźwięki:  [laughing] [chuckling] [sighing] [sobbing] [crying loudly]
+              [gasping] [panting] [groaning]
+  Znacznik emocji stawia się NA POCZĄTKU zdania; dźwięki można też w środku.
+  Listę znaczników sprawdź w aktualnej dokumentacji Fish Audio – piszę ją
+  z pamięci, nazwy mogą się trochę różnić.
+  Generuj 3–4 wersje i wybieraj najkrótszą, która brzmi naturalnie.
+  Okrzyki jednowyrazowe ("Hm.", "No.") Fish Audio czasem przeciąga – wtedy
+  dopisz kropkę albo wygeneruj z sąsiednim słowem i przytnij (zrobię to przy
+  wczytywaniu).
+
+=====================================================================
+A. WARIANTY NAJCZĘŚCIEJ POWTARZANYCH KLIPÓW
+=====================================================================
+ABB – Abbey (zamiast ABB_HMPH, 8×)
+  ABB_HM_DEADPAN
+     [indifferent] Hm.
+     ton: nisko, płasko, krótko; zero emocji, lekki wschodnioeuropejski akcent
+  ABB_IS_SO
+     [serious] Is so.
+     ton: nisko, stanowczo, wolno; ucina temat
+
+DEU – Deuce (zamiast DEU_UH, 5×)
+  DEU_HM
+     [curious] Hm.
+     ton: średnio-nisko, luźno, z zaciekawieniem
+  DEU_DUDE
+     [amused] Dude.
+     ton: rozbawiony, lekko przeciągnięte "u", wyluzowany
+  DEU_OKAY_SO
+     [serious] Okay, so...
+     ton: spokojnie, rzeczowo, zawieszone na końcu
+
+TOR – Toralei (zamiast TOR_CHUCKLE, 5×)
+  TOR_HEH
+     [sarcastic][chuckling] Heh.
+     ton: krótki, kpiący, przez nos, kocie mruczenie w tle
+  TOR_MM_HM
+     [amused] Mm-hm.
+     ton: leniwie, z uśmieszkiem, opadająca intonacja
+
+CLE – Cleo (zamiast CLE_HMPH, 5×)
+  CLE_HOW_DULL
+     [disdainful] How dull.
+     ton: wyniośle, wolno, lekko znudzona; królewska dykcja
+  CLE_HMPH_2
+     [disdainful] Hmph.
+     ton: krótko, z zadartym nosem
+
+HEA – Heath (zamiast HEA_HEYYY, 5×)
+  HEA_OOH
+     [excited] Ooh!
+     ton: wysoko, szybko, entuzjastycznie, jak dziecko przy cukierkach
+  HEA_AW_YEAH
+     [excited] Aw yeah!
+     ton: głośno, chełpliwie, podniesiony głos na "yeah"
+
+DRA – Draculaura (zamiast DRA_OH / DRA_CHUCKLE)
+  DRA_EEE_HAPPY
+     [delighted][laughing] Eee!
+     ton: bardzo wysoko, piskliwie, radośnie, krótko
+  DRA_OOH
+     [excited] Ooh!
+     ton: wysoko, słodko, z zachwytem
+
+CLD – Clawdeen (zamiast CLD_LAUGH, 4×)
+  CLD_SMIRK_HA
+     [amused] Ha.
+     ton: krótki, pewny siebie, z uśmieszkiem
+  CLD_GIRL
+     [sarcastic] Girl...
+     ton: przeciągnięte, z przymrużeniem oka, niski głos
+
+=====================================================================
+B. KWESTIE W GRZE, KTÓRE ZOSTAŁY BEZ GŁOSU
+=====================================================================
+FRA – Frankie
+  FRA_OH
+     [surprised] Oh!
+     ton: średnio-wysoko, krótko, miłe zaskoczenie
+     gdzie: "Oh, that's mine! Thank you!"
+  FRA_SORRY
+     [embarrassed][in a hurry tone] Sorry! Sorry...
+     ton: szybko, zawstydzona, drugie "sorry" ciszej
+     gdzie: "I'm so sorry. I think I blew the bulb."
+  FRA_UM_QUESTION
+     [confused] Um...?
+     ton: niepewnie, pytająca intonacja w górę
+     gdzie: "...Cleo? Clawdeen?", "What clock?", "What?"
+  FRA_HUH_QUIET
+     [curious][soft tone] ...Huh.
+     ton: cicho, w zamyśleniu, opadające
+     gdzie: śledztwo przy basenie (kałuża, kosz, siatka)
+  FRA_LETS_BEGIN
+     [serious] Let's begin.
+     ton: zdecydowanie, spokojnie, lekko drżący oddech przed
+     gdzie: początek rozprawy
+  FRA_NERVOUS_LAUGH
+     [awkward][laughing] Heh... heh.
+     ton: zakłopotany, krótki śmiech
+     gdzie: "And I'd electrocute everybody..."
+  FRA_GASP
+     [scared][gasping] Ah—!
+     ton: ostry wdech, urwany
+     gdzie: ciało Lagoony
+
+ABB – Abbey
+  ABB_NO
+     [indifferent] No.
+     ton: nisko, płasko, natychmiast
+     gdzie: "No.", "They will find out."
+  ABB_SIGH
+     [sad][sighing] Hhh...
+     ton: długie, ciche westchnienie, zmęczenie
+     gdzie: "I want to go home."
+  ABB_LISTEN
+     [serious][whispering] Listen.
+     ton: szept, bardzo poważnie, wolno
+     gdzie: "Count them." / "We are eight in this room."
+  ABB_SCARED
+     [scared] ...!
+     ton: zduszony, krótki wdech; Abbey nie krzyczy, tylko sztywnieje
+     gdzie: Last Row, pusty fotel
+
+DEU – Deuce
+  DEU_WHOA
+     [astonished] Whoa.
+     ton: cicho, z podziwem, przeciągnięte
+     gdzie: "Whoa. Those are perfect."
+  DEU_HEY
+     [serious] Hey.
+     ton: spokojnie, ściszony, zwraca uwagę
+     gdzie: "Hey. The clock."
+  DEU_GUYS
+     [worried] Guys...
+     ton: niepokój, wolno, ciszej na końcu
+     gdzie: "There's nothing on it. It's clear."
+  DEU_SCARED
+     [scared] Whoa—!
+     ton: urwany krzyk, cofa się
+
+HEA – Heath
+  HEA_NOPE
+     [panicked][in a hurry tone] Nope nope nope nope!
+     ton: szybko, coraz wyżej, ucieka
+     gdzie: Last Row, kiedy fotel się składa
+  HEA_HUH
+     [confused] ...Huh.
+     ton: zdziwiony, krótko, w dół
+     gdzie: "Huh. That usually takes a bucket."
+  HEA_COUGH
+     [panting][groaning] Hhh—hot!
+     ton: zachrypnięty, dyszy, kaszle
+     gdzie: chilli
+
+SCA – Scarah (irlandzki akcent, miękki głos)
+  SCA_HELLO_SOFT
+     [soft tone] Hello.
+     ton: cicho, ciepło, lekko nieśmiało
+  SCA_WHISPER
+     [whispering] Look.
+     ton: szept, czule, konspiracyjnie
+     gdzie: szeptane kwestie przy drzwiach basenu
+  SCA_LAUGH_SOFT
+     [amused][chuckling] Ha...
+     ton: cichy, krótki śmiech, zawstydzona radość
+  SCA_GASP
+     [scared][gasping] Oh—!
+     ton: wdech, urwane; na znalezienie ciała
+
+ROC – Rochelle (francuski akcent, sztywna)
+  ROC_ATTENTION
+     [serious][shouting] Attention!
+     ton: głośno, służbowo, jak strażnik
+     gdzie: "I propose that we go to bed in order of fragility."
+  ROC_LAUGH
+     [awkward][laughing] Ha. Ha.
+     ton: dwa sztywne "ha", jakby się uczyła śmiać
+
+CLD – Clawdeen
+  CLD_GROWL
+     [angry] Grrr...
+     ton: nisko, wilcze warknięcie, narasta
+     gdzie: "I'm not hurting anyone..."
+  CLD_THREE
+     [excited][shouting] THREE!
+     ton: głośno, radośnie, skok do basenu
+
+DRA – Draculaura
+  DRA_NO_FAIR
+     [excited][laughing] No fair!
+     ton: wysoko, piskliwie, przez śmiech
+  DRA_GIGGLE
+     [delighted][chuckling] Hehehe!
+     ton: wysoki chichot, słodki
+
+GHO, CWD (opcjonalnie)
+  GHO_HMM
+     [curious] Mmm...
+     ton: zombie-mruknięcie, nisko, zamyślone (Ghoulia nie mówi słowami)
+  CWD_HMM
+     [serious] Hmm.
+     ton: nisko, poważnie, krótko
+
+=====================================================================
+C. SCENY 8–24 ZE SCENARIUSZA (jeszcze niewczytane)
+=====================================================================
+DRA – Draculaura
+  DRA_EW
+     [disgusted][in a hurry tone] Ew, ew, ew!
+     ton: wysoko, szybko, wzdryga się
+     gdzie: żaby w słoiku
+  DRA_DONT_SAY_IT
+     [panicked] Don't say it!
+     ton: piskliwie, zatyka uszy, szybko
+     gdzie: "BL…?! Don't say it!"
+  DRA_STILL_STANDING
+     [proud][excited] I'm still standing!
+     ton: triumfalnie, wysoko, z niedowierzaniem
+  DRA_EN_GARDE
+     [excited] En garde!
+     ton: zabawnie, teatralnie, wysoko
+  DRA_DADDY_QUIET
+     [worried][soft tone] ...Daddy?
+     ton: cicho, drżący głos, pytająco
+     gdzie: film z motywem
+  DRA_WHY_ANGRY
+     [angry] Why?!
+     ton: ostro, nagle, niepodobne do niej – głos się łamie na końcu
+     gdzie: kłótnia o sok
+  DRA_SORRY_PANIC
+     [guilty][in a hurry tone] Oh no. I'm so sorry!
+     ton: szybko, przerażona sobą, prawie płacz
+  DRA_KILLED_IT
+     [panicked][screaming] I've killed it!
+     ton: krzyk, wysoko, histerycznie
+     gdzie: pułapka na ducha
+
+CLD – Clawdeen
+  CLD_RAGE
+     [furious][screaming] RRRAAAAGH!
+     ton: pełny ryk, wilczy, z gardła
+     gdzie: zamknięte drzwi wyjściowe
+  CLD_WE_GOT_EM
+     [excited][shouting] We GOT 'em!
+     ton: triumf, głośno
+  CLD_YOU
+     [furious] You...!
+     ton: przez zęby, nisko, narasta
+     gdzie: do Spectry
+
+CWD – Clawd
+  CWD_GO_TEAM
+     [excited][shouting] Go team!
+     ton: na całe gardło, jak kapitan drużyny
+  CWD_OW
+     [painful] Ow.
+     ton: krótko, sucho, udaje twardego
+     gdzie: wybity bark
+  CWD_DEENIE
+     [comforting][soft tone] Deenie...
+     ton: czule, cicho, starszy brat
+  CWD_YOURE_LYING
+     [furious][shouting] You're lying!
+     ton: krzyk, łamiący się
+     gdzie: film z motywem
+
+LAG – Lagoona (australijski akcent; to jej ostatnie nagrania przed śmiercią)
+  LAG_LITTLE_GUYS
+     [delighted][soft tone] Aww, little guys.
+     ton: czule, ciepło, z uśmiechem
+     gdzie: żaby
+  LAG_CRYING
+     [sad][sobbing] ...
+     ton: cichy płacz, powstrzymywany
+     gdzie: film z rafą
+  LAG_ITS_OKAY
+     [comforting][soft tone] It's okay.
+     ton: miękko, spokojnie
+     gdzie: pocieszanie Draculaury
+
+HEA – Heath
+  HEA_GHOST
+     [panicked][screaming] A GHOST?!
+     ton: wysoki krzyk, łamiący się
+  HEA_BAD_ACTING
+     [sarcastic][shouting] Oh no. What a surprise.
+     ton: drewniane aktorstwo, monotonnie i za głośno (to gag)
+
+DEU – Deuce
+  DEU_SORRY_SAD
+     [sad] Sorry.
+     ton: cicho, zmęczony
+  DEU_COOL
+     [relaxed] Cool.
+     ton: krótko, luźno, wzrusza ramionami
+
+ROC – Rochelle
+  ROC_HALT
+     [serious][shouting] Halt! Name, destination!
+     ton: komenda strażnika, ostro
+  ROC_HANDLE
+     [delighted][excited] The most beautiful handle!
+     ton: zachwyt, nietypowo wysoko jak na nią
+
+TOR – Toralei
+  TOR_BLUSH_HMPH
+     [embarrassed] Hmph.
+     ton: krótko, odwraca wzrok, ciszej niż zwykle
+  TOR_HISS
+     [angry] Hssss!
+     ton: koci syk
+
+JAC – Jackson
+  JAC_A_CLEAN_ONE
+     [panicked][in a hurry tone] A clean one!
+     ton: szybko, za głośno, wymyśla na poczekaniu
+  JAC_MORNING
+     [nervous] Frankie! Morning!
+     ton: za radośnie, nerwowo, wysoko
+
+CLE – Cleo
+  CLE_STEIN
+     [disdainful] Stein.
+     ton: chłodno, z góry, jedno słowo
+  CLE_GO_TO_BED
+     [sincere][soft tone] Go to bed, Stein.
+     ton: zaskakująco łagodnie, zmęczona
+
+GHO – Ghoulia
+  GHO_COUNTING
+     [curious] Mm, mm, mm...
+     ton: rytmiczne zombie-mruczenie, jak liczenie
+
+SPE – Spectra (nowa postać)
+  SPE_EEP
+     [scared] Eep!
+     ton: wysoko, cicho, przyłapana
+  SPE_NAME
+     [sad][soft tone] ...Spectra.
+     ton: cicho, zawstydzona, prawie szept
+  SPE_YOU_NOTICED
+     [astonished][excited] You noticed?!
+     ton: wysoko, z niedowierzaniem i radością
+
+SCA – Scarah
+  SCA_FRANKIE_QUIET
+     [worried][soft tone] Frankie...
+     ton: cicho, z wahaniem
+  SCA_WORRIED_SIGH
+     [worried][sighing] Hhh...
+     ton: krótkie, niespokojne westchnienie
+  (uwaga: w scenariuszu Scarah mówi Frankie "Somebody was thinking one word...
+   Green, green, green" – to też zdradza moc przed procesem; do ustalenia)
+
+ABB – Abbey
+  ABB_VERY_GOOD
+     [satisfied] Is very good.
+     ton: płasko, ale z cieniem zadowolenia
+  ABB_SURPRISED_HM
+     [surprised] Hm?
+     ton: krótko, w górę, minimalna reakcja
+
+MON – Monstromi: wystarczy biblioteka 232 klipów (GLOSY.txt, koniec pliku)

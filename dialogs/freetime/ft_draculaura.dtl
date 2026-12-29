@@ -7,8 +7,29 @@
 ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-Draculaura (happy): Frankie! Hi, hi! I'm so bored I started naming the cameras. That one's Gerald.
-Draculaura (nervous): Deuce keeps counting my iron juice bottles. Six left. I'm trying really hard not to think about it.
+if {ch1.ft2} == true:
+	if {ch1.ft2_chipsy} == false:
+		set {ch1.ft2_chipsy} = true
+		# [Main corridor. They're leaning on the lockers next to each other, sharing a bag of crisps, both looking at a boarded-up window.]
+		They're leaning on the lockers next to each other, sharing a bag of crisps. They're both looking at a boarded-up window.
+		[voice path="res://audio/voice/DRA/DRA_SAD.wav" volume="0.0" bus="Voice"]
+		Draculaura (nervous): I wish I could turn into a bat and just fly out of here.
+		leave --All--
+		Clawdeen (neutral): I wish I could turn into a wrecking ball.
+		leave --All--
+		[voice path="res://audio/voice/DRA/DRA_FANGTASTIC.wav" volume="0.0" bus="Voice"]
+		Draculaura (happy): You'd look amazing!
+		leave --All--
+		[voice path="res://audio/voice/CLD/CLD_SMIRK_HA.wav" volume="0.0" bus="Voice"]
+		Clawdeen (grin): I know, right?
+		leave --All--
+		It's a really nice window, for a wall.
+	Draculaura (happy): Tell me the truth. Eyeliner. Even?
+elif {ch1.ft1} == true:
+	Draculaura (happy): Tell me the truth. Eyeliner. Even?
+else:
+	Draculaura (happy): Frankie! Hi, hi! I'm so bored I started naming the cameras. That one's Gerald.
+	Draculaura (nervous): Deuce keeps counting my iron juice bottles. Six left. I'm trying really hard not to think about it.
 Should I spend time with Draculaura?
 - Yes
 	set {ft.answer} = "yes"
@@ -37,37 +58,115 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/DRA/DRA_FANGTASTIC.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): {surprise}For me?! Oh my ghoul, oh my ghoul, it's PERFECT!
 Draculaura (idol_wink): You totally get me, Frankie. This is going straight into my favorite things drawer!
 [end_timeline]
 label like
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/DRA/DRA_THATSSO_SWEET.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): Aww, that's so sweet! I love it. Pink-promise I'll take care of it!
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/DRA/DRA_OOO_OKAY.wav" volume="0.0" bus="Voice"]
 Draculaura (innocent): Oh! Thank you, Frankie. That's... really thoughtful of you!
 [end_timeline]
 label dislike
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/DRA/DRA_UMM.wav" volume="0.0" bus="Voice"]
 Draculaura (nervous): Oh. Um. Wow. That's... very... something.
 Draculaura (innocent): I'll just keep it somewhere safe. Far away. I mean, safe! Maybe another time, okay?
 leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/DRA/DRA_WAAAH.wav" volume="0.0" bus="Voice"]
 Draculaura (terrified): {shock}Eek! Get it away, get it away!
 Draculaura (crying): Frankie, how could you?! I thought we were friends!
 leave --All--
 [end_timeline]
 label talk1
-Draculaura (happy): Frankie! Come sit with me. I found the comfiest bench in the whole hall.
-Draculaura (innocent): Is it weird that I'm homesick already? I keep thinking about Daddy all alone in our castle.
-Frankie: Your dad must be worried sick.
-Draculaura (nervous): He worries about everything. Sunlight. Garlic. Boys. Me, eating my vegetables. Well... I'm the vegetarian, so that one's easy.
-Draculaura (innocent): He always says a vampire who can't turn into a bat is still a vampire. He says it so nicely that I almost believe him.
-Draculaura (nervous): Deuce says I've only got a few bottles of iron juice left. Without it I get so dizzy...
-Draculaura (happy): But you know what? Sitting here with you, it doesn't feel so scary. Let's do this again, 'kay?
+# Event 1. Portrait
+[voice path="res://audio/voice/DRA/DRA_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Draculaura (happy): Is it done? Can I look? Can I look now?
+Frankie: You moved.
+Draculaura (idol_wink): I'm immortal, not patient!
+# [FRANKIE turns the sketchbook round. UI: a simple pencil portrait of Draculaura, laughing.]
+Draculaura (neutral): ...Oh.
+Frankie: Is it bad? I can do the nose again.
+[voice path="res://audio/voice/DRA/DRA_HMM.wav" volume="0.0" bus="Voice"]
+Draculaura (neutral): No, it's just... is that what I look like when I laugh? The last time someone painted me, I had to sit still for nine weeks and look noble. I've been wondering about my own nose for about four hundred years.
+Frankie: It's a good nose.
+Draculaura (neutral): Is it? People always say "striking". That's what they say about clocks.
+Frankie: It goes up a bit at the end. As if it was about to hear good news.
+Draculaura (idol_wink): A good-news nose! I'm going to tell everybody!
+Draculaura (nervous): Frankie? You know everybody's cheerful with me. They all say I'm cheerful. So I'm cheerful. And sometimes I think, if I stopped, would anyone still come over?
+Frankie: I would.
+[voice path="res://audio/voice/DRA/DRA_LAUGH.wav" volume="0.0" bus="Voice"]
+Draculaura (happy): ...Sign it. You've got to sign it. It's going over my bed, where the mirror's supposed to be!
+leave --All--
+[end_timeline]
+label talk2
+# Event 2. Soup
+[voice path="res://audio/voice/DRA/DRA_OH.wav" volume="0.0" bus="Voice"]
+Draculaura (neutral): You can ask, you know. Everybody wants to ask.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: Ask what?
+Draculaura (neutral): Why a vampire drinks beetroot.
+Frankie: ...Why does a vampire drink beetroot?
+[voice path="res://audio/voice/DRA/DRA_UMM.wav" volume="0.0" bus="Voice"]
+Draculaura (nervous): Because I fainted in the soup! At my first grown-up dinner! In front of nine counts and a duchess! Face first!
+Frankie: What did your dad do?
+[voice path="res://audio/voice/DRA/DRA_YEAH.wav" volume="0.0" bus="Voice"]
+Draculaura (happy): He picked me up, wiped my nose, and told everybody that it was a very old family greeting. And then he did it! Face first! And then all the counts had to!
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+Frankie: And the duchess?
+Draculaura (idol_wink): She did it twice.
+Frankie: So what did you eat after that?
+Draculaura (neutral): Nothing, for three days. And then the cook came upstairs. He was nine feet tall, and nobody had ever heard him speak. He put a bowl down in front of me, and it was purple. And he said, "It's a root. It's never met anybody."
+Frankie: That's the kindest thing I've ever heard anyone say about soup.
+Draculaura (happy): I've had it every day since!
+leave --All--
+[end_timeline]
+label talk3
+# Event 3. Sailor's Knots
+Draculaura (happy): Hold this bit. Now over, and under. There! That's a bowline.
+Frankie: It's in your hair.
+Draculaura (neutral): Daddy taught me. He isn't my first dad, you know. I was born to somebody else, a long time ago. My mum named me after him, because he'd saved us both and she didn't have anything else to give him.
+Draculaura (nervous): And then there was only me. And he'd never held a baby. He held me like a vase.
+Frankie: And the knots?
+Draculaura (happy): He wanted to do my hair for a ball, and he only had one book about tying things. It was about boats. I went with an anchor hitch and a ribbon. Everybody asked who'd done it.
+Frankie: Did you tell him that it was a boat knot?
+Draculaura (idol_wink): I told him it was the latest fashion! He was so proud. He did it the next week as well. And the week after.
+Frankie: For how long?
+Draculaura (neutral): About a hundred and forty years.
+Draculaura (neutral): I've had sixteen hundred years of hairdressers since. I still like the boat one best.
+leave --All--
+[end_timeline]
+label talk4
+# Event 4. Something Boring (Day 3)
+# [Dorm corridor, Room 2. The door opens by one finger's width. We only see a strip of pink light, so DRACULAURA has no sprite here. FRANKIE pushes the gift through the gap.]
+Draculaura: You're so sweet. You don't have to stay. My mask's still wet.
+Frankie: I could just sit here. On this side.
+# [FRANKIE sits down with her back to the door. SFX: on the other side, somebody does the same.]
+Draculaura: ...Tell me something boring.
+Frankie: My left foot's half a size bigger than my right one.
+Draculaura: That's perfect. Do another one.
+Frankie: There were four kinds of bread this morning. I thought there were five, but one was a sponge.
+# [A very small laugh.]
+[voice path="res://audio/voice/DRA/DRA_REALLY_QUESTION.wav" volume="0.0" bus="Voice"]
+Draculaura: Do you think that they can hear us? At home? When we talk about them?
+Frankie: Mum says that I'm loud enough.
+Draculaura: Then say hello to him. He's called Daddy.
+[voice path="res://audio/voice/FRA/FRA_HEY_WAIT.wav" volume="0.0" bus="Voice"]
+Frankie: HELLO, DADDY!
+# [A proper laugh this time. It ends in a sniff.]
+Draculaura: I'm going to be sixteen hundred, you know. In February. There's a list. Lanterns, and cake, and everybody's in pink. Daddy's doing a speech. He's been practising it for about forty years.
+Frankie: Am I on the list?
+Draculaura: You're all on it. I wrote it on the first night.
+# [Pause.]
+Draculaura: Go and have some dinner, Frankie. Thanks for being boring.
 leave --All--
 [end_timeline]
 label talk

@@ -7,8 +7,14 @@
 ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-Rochelle (bow): Bonjour, Frankie! You look like someone who needs a friend. I am very good at being one.
-Rochelle (worried): Since last night I have checked every door twice. All locked. It is very unsettling, mon amie.
+if {ch1.ft2} == true:
+	[voice path="res://audio/voice/ROC/ROC_HALT.wav" volume="0.0" bus="Voice"]
+	Rochelle (salute): Halt! This is a very important door.
+elif {ch1.ft1} == true:
+	Rochelle (bow): Halt! {p 0.3}Ah. It is you. Continue.
+else:
+	Rochelle (bow): Bonjour, Frankie! You look like someone who needs a friend. I am very good at being one.
+	Rochelle (worried): Since last night I have checked every door twice. All locked. It is very unsettling, mon amie.
 Should I spend time with Rochelle?
 - Yes
 	set {ft.answer} = "yes"
@@ -37,39 +43,141 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/ROC/ROC_OH_EXCITED.wav" volume="0.0" bus="Voice"]
 Rochelle (moved): {surprise}Mon dieu! Frankie, this is magnifique!
 Rochelle (waterfall_tears): I am so moved, I could cry. In fact, I am crying. Gargoyle tears are very heavy.
 [end_timeline]
 label like
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/ROC/ROC_MERCI.wav" volume="0.0" bus="Voice"]
 Rochelle (bow): How very kind. Merci beaucoup, Frankie.
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/ROC/ROC_ACCEPT.wav" volume="0.0" bus="Voice"]
 Rochelle (neutral): Ah, a present. Merci. It is the thought that counts, oui?
 [end_timeline]
 label dislike
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/ROC/ROC_NOT_FOR_ME.wav" volume="0.0" bus="Voice"]
 Rochelle (disappointed): Oh. I see. This is... not quite to my taste.
 Rochelle (neutral): Perhaps we can spend time together on another occasion.
 leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/ROC/ROC_FORBIDDEN.wav" volume="0.0" bus="Voice"]
 Rochelle (shout): {angry}Non! Absolutely not! Gargoyles are made of stone, Frankie!
 Rochelle (worried): Do you know what happens to stone in water? It sinks! Straight to the bottom!
 leave --All--
 [end_timeline]
 label talk1
-Rochelle (rule): Frankie! Did you know night time lasts from ten until seven? It is in the regulations. I have memorized all of them.
-Frankie: All of them? Already?
-Rochelle (salute): In Scaris, gargoyles are guardians. We watch over the buildings at night. It is in our stone.
-Rochelle (worried): Here, there is so much to guard. So many doors, so many friends. I cannot watch them all.
-Frankie: You don't have to do it alone.
-Rochelle (moved): ...You are very kind. Then I will watch the east side, and you will watch my back. D'accord?
+# Event 1. The Watch
+[voice path="res://audio/voice/ROC/ROC_HMPH.wav" volume="0.0" bus="Voice"]
+Rochelle (rule): A gargoyle sits on a roof for four hundred years. Rain, snow, pigeons. Do you know what she thinks about?
+Frankie: Pigeons?
+[voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): The people under the roof. They never look up. That's how you know you're doing it well.
+Frankie: Doesn't it make you sad?
+Rochelle (neutral): There's a boy in Scaris. Garrott. He looks up. He writes to me each week. This week I can't answer, and he'll think that I was careless with him.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: What does he say, when he looks up?
+[voice path="res://audio/voice/ROC/ROC_AH.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): "Good morning." Every day. To a piece of roof.
+Frankie: Do you say it back?
+Rochelle (rule): It is not permitted on duty.
+# [Pause.]
+Rochelle (neutral): I drop a small piece of gutter. He understands.
+# [DEUCE walks by, yawning, and pushes his sunglasses up to rub his eyes.]
+leave --All--
+[voice path="res://audio/voice/DEU/DEU_WHOA_WHOA.wav" volume="0.0" bus="Voice"]
+Deuce (defensive): WOAH! Rochelle! Sorry! Don't look, don't...
+leave --All--
+Rochelle (neutral): Good afternoon.
+leave --All--
+[voice path="res://audio/voice/DEU/DEU_I_JUST...wav" volume="0.0" bus="Voice"]
+Deuce (neck_rub): ...You're okay?
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_HM_QUESTION.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): I'm already stone. What would you turn me into? More stone?
+leave --All--
+[end_timeline]
+label talk2
+# Event 2. Dear Chair
+Frankie: You can sit down, you know.
+Rochelle (neutral): I cannot. The last chair has not forgiven me.
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+Frankie: You broke it?
+Rochelle (rule): I sat. It stopped. I have written to it.
+# [UI: close-up of a letter. "Dear Chair. You were a good chair. The fault was not yours."]
+Frankie: Do you write to all of them?
+Rochelle (neutral): Of course. The piano stool got a poem. We had been together for a week.
+Frankie: Do they ever write back?
+Rochelle (rule): They are chairs, Frankie.
+Frankie: What about the floor? You can't break a floor.
+# [ROCHELLE thinks about it. She sits down, very carefully, next to FRANKIE. Three seconds pass. SFX: a long, slow crack.]
+Rochelle (neutral): ...I will need more paper.
+leave --All--
+[end_timeline]
+label talk3
+# Event 3. One Joke
+Rochelle (bow): I have been told that I am serious. So I have learned a joke.
+[voice path="res://audio/voice/FRA/FRA_HEY_WAIT.wav" volume="0.0" bus="Voice"]
+Frankie: Go on!
+Rochelle (rule): Why did the gargoyle cross the road?
+Frankie: I don't know! Why did the gargoyle cross the road?
+Rochelle (neutral): She did not. There was no crossing.
+# [FRANKIE laughs until one of her stitches goes.]
+Rochelle (neutral): Wait. That was not the end. There is a second part, about the fine.
+Frankie: There's a fine?!
+[voice path="res://audio/voice/ROC/ROC_YES.wav" volume="0.0" bus="Voice"]
+Rochelle (salute): Forty euros. Voilà.
+Frankie: Where did you learn it?
+Rochelle (neutral): From a book. There were one hundred. I removed the ones that were dangerous.
+Frankie: How many were left?
+Rochelle (rule): This one. I have corrected it.
+leave --All--
+[end_timeline]
+label talk4
+# Event 4. One Minute
+Rochelle (neutral): There were fireworks in Scaris. Two hundred years ago. I had never seen them. I turned my head.
+Frankie: What did they look like?
+Rochelle (neutral): I do not remember. I remember the wall behind me. There was a boy who liked to climb on it. When I turned back, he was on the ground.
+Frankie: Was he...?
+Rochelle (neutral): A broken arm. It healed. He became a baker, he had nine grandchildren, he died in his bed at eighty-eight. I went to the funeral. I stood at the back.
+[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
+Frankie: So he was fine!
+Rochelle (rule): Yes. He was fine. It was between eight minutes past ten and nine minutes past ten.
+Frankie: Did he ever find out that you were sorry?
+Rochelle (neutral): Every morning there was a roll on that wall. For sixty years. For the pigeons, he said. I am certain that he did not like pigeons.
+Frankie: Maybe it was for you.
+Rochelle (rule): Gargoyles do not eat rolls.
+Rochelle (neutral): ...They were good rolls.
+She says it like an address. Like somewhere she still lives.
+leave --All--
+[end_timeline]
+label talk5
+# Event 5. No Incidents (from Chapter 2)
+Rochelle (neutral): I am writing to Garrott. For when there is post. He writes me four pages, with a rose drawn in the corner. Please check mine.
+# [UI: close-up of a letter. "Dear Garrott. The roof is well. No incidents. Rochelle."]
+Frankie: It's very... clear. What do you want to tell him?
+Rochelle (neutral): That every day at four I look at the gate, in case he walks through it. This is not possible, he is in Scaris and he is made of stone. I look anyway.
+Frankie: Write that.
+[voice path="res://audio/voice/ROC/ROC_OCH!.wav" volume="0.0" bus="Voice"]
+Rochelle (shout): It is not relevant to the roof!
+[voice path="res://audio/voice/FRA/FRA_OMG.wav" volume="0.0" bus="Voice"]
+Frankie: It's the most relevant thing I've ever heard!
+Rochelle (neutral): If I write that I miss him, he will worry. If he worries, he will leave his post. If he leaves his post...
+Frankie: ...he'd come here?
+# [Pause.]
+[voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): That would be very irresponsible of him.
+# [Beat. She writes something, slowly. She underlines it with a ruler.]
+# [UI: the letter. "The roof is well. I look for you at four o'clock. One incident."]
 leave --All--
 [end_timeline]
 label talk
+[voice path="res://audio/voice/ROC/ROC_PARDON.wav" volume="0.0" bus="Voice"]
 Rochelle (moved): Thanks for today, Frankie. Same time next time?
 leave --All--
 [end_timeline]

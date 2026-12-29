@@ -1,0 +1,3 @@
+[voice path="res://audio/voice/ROC/ROC_ALWAYS_VIGILANT.wav" volume="0.0" bus="Voice"]
+Rochelle (rule): I have counted the exits. There is one. It is locked.
+Rochelle (neutral): I will count again later. It may improve.

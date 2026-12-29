@@ -7,8 +7,14 @@
 ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-Scarah (neutral): Oh, hello, Frankie. Come to share my quiet corner?
-Scarah (worried): Everyone's been so tense since the announcement. The whole school feels loud, even when it's quiet.
+if {ch1.ft2} == true:
+	[voice path="res://audio/voice/SCA/SCA_HMM.wav" volume="0.0" bus="Voice"]
+	Scarah (neutral): I knew you were coming. {p 0.4}...Sorry. I'll try to look surprised.
+elif {ch1.ft1} == true:
+	Scarah (neutral): I saved you a seat. I don't know why I was so sure.
+else:
+	Scarah (neutral): Oh, hello, Frankie. Come to share my quiet corner?
+	Scarah (worried): Everyone's been so tense since the announcement. The whole school feels loud, even when it's quiet.
 Should I spend time with Scarah?
 - Yes
 	set {ft.answer} = "yes"
@@ -37,38 +43,140 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/SCA/SCA_LOVELY.wav" volume="0.0" bus="Voice"]
 Scarah (happy): {surprise}Oh, Frankie... It's lovely. Truly lovely.
 Scarah (happy): Back home, a gift like this means you're family. I'll keep it close.
 [end_timeline]
 label like
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/SCA/SCA_THANK.wav" volume="0.0" bus="Voice"]
 Scarah (happy): That's very thoughtful. Thank you, Frankie.
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/SCA/SCA_HMM.wav" volume="0.0" bus="Voice"]
 Scarah (neutral): Oh! Thank you. That's kind of you.
 [end_timeline]
 label dislike
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/SCA/SCA_UHH.wav" volume="0.0" bus="Voice"]
 Scarah (annoyed): Oh. Right. That's... a bit much for me, I think.
 Scarah (neutral): I'd like some time on my own today, if that's all right.
 leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/SCA/SCA_UGH.wav" volume="0.0" bus="Voice"]
 Scarah (shocked): {shock}Please, turn it off! It's so... loud!
 Scarah (annoyed): I'm sorry. I can't. I need some quiet. Please just go.
 leave --All--
 [end_timeline]
 label talk1
-Frankie: It's nice here. Calm.
-Scarah (happy): That's why I like it. In the Highlands, you can walk for hours and hear nothing but wind.
-Scarah (worried): Big crowds wear me out. Everyone's so... full of everything. All at once.
-Frankie: I get that. Sometimes I need a break too.
-Scarah (happy): You're easy to be around, you know. Restful. I don't meet many people like that.
+# Event 1. A Story About a Banshee
+[voice path="res://audio/voice/SCA/SCA_HMM.wav" volume="0.0" bus="Voice"]
+Scarah (neutral): There was once a girl in a village who said "mind the step", and a man fell down the step. After that they said she'd cursed him.
+Frankie: But she was warning him.
+[voice path="res://audio/voice/SCA/SCA_OH.wav" volume="0.0" bus="Voice"]
+Scarah (neutral): So she learned to say only nice things. "Lovely weather." It rained for a month. In the end she hardly said anything at all, and everybody told her how pleasant she'd become.
+Frankie: Did it ever stop raining?
+Scarah (neutral): On the day she left the village. Everybody said what a pity it was that she was going. And then they hung out their washing.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: Is the girl you?
+[voice path="res://audio/voice/SCA/SCA_UHH.wav" volume="0.0" bus="Voice"]
+Scarah (worried): The girl's in a story. It's much easier to be sorry for her there.
+Frankie: If you ever have something to say, even something bad, you can say it to me.
+Scarah (neutral): Even if it sounds like a curse?
+Frankie: Even then.
+Scarah (neutral): ...Mind the step, Frankie.
+I look down. My bootlace is undone.
+leave --All--
+[end_timeline]
+label talk2
+# Event 2. So Nobody Goes Without a Song (dawna opcja B; "The Tray" przeniesione niżej jako opcja, nieużywane)
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+Frankie: Why do people think that banshees bring bad luck?
+Scarah (neutral): Because we're always there. If you only ever see somebody with an umbrella when it's raining, you start to blame the umbrella.
+Frankie: So what do you really do?
+Scarah (neutral): My gran used to walk for miles. There'd be an old man in a cottage, with no one left. She'd never met him. And she'd sit under the window and sing for him, so that he wouldn't have to go without a song.
+Frankie: That's not bad luck. That's company.
+Scarah (worried): She'd write his name down afterwards. She had a list. And in the evenings she'd say them all, over the washing-up. There were forty, by the end.
+Frankie: Do you know them?
+# [SCARAH nods. She dries a cup that's already dry.]
+Scarah (neutral): Michael Dunne. Old Peg from the lighthouse. The two Seans...
+I take a towel, and I dry the next cup. She says all forty. We run out of cups at twenty-six, and we start again from the beginning.
+leave --All--
+[end_timeline]
+label talk3
+# Event 3. The Lake
+Frankie: Do banshees really scream?
+Scarah (neutral): We're supposed to. Once, at least. My gran did it when she was young. There's a crack across the lake at home, from one side to the other. People have picnics there.
+Frankie: What does yours sound like?
+Scarah (worried): I don't know. I've never done it.
+Frankie: Never ever? Not even when you stubbed your toe?
+Scarah (neutral): I say "bother".
+Frankie: Are you afraid that you'd break something?
+Scarah (worried): I'm afraid that it'd be true. That's how it goes, you see. If a banshee screams, somebody's going to die. Nobody ever asks if she's only screaming because she's fond of them.
+Frankie: ...What if you only shout "bother"? That can't hurt anyone. But really loudly?
+# [SCARAH looks left. She looks right. She takes a deep breath.]
+[voice path="res://audio/voice/SCA/SCA_AH!.wav" volume="0.0" bus="Voice"]
+Scarah (shocked): BOTHER!
+# [SFX: one light bulb goes out. They look at it.]
+Scarah (neutral): ...Let's not tell Rochelle.
+leave --All--
+[end_timeline]
+label talk4
+# Event 4. Toast
+# UWAGA: ten event mówi wprost, że Scarah słyszy myśli. W rozdziale 1 (przed procesem) to łamie zasadę, że jej moc wychodzi dopiero na procesie 1.
+# [Library. SCARAH has her head down on the table and both hands over her ears.]
+Frankie: Is it loud?
+Scarah (worried): Everybody's sad at the same time. They don't mean to be noisy.
+Frankie: Would it help if somebody thought about something nice? You can listen to me. I'm asking you to.
+# [FRANKIE sits down so close that their shoulders touch. She shuts her eyes. Pause.]
+Scarah (mind_read): ...Toast.
+Frankie: Is it all right?
+Scarah (neutral): There's butter on it.
+Frankie: I can do jam.
+Scarah (neutral): No. No, leave it like that. That's lovely.
+Scarah (neutral): How do you do it? Only the toast, and nothing else?
+Frankie: It was the first thing that Dad ever made me. I was one day old. There wasn't much else in my head yet, so it got a lot of space.
+Scarah (neutral): It's a bit burnt at the corner.
+Frankie: He was very excited.
+leave --All--
+[end_timeline]
+label talk5
+# Event 5. One Chair Along (from Chapter 2)
+Scarah (neutral): There was once a girl who told everybody what she could hear. It was the right thing to do. And after that, they all moved one chair along.
+Frankie: All of them?
+Scarah (neutral): They were very polite about it. They said there was a draught.
+Frankie: Are you angry with them?
+Scarah (neutral): No. They're frightened of what's in their own heads. I only happen to be sitting next to it.
+Frankie: I'm frightened of what's in mine, sometimes.
+Scarah (worried): ...I know you are.
+# [SFX: a chair scrapes across the floor. FRANKIE's chair is now touching SCARAH's.]
+Scarah (worried): You're spoiling the ending. It was going to be a sad one.
+Frankie: What happens now, then?
+Scarah (neutral): ...I don't know. I hadn't got a chair in that place.
+leave --All--
+[end_timeline]
+label option_b_the_tray
+# Opcja B (dawny event 2). The Tray - nie jest odtwarzana w grze
+# UWAGA: ten event mówi wprost, że Scarah słyszy myśli. W rozdziale 1 (przed procesem) to łamie zasadę, że jej moc wychodzi dopiero na procesie 1.
+Frankie: What does my head sound like? When you hear it?
+Scarah (neutral): Do you really want to know?
+Frankie: Is it bad?
+Scarah (neutral): It's like somebody running down the stairs with a tray full of glasses. And she's saying "ooh, look, stairs!"
+Frankie: Do I drop them?
+Scarah (neutral): Never. I've no idea how.
+Frankie: Is there anything nice in there?
+Scarah (neutral): There's a picture that comes up a lot. A workbench and a lamp, and two people laughing at something. I don't think you notice when you're doing it.
+Frankie: That's Mum and Dad.
+Scarah (neutral): I know. They've lovely faces.
+Frankie: What about other people?
+Scarah (worried): Mostly it's lists. What they should have said yesterday. That's why I like the library. A book only ever thinks one thing at a time, and it's already decided to tell you.
 leave --All--
 [end_timeline]
 label talk
+[voice path="res://audio/voice/SCA/SCA_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Scarah (happy): Thanks for today, Frankie. Same time next time?
 leave --All--
 [end_timeline]

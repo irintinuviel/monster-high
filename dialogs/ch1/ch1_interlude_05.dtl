@@ -1,0 +1,56 @@
+# Interlude 5. Rehearsal  (cała scena bez głosu - wszystko na kartkach; bez klipów głosowych)
+set {ch1.ft1} = false
+set {ch1.ft2} = false
+[signal arg="room aula"]
+[signal arg="time evening"]
+[background fade="1.0"]
+[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+The whole class is standing in a crooked row on the stage. On the blackboard it says\: [b]THEY LISTEN. SO NOBODY TALKS.[/b]
+# [The aula, late afternoon. The whole class is standing in a crooked row on the stage. OPERETTA is sitting in the front row with her boots up and a pile of cards on her knees. On a blackboard it says: "THEY LISTEN. SO NOBODY TALKS." BGM: silent-film piano. In this scene nobody makes a sound. Everything that's said is written on a card.]
+Ghoulia's asked Operetta to teach us how to act. We've got to be able to do it by dinner.
+Operetta (neutral): [center][b]PLACES.[/b][/center]
+# [Everybody walks into everybody.]
+leave --All--
+[color=#9a8fb0][i]Everybody walks into everybody.[/i][/color]
+Operetta (neutral): [center][b]SHOW ME SURPRISED.[/b][/center]
+# [HEATH puts both hands to his cheeks, opens his mouth and falls over backwards. CLAWD points at something that isn't there. ABBEY doesn't move.]
+leave --All--
+[color=#9a8fb0][i]Heath puts both hands to his cheeks, opens his mouth and falls over backwards. Clawd points at something that isn't there. Abbey doesn't move.[/i][/color]
+Operetta (determined): [center][b]ABBEY?[/b][/center]
+leave --All--
+Abbey (neutral): [center][b]I AM SURPRISED INSIDE.[/b][/center]
+leave --All--
+Operetta (neutral): [center][b]NOW SHOW ME\: WE HAVEN'T GOT A PLAN.[/b][/center]
+# [Everybody looks at GHOULIA. Then, very quickly, everybody looks at the ceiling.]
+leave --All--
+[color=#9a8fb0][i]Everybody looks at Ghoulia. Then, very quickly, everybody looks at the ceiling.[/i][/color]
+Operetta (amused): [center][b]NO.[/b][/center]
+# [CLEO steps forward. She puts one hand to her forehead, sinks down on a chair, and dies. It takes a while. She opens one eye to see if they're watching.]
+leave --All--
+[color=#9a8fb0][i]Cleo steps forward. She puts one hand to her forehead, sinks down on a chair, and dies. It takes a while. She opens one eye to see if they're watching.[/i][/color]
+Operetta (neutral): [center][b]THAT AIN'T IN IT.[/b][/center]
+leave --All--
+Cleo (haughty): [center][b]I IMPROVED IT.[/b][/center]
+# [JACKSON is lying on the floor as well. Nobody can tell if he's acting.]
+leave --All--
+[color=#9a8fb0][i]Jackson is lying on the floor as well. Nobody can tell if he's acting.[/i][/color]
+# [OPERETTA drops the cards. She climbs up on the stage. She stands there and does nothing at all. Then she stops, as if she'd heard something, and turns her head a little. That's all. The whole class spins round to look at what's behind them.]
+leave --All--
+[color=#9a8fb0][i]Operetta drops the cards. She climbs up on the stage. She stands there and does nothing at all. Then she stops, as if she'd heard something, and turns her head a little. That's all. The whole class spins round to look at what's behind them.[/i][/color]
+leave --All--
+There's nothing there. I know that there's nothing there. I look twice.
+# [OPERETTA takes a very small bow. She picks up one last card.]
+leave --All--
+[color=#9a8fb0][i]Operetta takes a very small bow. She picks up one last card.[/i][/color]
+Operetta (horns): [center][b]LIKE THAT. BUT TERRIBLE'S FINE TOO.[/b][/center]
+leave --All--
+Abbey (neutral): [center][b]WE ARE STILL GOING TO DIE HERE.[/b][/center]
+# [In the very last row a seat folds itself up, quite gently, as if somebody was trying not to disturb. Only the player sees it.]
+leave --All--
+[signal arg="sfx story_seat_fold"]
+[color=#9a8fb0][i]In the very last row a seat folds itself up, quite gently, as if somebody was trying not to disturb.[/i][/color]
+leave --All--
+[signal arg="music stop 2"]
+[background arg="res://art/scenes/black.png" fade="1.0"]
+[wait time="1.0"]
+jump ch1_day2_05/

@@ -1,0 +1,4 @@
+[voice path="res://audio/voice/HEA/HEA_HUH.wav" volume="0.0" bus="Voice"]
+Heath (hesitant): Okay, so the murder thing's a joke, right? Like a really bad, really specific joke?
+[voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="0.0" bus="Voice"]
+Heath (scared): ...Why is nobody laughing?

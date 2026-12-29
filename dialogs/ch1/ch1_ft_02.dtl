@@ -1,0 +1,8 @@
+# Free Time: Day 2 (2 slots)
+set {ch1.ft1} = true
+set {ch1.ft2} = true
+[signal arg="room entrance"]
+[background fade="0.8"]
+[signal arg="music res://audio/music/1-10.-Become-Friends.mp3"]
+Nobody wants to be alone with the doors today. Everybody's somewhere. Maybe I can spend some of the afternoon with somebody.
+[signal arg="freetime 2 ch1_interlude_05"]

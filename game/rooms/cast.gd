@@ -115,6 +115,7 @@ func _set_hovered(npc: RoomNpc) -> void:
 
 
 func _shoot(npc: RoomNpc, screen_pos: Vector2) -> void:
+	Sfx.play("talk")
 	_busy = true
 	_set_hovered(null)
 	# celownik „zaciska się” na postaci

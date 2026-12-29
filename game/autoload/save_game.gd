@@ -65,7 +65,8 @@ func capture_scene() -> void:
 
 
 func can_save() -> bool:
-	return (Flow.mode == Flow.Mode.FREE or Hud.prep_open()) and Router.current_room_id != ""
+	return (Flow.mode == Flow.Mode.FREE or Hud.prep_open() or Hud.dialog_paused_for_menu()) \
+			and Router.current_room_id != ""
 
 
 func save(slot: int) -> bool:
@@ -85,10 +86,13 @@ func save(slot: int) -> bool:
 		prep = Dialogic.current_timeline.resource_path
 		info.room_name = "Trial Preparation"
 	var music: AudioStream = Hud.current_music()
+	# zapis w trakcie rozmowy: po wczytaniu pokoju dialog rusza od tej samej kwestii
+	var in_dialog := prep == "" and Flow.mode == Flow.Mode.DIALOG and Dialogic.current_timeline != null
 	var data := {
 		"version": VERSION,
 		"info": info,
 		"prep": prep,
+		"dialog": in_dialog,
 		"game": {
 			"examined": GameState.examined.duplicate(),
 			"trial_absent": GameState.trial_absent.duplicate(),
@@ -107,6 +111,8 @@ func save(slot: int) -> bool:
 			"backlog": GameState.backlog.duplicate(),
 			"explore_next": Flow.explore_next,
 			"explore_vars": Flow.explore_vars,
+			"arrive_room": Flow.arrive_room,
+			"arrive_next": Flow.arrive_next,
 			"chapter": Hud.get_chapter(),
 			"time": Hud.get_time_state(),
 			"music": music.resource_path if music else "",
@@ -144,6 +150,13 @@ func load_slot(slot: int) -> bool:
 	var game: Dictionary = data.get("game", {})
 	Flow.mode = Flow.Mode.MENU            # żeby koniec bieżącego dialogu nic nie uruchomił
 	Dialogic.end_timeline()
+	var in_dialog: bool = data.get("dialog", false) and state.timeline != ""
+	var dlg_timeline: String = state.timeline
+	var dlg_index: int = state.event_index
+	if in_dialog:                         # najpierw same zmienne, dialog dopiero w gotowym pokoju
+		state.timeline = ""
+		state.event_index = -1
+	Dialogic.paused = false
 	Dialogic.load_full_state(state)
 	GameState.examined = game.get("examined", {}).duplicate()
 	GameState.trial_absent = game.get("trial_absent", {}).duplicate()
@@ -163,6 +176,8 @@ func load_slot(slot: int) -> bool:
 	GameState.backlog = game.get("backlog", []).duplicate()
 	Flow.explore_next = game.get("explore_next", "")
 	Flow.explore_vars = game.get("explore_vars", PackedStringArray())
+	Flow.arrive_room = String(game.get("arrive_room", ""))
+	Flow.arrive_next = String(game.get("arrive_next", ""))
 	Hud.set_chapter(game.get("chapter", "01"))
 	var t: Array = game.get("time", ["day", ""])
 	Hud.set_time(t[0], t[1])
@@ -174,8 +189,14 @@ func load_slot(slot: int) -> bool:
 	var music_path: String = game.get("music", "")
 	if music_path != "" and ResourceLoader.exists(music_path):
 		Hud.play_music(load(music_path))
+	else:
+		Hud.play_music(null, 0.8)          # w chwili zapisu była cisza - nie zostawiaj muzyki z menu
 	loading = false
-	if data.get("prep", "") == "" or not Flow.resume_trial_prep(data.prep):
+	if in_dialog:
+		state.timeline = dlg_timeline
+		state.event_index = dlg_index
+		Dialogic.load_full_state(state)   # postacie, tło, okienko i ta sama kwestia
+	elif data.get("prep", "") == "" or not Flow.resume_trial_prep(data.prep):
 		Flow.enter_free()
 	return true
 

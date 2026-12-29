@@ -36,13 +36,24 @@ const CAST := {
 	],
 	"hall_south": [
 		{"who": "Toralei", "scale": 1.12, "z": -14.0, "x": 1.5, "timeline": "pro_toralei", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.72 m * 1.12 = 1.93 m
+		{"who": "Rochelle", "z": -10.0, "x": -1.3, "timeline": "ch1_d2_rochelle", "show_if": "ch1.d2_rano"},
+		{"who": "Toralei", "scale": 1.12, "z": -10.8, "x": 1.4, "timeline": "ch1_d2_rochelle", "show_if": "ch1.d2_rano"},
+		# dzień 2, Free Time: Draculaura i Clawdeen przy szafkach, chipsy
+		{"who": "Draculaura", "z": -12.0, "x": 1.5, "show_if": "ch1.ft2"},
+		{"who": "Clawdeen", "z": -13.2, "x": 1.5, "show_if": "ch1.ft2"},
 	],
 	"hall_north": [
 		{"who": "Jackson", "scale": 1.12, "z": -11.0, "x": -1.2, "timeline": "pro_jackson", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.80 m * 1.12 = 2.0 m, wyższy od Frankie
+		{"who": "Jackson", "scale": 1.12, "z": -11.0, "x": -1.2, "show_if": "ch1.ft1"},
+		# dzień 2 rano: Lagoona przy drzwiach do szatni / basenu
+		{"who": "Lagoona", "z": -19.5, "x": -1.3, "timeline": "ch1_d2_lagoona", "show_if": "ch1.d2_rano"},
+		# dzień 2, Free Time: Lagoona sama przy drzwiach do basenu
+		{"who": "Lagoona", "z": -19.5, "x": -1.3, "show_if": "ch1.ft2"},
 	],
 	"casketball_court": [
 		{"who": "Clawd", "scale": 0.75, "at": Vector2(1700, 1460), "timeline": "pro_clawd", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Clawdeen", "scale": 0.75, "at": Vector2(2420, 1440), "timeline": "pro_clawdeen", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
+		{"who": "Clawd", "scale": 0.75, "at": Vector2(1700, 1460), "show_if": "ch1.ft1&!ch1.ft2"},
 	],
 	"pool": [
 		{"who": "Lagoona", "at": Vector2(1420, 1520), "timeline": "pro_lagoona", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
@@ -50,22 +61,53 @@ const CAST := {
 	"creepateria": [
 		{"who": "Abbey", "at": Vector2(2380, 1290), "timeline": "pro_abbey", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Heath", "at": Vector2(1960, 1430), "timeline": "pro_heath", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
+		{"who": "Heath", "at": Vector2(1960, 1430), "show_if": "ch1.ft1"},
 	],
 	"kitchen": [
 		{"who": "Deuce", "at": Vector2(1230, 1700), "timeline": "pro_deuce", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
+		{"who": "Deuce", "at": Vector2(1230, 1700), "show_if": "ch1.ft1"},
+		# dzień 2, Free Time: Clawd nosi rzeczy jedną ręką, Rochelle pilnuje drzwi do kuchni
+		{"who": "Clawd", "at": Vector2(2300, 1700), "show_if": "ch1.ft2"},
+		{"who": "Rochelle", "at": Vector2(3300, 1750), "show_if": "ch1.ft2"},
 	],
 	"library": [
 		{"who": "Ghoulia", "at": Vector2(2720, 1760), "timeline": "pro_ghoulia", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Scarah", "at": Vector2(3220, 1700), "timeline": "pro_scarah", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
+		{"who": "Ghoulia", "at": Vector2(2720, 1760), "show_if": "ch1.ft1"},
+		{"who": "Scarah", "at": Vector2(3220, 1700), "show_if": "ch1.ft1"},
 	],
 	"projector_room": [
 		{"who": "Cleo", "at": Vector2(2060, 1240), "timeline": "pro_cleo", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
+		{"who": "Cleo", "at": Vector2(2060, 1240), "show_if": "ch1.ft1"},
 	],
 	"aula": [
 		{"who": "Operetta", "at": Vector2(2064, 1800), "scale": 0.6, "timeline": "pro_operetta", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
+		# ROZDZIAŁ 1, po scenie 2: kto jeszcze stoi w auli (krótkie rozmowy)
+		{"who": "Operetta", "at": Vector2(2064, 1800), "scale": 0.6, "timeline": "ch1_aula_operetta", "show_if": "ch1.akademik"},
+		{"who": "Ghoulia", "at": Vector2(1500, 1790), "scale": 0.6, "timeline": "ch1_aula_ghoulia", "show_if": "ch1.akademik"},
+		{"who": "Heath", "at": Vector2(2240, 1930), "scale": 0.6, "timeline": "ch1_aula_heath", "show_if": "ch1.akademik"},
+		{"who": "Jackson", "at": Vector2(1950, 1960), "scale": 0.6, "timeline": "ch1_aula_jackson", "show_if": "ch1.akademik"},
+		{"who": "Cleo", "at": Vector2(2420, 2060), "scale": 0.6, "timeline": "ch1_aula_cleo", "show_if": "ch1.akademik"},
+		{"who": "Rochelle", "at": Vector2(1280, 1760), "scale": 0.6, "timeline": "ch1_aula_rochelle", "show_if": "ch1.akademik"},
 	],
 	"entrance": [
 		{"who": "Rochelle", "at": Vector2(2880, 1660), "timeline": "pro_rochelle", "again": "", "show_if": "ch0.w_prologu&ch0.wyjscie_z_klasy&!ch0.zebranie"},
+		{"who": "Rochelle", "at": Vector2(2880, 1660), "show_if": "ch1.ft1&!ch1.ft2"},
+	],
+	# ---------- ROZDZIAŁ 1, Free Time dnia 1 (scenariusz: domyślne miejsca) ----------
+	"dorms": [
+		{"who": "Draculaura", "z": -6.0, "x": -1.4, "show_if": "ch1.ft1&!ch1.ft2"},
+		{"who": "Clawdeen", "z": -8.5, "x": 1.4, "show_if": "ch1.ft1&!ch1.ft2"},
+		{"who": "Toralei", "scale": 1.12, "z": -11.0, "x": -1.0, "show_if": "ch1.ft1"},
+		# ROZDZIAŁ 1, dzień 2 rano (scena 9): rozmowy opcjonalne
+		{"who": "Jackson", "scale": 1.12, "z": -7.0, "x": 1.3, "timeline": "ch1_d2_jackson", "show_if": "ch1.d2_rano"},
+	],
+	"locker_room": [
+		{"who": "Lagoona", "at": Vector2(2700, 1900), "show_if": "ch1.ft1&!ch1.ft2"},
+		{"who": "Abbey", "at": Vector2(1500, 1950), "show_if": "ch1.ft1"},
+	],
+	"backstage": [
+		{"who": "Operetta", "at": Vector2(1900, 1700), "show_if": "ch1.ft1"},
 	],
 }
 

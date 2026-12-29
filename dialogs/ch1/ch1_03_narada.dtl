@@ -8,6 +8,17 @@ leave Monstromi
 [signal arg="room trial_foyer"]
 [signal arg="cutscene end"]
 The lids creaked open. We were somewhere deep under the school... right in front of the trial room doors.
+[signal arg="music stop"]
+[signal arg="cutscene montage1"]
+Lagoona is dead. {p 0.4}And whoever killed her is standing in this room with us.
+One of the people I ate dinner with. Swam with. Watched a movie with.
+[signal arg="cutscene montage2"]
+I don't think I'll ever be ready to find out who it is.
+But if we don't, the killer walks out the front door... {p 0.4}and the rest of us never do.
+[signal arg="cutscene montage3"]
+So I can't be scared. Not here. Not now.
+I'll face this Class Trial... {p 0.4}and I'll see it through to the end.
+[signal arg="cutscene end"]
 [signal arg="trial_prep"]
 [signal arg="room trial_hall"]
 Frankie (determined): Let's begin.

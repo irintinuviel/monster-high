@@ -766,11 +766,12 @@ var _tv: TextureRect                 # Monstromi na ekranie
 var _tv_fx: ShaderMaterial
 var _tv_base := Vector2.ZERO
 var _talking := false
+var _tv_image := false               # ogłoszenie: na ekranie stały obrazek zamiast popiersia
 
 
 ## Zmiana miny Monstromi na monitorze: [signal arg="cutscene pose scary"]
 func set_pose(pose: String) -> void:
-	if _tv == null or not MON_POSES.has(pose):
+	if _tv == null or _tv_image or not MON_POSES.has(pose):
 		return
 	_tv.texture = _bust(MON_POSES[pose])
 	if _tv_fx:                                # krótkie zakłócenie przy zmianie obrazu
@@ -803,6 +804,16 @@ func _scene_monitor_pool() -> void:
 const MONITOR_FRAME := "res://art/cutscenes/monitor_frame.png"
 const MONITOR_FRAME_SCREEN := Rect2(256, 156, 832, 472)
 const MONITOR_FRAME_VIEW := Rect2(182, 116, 980, 551)
+
+
+## Ogłoszenie poranne / wieczorne: na ekranie monitora obrazek Monstromi w pokoju kamer.
+## [signal arg="cutscene announcement"] ... [signal arg="cutscene end"]
+const ANNOUNCEMENT_IMAGE := "res://art/cutscenes/announcement.jpg"
+
+
+func _scene_announcement() -> void:
+	_tv_image = true
+	await _scene_monitor_wall()
 
 
 func _scene_monitor_wall() -> void:
@@ -863,9 +874,9 @@ func _monitor(room_png: String, screen_rect: Rect2, view_rect: Rect2, corner := 
 	glow_bg.color = Color(0.16, 0.06, 0.22)
 	screen.add_child(glow_bg)
 	_tv = TextureRect.new()
-	_tv.texture = _bust(MON_POSES.neutral)
+	_tv.texture = load(ANNOUNCEMENT_IMAGE) if _tv_image else _bust(MON_POSES.neutral)
 	_tv.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_tv.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_tv.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED if _tv_image else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_tv.size = screen.size * Vector2(1.0, 1.0)
 	_tv.pivot_offset = Vector2(screen.size.x / 2, screen.size.y)
 	_tv.modulate.a = 0.0
@@ -902,8 +913,8 @@ void fragment() {
 	var on := create_tween()
 	on.tween_method(func(v): _tv_fx.set_shader_parameter("static_amount", v), 1.0, 0.0, 0.6)
 	await on.finished
-	# Monstromi "mówi", gdy w dialogu leci jego kwestia
-	if Dialogic.has_subsystem("Text"):
+	# Monstromi "mówi", gdy w dialogu leci jego kwestia (na obrazku ogłoszenia nic nie podskakuje)
+	if Dialogic.has_subsystem("Text") and not _tv_image:
 		Dialogic.Text.text_started.connect(_on_text_started)
 		Dialogic.Text.text_finished.connect(_on_text_finished)
 	await _wait(0.3)
@@ -964,3 +975,214 @@ func _exit_tree() -> void:
 	if Dialogic.has_subsystem("Text") and Dialogic.Text.text_started.is_connected(_on_text_started):
 		Dialogic.Text.text_started.disconnect(_on_text_started)
 		Dialogic.Text.text_finished.disconnect(_on_text_finished)
+
+
+# ---------- montaż przed rozprawą (jak w DRV3: ukośne panele z uczniami) ----------
+## montage1 / montage2 / montage3: trzy plansze z żywymi uczniami (bez zmarłych z
+## GameState.trial_absent); Frankie w środku ostatniej. Każda plansza zostaje na ekranie
+## pod oknem dialogu, aż przyjdzie następna albo "cutscene end".
+
+const MONTAGE_SLICES := [
+	[Vector2(0, 0), Vector2(620, 0), Vector2(500, 440), Vector2(0, 560)],
+	[Vector2(0, 560), Vector2(500, 440), Vector2(330, 1080), Vector2(0, 1080)],
+	[Vector2(620, 0), Vector2(1240, 0), Vector2(1140, 440), Vector2(1020, 1080), Vector2(330, 1080), Vector2(500, 440)],
+	[Vector2(1240, 0), Vector2(1920, 0), Vector2(1920, 400), Vector2(1140, 440)],
+	[Vector2(1140, 440), Vector2(1920, 400), Vector2(1920, 1080), Vector2(1020, 1080)],
+]
+## Gdzie w panelu jest czubek głowy postaci, jak wysoka jest cała postać (px) i obrót (stopnie).
+## Dolne kawałki mają głowy wysoko, bo dół ekranu zasłania okno dialogu.
+const MONTAGE_SLOTS := [
+	[Vector2(300, 30), 1750.0, -6.0],
+	[Vector2(200, 470), 1500.0, 7.0],
+	[Vector2(790, 20), 2300.0, 0.0],
+	[Vector2(1590, 10), 1550.0, 6.0],
+	[Vector2(1520, 430), 1500.0, -5.0],
+]
+## Szósty kawałek, gdy na planszę przypada sześć osób: prawy dolny dzielony na dwa.
+const MONTAGE_SPLIT := [
+	[Vector2(1140, 440), Vector2(1540, 420), Vector2(1470, 1080), Vector2(1020, 1080)],
+	[Vector2(1540, 420), Vector2(1920, 400), Vector2(1920, 1080), Vector2(1470, 1080)],
+]
+const MONTAGE_SPLIT_SLOTS := [
+	[Vector2(1300, 440), 1400.0, -4.0],
+	[Vector2(1735, 420), 1400.0, 5.0],
+]
+const MONTAGE_POSES := ["serious", "determined", "neutral"]
+const MONTAGE_BG := """
+shader_type canvas_item;
+uniform vec4 base : source_color = vec4(0.07, 0.03, 0.10, 1.0);
+uniform vec4 line : source_color = vec4(0.33, 0.11, 0.36, 1.0);
+void fragment() {
+	vec2 p = FRAGCOORD.xy / 170.0;
+	float v = sin(p.x * 1.3 + sin(p.y * 0.9 + TIME * 0.12) * 2.0) + sin(p.y * 1.7 + sin(p.x * 0.7 - TIME * 0.08) * 2.2);
+	float band = abs(fract(v * 1.15) - 0.5);
+	vec3 c = mix(base.rgb, line.rgb, smoothstep(0.11, 0.03, band));
+	vec2 g = floor(FRAGCOORD.xy / 24.0);
+	float r = fract(sin(dot(g, vec2(12.9898, 78.233))) * 43758.5453);
+	if (r > 0.982) {
+		vec2 f = fract(FRAGCOORD.xy / 24.0) - 0.5;
+		c += vec3(1.0, 0.55, 0.85) * smoothstep(0.14, 0.0, length(f)) * (0.5 + 0.5 * sin(TIME * 2.0 + r * 40.0));
+	}
+	COLOR = vec4(c, 1.0);
+}
+"""
+const MONTAGE_MONO := """
+shader_type canvas_item;
+uniform vec4 dark : source_color = vec4(0.06, 0.03, 0.11, 1.0);
+uniform vec4 light : source_color = vec4(0.95, 0.89, 0.99, 1.0);
+uniform bool dead = false;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float l = pow(dot(c.rgb, vec3(0.30, 0.59, 0.11)), 0.8);
+	vec3 d = dead ? vec3(0.16, 0.0, 0.03) : dark.rgb;
+	vec3 h = dead ? vec3(1.0, 0.36, 0.40) : light.rgb;
+	COLOR = vec4(mix(d, h, l), c.a * COLOR.a);
+}
+"""
+
+func _scene_montage1() -> void:
+	await _montage(0)
+
+func _scene_montage2() -> void:
+	await _montage(1)
+
+func _scene_montage3() -> void:
+	await _montage(2)
+
+
+## Wszyscy oprócz Frankie, także zmarli (ci na czerwono). Plansze mieszczą 5, 5 i 4 osoby
+## (plus Frankie w ostatniej); nadmiar dostaje szósty kawałek, po kolei od pierwszej planszy.
+func _montage_groups() -> Array:
+	var others: Array = []
+	for who in COFFIN_ROSTER:
+		if who != "Frankie":
+			others.append(who)
+	var cap := [5, 5, 4]
+	var extra := others.size() - 14
+	for i in 3:
+		if extra > 0:
+			cap[i] += 1
+			extra -= 1
+	var out := []
+	var at := 0
+	for i in 3:
+		out.append(others.slice(at, at + cap[i]))
+		at += cap[i]
+	return out
+
+
+func _montage(panel: int) -> void:
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.size = Vector2(1920, 1080)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(black)
+	var stage := Node2D.new()
+	_root.add_child(stage)
+	var bg_mat := ShaderMaterial.new()
+	bg_mat.shader = Shader.new()
+	bg_mat.shader.code = MONTAGE_BG
+	var mono := ShaderMaterial.new()
+	mono.shader = Shader.new()
+	mono.shader.code = MONTAGE_MONO
+	var cast: Array = _montage_groups()[panel]
+	var dead_mono := ShaderMaterial.new()
+	dead_mono.shader = mono.shader
+	dead_mono.set_shader_parameter("dead", true)
+	var shapes: Array = MONTAGE_SLICES.duplicate()
+	var places: Array = MONTAGE_SLOTS.duplicate()
+	var need := cast.size() + (1 if panel == 2 else 0)
+	if need > 5:                                   # szósta osoba: prawy dolny na dwa
+		shapes[4] = MONTAGE_SPLIT[0]
+		shapes.append(MONTAGE_SPLIT[1])
+		places[4] = MONTAGE_SPLIT_SLOTS[0]
+		places.append(MONTAGE_SPLIT_SLOTS[1])
+	var slots: Array = [0, 1, 3, 4, 5, 2] if shapes.size() == 6 else [0, 1, 3, 4, 2]
+	if panel == 2:
+		slots.erase(2)                              # środek dla Frankie w ostatnim
+	var who_in := {}
+	for i in mini(cast.size(), slots.size()):
+		who_in[slots[i]] = cast[i]
+	if panel == 2:
+		who_in[2] = "Frankie"
+	var mirror := panel == 1                       # druga plansza w lustrze, żeby się różniły
+	var slices: Array[Node2D] = []
+	for i in shapes.size():
+		var pts := PackedVector2Array()
+		for p: Vector2 in shapes[i]:
+			pts.append(Vector2(1920 - p.x, p.y) if mirror else p)
+		var poly := Polygon2D.new()
+		poly.polygon = pts
+		poly.material = bg_mat
+		poly.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+		var holder := Node2D.new()                 # przesuwa się przy wlocie
+		stage.add_child(holder)
+		holder.add_child(poly)
+		if who_in.has(i):
+			var who: String = who_in[i]
+			var code: String = COFFIN_CODES.get(who, "")
+			var tex: Texture2D = null
+			for pose in MONTAGE_POSES:
+				var path := _pose_path(code, pose)
+				if path.ends_with("_%s.png" % pose) or pose == "neutral":
+					tex = load(path)
+					break
+			if tex:
+				var fig := STORY_CAST.figure_rect(tex)
+				var slot: Array = places[i]
+				var head: Vector2 = slot[0]
+				var rot: float = slot[2]
+				if mirror:
+					head.x = 1920 - head.x
+					rot = -rot
+				var s: float = slot[1] / maxf(fig.size.y, 1.0)
+				var pivot := Node2D.new()
+				pivot.position = head
+				pivot.rotation_degrees = rot
+				poly.add_child(pivot)
+				var spr := Sprite2D.new()
+				spr.texture = tex
+				spr.centered = false
+				spr.scale = Vector2(s, s)
+				spr.material = dead_mono if GameState.trial_absent.get(who, false) else mono
+				spr.position = -(Vector2(fig.position) + Vector2(fig.size.x * 0.5, 0)) * s
+				pivot.add_child(spr)
+				_idle.append([pivot, pivot.position, randf() * TAU, 3.0])
+		var edge := Line2D.new()
+		edge.points = pts
+		edge.closed = true
+		edge.width = 18.0
+		edge.default_color = Color.BLACK
+		poly.add_child(edge)
+		slices.append(holder)
+	# wlot: każdy kawałek wjeżdża z daleka od środka ekranu, po kolei
+	var order := [2, 0, 4, 1, 3] if shapes.size() == 5 else [2, 0, 4, 1, 5, 3]
+	var snd := AudioStreamPlayer.new()
+	snd.stream = load("res://audio/sfx_library/DRV3_Character_Panels.mp3")
+	snd.bus = "SFX" if AudioServer.get_bus_index("SFX") >= 0 else "Master"
+	_root.add_child(snd)
+	snd.play()
+	for k in order.size():
+		var i: int = order[k]
+		var c := Vector2.ZERO
+		for p: Vector2 in shapes[i]:
+			c += p
+		c /= shapes[i].size()
+		if mirror:
+			c.x = 1920 - c.x
+		var dir := (c - Vector2(960, 540)).normalized()
+		if dir == Vector2.ZERO:
+			dir = Vector2(0, 1)
+		slices[i].position = dir * 2200.0
+		var tw := slices[i].create_tween()
+		tw.tween_interval(0.09 * k)
+		tw.tween_property(slices[i], "position", Vector2.ZERO, 0.26).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	await _wait(0.09 * order.size() + 0.3)
+	_flash(0.85)
+	_shake = 0.25
+	# powolne przybliżenie, póki plansza stoi pod tekstem
+	stage.position = Vector2.ZERO
+	var zoom := stage.create_tween()
+	zoom.tween_property(stage, "scale", Vector2(1.05, 1.05), 14.0)
+	zoom.parallel().tween_property(stage, "position", Vector2(-48, -27), 14.0)
+	await _wait(0.4)

@@ -7,8 +7,14 @@
 ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-Clawd (thumbs_up): Hey, Frankie! Perfect timing. I was going stir-crazy over here.
-Clawd (serious): Everyone's been on edge since that announcement. Somebody's gotta keep morale up, right?
+if {ch1.ft2} == true:
+	[voice path="res://audio/voice/CWD/CWD_GRR.wav" volume="0.0" bus="Voice"]
+	Clawd (defiant): Hey, Frankie. Careful. Nobody touches the hearts. {p 0.3}Grr.
+elif {ch1.ft1} == true:
+	Clawd (thumbs_up): Drop and give me... {p 0.3}oh, hey, Frankie.
+else:
+	Clawd (thumbs_up): Hey, Frankie! Perfect timing. I was going stir-crazy over here.
+	Clawd (serious): Everyone's been on edge since that announcement. Somebody's gotta keep morale up, right?
 Should I spend time with Clawd?
 - Yes
 	set {ft.answer} = "yes"
@@ -37,36 +43,133 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/CWD/CWD_HOWL_BOUT_THAT.wav" volume="0.0" bus="Voice"]
 Clawd (thumbs_up): {surprise}Aw yeah! Frankie, you're the best!
 Clawd (flex): I owe you one. Seriously. Anyone bugs you, you come find me.
 [end_timeline]
 label like
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/CWD/CWD_NICE.wav" volume="0.0" bus="Voice"]
 Clawd (thumbs_up): Nice one! Thanks, Frankie.
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/CWD/CWD_DUDE.wav" volume="0.0" bus="Voice"]
 Clawd (neutral): Hey, thanks. Appreciate it.
 [end_timeline]
 label dislike
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/CWD/CWD_NOT_COOL.wav" volume="0.0" bus="Voice"]
 Clawd (worried): Oh. Uh... thanks? I guess?
 Clawd (neutral): I'm gonna go shoot some hoops. Solo. Catch you later.
 leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/CWD/CWD_GRR.wav" volume="0.0" bus="Voice"]
 Clawd (shout): {angry}Gah! My nose! Frankie, my nose!
 Clawd (sad): I can't smell anything now. Everything is that. Please go.
 leave --All--
 [end_timeline]
 label talk1
-Clawd (neutral): Hey, Frankie. You hungry? I'm always hungry. Werewolf thing.
-Clawd (worried): Honestly? I can't sit still in here. Back home, I'd just run it off. Laps around the woods until my head's clear.
-Frankie: There's a gym, isn't there?
-Clawd (defiant): It's not the same. Running in circles in a cage is still running in a cage.
-Clawd (serious): And that stitched-up ragdoll sitting up there, laughing at us... someone should knock her off her chair.
-Clawd (neutral): ...Forget I said that. Just blowing off steam. Wanna go throw some balls around?
+# Event 1. The Ribbon
+# [Casketball court. A rack on the wall holds six baseball bats. CLAWD is doing push-ups and counting out loud.]
+[voice path="res://audio/voice/CWD/CWD_HOWL.wav" volume="0.0" bus="Voice"]
+Clawd (flex): Ninety-eight! Ninety-nine! Ninety-nine and a half!
+Frankie: You dropped something. Is this yours?
+# [UI: close-up of a pink ribbon, worn soft.]
+[voice path="res://audio/voice/CWD/CWD_PLEASE.wav" volume="0.0" bus="Voice"]
+Clawd (worried): Uh. Yeah. No. It was in my pocket when I woke up. It's not Deenie's, I asked. It smells like... I dunno. Like I'm late for something.
+Frankie: Why did you keep it?
+[voice path="res://audio/voice/CWD/CWD_I_MEAN.wav" volume="0.0" bus="Voice"]
+Clawd (serious): If it's somebody's, they're gonna want it back. You don't just throw away a thing because you forgot who gave it to you.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: What do you think they're like? The person?
+Clawd (neutral): I dunno. Small. Talks a lot. Laughs with her whole face.
+# [Pause.]
+Clawd (worried): ...Huh. I don't know where I got that from.
+Clawd (thumbs_up): Anyway! You want to do a push-up? One push-up! I'll count!
+I do one push-up. My arm stays on the floor. He counts it.
+leave --All--
+[end_timeline]
+label talk2
+# Event 2. Fractions
+[voice path="res://audio/voice/CWD/CWD_DUDE.wav" volume="0.0" bus="Voice"]
+Clawd (neutral): Three sevenths. No, wait, Frankie doesn't eat crusts. Five fourteenths.
+Frankie: Are you doing maths?
+[voice path="res://audio/voice/CWD/CWD_SHOCKED.wav" volume="0.0" bus="Voice"]
+Clawd (worried): Don't sound so surprised.
+Frankie: I'm not! I'm bad at it. I run out of fingers. Sometimes literally.
+[voice path="res://audio/voice/CWD/CWD_COME_ON!.wav" volume="0.0" bus="Voice"]
+Clawd (neutral): People see the jacket and they talk slower. "Hey, big guy. Ball go in hoop." I've got an A in this!
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+Frankie: How did you get so good?
+[voice path="res://audio/voice/CWD/CWD_NO.wav" volume="0.0" bus="Voice"]
+Clawd (serious): One pizza. A whole pack of brothers and sisters. You get it wrong once, once, and somebody bites you.
+Clawd (thumbs_up): You're a five fourteenths kind of girl. That's a compliment.
+Frankie: And what's everybody else?
+Clawd (point): Deenie's three eighths, but she'll tell you that she isn't hungry, so you've gotta cut it when she's not looking. And you always keep one slice back.
+Frankie: Who for?
+Clawd (serious): For whoever says that they're fine.
+leave --All--
+[end_timeline]
+label talk3
+# Event 3. Coconut
+Clawd (point): Don't tell me. You had toast, you walked past the library, and you cried a bit. But, like, yesterday.
+Frankie: You can smell that?
+[voice path="res://audio/voice/CWD/CWD_BRO.wav" volume="0.0" bus="Voice"]
+Clawd (neutral): You smell like a thunderstorm and glue. It's nice! It's like the good bit after rain.
+Frankie: Can you smell what people are feeling?
+Clawd (neutral): Kinda. Scared's like metal. Sad's like a wet coat. When somebody's lying, it goes all minty.
+Frankie: Have I ever smelled minty?
+Clawd (neutral): Once. But I figured that you'd brushed your teeth.
+Frankie: (I lean in and sniff.) You smell of coconut.
+Clawd (worried): No, I don't.
+Frankie: You do. It's really strong.
+Clawd (worried): ...It's Deenie's conditioner. She counts the squirts, Frankie. If she finds out, there won't be a body.
+# [Pause.]
+Clawd (neutral): ...Okay, that's not so funny in here. But my hair is really soft.
+leave --All--
+[end_timeline]
+label talk4
+# Event 4. The Round
+# [Dorm corridor. CLAWD walks from door to door and pushes each handle down with one finger.]
+Frankie: What are you doing?
+Clawd (neutral): My round. At home it's back door, windows, stove. And then I count heads. When the number's right, I go to bed.
+Clawd (serious): I started when I was eight. Nobody asked me to. I just couldn't sleep till I'd done it.
+Frankie: At eight?
+Clawd (neutral): Mom was on nights. And the little ones had just found out about doorknobs.
+Frankie: What if the number was wrong?
+Clawd (neutral): Then I looked under the table. They were always under the table.
+Frankie: And here?
+Clawd (worried): Here I get to the last door, and the number's right. And I still can't sleep. 'Cause it's the wrong heads.
+# [FRANKIE walks to the next door and pushes the handle down.]
+Frankie: Locked.
+[voice path="res://audio/voice/CWD/CWD_YEAHH.wav" volume="0.0" bus="Voice"]
+Clawd (thumbs_up): ...Good. Next.
+leave --All--
+[end_timeline]
+label talk5
+# Event 5. My Fault, Guys (from Chapter 2)
+Clawd (serious): You know what a captain does when you lose? He goes into the locker room and he says, "My fault, guys."
+Frankie: Even if it isn't?
+Clawd (serious): Especially if it isn't. That's, like, the whole job. Then everybody can sleep, and you can't.
+He hasn't slept. His jacket's on inside out.
+# [FRANKIE stands up straight and clears her throat.]
+Frankie: My fault, guys.
+Clawd (worried): What? No. You can't just take it. You didn't do anything.
+Frankie: Neither did you.
+# [Beat. He laughs. It's short and hoarse, but it's a real one.]
+[voice path="res://audio/voice/CWD/CWD_RIGHT_QUESTION.wav" volume="0.0" bus="Voice"]
+Clawd (neutral): ...Halves?
+Frankie: Halves.
+Frankie: How do we do it?
+Clawd (serious): Okay. I'll take nights. You take mornings.
+Frankie: What do I have to do in the mornings?
+Clawd (neutral): You get up. That's all it is, in the mornings.
+Frankie: I can do that.
+[voice path="res://audio/voice/CWD/CWD_NICE.wav" volume="0.0" bus="Voice"]
+Clawd (thumbs_up): ...Good huddle.
 leave --All--
 [end_timeline]
 label talk

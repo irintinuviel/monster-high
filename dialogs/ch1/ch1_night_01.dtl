@@ -1,0 +1,77 @@
+# Scene 8. Nobody's Coming Tonight
+[signal arg="time evening"]
+[signal arg="room dorms"]
+[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+[wait time="0.6"]
+The dormitory corridor, almost eleven. The dishes are done. I'm walking back alone.
+Halfway down, a door opens a crack, and light spills out across the floor.
+[voice path="res://audio/voice/CLE/CLE_HMM.wav" volume="0.0" bus="Voice"]
+Cleo (side_glance): Stein. You are late.
+leave --All--
+Frankie: For what?
+[voice path="res://audio/voice/CLE/CLE_MY_MY.wav" volume="0.0" bus="Voice"]
+Cleo (haughty): One notices when people walk past one's door. It has been nine people. You were the ninth. I was not counting.
+leave --All--
+Frankie: ...Were you waiting up for everyone?
+[voice path="res://audio/voice/CLE/CLE_UGH.wav" volume="0.0" bus="Voice"]
+Cleo (annoyed): Don't be sentimental. If one of you is dead in the morning, I shall want to know who walked past, and when. I've made a list. You're on it.
+leave --All--
+# [SFX: very far away, behind a lot of doors, an organ. Four bars. It stops. It starts again from the beginning.]
+[signal arg="sfx story_organ"]
+[wait time="2.0"]
+Frankie: Who's that?
+[voice path="res://audio/voice/CLE/CLE_UGH.wav" volume="0.0" bus="Voice"]
+Cleo (annoyed): Operetta. She's been looking for the same tune ever since she sat down. One does wish that she'd find it. And Jackson has put his mattress against his door. From the inside. One hears these things.
+leave --All--
+It's the tune from the film. {p 0.4}She's only heard it once. {p 0.4}So have I.
+[voice path="res://audio/voice/CLE/CLE_SAD.wav" volume="0.0" bus="Voice"]
+Cleo (neutral): They haven't come. My father. Anybody's.
+leave --All--
+Frankie: It's still early.
+[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
+Cleo (side_glance): It's eleven at night.
+leave --All--
+[voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
+Frankie: Maybe there's traffic?
+[wait time="0.8"]
+Cleo almost laughs.
+[voice path="res://audio/voice/CLE/CLE_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Cleo (elegant_smile): Yes. I'm sure the army is stuck behind a tractor. Go to bed, Stein.
+leave --All--
+The door closes. The light under it stays on.
+[signal arg="music stop"]
+[signal arg="time night"]
+[signal arg="sfx announce_chime"]
+[wait time="0.6"]
+[signal arg="sfx monitor_on"]
+[signal arg="cutscene announcement"]
+[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="0.0" bus="Voice"]
+Monstromi: Goooood evening, my lovely students! It's eleven o'clock, and what a first day! Swimming! Cinema! **Nobody dead!**
+[signal arg="cutscene pose amused"]
+[voice path="res://audio/voice/MON/MON_BOY_TOUGH_CROWD.wav" volume="0.0" bus="Voice"]
+Monstromi: I'll be honest with you, the audience found it a tiny bit slow.
+[signal arg="cutscene pose happy"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_9.wav" volume="0.0" bus="Voice"]
+Monstromi: You don't have to stay in your rooms at night. I would never force anyone. It's only that interesting things happen to people who walk around in the dark!
+[signal arg="cutscene pose scary"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_5.wav" volume="0.0" bus="Voice"]
+Monstromi: Sleep tight. {p 0.3}Your parents would want you to.
+[signal arg="cutscene end"]
+[signal arg="sfx monitor_off"]
+The monitors go black.
+[signal arg="room dorm_frankie"]
+[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+[wait time="0.8"]
+Room 1. I plug in. The socket hums.
+On the ceiling, the camera's little red light goes on. {p 0.4}Goes off. {p 0.4}Goes on.
+Mum always sews my wrist up before bed. She says good stitches are like good manners. Small, even, and nobody should notice them.
+Monstromi has very good stitches.
+{p 0.5}...What a strange thing to think about.
+Goodnight, Mum. Goodnight, Dad. {p 0.4}I'm all right. {p 0.4}I'm at a sleepover.
+[signal arg="music stop"]
+set {ch0.noc} = true
+[background arg="res://art/scenes/black.png" fade="1.5"]
+[wait time="1.5"]
+[background fade="0.8"]
+[signal arg="time morning"]
+jump ch1_day2_01/

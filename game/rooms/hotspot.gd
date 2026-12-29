@@ -64,6 +64,8 @@ func activate() -> void:
 	if GameState.examined.has(key) and timeline_repeat != "":
 		t = timeline_repeat
 	GameState.first_look(key, t != "")
+	if t == "":
+		Sfx.play("examine_empty")       # nic do powiedzenia: osobny dźwięk
 	if t != "":
 		Sfx.play_item_click()
 		if frame:

@@ -1,0 +1,166 @@
+# Interlude 1. Everybody Listens for the Door
+set {ch1.ft1} = false
+[signal arg="room kitchen"]
+[wait time="0.6"]
+Seven in the evening. Something is bubbling on the stove, and something else is being chopped.
+Deuce is at the stove. Heath is holding a chilli like a microphone. I've been given a carrot.
+[voice path="res://audio/voice/DEU/DEU_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Deuce (feeding): Okay, team. Big pan. Rice, tomatoes, thyme. Nothing weird. Everybody eats something different, so it's got to be plain.
+leave --All--
+[voice path="res://audio/voice/HEA/HEA_AW_YEAH.wav" volume="0.0" bus="Voice"]
+Heath (excited): Counterpoint. This.
+leave --All--
+[voice path="res://audio/voice/DEU/DEU_HOLDUP_ASEC.wav" volume="0.0" bus="Voice"]
+Deuce (serious): Heath, that's the chilli with a lock on the jar.
+leave --All--
+[voice path="res://audio/voice/HEA/HEA_YO_YO.wav" volume="0.0" bus="Voice"]
+Heath (excited): The lock was warm! It came right off! It's a sign!
+Frankie: What happens if you eat it?
+[voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
+Heath (neutral): Only one way to find out!
+leave --All--
+Crunch. {p 0.6}Silence.
+[voice path="res://audio/voice/HEA/HEA_COUGH.wav" volume="0.0" bus="Voice"]
+Heath (fright): {shake}HOOOOOOT! IT'S HOT! IT'S HOT ON THE INSIDE!
+Frankie: How can you burn your mouth?!
+[voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
+Heath (fright): {shake 0.6}THAT'S WHAT I'D LIKE TO KNOW!
+leave --All--
+[voice path="res://audio/voice/DEU/DEU_I_JUST...wav" volume="0.0" bus="Voice"]
+Deuce (neck_rub): ...And that's why there's a lock. Frankie, how's the carrot?
+[voice path="res://audio/voice/FRA/FRA_YES_EXCITED.wav" volume="0.0" bus="Voice"]
+Frankie: It's done! I cut it really evenly!
+[voice path="res://audio/voice/DEU/DEU_DUDE.wav" volume="0.0" bus="Voice"]
+Deuce (neutral): Whoa. Those are perfect. Those are, like, scary perfect.
+Frankie: There's a finger in there somewhere. It's mine. Don't serve it.
+[voice path="res://audio/voice/DEU/DEU_UH_OKAY.wav" volume="0.0" bus="Voice"]
+Deuce (serious): {surprise}...In which pan?
+leave --All--
+[signal arg="room creepateria"]
+[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+[wait time="0.6"]
+Fifteen of us round the long table. The pan is steaming. Nobody's eating.
+Everybody's watching everybody else's fork.
+[voice path="res://audio/voice/TOR/TOR_MM_HM.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): Well? Somebody go first. Preferably somebody we can spare.
+leave --All--
+Every head turns to Heath.
+[voice path="res://audio/voice/HEA/HEA_CHECK_ME_OUT.wav" volume="0.0" bus="Voice"]
+Heath (flirt): Is it because I'm brave?
+He eats a spoonful. Everybody watches him chew. {p 0.6}Ten seconds go by.
+[voice path="res://audio/voice/HEA/HEA_SCORCHIN.wav" volume="0.0" bus="Voice"]
+Heath (excited): {surprise}I'm not dead!
+leave --All--
+[voice path="res://audio/voice/TOR/TOR_HUH.wav" volume="0.0" bus="Voice"]
+Toralei (scheming): Huh. There goes my button.
+leave --All--
+So it isn't poisoned. But they still aren't really eating.
+Every time the pipes knock, or a chair creaks, fifteen heads go up at the same time.
+[voice path="res://audio/voice/DRA/DRA_YEAH.wav" volume="0.0" bus="Voice"]
+Draculaura (happy): Mine will be first. You'll see. He'll come under the door, all misty, and he'll be so embarrassing.
+leave --All--
+[voice path="res://audio/voice/CLD/CLD_EXCITED_HOWL.wav" volume="0.0" bus="Voice"]
+Clawdeen (grin): No way. My mom's gonna come through the door.
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): Then someone must open it. Doors are expensive.
+leave --All--
+[voice path="res://audio/voice/CLE/CLE_MY_MY.wav" volume="0.0" bus="Voice"]
+Cleo (elegant_smile): My father doesn't knock. He sends someone ahead to announce that he's about to knock.
+leave --All--
+[voice path="res://audio/voice/TOR/TOR_MEOW_PLAYFUL.wav" volume="0.0" bus="Voice"]
+Toralei (scheming): I'll take bets. Vampire, two to one. Wolves, evens. Mummy, ten to one, he'll need to find his shoes.
+leave --All--
+[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
+Cleo (annoyed): He has people for his shoes.
+leave --All--
+[voice path="res://audio/voice/LAG/LAG_GEE.wav" volume="0.0" bus="Voice"]
+Lagoona (kind): Mine will take ages. It's a long swim. But they'll have packed sandwiches for everyone.
+leave --All--
+[voice path="res://audio/voice/OPE/OPE_SWEETIE.wav" volume="0.0" bus="Voice"]
+Operetta (neutral): Daddy don't go out in company. He'll wait in the cellar and play somethin' sad till I come down.
+leave --All--
+[voice path="res://audio/voice/ABB/ABB_HAH.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): My people are eight days from here by yak.
+leave --All--
+[voice path="res://audio/voice/HEA/HEA_AM_I_RIGHT.wav" volume="0.0" bus="Voice"]
+Heath (neutral): So... when do they get here?
+leave --All--
+[voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
+Abbey (neutral): In eight days. If yak is good.
+Abbey (neutral): Also, there is finger in my rice.
+leave --All--
+[voice path="res://audio/voice/FRA/FRA_OH.wav" volume="0.0" bus="Voice"]
+Frankie: {surprise}Oh, that's mine! Thank you! I've been looking for it everywhere!
+Snap. It's back on.
+[voice path="res://audio/voice/CLE/CLE_FINE.wav" volume="0.0" bus="Voice"]
+Cleo (neutral): I'm no longer hungry.
+leave --All--
+[signal arg="music stop"]
+{shake 0.8}KNOCK. {p 0.4}{shake 0.8}KNOCK. {p 0.4}{shake 0.8}KNOCK.
+Everybody is on their feet. Chairs fall over. Draculaura is already halfway to the door, arms out.
+[voice path="res://audio/voice/DRA/DRA_EEE.wav" volume="0.0" bus="Voice"]
+Draculaura (happy): {shake}DADDY!
+leave --All--
+The door opens. {p 0.6}It's Rochelle, with a clipboard.
+[voice path="res://audio/voice/ROC/ROC_ALWAYS_VIGILANT.wav" volume="0.0" bus="Voice"]
+Rochelle (salute): Creepateria door, tested. It knocks correctly.
+Nobody says anything. Draculaura is still holding her arms out.
+[voice path="res://audio/voice/ROC/ROC_AH.wav" volume="0.0" bus="Voice"]
+Rochelle (neutral): ...I have done something wrong.
+leave --All--
+[voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Toralei (scheming): Nobody had "gargoyle". The house wins.
+leave --All--
+Draculaura puts her arms down slowly, as if she'd only been stretching.
+She's still smiling. It looks as if somebody's forgotten to switch it off.
+[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+[voice path="res://audio/voice/DRA/DRA_HMM.wav" volume="0.0" bus="Voice"]
+Draculaura (neutral): This looks yummy, Deuce.
+leave --All--
+She picks up her fork. Clawd's hand shoots across the table and takes her plate away.
+[voice path="res://audio/voice/CWD/CWD_NO.wav" volume="0.0" bus="Voice"]
+Clawd (serious): {surprise}Wait! I'll check it for poison first!
+leave --All--
+[voice path="res://audio/voice/DRA/DRA_I_UMM.wav" volume="0.0" bus="Voice"]
+Draculaura (nervous): But Heath's already...
+leave --All--
+[voice path="res://audio/voice/CWD/CWD_COME_ON!.wav" volume="0.0" bus="Voice"]
+Clawd (point): That was a different plate! It could be a different poison!
+leave --All--
+He eats half of it. Everybody watches. He thinks about it. {p 0.6}He eats the other half.
+[voice path="res://audio/voice/CWD/CWD_YEAHH.wav" volume="0.0" bus="Voice"]
+Clawd (thumbs_up): You're good!
+leave --All--
+Draculaura looks at her empty plate.
+[voice path="res://audio/voice/DRA/DRA_THATSSO_SWEET.wav" volume="0.0" bus="Voice"]
+Draculaura (happy): ...You'd die for me?
+leave --All--
+[voice path="res://audio/voice/CLD/CLD_PLEASE_SARCASTIC.wav" volume="0.0" bus="Voice"]
+Clawdeen (sassy): He'd do it for rice.
+leave --All--
+And then everyone starts eating. If it's poisoned, at least it's hot.
+Frankie: We missed you at the movie, Cleo.
+[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
+Cleo (side_glance): A room with the lights off. How charming. I had a headache.
+leave --All--
+Nobody says a word. Heath opens his mouth, and Clawd puts a bread roll in it.
+[wait time="0.8"]
+Later. The plates are empty and the pan's cold. Nobody's getting up. Everyone keeps looking at the door.
+Half past ten. Dinner was good. {p 0.4}Nobody's parents were in it.
+[voice path="res://audio/voice/OPE/OPE_HOLDUP_A_SEC.wav" volume="0.0" bus="Voice"]
+Operetta (neutral): Maybe they're lost. Daddy'd sooner move to a new country than ask for directions.
+leave --All--
+[voice path="res://audio/voice/TOR/TOR_PURRFECT.wav" volume="0.0" bus="Voice"]
+Toralei (scheming): Nobody had "nobody". The house wins again.
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_ATTENTION.wav" volume="0.0" bus="Voice"]
+Rochelle (rule): It is late. I propose that we go to bed in order of fragility.
+leave --All--
+[voice path="res://audio/voice/CLE/CLE_VERY_WELL.wav" volume="0.0" bus="Voice"]
+Cleo (haughty): Then I go first. I am an antique.
+leave --All--
+They leave one by one. I stay and help Deuce with the dishes.
+Fifteen plates, fifteen forks, fifteen knives. {p 0.5}We count the knives twice.
+[signal arg="music stop"]
+jump ch1_night_01/

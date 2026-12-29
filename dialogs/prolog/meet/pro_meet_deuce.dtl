@@ -7,13 +7,14 @@ Deuce (defensive): Whoa, whoa! Don't sneak up on a guy holding a bread knife!
 Frankie (troubled): Sorry! Sorry. We're not sneaking. We're just looking for everybody.
 Deuce (cool): All good. You want a sandwich? I made like four. Stress cooking. It's a thing.
 Frankie (thinking): Did you wake up in here?
-Deuce (serious): Over by the stoves. With my glasses half off. That freaked me out more than anything else.
+[voice path="res://audio/voice/DEU/DEU_YEAH.wav" volume="0.0" bus="Voice"]
+Deuce (serious): Yeah, over by the stoves. With my glasses half off. That freaked me out more than anything else.
 Frankie (thinking): Why?
 Deuce (serious): Because if they'd come all the way off and somebody walked in... {p 0.3}they'd be a statue right now.
 Deuce (sad): I'm a gorgon. Son of Medusa. One look, no glasses, and boom. Stone.
 Draculaura (scared): {shock}Wait. Like, forever?
 Deuce (neck_rub): It depends. Still, not the kind of first impression you want.
-[voice path="res://audio/voice/DEU/DEU_GREETING.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_INTRODUCTION.wav" volume="0.0" bus="Voice"]
 Deuce (cool): Anyway! Deuce Gorgon. Nice to meet you. With my glasses on.
 [signal arg="intro Deuce"]
 set {ch0.poznana_Deuce} = true
@@ -22,6 +23,7 @@ Deuce (cool): Hey, the day's still young. {p 0.3}Kidding! Kidding.
 Deuce (serious): For real though, check out the pantry. It's crazy. Cans, water, flour, rice... enough for months.
 Deuce (serious): Who stocks a school kitchen like that? It's like somebody knew we'd be stuck here for a long time.
 Frankie (troubled): ...Like they were preparing for something.
+[voice path="res://audio/voice/DEU/DEU_YEAH_ANGRY.wav" volume="0.0" bus="Voice"]
 Deuce (neck_rub): Yeah. That's what bugs me. I'm gonna keep cooking. Keeps my hands busy. Come back if you get hungry.
 leave --All--
 Enough food for months. {p 0.3}I try very hard not to do the math on that.

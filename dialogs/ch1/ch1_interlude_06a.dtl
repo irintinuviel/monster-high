@@ -1,0 +1,51 @@
+# Interlude 6a. Terms  (dzień 3, po Interlude 6, przed Free Time dnia 3)
+# Dzień 3 nie jest jeszcze wczytany do gry: ta scena czeka, aż ją podłączymy w łańcuchu.
+[signal arg="room entrance"]
+[signal arg="music stop 1"]
+[background fade="1.0"]
+# [Entrance hall. CLEO is standing in front of the monitor above the gate. Her iCoffin is in her hand, with the envelope open. Her eyes are dry. Her eyeliner is perfect. BGM: none.]
+Cleo's standing in front of the monitor above the gate, with her iCoffin in her hand. The envelope's open. Her eyes are dry. Her eyeliner is perfect.
+I only came down for a glass of water. I stay behind the pillar.
+[voice path="res://audio/voice/CLE/CLE_LETS_GET_TO_IT_DETERMINED.wav" volume="0.0" bus="Voice"]
+Cleo (lecturing): Monstromi. I know you can hear me. I wish to discuss terms.
+leave --All--
+[signal arg="sfx monitor_on"]
+[voice path="res://audio/voice/MON/MON_HUH_YOURE_ASKING_ME.wav" volume="0.0" bus="Voice"]
+Monstromi (amused): Terms! How grown-up. Go on, then.
+leave --All--
+Cleo (haughty): Gold, as much as you like. The pyramid has a basement you wouldn't believe. Land. A title. I can make you a countess by Thursday.
+leave --All--
+[voice path="res://audio/voice/MON/MON_PUHUHU_3.wav" volume="0.0" bus="Voice"]
+Monstromi (laugh): Oh, I'm already a countess. I'm the countess of [i]you[/i].
+leave --All--
+[signal arg="shake"]
+[voice path="res://audio/voice/CLE/CLE_WHAT_DID_YOU_SAY!!.wav" volume="0.0" bus="Voice"]
+Cleo (outburst): Then what DO you want?!
+leave --All--
+[voice path="res://audio/voice/MON/MON_PUNISHMENT_IS_WAITING_FOR_YOU.wav" volume="0.0" bus="Voice"]
+Monstromi (scary): You know what I want, Miss de Nile. It's in the rules. It's the only coin I take.
+leave --All--
+The monitor goes black. Cleo stands there. Then she pulls off one of her gold bracelets and throws it at the screen.
+[signal arg="sfx monitor_off"]
+[signal arg="sfx story_bracelet_clang"]
+[signal arg="shake"]
+The screen doesn't even crack.
+[voice path="res://audio/voice/CLE/CLE_SAD.wav" volume="0.0" bus="Voice"]
+Cleo (neutral): ...She smiled. My sister. In the film. She never smiles at me.
+leave --All--
+She hasn't seen me. I should go. {p 0.4}I don't.
+Cleo (side_glance): You can come out, Stein. Your bolts hum.
+leave --All--
+Frankie: Sorry. I wasn't...
+Cleo (neutral): Everybody in my family has been shut in a tomb at some point, Stein. Every single one of them. And every single one of them got out. Do you know how?
+leave --All--
+Frankie: How?
+[voice path="res://audio/voice/CLE/CLE_PITY.wav" volume="0.0" bus="Voice"]
+Cleo (elegant_smile): Somebody else stayed in.
+leave --All--
+She picks the bracelet up off the floor, slides it back on, and walks past me without hurrying.
+Cleo (annoyed): I am not going to die in a school, Stein. I haven't even graduated from it.
+leave --All--
+It's a joke. I think it's a joke. {p 0.4}She doesn't laugh, so I don't either.
+[background arg="res://art/scenes/black.png" fade="1.0"]
+[wait time="0.8"]

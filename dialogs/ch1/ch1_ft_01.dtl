@@ -1,0 +1,6 @@
+set {ch1.akademik} = false
+set {ch1.ft1} = true
+[signal arg="music res://audio/music/1-10.-Become-Friends.mp3"]
+The pairs last for about four minutes.
+There's still some time before dinner. Everybody's scattered around the school. Maybe I can spend some of it with somebody.
+[signal arg="freetime 1 ch1_interlude_01"]

@@ -36,6 +36,7 @@ def main():
     gifts = open('game/data/gifts.gd', encoding='utf-8').read()
     cast = re.search(r'const CAST := \[(.*?)\]', gifts, re.S).group(1)
     cast = re.findall(r'"(\w+)"', cast)
+    cast += [w for w in ('Spectra', 'Holt') if w not in cast]   # mają gusta, choć nie ma ich w wolnym czasie
     errors, ids = [], set()
     for it in items:
         if not re.fullmatch(r'[a-z0-9_]+', it.get('id', '')):

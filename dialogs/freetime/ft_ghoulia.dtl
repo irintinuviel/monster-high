@@ -7,8 +7,14 @@
 ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-Ghoulia (neutral): Frankie. I calculated an eighty-seven percent chance you'd come talk to me today.
-Ghoulia (thinking): Locked doors. Limited food. Too many variables. I don't like where the numbers are going.
+if {ch1.ft2} == true:
+	[voice path="res://audio/voice/GHO/GHO_HMM.wav" volume="0.0" bus="Voice"]
+	Ghoulia (neutral): You may sit. You may not breathe loudly.
+elif {ch1.ft1} == true:
+	Ghoulia (neutral): I have nine free minutes. Cleo wrote it down.
+else:
+	Ghoulia (neutral): Frankie. I calculated an eighty-seven percent chance you'd come talk to me today.
+	Ghoulia (thinking): Locked doors. Limited food. Too many variables. I don't like where the numbers are going.
 Should I spend time with Ghoulia?
 - Yes
 	set {ft.answer} = "yes"
@@ -37,37 +43,126 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/GHO/GHO_VERY_HAPPY.wav" volume="0.0" bus="Voice"]
 Ghoulia (proud): {surprise}Frankie. This is exactly what I would have chosen myself. The probability of that was very low.
 Ghoulia (smile): I'm adding you to my list of people I trust. It's a very short list.
 [end_timeline]
 label like
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/GHO/GHO_HAPPY.wav" volume="0.0" bus="Voice"]
 Ghoulia (smile): Excellent choice. Statistically, you're getting good at this.
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/GHO/GHO_AGREE.wav" volume="0.0" bus="Voice"]
 Ghoulia (neutral): Thank you. I'll find an efficient use for it.
 [end_timeline]
 label dislike
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/GHO/GHO_DISAPPOINTED.wav" volume="0.0" bus="Voice"]
 Ghoulia (thinking): Hmm. I'm trying to think of a reason I'd ever need this. I'm still thinking.
 Ghoulia (neutral): Let's skip today. I have reading to do.
 leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
+[voice path="res://audio/voice/GHO/GHO_ANGRY.wav" volume="0.0" bus="Voice"]
 Ghoulia (sleepy): {nervous}...No. Absolutely not. My stomach is two hundred years old.
 Ghoulia (neutral): Please leave. Slowly. Take that with you.
 leave --All--
 [end_timeline]
 label talk1
-Ghoulia (gaming): Shh. I'm counting.
-Frankie: Counting what?
-Ghoulia (explaining): Cameras. Eleven in this hall alone. They rotate every eight seconds, except that one. That one's watching you.
-Frankie (shocked): {shock}Me?!
-Ghoulia (smile): Relax. It's watching everyone. Whoever built this place wanted to see every corner, all the time.
-Ghoulia (thinking): It's not the cameras that bother me. It's that whoever set this up thought of everything. Everything except one thing, I hope.
-Ghoulia (proud): Patterns always have a weak spot. I'll find it. Want to help me count?
+# Event 1. Nine Free Minutes
+[voice path="res://audio/voice/GHO/GHO_AGREE.wav" volume="0.0" bus="Voice"]
+Ghoulia (gaming): Sit. I'm on the last level.
+Frankie: How long have you been on it?
+[voice path="res://audio/voice/GHO/GHO_YES.wav" volume="0.0" bus="Voice"]
+Ghoulia (gaming): Four hours. I keep losing on purpose.
+Frankie: Why?
+Ghoulia (neutral): Because when I win, it's over, and then I have to think about where we are.
+# [SFX: game over jingle. She presses "continue".]
+Ghoulia (thinking): People think zombies are furniture. They say things in front of me. It's useful. But sometimes I'd like somebody to walk into the room and say "oh, you're here".
+Frankie: I noticed you were here.
+Ghoulia (smile): You said "excuse me" to a coat rack this morning.
+[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
+Frankie: It looked busy!
+Ghoulia (neutral): It was. It had three coats.
+# [Without looking up, she moves along the bench, so that there's room for one more.]
+Ghoulia (gaming): You can watch. But don't say "look out". I know about the spider.
+Frankie: (It's a big spider. It's right behind the door. She's walking straight towards the door.) Look out!
+Ghoulia (gaming): I know about the spider.
+leave --All--
+[end_timeline]
+label talk2
+# Event 2. Forecast
+# [UI: close-up of a timetable in tiny handwriting. "14:04 Frankie arrives. 14:05 Conversation. 14:07 Frankie laughs. 14:08 End."]
+Frankie: You've written down that I laugh?
+[voice path="res://audio/voice/GHO/GHO_TOLD_YOU.wav" volume="0.0" bus="Voice"]
+Ghoulia (explaining): It's a forecast. Based on yesterday.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: What if I don't?
+[voice path="res://audio/voice/GHO/GHO_DISAGREE.wav" volume="0.0" bus="Voice"]
+Ghoulia (thinking): Then everything after dinner moves by one minute, and I have to rub it all out.
+I try very hard to keep a straight face. I think about homework. I think about soup. She's watching the clock with one finger on her eraser.
+# [FRANKIE laughs.]
+Ghoulia (smile): 14:07. Thank you.
+Frankie: And what happens at 14:08?
+Ghoulia (explaining): You ask what happens at 14:08.
+Frankie: ...How do you do that?
+Ghoulia (thinking): People are mostly the same every day. I don't mean it as an insult. It's the only thing in this place that I can rely on.
+leave --All--
+[end_timeline]
+label talk3
+# Event 3. Number Thirty-Two
+Ghoulia (neutral): This is Deadfast. He's the fastest zombie alive. That's the joke. I own every issue except number thirty-two.
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+Frankie: What happens in number thirty-two?
+Ghoulia (explaining): In thirty-one he's falling off a bridge. In thirty-three he's got a broken arm and a boat. So there was a boat under the bridge. I also know what was said, because of how people look at him afterwards.
+Frankie: So you don't need it any more!
+Ghoulia (thinking): I need it a lot.
+Frankie: Why, if you know?
+Ghoulia (neutral): I might be wrong. I'm nearly never wrong. It'd be so nice.
+Frankie: Has it ever happened?
+Ghoulia (thinking): Once. I'd calculated that nobody would come to my birthday. So I'd only put out one plate.
+Frankie: Who came?
+Ghoulia (smile): My gran. She'd brought her own plate.
+leave --All--
+[end_timeline]
+label talk4
+# Event 4. Reserved
+Ghoulia (neutral): At my last school the zombies had their own table. It was by the bins. There was a little sign on it: "Reserved". They thought that was the kind way to do it.
+Frankie: That's awful.
+Ghoulia (explaining): It was quiet. Nobody interrupts you by the bins. I learned four languages at that table.
+[voice path="res://audio/voice/FRA/FRA_OMG.wav" volume="0.0" bus="Voice"]
+Frankie: Say something in one of them!
+# [GHOULIA says one short sentence. It sounds polite and a little bit dangerous.]
+Frankie: What does it mean?
+Ghoulia (neutral): "Excuse me, I was sitting here."
+Ghoulia (smile): I can say it in all four. I've never said it out loud before. It's good.
+Frankie: Teach me!
+Ghoulia (explaining): Stand up straight. Look at their eyebrows. Don't smile. Now repeat it after me.
+# [FRANKIE says something long and very confident.]
+Ghoulia (neutral): You've just told me that your cheese is on fire.
+Frankie: Is that rude?
+Ghoulia (smile): It depends on the cheese.
+leave --All--
+[end_timeline]
+label talk5
+# Event 5. The Last Level (from Chapter 2)
+# [GHOULIA holds the console out to FRANKIE.]
+Ghoulia (neutral): It's the last level. I'd like to know how it ends now. But I don't want to be the one who presses the button.
+[voice path="res://audio/voice/FRA/FRA_HEY_WAIT.wav" volume="0.0" bus="Voice"]
+Frankie: I don't know how to play!
+Ghoulia (explaining): Left. Jump. Not that. Jump. Now nothing. Nothing is very important here. Now jump.
+# [SFX: a fanfare. Tiny fireworks.]
+Frankie: I did it! We did it! What happens now?
+Ghoulia (thinking): The credits. It's only names.
+Frankie: You don't read them?
+Ghoulia (neutral): I always do. I don't know any of them. But somebody made every one of those jumps, and put something underneath, so that you don't fall for ever.
+Ghoulia (thinking): It's quite a kind thing to do for a stranger.
+# [SFX: the fanfare stops. A new, lower melody starts.]
+Ghoulia (gaming): ...There's another level. I've lost here three hundred times. I never knew that there was another level.
+Ghoulia (gaming): Sit down. Cancel your evening.
 leave --All--
 [end_timeline]
 label talk
