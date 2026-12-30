@@ -1,4 +1,4 @@
 [voice path="res://audio/voice/DEU/DEU_DONT_WORRY.wav" volume="0.0" bus="Voice"]
-Deuce (neutral): Go to bed, Frankie. I've got the pans. I kinda like the pans.
+Deuce (neutral): Go to bed, Frankie. I still gotta wash the pans. I kinda like the pans.
 leave --All--
 [end_timeline]

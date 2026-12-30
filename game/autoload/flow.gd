@@ -100,6 +100,9 @@ func _ready() -> void:
 	DialogicResourceUtil.update_directory("dch")
 	Dialogic.signal_event.connect(_on_signal)
 	Dialogic.text_signal.connect(_on_signal)     # [signal=...] w środku tekstu
+	# postacie do stania w pokojach liczą się w tle od startu gry (menu, prolog), żeby pierwsze
+	# wejście do pokoju pełnego ludzi nie stało sekundę na czarnym ekranie
+	_prewarm_cast.call_deferred()
 	Dialogic.timeline_started.connect(_on_timeline_started)
 	Dialogic.Portraits.character_joined.connect(_on_character_joined)
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
@@ -237,6 +240,21 @@ func meet(id: String) -> void:
 	for label in get_tree().get_nodes_in_group("dialogic_name_label"):
 		if label.text == "???" and Dialogic.Text.speaker_identifier == ch.get_identifier():
 			label.text = Dialogic.Text.get_character_name_parsed(ch)
+
+
+func _prewarm_cast() -> void:
+	var sc = load("res://game/data/story_cast.gd")
+	var pairs: Array = sc.all_cast_pairs()
+	# po kilka na klatkę: samo odczytanie tekstury (ok. 4 ms) robi się w głównym wątku
+	for i in range(0, pairs.size(), 3):
+		sc.prewarm(pairs.slice(i, i + 3), false)
+		await get_tree().process_frame
+	# gotowe obrazy od razu na kartę graficzną (po jednym na klatkę), zamiast czekać w pamięci
+	for _i in 600:
+		if not sc.finish_ready_job():
+			if sc._jobs.is_empty():
+				break
+		await get_tree().process_frame
 
 
 func _on_timeline_started() -> void:

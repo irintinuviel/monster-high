@@ -499,6 +499,10 @@ func _add_characters() -> void:
 ## Postacie z game/data/story_cast.gd: wzrost z perspektywy pokoju (osoba o wzroście h
 ## stojąca w wierszu y ma h * (y - vp.y) / 1.6 px, bo oko kamery jest na 1,6 m).
 func _add_story_cast(cast: Node2D, story: Array, k: float) -> void:
+	var pairs := []
+	for e in story:
+		pairs.append([str(e.who), str(e.get("pose", ""))])
+	STORY_CAST.prewarm(pairs)              # wszystkie naraz, na wszystkich rdzeniach
 	for e in story:
 		var who: String = e.who
 		var tex := STORY_CAST.stage_texture(who, str(e.get("pose", "")))
@@ -521,6 +525,19 @@ func _add_story_cast(cast: Node2D, story: Array, k: float) -> void:
 		n.show_if = e.get("show_if", "")
 		n.set_meta("front", e.get("front", false))   # rysowana przed całą scenografią (np. Monstromi na scenie)
 		cast.add_child(n)
+
+
+## Jeden skompilowany shader na rodzaj kartki (wcześniej każda kartka i każdy cień kompilowały
+## własną kopię: przy 45 postaciach to setki milisekund czarnego ekranu).
+static var _shaders := {}
+
+
+static func _shared_shader(code: String) -> Shader:
+	if not _shaders.has(code):
+		var s := Shader.new()
+		s.code = code
+		_shaders[code] = s
+	return _shaders[code]
 
 
 func _add_shadows(c: Card, n: RoomNpc, foot_px: Vector2, sc: float, z: float, near: float) -> void:
@@ -557,8 +574,7 @@ func _add_shadows(c: Card, n: RoomNpc, foot_px: Vector2, sc: float, z: float, ne
 	var sh := MeshInstance3D.new()
 	sh.mesh = st.commit()
 	var sm := ShaderMaterial.new()
-	sm.shader = Shader.new()
-	sm.shader.code = SHADOW_SHADER
+	sm.shader = _shared_shader(SHADOW_SHADER)
 	sm.set_shader_parameter("tex", n.texture)
 	sm.set_shader_parameter("opacity", 0.5 * lerpf(0.7, 1.0, near))
 	sh.material_override = sm
@@ -598,26 +614,39 @@ func _sort_cards() -> void:
 						at = i
 						break
 			items.insert(at, n)
-		# postacie między sobą: bliższa zawsze po dalszej, jeśli na siebie nachodzą
-		var moved := true
-		var guard := 0
-		while moved and guard < 20000:
-			moved = false
-			guard += 1
+		# postacie między sobą: bliższa zawsze po dalszej, jeśli na siebie nachodzą. Sortowanie
+		# topologiczne: kolejność z listy zostaje, a postać czeka tylko na dalsze nachodzące na nią
+		# (dawna pętla z przestawianiem potrafiła kręcić się w kółko: 4,7 s przy 45 postaciach)
+		var wait := []                       # dla każdej pozycji: ile dalszych postaci musi być przed nią
+		var after_me := []                   # dla każdej pozycji: które bliższe postacie na nią czekają
+		for i in items.size():
+			wait.append(0)
+			after_me.append([])
+		for i in items.size():
+			var a: Card = items[i]
+			if a.npc == null:
+				continue
+			for j in items.size():
+				var b: Card = items[j]
+				if j != i and b.npc != null and b.depth > a.depth and _overlap_x(a, b):
+					wait[i] += 1
+					after_me[j].append(i)
+		var done := []
+		done.resize(items.size())
+		done.fill(false)
+		var sorted_items := []
+		for _step in items.size():
 			for i in items.size():
-				var a: Card = items[i]
-				if a.npc == null:
-					continue
-				for j in range(i + 1, items.size()):
-					var b: Card = items[j]
-					if b.npc != null and b.depth > a.depth and _overlap_x(a, b):
-						items.remove_at(i)
-						items.insert(j, a)          # a (bliższa) za b (dalszą)
-						moved = true
-						break
-				if moved:
+				if not done[i] and wait[i] == 0:
+					done[i] = true
+					sorted_items.append(items[i])
+					for k in after_me[i]:
+						wait[k] -= 1
 					break
-		_cards.assign(doors + items + front)
+		for i in items.size():           # na wszelki wypadek (gdyby kiedyś powstał krąg)
+			if not done[i]:
+				sorted_items.append(items[i])
+		_cards.assign(doors + sorted_items + front)
 	for i in _cards.size():
 		_cards[i].mat.render_priority = i + 2
 
@@ -698,8 +727,7 @@ func _add_card(tex: Texture2D, at: Vector2, px: Vector2, pts: Array, label: Stri
 				c.tris.append(corner[k])
 	mi.mesh = st.commit()
 	c.mat = ShaderMaterial.new()
-	c.mat.shader = Shader.new()
-	c.mat.shader.code = CARD_SHADER
+	c.mat.shader = _shared_shader(CARD_SHADER)
 	c.mat.set_shader_parameter("tex", tex)
 	c.mat.set_shader_parameter("origin", c.root.position)
 	c.mat.set_shader_parameter("rect", Vector4(at.x, at.y, px.x, px.y))
@@ -1120,6 +1148,16 @@ func _preset_poses() -> void:
 	var t = Dialogic.current_timeline
 	if t == null or not is_inside_tree():
 		return
+	# miny stojących tu postaci liczą się w tle od razu, żeby zmiana miny w rozmowie nie zacinała
+	var here := {}
+	for c in _cards:
+		if c.npc:
+			here[c.npc.label] = true
+	var want := []
+	for p in STORY_CAST.timeline_poses(t):
+		if here.has(p[0]):
+			want.append(p)
+	STORY_CAST.prewarm(want, false)
 	var i: int = maxi(Dialogic.current_event_idx, 0)
 	var n: int = mini(t.events.size(), i + 40)
 	while i < n:

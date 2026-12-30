@@ -201,6 +201,7 @@ const TALK_BLUR := 7.0             # promień rozmycia tła w px (ekran 1080p)
 const TALK_CHEST := 1.25           # na jakiej wysokości (m) kamera celuje w postać
 const WIDE_BLUR := preload("res://game/rooms/wide_blur.gdshader")
 var _tc_on := false
+var _tc_leavers: Array[Node3D] = []  # kto mówił w rozmowie z postacią: po jej końcu odchodzi
 var _tc_target: Node3D             # postać, na którą patrzy kamera
 var _tc_hidden: Node3D             # (już nieużywane: mówiący zostaje w korytarzu)
 var _tc_empty := false
@@ -259,6 +260,9 @@ func _on_talk_event(ev: DialogicEvent) -> void:
 	_tc_on = true
 	_tc_target = n
 	_bring_companion()
+	# w rozmowie zaczętej kliknięciem odchodzą potem wszyscy, którzy mówili (poza Draculaurą-towarzyszką)
+	if not _tc_leavers.is_empty() and n not in _tc_leavers and str(n.get_meta("npc_who")) != COMPANION:
+		_tc_leavers.append(n)
 
 
 func _apply_pose(who: String, pose: String) -> void:
@@ -277,6 +281,16 @@ func _preset_poses() -> void:
 	var t = Dialogic.current_timeline
 	if t == null or not is_inside_tree():
 		return
+	# miny stojących tu postaci liczą się w tle od razu, żeby zmiana miny w rozmowie nie zacinała
+	var here := {}
+	for n0 in get_tree().get_nodes_in_group("story_npc"):
+		if is_ancestor_of(n0):
+			here[str(n0.get_meta("npc_who"))] = true
+	var want := []
+	for p in STORY_CAST.timeline_poses(t):
+		if here.has(p[0]):
+			want.append(p)
+	STORY_CAST.prewarm(want, false)
 	var i: int = maxi(Dialogic.current_event_idx, 0)
 	var n: int = mini(t.events.size(), i + 40)
 	while i < n:
@@ -423,6 +437,39 @@ func _show_npc_sprite(n: Node3D, on: bool) -> void:
 				c.visible = on
 
 
+## Po rozmowie uczeń odchodzi jak w DRV3: kartka obraca się bokiem, na chwilę widać jej
+## czarny tył, i znika; słychać kroki.
+func _walk_off(n: Node3D) -> void:
+	var spr := n.get_node_or_null("Sprite") as Sprite3D
+	if spr == null:
+		return
+	GameState.examined[_walk_key(n)] = true      # w zapisie gry: już nie wraca na ten korytarz
+	for b in n.get_children():
+		if b is StaticBody3D:
+			b.collision_layer = 0          # już nie da się jej wycelować ani kliknąć
+	Sfx.play("npc_walk_off")
+	var sx := spr.scale.x
+	var tw := create_tween()
+	tw.tween_property(spr, "scale:x", 0.0, 0.07).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func(): spr.modulate = Color.BLACK)
+	tw.tween_property(spr, "scale:x", sx, 0.07).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.06)
+	tw.tween_callback(func():
+		n.visible = false
+		spr.scale.x = sx
+		spr.modulate = NPC_TINT)
+
+
+## Klucz odejścia: korytarz, postać i warunek jej wpisu (ta sama postać w innej części
+## fabuły to inny wpis i znowu stoi).
+func _walk_key(n: Node3D) -> String:
+	return "walked_off/%s/%s/%s" % [str(n.get_meta("npc_room")), str(n.get_meta("npc_who")), str(n.get_meta("npc_if"))]
+
+
+func _walked_off(n: Node3D) -> bool:
+	return GameState.examined.has(_walk_key(n))
+
+
 func _end_talk_cam() -> void:
 	if not _tc_on:
 		return
@@ -432,6 +479,10 @@ func _end_talk_cam() -> void:
 	if not is_inside_tree() or Dialogic.current_timeline != null:
 		return
 	_tc_on = false
+	for n in _tc_leavers:
+		if is_instance_valid(n) and n.visible:
+			_walk_off(n)
+	_tc_leavers.clear()
 	# Draculaura zostaje na korytarzu obok poznanej osoby (znika, gdy Frankie wyjdzie z korytarza)
 	_show_npc_sprite(_tc_hidden, true)
 	_tc_hidden = null
@@ -695,6 +746,9 @@ func _talk(npc: Node3D) -> void:
 	if tl != "":
 		_tc_on = true                   # kamera od razu na rozmówcę (Draculaura staje obok)
 		_tc_target = npc
+		_tc_leavers.clear()
+		if who != COMPANION and not GameState.is_true("ch0.w_prologu"):   # w prologu nikt nie odchodzi
+			_tc_leavers.append(npc)
 		_bring_companion()
 		Flow.play(tl, again_label if again else "")
 
@@ -739,6 +793,10 @@ func _build_npcs() -> void:
 	# samodzielny korytarz (np. akademik) bierze postacie z story_cast.gd po swoim room_id
 	if npcs.is_empty() and not segment_mode:
 		npcs.assign(STORY_CAST.for_room(room_id))
+	var pairs := []
+	for e in npcs:
+		pairs.append([str(e.get("who", "")), str(e.get("pose", ""))])
+	STORY_CAST.prewarm(pairs)              # wszystkie naraz, na wszystkich rdzeniach
 	for e in npcs:
 		var n := _make_npc(e)
 		if n:
@@ -804,7 +862,8 @@ func _on_npc_vars(_info: Dictionary) -> void:
 func _refresh_npcs() -> void:
 	for n in get_children():
 		if n.has_meta("npc_who"):
-			var on := GameState.cast_visible(str(n.get_meta("npc_if")))
+			# odeszła po rozmowie: już nie wraca (zapisane w GameState.examined)
+			var on := GameState.cast_visible(str(n.get_meta("npc_if"))) and not _walked_off(n)
 			n.visible = on
 			for b in n.get_children():
 				if b is StaticBody3D:

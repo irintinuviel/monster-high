@@ -159,7 +159,9 @@ func load_slot(slot: int) -> bool:
 		state.timeline = ""
 		state.event_index = -1
 	Dialogic.paused = false
-	Dialogic.load_full_state(state)
+	await Dialogic.load_full_state(state)
+	if in_dialog:
+		GameState.set_var("ch1.scena", _scene_part_at(dlg_timeline, dlg_index))
 	GameState.examined = game.get("examined", {}).duplicate()
 	GameState.trial_absent = game.get("trial_absent", {}).duplicate()
 	GameState.presents = game.get("presents", {}).duplicate()
@@ -199,10 +201,36 @@ func load_slot(slot: int) -> bool:
 	if in_dialog:
 		state.timeline = dlg_timeline
 		state.event_index = dlg_index
-		Dialogic.load_full_state(state)   # postacie, tło, okienko i ta sama kwestia
+		var part := _scene_part_at(dlg_timeline, dlg_index)
+		await Dialogic.load_full_state(state)   # postacie, tło, okienko i ta sama kwestia
+		GameState.set_var("ch1.scena", part)   # zmienne ze stanu nadpisałyby część sceny
+		# ta sama kwestia wraca bez zdarzenia "event_handled": kamera na mówiącego jak w trakcie gry
+		await get_tree().process_frame
+		var tl := Dialogic.current_timeline
+		if tl and Dialogic.current_event_idx >= 0 and Dialogic.current_event_idx < tl.events.size():
+			var ev = tl.events[Dialogic.current_event_idx]
+			var sc := get_tree().current_scene
+			for m in ["_on_dialog_event", "_on_talk_event"]:
+				if sc and sc.has_method(m):
+					sc.call(m, ev)
 	elif data.get("prep", "") == "" or not Flow.resume_trial_prep(data.prep):
 		Flow.enter_free()
 	return true
+
+
+## Która część sceny (ch1.scena) trwa w tym miejscu osi czasu: ostatnie "set {ch1.scena}"
+## przed kwestią. Także zapisy sprzed rozstawiania postaci w pokojach.
+func _scene_part_at(timeline_path: String, index: int) -> String:
+	var tl: DialogicTimeline = load(timeline_path) if ResourceLoader.exists(timeline_path) else null
+	if tl == null:
+		return ""
+	tl.process()
+	var part := ""
+	for i in mini(index + 1, tl.events.size()):
+		var ev = tl.events[i]
+		if ev is DialogicVariableEvent and str(ev.name) == "ch1.scena":
+			part = str(ev.value).trim_prefix("\"").trim_suffix("\"")
+	return part
 
 
 func delete(slot: int) -> void:

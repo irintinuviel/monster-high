@@ -45,6 +45,7 @@ const SLOTS := {
 	"story_bolt_click": "story: Frankie's neck bolt is turned, click",
 	"story_whoosh": "story: a pole swished through the air",
 	"story_footsteps": "story: careful footsteps (walking transition)",
+	"npc_walk_off": "corridor: a student turns away and walks off after a talk (footsteps)",
 	"story_creak": "story: long high metal creak (frozen lock)",
 	"story_crack": "story: metal / bone crack",
 	"story_pop": "story: wet hollow pop (shoulder back in)",

@@ -28,20 +28,19 @@ label dorm_jackson
 The handle goes down, but the door doesn't move at all. Something soft and heavy is pushed up against it from the inside.
 [end_timeline]
 label dorm_lagoona
-It smells like the sea. There's a puddle on the carpet in the shape of a flip-flop.
+It smells like the sea. There's a puddle on the carpet.
 [end_timeline]
 label dorm_operetta
-Nobody answers. I don't think she's in there.
+Nobody answers. Leaning in, I can hear the faint strumming of a guitar.
 [end_timeline]
 label dorm_rochelle
-Fourteen safety rules are taped to the door. Number nine is "Please do not lean on the safety rules."
 She isn't in. She's on patrol.
 [end_timeline]
 label dorm_scarah
 Completely silent. And still I get the strangest feeling that somebody just said goodnight to me.
 [end_timeline]
 label dorm_spectra
-I don't know this skullette. I haven't seen anybody wearing it. No light. No sound.
+I don't know this skullette. No light. No sound.
 I knock. Nothing. {p 0.4}Somebody's a heavy sleeper.
 [end_timeline]
 label dorm_toralei

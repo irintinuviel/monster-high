@@ -137,7 +137,6 @@ directories/dtl_directory={
 "cat_urn": "res://dialogs/catacombs/cat_urn.dtl",
 "cat_window": "res://dialogs/catacombs/cat_window.dtl",
 "ch1_00": "res://dialogs/ch1/ch1_00.dtl",
-"ch1_02": "res://dialogs/ch1/ch1_02.dtl",
 "ch1_03_narada": "res://dialogs/ch1/ch1_03_narada.dtl",
 "ch1_aula_cleo": "res://dialogs/ch1/ch1_aula_cleo.dtl",
 "ch1_aula_ghoulia": "res://dialogs/ch1/ch1_aula_ghoulia.dtl",

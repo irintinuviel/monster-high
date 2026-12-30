@@ -7,6 +7,8 @@
 	"anagram_start": "V3_SE_383.wav",
 	"anagram_wrong": "V3_SE_340.wav",
 	"announce_chime": "HS_SE_156.wav",
+	"auto_off": "HS_SE_014.wav",
+	"auto_on": "HS_SE_013.wav",
 	"body_found": "HS_SE_157.wav",
 	"bullet_obtained": "HS_SE_031.wav",
 	"chapter_card": "DRV3_Chapter_A.mp3",
@@ -28,7 +30,9 @@
 	"character_intro_Scarah": "MH_INTRO_Scarah.wav",
 	"character_intro_Spectra": "MH_INTRO_Spectra.wav",
 	"character_intro_Toralei": "MH_INTRO_Toralei.wav",
-	"coffin_close": "HS_SE_146.wav",
+	"coffin_close": "HS_SE_160.wav",
+	"coffin_descend": "HS_SE_161.wav",
+	"coffin_land": "HS_SE_163.wav",
 	"coin_found": "HS_SE_100.wav",
 	"debate_agree": "DRV3_Correct_Answer.mp3",
 	"debate_agree_alert": "V3_SE_354.wav",
@@ -86,6 +90,7 @@
 	"monitor_on": "HS_SE_164.wav",
 	"monstromi_appear": "HS_SE_133.wav",
 	"monstromi_leave": "HS_SE_133.wav",
+	"npc_walk_off": "HS_SE_140.wav",
 	"object_knock": "DRV3_Object_Hit.mp3",
 	"object_miss": "DRV3_Object_Missed.mp3",
 	"page_flip": "HS_SE_007.wav",
@@ -105,6 +110,7 @@
 	"session_title": "DRV3_Class_Trial_In_Session.mp3",
 	"skill_buy": "V3_SE_373.wav",
 	"skill_set": "V3_SE_376.wav",
+	"story_footsteps": "HS_SE_141.wav",
 	"talk": "DRV3_Talk.mp3",
 	"trial_defeat": "V3_SE_320.wav",
 	"trial_focus": "HS_SE_019.wav",
@@ -116,5 +122,6 @@
 	"trial_wide": "V3_SE_326.wav",
 	"ui_back": "HS_SE_004.wav",
 	"ui_click": "HS_SE_001.wav",
-	"ui_move": "HS_SE_003.wav"
+	"ui_move": "HS_SE_003.wav",
+	"wood_knock": "HS_SE_143.wav"
 }

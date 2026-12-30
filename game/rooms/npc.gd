@@ -97,6 +97,8 @@ static func _contact_texture(strength: float) -> Texture2D:
 
 ## Szerokość stóp w pikselach tekstury (do cienia kontaktowego).
 func _feet_width() -> float:
+	if texture.has_meta("feet"):          # policzone już przy budowaniu sprite'a (story_cast.gd)
+		return texture.get_meta("feet")
 	var img := texture.get_image()
 	if img == null:
 		return texture.get_width() * 0.4

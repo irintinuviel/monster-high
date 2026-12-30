@@ -103,7 +103,7 @@ The door opens. {p 0.6}It's Rochelle, with a clipboard.
 Rochelle (salute): Creepateria door, tested. It knocks correctly.
 Nobody says anything. Draculaura is still holding her arms out.
 [voice path="res://audio/voice/ROC/ROC_AH.wav" volume="0.0" bus="Voice"]
-Rochelle (moved): ...I have done something wrong.
+Rochelle (worried): ...I have done something wrong.
 leave --All--
 [voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Toralei (scheming): Nobody had "gargoyle". The house wins.
@@ -157,12 +157,12 @@ leave --All--
 Cleo (haughty): Then I go first. I am an antique.
 leave --All--
 They leave one by one. I stay and help Deuce with the dishes.
+set {ch1.scena} = "ch1_interlude_01_dishes"
 Fifteen plates, fifteen forks, fifteen knives. {p 0.5}We count the knives twice.
 [signal arg="music stop"]
-# Scene 8 (start): Frankie sama wraca z kuchni do akademika; Cleo czeka w drzwiach pokoju 5
+# Scene 8 (start): Frankie zostaje w creepaterii z Deuce'em, potem sama wraca do akademika;
+# Cleo czeka w drzwiach pokoju 5
 set {ch1.n1_spacer} = true
 [signal arg="time evening"]
-[signal arg="room kitchen"]
-set {ch1.scena} = "ch1_interlude_01_kitchen"
 [signal arg="music area"]
 [signal arg="toast Go back to your room in the dormitory."]

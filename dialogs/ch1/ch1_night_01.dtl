@@ -1,4 +1,5 @@
 # Scene 8. Nobody's Coming Tonight (start: rozmowa z Cleo w korytarzu akademika)
+set {ch1.scena} = "ch1_night_01_dorms"
 set {ch1.n1_spacer} = false
 [signal arg="time evening"]
 Cleo's standing in her doorway, with the light behind her. It spills right across the carpet.
@@ -37,6 +38,7 @@ Cleo almost laughs.
 Cleo (elegant_smile): Yes. I'm sure the army is stuck behind a tractor. Go to bed, Stein.
 leave --All--
 The door closes. The light under it stays on.
+set {ch1.scena} = ""
 [signal arg="music stop"]
 [signal arg="time night"]
 [signal arg="sfx announce_chime"]

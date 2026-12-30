@@ -67,6 +67,9 @@ const CAST := {
 		{"who": "Lagoona", "at": Vector2(1420, 1520), "timeline": "pro_lagoona", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 	],
 	"creepateria": [
+		# ROZDZIAŁ 1, po kolacji (interludium 1): zostaje tylko Deuce, musi pozmywać
+		{"who": "Deuce", "at": Vector2(2250, 1550), "show_if": "@ch1_interlude_01_dishes"},
+		{"who": "Deuce", "at": Vector2(2250, 1550), "timeline": "ch1_n1_deuce", "again": "", "show_if": "ch1.n1_spacer"},
 		{"who": "Draculaura", "at": Vector2(2660, 1320), "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie, tuż obok Abbey
 		{"who": "Abbey", "at": Vector2(2380, 1290), "timeline": "pro_abbey", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Heath", "at": Vector2(1960, 1470), "timeline": "pro_heath", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
@@ -76,8 +79,6 @@ const CAST := {
 		{"who": "Draculaura", "at": Vector2(1450, 1640), "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie, obok Deuce'a
 		{"who": "Deuce", "at": Vector2(1230, 1700), "timeline": "pro_deuce", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Deuce", "at": Vector2(1230, 1700), "show_if": "ch1.ft1&!ch1.n1_spacer"},
-		# ROZDZIAŁ 1, noc 1: Deuce zostaje przy garach
-		{"who": "Deuce", "at": Vector2(1230, 1700), "timeline": "ch1_n1_deuce", "again": "", "show_if": "ch1.n1_spacer"},
 		# dzień 2, Free Time: Clawd nosi rzeczy jedną ręką, Rochelle pilnuje drzwi do kuchni
 		{"who": "Clawd", "at": Vector2(2300, 1700), "show_if": "ch1.ft2"},
 		{"who": "Rochelle", "at": Vector2(3300, 1750), "show_if": "ch1.ft2"},
@@ -149,7 +150,9 @@ const CAST := {
 		# ROZDZIAŁ 1, dzień 2 rano (scena 9): rozmowy opcjonalne
 		{"who": "Jackson", "scale": 1.12, "z": -7.0, "x": 1.3, "timeline": "ch1_d2_jackson", "show_if": "ch1.d2_rano"},
 		# ROZDZIAŁ 1, noc 1 (scena 8): Cleo w drzwiach swojego pokoju (5), czeka na wszystkich
-		{"who": "Cleo", "z": -7.2, "x": 1.2, "timeline": "ch1_night_01", "again": "", "show_if": "ch1.n1_spacer"},
+		# ... i stoi dalej w trakcie tej rozmowy (ch1.n1_spacer gaśnie na jej początku): ta sama postać,
+		# więc kamera i ostrość zostają na niej od pierwszej klatki
+		{"who": "Cleo", "z": -7.2, "x": 1.2, "timeline": "ch1_night_01", "again": "", "show_if": "ch1.n1_spacer|@ch1_night_01_dorms"},
 	],
 	"locker_room": [
 		{"who": "Lagoona", "at": Vector2(2700, 1900), "show_if": "ch1.ft1&!ch1.ft2"},
@@ -201,10 +204,98 @@ static func stage_texture(who: String, pose := "") -> Texture2D:
 	var path := pose_path(who, pose)
 	if _stage_cache.has(path):
 		return _stage_cache[path]
+	if not _jobs.has(path):
+		_start_job(path)
+	if not _jobs.has(path):
+		return null
+	return _finish_job(path)
+
+
+## Buduje z góry (na wszystkich rdzeniach naraz) sprite'y do stania w pokoju: dla postaci
+## wchodzących do pokoju (wait = true: od razu gotowe) albo dla min z dialogu, który właśnie
+## rusza (wait = false: liczą się w tle, a stage_texture najwyżej dokończy czekanie).
+## Bez tego każda postać kosztowała ok. 0,2 s po kolei (czarny ekran przy wejściu, ścinka
+## przy pierwszej nowej minie w rozmowie).
+static func prewarm(pairs: Array, wait := true) -> void:
+	var paths: Array[String] = []
+	for p in pairs:
+		var path := pose_path(str(p[0]), str(p[1]) if p.size() > 1 else "")
+		if not _stage_cache.has(path) and not _jobs.has(path) and path not in paths:
+			paths.append(path)
+	for path in paths:
+		_start_job(path)
+	if wait:
+		for path in paths:
+			if _jobs.has(path):
+				_finish_job(path)
+
+
+## Wszystkie postacie z obsady (z ich minami z wpisów): do zbudowania w tle zaraz po starcie gry,
+## żeby pierwsze wejście do pokoju z postaciami nie czekało na nie na czarnym ekranie.
+static func all_cast_pairs() -> Array:
+	var out := []
+	for table in [CAST, SCENES]:
+		for room in table:
+			for e in table[room]:
+				var p := [str(e.get("who", "")), str(e.get("pose", ""))]
+				if p not in out:
+					out.append(p)
+	return out
+
+
+## Miny, których używa dany dialog (do prewarm(..., false) na jego starcie).
+static func timeline_poses(tl: DialogicTimeline) -> Array:
+	var out := []
+	if tl == null:
+		return out
+	for ev in tl.events:
+		if ev is DialogicTextEvent and ev.character != null:
+			out.append([ev.character.get_identifier(), str(ev.portrait)])
+		elif ev is DialogicCharacterEvent and ev.character != null:
+			out.append([ev.character.get_identifier(), str(ev.portrait)])
+	return out
+
+
+static var _jobs := {}          # ścieżka -> [id zadania, wynik [obraz, prostokąt postaci]]
+
+
+static func _start_job(path: String) -> void:
 	var src := load(path) as Texture2D
 	if src == null:
+		return
+	var img := src.get_image()        # odczyt tekstury: tylko w głównym wątku
+	if img == null:
+		return
+	var out := []
+	var id := WorkerThreadPool.add_task(_build_stage.bind(img, out), true, "stage " + path.get_file())
+	_jobs[path] = [id, out]
+
+
+## Kończy jedno zadanie, które już się policzyło w tle (bez czekania). false = żadne nie było gotowe.
+static func finish_ready_job() -> bool:
+	for path in _jobs:
+		if WorkerThreadPool.is_task_completed(_jobs[path][0]):
+			_finish_job(path)
+			return true
+	return false
+
+
+static func _finish_job(path: String) -> Texture2D:
+	var job: Array = _jobs[path]
+	_jobs.erase(path)
+	WorkerThreadPool.wait_for_task_completion(job[0])
+	var out: Array = job[1]
+	if out.is_empty():
 		return null
-	var img := src.get_image()
+	var tex := ImageTexture.create_from_image(out[0])
+	tex.set_meta("figure", out[1])
+	tex.set_meta("feet", out[2])
+	_stage_cache[path] = tex
+	return tex
+
+
+## W wątku roboczym: przycina do postaci, skaluje do STAGE_H i stawia stopami na dole płótna.
+static func _build_stage(img: Image, out: Array) -> void:
 	if img.is_compressed():
 		img.decompress()
 	img.convert(Image.FORMAT_RGBA8)
@@ -216,12 +307,23 @@ static func stage_texture(who: String, pose := "") -> Texture2D:
 	if w > STAGE_W:
 		h = int(h * float(STAGE_W) / w)
 		w = STAGE_W
-	sub.resize(maxi(w, 1), maxi(h, 1), Image.INTERPOLATE_LANCZOS)
+	w = maxi(w, 1)
+	h = maxi(h, 1)
+	sub.resize(w, h, Image.INTERPOLATE_LANCZOS)
 	var canvas := Image.create(STAGE_W, STAGE_H, false, Image.FORMAT_RGBA8)
-	canvas.blit_rect(sub, Rect2i(Vector2i.ZERO, sub.get_size()), Vector2i((STAGE_W - w) / 2, STAGE_H - h))
-	var tex := ImageTexture.create_from_image(canvas)
-	_stage_cache[path] = tex
-	return tex
+	var at := Vector2i((STAGE_W - w) / 2, STAGE_H - h)
+	canvas.blit_rect(sub, Rect2i(Vector2i.ZERO, sub.get_size()), at)
+	out.append(canvas)
+	out.append(Rect2i(at, Vector2i(w, h)))
+	# szerokość stóp (dolne 5% sylwetki): do cienia pod postacią, bez czytania tekstury z karty graficznej
+	var x0 := STAGE_W
+	var x1 := 0
+	for y in range(maxi(STAGE_H - 1 - int(STAGE_H * 0.05), 0), STAGE_H, 2):
+		for x in range(at.x, at.x + w, 3):
+			if canvas.get_pixel(x, y).a > 0.5:
+				x0 = mini(x0, x)
+				x1 = maxi(x1, x)
+	out.append(float(x1 - x0) if x1 > x0 else STAGE_W * 0.4)
 
 
 ## Sprite postaci do stania w pokoju.
@@ -232,6 +334,8 @@ static func texture(who: String) -> Texture2D:
 
 ## Prostokąt samej postaci w teksturze (bez przezroczystych brzegów).
 static func figure_rect(tex: Texture2D) -> Rect2i:
+	if tex.has_meta("figure"):
+		return tex.get_meta("figure")
 	var img := tex.get_image()
 	if img == null:
 		return Rect2i(Vector2i.ZERO, Vector2i(tex.get_size()))
@@ -265,16 +369,20 @@ const SCENES := {
 		{"who": "Jackson", "at": Vector2(1100, 1900), "show_if": "@ch1_day2_05_kitchen"},
 	],
 	"creepateria": [
-		{"who": "Toralei", "at": Vector2(2800, 1130), "show_if": "@ch1_interlude_01_creepateria*"},
-		{"who": "Heath", "at": Vector2(1150, 1400), "show_if": "@ch1_interlude_01_creepateria*"},
-		{"who": "Draculaura", "at": Vector2(1700, 1540), "show_if": "@ch1_interlude_01_creepateria*"},
-		{"who": "Clawdeen", "at": Vector2(3000, 1700), "show_if": "@ch1_interlude_01_creepateria*"},
-		{"who": "Rochelle", "at": Vector2(780, 1440), "show_if": "@ch1_interlude_01_creepateria_knock"},
-		{"who": "Cleo", "at": Vector2(2250, 1450), "show_if": "@ch1_interlude_01_creepateria*"},
-		{"who": "Lagoona", "at": Vector2(1950, 1720), "show_if": "@ch1_interlude_01_creepateria*"},
-		{"who": "Operetta", "at": Vector2(2600, 1650), "show_if": "@ch1_interlude_01_creepateria*"},
-		{"who": "Abbey", "at": Vector2(3400, 1700), "show_if": "@ch1_interlude_01_creepateria*"},
-		{"who": "Clawd", "at": Vector2(1450, 1330), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Toralei", "at": Vector2(3460, 1620), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Heath", "at": Vector2(1000, 1450), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Draculaura", "at": Vector2(1400, 1450), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Clawdeen", "at": Vector2(3100, 1720), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Rochelle", "at": Vector2(680, 1450), "show_if": "@ch1_interlude_01_creepateria_knock"},
+		{"who": "Cleo", "at": Vector2(2130, 1450), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Lagoona", "at": Vector2(1800, 1720), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Operetta", "at": Vector2(2450, 1700), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Abbey", "at": Vector2(2795, 1200), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Clawd", "at": Vector2(1200, 1180), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Deuce", "at": Vector2(825, 1180), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Jackson", "at": Vector2(1570, 1180), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Ghoulia", "at": Vector2(2655, 1180), "show_if": "@ch1_interlude_01_creepateria*"},
+		{"who": "Scarah", "at": Vector2(3350, 1180), "show_if": "@ch1_interlude_01_creepateria*"},
 		{"who": "Heath", "at": Vector2(2300, 1400), "show_if": "@ch1_day2_02_creepateria"},
 		{"who": "Clawdeen", "at": Vector2(2600, 1350), "show_if": "@ch1_day2_02_creepateria"},
 		{"who": "Deuce", "at": Vector2(2000, 1500), "show_if": "@ch1_day2_02_creepateria"},

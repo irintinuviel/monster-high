@@ -230,6 +230,11 @@ func cast_visible(show_if: String) -> bool:
 
 
 func check(condition: String) -> bool:
+	if condition.contains("|"):         # "a|b" = którykolwiek z warunków (każdy może mieć swoje &)
+		for alt in condition.split("|", false):
+			if check(alt):
+				return true
+		return false
 	for part in condition.split("&", false):
 		var c := part.strip_edges()
 		if c.is_empty():
