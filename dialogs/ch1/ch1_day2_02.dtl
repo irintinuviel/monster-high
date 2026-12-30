@@ -1,10 +1,7 @@
 set {ch1.scena} = "ch1_day2_02_creepateria"
+set {ch1.d2_sniadanie} = false
 # Day 2. Scene 10. Practically Blood
 set {ch1.d2_rano} = false
-[signal arg="sfx door"]
-[signal arg="music res://audio/music/1-18.-Cool-Morning.mp3"]
-# [TRANSITION: Frankie's view of the long corridor. Walking animation, SFX: footsteps. The smell of toast and voices getting closer. The Creepateria doors swing open.]
-# [Creepateria. BGM: bright breakfast theme. HEATH in an apron, DEUCE with a tray. Everyone is here except LAGOONA, who comes in with wet hair and sits down next to FRANKIE. DRACULAURA and CLAWDEEN are sharing a bench. CLAWD has sat down opposite, completely by chance.]
 [voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
 Heath (chill): Ladies! Gentlemen! Whatever Toralei is! Breakfast is served! Everything is meant to be this colour!
 leave --All--
@@ -31,7 +28,7 @@ Cleo (neutral): "Cool."
 leave --All--
 They both look at the figs. Neither of them seems to know what to do about the figs.
 [voice path="res://audio/voice/ROC/ROC_AH.wav" volume="0.0" bus="Voice"]
-Rochelle (neutral): I can also eat figs.
+Rochelle (neutral): I can also eat **figs**.
 leave --All--
 [voice path="res://audio/voice/DEU/DEU_UH_OKAY.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): Oh, cool. You want some?
@@ -41,14 +38,13 @@ Rochelle (bow): No, thank you. I only wished it to be known.
 leave --All--
 [voice path="res://audio/voice/CWD/CWD_HOWL.wav" volume="0.0" bus="Voice"]
 Clawd (flex): Morning, team! Anyone want a shake? Oats, peanut butter, six bananas, and secret powder!
-# [SFX: a slow, heavy "glop".]
 [signal arg="sfx story_glop"]
 leave --All--
 [voice path="res://audio/voice/ABB/ABB_OH!.wav" volume="0.0" bus="Voice"]
 Abbey (surprised): It does not pour. It arrives.
 leave --All--
-[voice path="res://audio/voice/DEU/DEU_WELL....wav" volume="0.0" bus="Voice"]
-Deuce (neutral): Dude, that's not a drink, that's a wall. You know nothing gets through that stuff, right? Whatever you eat with it is gonna sit there till lunch.
+[voice path="res://audio/voice/DEU/DEU_DUDE.wav" volume="0.0" bus="Voice"]
+Deuce (neutral): Dude, that's not a drink, that's a wall. You know nothing gets through that stuff, right? Whatever you eat with it is gonna sit there **till lunch**.
 leave --All--
 [voice path="res://audio/voice/CWD/CWD_YEAHH.wav" volume="0.0" bus="Voice"]
 Clawd (thumbs_up): That's how you know it's working!
@@ -56,44 +52,43 @@ leave --All--
 It's so normal. It's loud, and somebody's burnt the toast, and only two people have sniffed their plates for poison.
 [voice path="res://audio/voice/DRA/DRA_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): Frankie! Frankie, sit, sit, sit! Look what Deuce found me!
-# [DRACULAURA puts a tall bottle of something dark red on the table.]
+She puts a tall bottle of something dark red on the table.
 leave --All--
 Frankie: Is that...?
-Draculaura (idol_wink): Monster beetroot juice! It's the most supreme source of iron in the world. For a vegan vampire it's practically blood! Which I'm allowed to say, because it's not!
+Draculaura (idol_wink): Monster beetroot juice! It's the most supreme source of iron in the world.
+Draculaura (innocent): For a vegan vampire it's practically **blood**! Which I'm allowed to say, because it's not!
 leave --All--
 [voice path="res://audio/voice/CLD/CLD_HUH.wav" volume="0.0" bus="Voice"]
 Clawdeen (neutral): What happens if you don't get your iron?
 leave --All--
-[voice path="res://audio/voice/DRA/DRA_HMM.wav" volume="0.0" bus="Voice"]
 Draculaura (neutral): Oh, I get tired. And cranky. And cold. And then I cry at adverts.
 leave --All--
-[voice path="res://audio/voice/OPE/OPE_CHUCKLE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_SWEETIE.wav" volume="0.0" bus="Voice"]
 Operetta (peace): You cried at the napkins, sugar.
 leave --All--
-[voice path="res://audio/voice/DRA/DRA_UMM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DRA/DRA_OH.wav" volume="0.0" bus="Voice"]
 Draculaura (nervous): They were folded like little swans! And then everybody wiped their mouths on them!
 leave --All--
-[voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
 Heath (excited): Can I try? (slurp) Whoa. It looks just like the real thing. You could totally do a horror movie with this.
 leave --All--
 [voice path="res://audio/voice/DRA/DRA_SCARED.wav" volume="0.0" bus="Voice"]
-Draculaura (scared): Don't say that while I'm drinking it!
+Draculaura (scared): {surprise}Don't say that while I'm drinking it!
 leave --All--
-Deuce (neutral): Easy on it, though. There's a whole crate in the cold store, but it's the only one. I've started writing the stock on the board, so nobody goes hungry if this takes a day or two.
-# [The kitchen blackboard is visible through the hatch. If the player examines it:]
-[signal arg="sfx examine"]
-Through the hatch I can see the kitchen blackboard. "Eggs 60. Flour, lots. Fish 9. Beetroot juice 12." He's crossed out the 12 and written 11. He dots his ones like little snakes.
+Deuce (neutral): Easy on it, though. There's a whole crate in the cold store, but it's the only one.
+Deuce (neutral): I've started writing the stock on the board, so nobody goes hungry if this takes a day or two.
+Through the hatch I can see the **kitchen blackboard**. "Eggs 60. Flour, lots. Fish 9. Beetroot juice 12." He's crossed out the 12 and written 11. He dots his ones like little snakes.
 leave --All--
-[voice path="res://audio/voice/CWD/CWD_AND_BOOM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_HEY.wav" volume="0.0" bus="Voice"]
 Clawd (flex): Hey, if it runs out, you can have some of mine! I've got, like, eight litres!
 leave --All--
 [voice path="res://audio/voice/DRA/DRA_LAUGH.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): Of juice?
-# [CLAWD holds out his arm. He's already rolled his sleeve up.]
+Clawd holds out his arm. He's already rolled his sleeve up.
 leave --All--
-[voice path="res://audio/voice/CWD/CWD_PLEASE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_UH_HESITANT.wav" volume="0.0" bus="Voice"]
 Clawd (worried): ...Not juice juice.
-# [DRACULAURA goes the colour of the tablecloth. SFX: she slides off the bench.]
+{surprise}Draculaura goes the colour of the tablecloth. She slides off the bench.
 [signal arg="sfx story_body_slide"]
 [signal arg="shake"]
 leave --All--
@@ -103,11 +98,12 @@ leave --All--
 [voice path="res://audio/voice/CWD/CWD_SHOCKED.wav" volume="0.0" bus="Voice"]
 Clawd (worried): I was being polite!
 leave --All--
-It takes her a minute to come round. Clawd spends it on his knees, fanning her with a slice of toast and telling everybody that it's a really good blood type. Clawdeen spends it eating Draculaura's breakfast.
+It takes her a minute to come round. Clawd spends it on his knees, fanning her with a slice of toast and telling everybody that it's a really good blood type.
+Clawdeen spends it eating Draculaura's breakfast.
+[wait time="1.0"]
 [voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
-Clawdeen (neutral): You know what's weird, though? That there's a whole crate of exactly her thing. My room's like that. It's got everything. Sewing machine, good scissors, the shampoo I like. The exact shampoo. It's like they knew me. There's even a razor in the bathroom.
-# [SFX: LAGOONA's spoon hits the bowl.]
-[signal arg="sfx story_spoon_drop"]
+Clawdeen (neutral): You know what's weird, though? That there's a whole crate of exactly her thing. My room's like that.
+Clawdeen (neutral): It's got everything. Sewing machine, good scissors, the shampoo I like. It's like they knew me. There's even a **razor** in the bathroom.
 leave --All--
 [voice path="res://audio/voice/LAG/LAG_OH_NO!.wav" volume="0.0" bus="Voice"]
 Lagoona (nervous): A... a razor?
@@ -116,26 +112,26 @@ leave --All--
 Clawdeen (neutral): Yeah?
 leave --All--
 [voice path="res://audio/voice/LAG/LAG_GEE.wav" volume="0.0" bus="Voice"]
-Lagoona (nervous): {shock}They gave you a razor? In here? Clawdeen, that's dangerous! That's... oh no. Oh no, no, no. That's the next murder weapon!
+Lagoona (nervous): {shock}They gave you a razor? In here? Clawdeen, that's dangerous!
+Lagoona (nervous): That's... oh no. Oh no, no, no. That's the next murder weapon!
 leave --All--
 [voice path="res://audio/voice/JAC/JAC_HUUUH.wav" volume="0.0" bus="Voice"]
 Jackson (scared): The next one? Was there a first one?!
 leave --All--
 Lagoona (nervous): There doesn't have to be a first one for there to be a next one!
-# [CLAWDEEN looks at her. The corner of her mouth goes up.]
 leave --All--
 [voice path="res://audio/voice/CLD/CLD_LAUGH.wav" volume="0.0" bus="Voice"]
-Clawdeen (grin): No, no, no. Lagoona. Babe. You couldn't even cut yourself with this thing. It's one of the ones with the extra foam strips. It's got a cushion. It smells like coconut.
+Clawdeen (grin): No, no, no. Lagoona. Babe. You couldn't even cut yourself with this thing. It's one of the ones with the extra foam strips. It's got a cushion.
 leave --All--
-Lagoona (nervous): ...Coconut?
+Lagoona (nervous): ...Cushion?
 leave --All--
 [voice path="res://audio/voice/CLD/CLD_LAUGH_YEAH.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): It's got a little dolphin on the handle. The most it's ever gonna do to anybody is moisturise 'em.
 leave --All--
-[voice path="res://audio/voice/ROC/ROC_YES.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/ROC/ROC_I_PROTECT.wav" volume="0.0" bus="Voice"]
 Rochelle (salute): I will write it down all the same. "One razor. Dolphin. Threat level\: smooth."
 leave --All--
-[voice path="res://audio/voice/LAG/LAG_SOO.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_SORRY_MATE.wav" volume="0.0" bus="Voice"]
 Lagoona (apologetic): Sorry. I'm sorry. I heard "razor" and my whole head went. I don't like that I think like that now.
 leave --All--
 Clawdeen (neutral): Hey. Don't be sorry. Somebody's gotta worry about us. You can come and inspect the dolphin.
@@ -148,7 +144,7 @@ Toralei (smirk): Block of knives by the stove. Twelve of them. A cleaver the siz
 leave --All--
 She swings the fork round, very slowly, until it's pointing at Deuce.
 [voice path="res://audio/voice/DEU/DEU_WHOA_WHOA.wav" volume="0.0" bus="Voice"]
-Deuce (defensive): Whoa. They're for cooking.
+Deuce (defensive): {surprise}Whoa. They're for cooking.
 leave --All--
 [voice path="res://audio/voice/TOR/TOR_OKAY_AMUSED.wav" volume="0.0" bus="Voice"]
 Toralei (smirk): Sure. That's what I'd say.
@@ -163,7 +159,6 @@ leave --All--
 [voice path="res://audio/voice/DEU/DEU_OKAY_SO.wav" volume="0.0" bus="Voice"]
 Deuce (serious): Okay. Fine. I'll count them. Every night, on the board, with the juice. If one goes missing, you'll know before I do.
 leave --All--
-[voice path="res://audio/voice/TOR/TOR_PURRFECT.wav" volume="0.0" bus="Voice"]
 Toralei (smirk): Aw. He's doing paperwork. Hiding it in plain sight. Classic.
 leave --All--
 Everybody laughs, and Deuce laughs too. Then he looks down at his hands for a second, as if he's checking that they're his.
@@ -173,7 +168,6 @@ Frankie: Mine's like that as well. My room, I mean. There's a charger, right by 
 Heath (neutral): So? That's nice!
 leave --All--
 Frankie: Full, though. They're all the same one. I counted this morning. There are thirty.
-# [The laughing gets quieter. BGM continues, but softer.]
 Frankie: You don't give somebody thirty uniforms for one night.
 [voice path="res://audio/voice/DEU/DEU_UH.wav" volume="0.0" bus="Voice"]
 Deuce (neck_rub): ...My mirror already had a towel over it. When I walked in. I didn't put it there.
@@ -181,17 +175,14 @@ leave --All--
 [voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
 Abbey (neutral): My room is minus ten degrees. There is ice in the pillow. It is very good pillow.
 leave --All--
-[voice path="res://audio/voice/LAG/LAG_OH_NO!.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_I_CANT_BELIEVE_IT.wav" volume="0.0" bus="Voice"]
 Lagoona (nervous): I've got a bath instead of a bed. And sea salt, a whole sack. It's from my bit of the reef. It says so on the label.
 leave --All--
-[voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
-Heath (scared): My sheets are fireproof. I thought all sheets were fireproof here! I thought it was just a really good school!
+[voice path="res://audio/voice/HEA/HEA_HUH.wav" volume="0.0" bus="Voice"]
+Heath (dumb): My sheets are fireproof. I thought all sheets were fireproof here! I thought it was just a really good school!
 leave --All--
 [voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
 Rochelle (neutral): My bed is standing on steel beams. It is the first bed that has not broken under me. I was so happy that I did not ask why.
-leave --All--
-[voice path="res://audio/voice/DRA/DRA_WELL_III.wav" volume="0.0" bus="Voice"]
-Draculaura (nervous): I've got curtains. Really thick ones, for the sun. And there isn't even a window behind them. There's just wall.
 leave --All--
 [voice path="res://audio/voice/OPE/OPE_IM_SERIOUS.wav" volume="0.0" bus="Voice"]
 Operetta (determined): Somebody tuned the guitar on my wall. My tunin'. I made that one up.
@@ -212,45 +203,40 @@ leave --All--
 [voice path="res://audio/voice/CLD/CLD_HUH.wav" volume="0.0" bus="Voice"]
 Clawdeen (neutral): Are you using it?
 leave --All--
-[voice path="res://audio/voice/TOR/TOR_SO.wav" volume="0.0" bus="Voice"]
 Toralei (blush): It's insulting and it's sisal.
 leave --All--
 [voice path="res://audio/voice/SCA/SCA_OH.wav" volume="0.0" bus="Voice"]
 Scarah (worried): My walls are thicker than everyone else's. I can't hear a thing in there. It's the first quiet I've had in years. How would they know that I'd want that?
-# [She looks at FRANKIE for half a second. Nobody else notices.]
 leave --All--
-[voice path="res://audio/voice/JAC/JAC_HEY_UM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/JAC/JAC_HUH.wav" volume="0.0" bus="Voice"]
 Jackson (nervous): Mine's normal! Totally normal! Bed, lamp, two toothbrushes.
 leave --All--
-[voice path="res://audio/voice/GHO/GHO_DISAGREE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/GHO/GHO_HMM.wav" volume="0.0" bus="Voice"]
 Ghoulia (thinking): Two?
 leave --All--
-[voice path="res://audio/voice/JAC/JAC_UGH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/JAC/JAC_WELL....wav" volume="0.0" bus="Voice"]
 Jackson (nervous): ...In case I lose one!
 leave --All--
 [voice path="res://audio/voice/CLD/CLD_OH_COME_ON.wav" volume="0.0" bus="Voice"]
 Clawdeen (arms_crossed): What kind of monster needs two toothbrushes?
 leave --All--
-[voice path="res://audio/voice/JAC/JAC_PANIC.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/JAC/JAC_PANICKING_I_I.wav" volume="0.0" bus="Voice"]
 Jackson (scared): A clean one!
-# [Beat.]
 leave --All--
 It's what you'd do for somebody you love. You'd think of the pillow, and the salt, and the curtains. You'd get every little thing right.
 And you'd only do it if they were staying for a long, long time.
 [voice path="res://audio/voice/CWD/CWD_NICE.wav" volume="0.0" bus="Voice"]
 Clawd (thumbs_up): Okay! So, uh, great service! Five stars! Who wants more toast?
 # Scene 11. Somebody's Room
-# [Same place. BGM continues.]
-[voice path="res://audio/voice/HEA/HEA_WHATSUP.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
 Heath (neutral): Oh hey, that reminds me. Who's got a hairdryer? I knocked on sixteen last night to ask, but whoever's in there is super rude.
 leave --All--
 [voice path="res://audio/voice/CLD/CLD_UMM.wav" volume="0.0" bus="Voice"]
 Clawdeen (neutral): Who is in sixteen?
 leave --All--
-[voice path="res://audio/voice/HEA/HEA_AM_I_RIGHT.wav" volume="0.0" bus="Voice"]
 Heath (neutral): I dunno. Operetta?
 leave --All--
-[voice path="res://audio/voice/OPE/OPE_FINE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_YOURE_JOKING.wav" volume="0.0" bus="Voice"]
 Operetta (neutral): I'm in nine. When I'm in.
 leave --All--
 Clawd (neutral): I'm twelve. Deuce is thirteen, you're fourteen, Jackson's fifteen.
@@ -259,14 +245,10 @@ Rochelle (neutral): Eleven.
 leave --All--
 [voice path="res://audio/voice/TOR/TOR_HUH.wav" volume="0.0" bus="Voice"]
 Toralei (neutral): Ten. Don't visit.
-# [BGM: instruments drop out one at a time.]
-[signal arg="music stop 4"]
 leave --All--
 [voice path="res://audio/voice/GHO/GHO_AGREE.wav" volume="0.0" bus="Voice"]
-Ghoulia (thinking): There are fifteen of us.
-# [Silence. The last instrument stops. SFX: a spoon being put down.]
+Ghoulia (thinking): There are **fifteen** of us.
 [signal arg="music stop"]
-[signal arg="sfx story_spoon_down"]
 [wait time="1.2"]
 leave --All--
 [voice path="res://audio/voice/DRA/DRA_OOO_OKAY.wav" volume="0.0" bus="Voice"]
@@ -282,8 +264,7 @@ The grey silhouette. Three question marks. I'd thought it was for somebody new.
 [voice path="res://audio/voice/DEU/DEU_WELL....wav" volume="0.0" bus="Voice"]
 Deuce (serious): ...I'm gonna say a thing, and I want everybody to stay chill. Last night I made eighteen portions.
 leave --All--
-[voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
-Heath (neutral): Why eighteen?
+Heath (hesitant): Why eighteen?
 leave --All--
 Deuce (serious): That's what the big pan does. The point is, there weren't any left.
 leave --All--
@@ -292,15 +273,15 @@ Heath (scared): Okay, one of those was me. I had seconds.
 leave --All--
 [voice path="res://audio/voice/DEU/DEU_HOLDUP_ASEC.wav" volume="0.0" bus="Voice"]
 Deuce (serious): I counted your seconds. I counted your thirds. There's still one missing.
-# [Beat. Everyone looks at HEATH, and then at the empty place at the end of the table.]
-leave --All--
-[voice path="res://audio/voice/CWD/CWD_NO.wav" volume="0.0" bus="Voice"]
-Clawd (serious): So somebody's living in there. Somebody who eats our food, listens to us, and doesn't say hello.
+Everyone looks at Heath, and then at the empty place at the end of the table.
 leave --All--
 [signal arg="music res://audio/music/1-16.-Living-in-a-Lazy-Parallel-World.mp3"]
+[voice path="res://audio/voice/CWD/CWD_HUH.wav" volume="0.0" bus="Voice"]
+Clawd (serious): So somebody's living in there. Somebody who eats our food, listens to us, and doesn't say hello.
+leave --All--
 [voice path="res://audio/voice/CLE/CLE_LOOK....wav" volume="0.0" bus="Voice"]
-Cleo (lecturing): Then it's perfectly simple. Someone built this ridiculous game. Someone has to be close enough to run it. And someone is in Room Sixteen. That is our mastermind.
-# [At the end of the table, SCARAH turns her head and looks at the empty chair beside her. She keeps looking at it.]
+Cleo (lecturing): Then it's perfectly simple. Someone built this ridiculous game. Someone has to be close enough to run it. And someone is in Room Sixteen.
+Cleo (lecturing): That is our **mastermind**.
 leave --All--
 At the end of the table, Scarah turns her head and looks at the empty chair beside her. She keeps looking at it.
 leave --All--
@@ -317,23 +298,18 @@ leave --All--
 [voice path="res://audio/voice/TOR/TOR_SHEEESH.wav" volume="0.0" bus="Voice"]
 Toralei (arms_crossed): Scared people say hello, fish. People with something to hide don't.
 leave --All--
-They're all talking at once now. It feels good to them, I can see it. Yesterday the bad thing was everywhere. Today it's got a door number.
-But if I'd built all this, the cameras and the covered windows and the game... would I hide in a room with my own skullette hanging over the door? In the one place everybody would look?
-I think I'd hide somewhere nobody would ever think to check.
+They're all talking at once now.
+But if I'd built all this, the cameras and the covered windows and the game... would I hide in a room with my own skullette hanging over the door?
+In the one place everybody would look? I think I'd hide somewhere nobody would ever think to check.
 [voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: Isn't that a bit too obvious?
-[voice path="res://audio/voice/CLE/CLE_UGH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
 Cleo (annoyed): Villains are obvious, Stein. Have you met one?
 leave --All--
 [voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Toralei (smirk): She's meeting one right now.
-# [SCARAH leans over, so that only FRANKIE can hear.]
 leave --All--
-[voice path="res://audio/voice/SCA/SCA_HMM.wav" volume="0.0" bus="Voice"]
-Scarah (neutral): You were going to say something else. You should have said it.
-leave --All--
-I was. {p 0.4}How did she...?
-[voice path="res://audio/voice/CWD/CWD_DUDE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_FOR_REAL.wav" volume="0.0" bus="Voice"]
 Clawd (point): So we go over there, right now, all of us!
 leave --All--
 [voice path="res://audio/voice/GHO/GHO_TOLD_YOU.wav" volume="0.0" bus="Voice"]
@@ -343,72 +319,19 @@ leave --All--
 Clawdeen (confused): So what do we do?
 leave --All--
 Ghoulia (neutral): Nothing. I have no plan.
-# [While she says it, GHOULIA is writing on a napkin. She turns it round. UI: close-up of the napkin.]
+While she says it, she is writing on a napkin. She turns it round.
 leave --All--
 The napkin says\:
 [center][b]I HAVE A PLAN. THEY LISTEN. ACT NATURAL. I NEED UNTIL DINNER.[/b][/center]
-[voice path="res://audio/voice/HEA/HEA_YO_YO.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_OOH.wav" volume="0.0" bus="Voice"]
 Heath (excited): OH, YOU HAVE A P... mmf!
-# [Clawd has put another bread roll in Heath's mouth.]
+Clawd has put another bread roll in Heath's mouth.
 leave --All--
 [signal arg="sfx dlg_impact"]
-[voice path="res://audio/voice/CWD/CWD_COME_ON!.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_OK_DETERMINED.wav" volume="0.0" bus="Voice"]
 Clawd (shout): WHAT A NORMAL BREAKFAST. I LOVE HOW WE HAVE NO PLAN.
 leave --All--
 Abbey (neutral): We are going to die here.
-# Scene 11a. The Royal Exit
-label scene_11a
-leave --All--
-[signal arg="time day"]
-[signal arg="music stop 1"]
-[signal arg="room entrance"]
-set {ch1.scena} = "ch1_day2_02_entrance"
-[background fade="1.0"]
-# [Entrance hall, afternoon. The front gate is shut. CLEO is at the barricaded window next to it, with a butter knife and a hairpin from her headdress. BGM: none.]
-Cleo's at the barricaded window by the front gate, with a butter knife and a hairpin from her headdress. There's a row of tiny scratches along the edge of one board.
-She's been at it for a while. There's sawdust on her sandals.
-Frankie: Cleo? What are you doing?
-[voice path="res://audio/voice/CLE/CLE_UGH.wav" volume="0.0" bus="Voice"]
-Cleo (annoyed): Leaving. Do keep up.
-leave --All--
-[signal arg="sfx story_board_pull"]
-She drives the knife into the gap between two boards and pulls. The board doesn't move. Behind the wood there's something grey and smooth.
-[signal arg="shake"]
-[voice path="res://audio/voice/CLE/CLE_NEVER_BEEN_SO_ANGRY.wav" volume="0.0" bus="Voice"]
-Cleo (outburst): Steel. They put steel behind the wood. Who puts steel behind the wood in a [i]school[/i]?
-leave --All--
-Frankie: Somebody who didn't want us looking out.
-[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
-Cleo (haughty): Somebody who didn't want a de Nile getting out. There's a difference, Stein, and the difference is me.
-leave --All--
-[signal arg="sfx story_lock_click"]
-She tries the hairpin in the lock of the front gate. A tiny, useless click.
-Cleo (lecturing): I was promised a car at six. My father's man is never late. If he is late, he is no longer my father's man. So either everybody outside has forgotten me, or somebody outside is stopping them. I refuse to believe the first one.
-leave --All--
-Her hands are shaking. Only a little. She holds the hairpin tighter, so it doesn't show.
-[signal arg="sfx monitor_on"]
-[voice path="res://audio/voice/MON/MON_HEY_HEY.wav" volume="0.0" bus="Voice"]
-Monstromi (happy): Ooh, a jailbreak! With cutlery! Do go on, Miss de Nile. The viewers love a princess with a hobby.
-leave --All--
-[voice path="res://audio/voice/CLE/CLE_HOW_DARE_YOU.wav" volume="0.0" bus="Voice"]
-Cleo (outburst): I am not a hobby. I am an heiress.
-leave --All--
-[voice path="res://audio/voice/MON/MON_PUHUHU.wav" volume="0.0" bus="Voice"]
-Monstromi (laugh): Then you know all about inheritance, darling. Somebody always has to go first!
-leave --All--
-[signal arg="sfx monitor_off"]
-The monitor goes black.
-Cleo (neutral): ...
-leave --All--
-She puts the knife down on the windowsill, very neatly, blade towards the wall.
-Cleo (side_glance): Sixteen of us. One door. One graduate. I can do sums, Stein.
-leave --All--
-Frankie: You don't mean that.
-[voice path="res://audio/voice/CLE/CLE_CHUCKLE.wav" volume="0.0" bus="Voice"]
-Cleo (elegant_smile): Of course not. I mean that I am leaving. How the rest of you feel about it is your own affair.
-leave --All--
-She walks off. On her way past the windowsill she picks the knife up again.
-I don't think she notices. {p 0.4}I do.
 leave --All--
 [signal arg="music stop 2"]
 [background arg="res://art/scenes/black.png" fade="1.0"]

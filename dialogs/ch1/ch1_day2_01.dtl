@@ -20,4 +20,5 @@ Fully charged. For about two seconds I don't remember where I am, and it's wonde
 {p 0.4}Nobody came.
 [signal arg="music area"]
 [signal arg="toast Breakfast is in the Creepateria."]
-[signal arg="arrive creepateria ch1_day2_02"]
+# śniadanie: wszyscy już siedzą w creepaterii, rozmowa rusza po kliknięciu kogokolwiek
+set {ch1.d2_sniadanie} = true

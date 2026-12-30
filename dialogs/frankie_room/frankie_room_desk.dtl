@@ -4,10 +4,7 @@ if {ch1.akademik} == true:
 	**Black thread**, going by the fluff.
 else:
 	if {ch0.szpulka} == false:
-		My room. I found it without even looking at the map.
-		My feet just... knew the way. Left at the fountain, second stairs, third door.
-		Must be beginner's luck.
-		And here's my moving box. Clothes, bolts, spare stitches, Dad's photo...
+		Here's my moving box. Clothes, bolts, spare stitches, Dad's photo...
 		set {ch0.szpulka} = true
 	else:
 		A quill, some books, a skull and my moving box.

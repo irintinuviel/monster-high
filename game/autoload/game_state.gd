@@ -163,6 +163,24 @@ func is_true(path: String) -> bool:
 	return get_var(path) == true
 
 
+## Zmienne dodane po starcie edytora: otwarty edytor Godota uruchamia grę ze starymi
+## ustawieniami projektu (bez nowych zmiennych Dialogica) i wtedy "set" w dialogu nic nie robi.
+## Tu brakujące dostają wartość domyślną (na starcie, przy każdym dialogu i po wczytaniu zapisu).
+const EXTRA_VARS := {
+	"ch1": {"d2_sniadanie": false, "zaby_zabrane": false},
+}
+
+
+func ensure_vars() -> void:
+	var store: Dictionary = Dialogic.VAR.var_storage
+	for folder in EXTRA_VARS:
+		if not store.has(folder) or typeof(store[folder]) != TYPE_DICTIONARY:
+			store[folder] = {}
+		for key in EXTRA_VARS[folder]:
+			if not store[folder].has(key):
+				store[folder][key] = EXTRA_VARS[folder][key]
+
+
 func set_var(path: String, value: Variant) -> void:
 	Dialogic.VAR.set_variable(path, value)
 
@@ -222,6 +240,12 @@ func knows(who: String) -> bool:
 
 ## Czy postać z obsady (story_cast) ma teraz stać w pokoju: podczas sceny (ch1.scena)
 ## stoją tylko postacie tej sceny (wpisy z "@"), poza sceną zwykłe warunki.
+## Klucz w examined: ta postać (z tym warunkiem wpisu) odeszła po rozmowie i już nie wraca
+## (korytarz jej nie pokazuje, mapa nie pokazuje jej ikonki).
+func walk_off_key(who: String, show_if: String) -> String:
+	return "walked_off/%s/%s" % [who, show_if]
+
+
 func cast_visible(show_if: String) -> bool:
 	var scena := str(get_var("ch1.scena"))
 	if scena != "" and scena != "<null>" and not show_if.contains("@"):

@@ -5,7 +5,8 @@ Lagoona (kind): Morning, Frankie! We all made it through the night! That's bette
 leave --All--
 Frankie: You're up early.
 [voice path="res://audio/voice/LAG/LAG_GEE.wav" volume="0.0" bus="Voice"]
-Lagoona (nervous): I didn't sleep much, to be honest. The bath in my room's a bit short, and my skin gets tight. So I went back to the pool at eleven, when everyone was in bed, and it was so quiet. Just me and the pump. I did a couple of dives and slept like a rock after.
+Lagoona (nervous): I didn't sleep much, to be honest. The bath in my room's a bit short, and my skin gets tight.
+Lagoona (nervous): So I went back to the pool at eleven, when everyone was in bed, and it was so quiet. Just me and the pump. I did a couple of dives and slept like a rock after.
 leave --All--
 Frankie: You dived in the dark? By yourself?
 [voice path="res://audio/voice/LAG/LAG_CHUCKLE.wav" volume="0.0" bus="Voice"]
@@ -14,6 +15,6 @@ leave --All--
 She winks and pads off. The footprints get smaller as they dry.
 [end_timeline]
 label again
-Lagoona (kind): Eleven on the dot, Frankie. Our secret. Well, ours and the pump's.
+Lagoona (kind): Eleven on the dot, Frankie. Our secret.
 leave --All--
 [end_timeline]

@@ -103,6 +103,7 @@ func _ready() -> void:
 	# postacie do stania w pokojach liczą się w tle od startu gry (menu, prolog), żeby pierwsze
 	# wejście do pokoju pełnego ludzi nie stało sekundę na czarnym ekranie
 	_prewarm_cast.call_deferred()
+	GameState.ensure_vars.call_deferred()
 	Dialogic.timeline_started.connect(_on_timeline_started)
 	Dialogic.Portraits.character_joined.connect(_on_character_joined)
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
@@ -257,7 +258,18 @@ func _prewarm_cast() -> void:
 		await get_tree().process_frame
 
 
+## Pokój, w którym czeka obowiązkowa scena (start po wejściu albo po kliknięciu kogokolwiek):
+## szybka podróż na mapie tam nie prowadzi, trzeba dojść samemu. "" = żaden.
+func story_scene_room() -> String:
+	if arrive_room != "":
+		return arrive_room
+	if GameState.is_true("ch1.d2_sniadanie"):
+		return "creepateria"
+	return ""
+
+
 func _on_timeline_started() -> void:
+	GameState.ensure_vars()
 	mode = Mode.DIALOG
 	Hud.set_frame_visible(true)
 	Hud.set_free_roam(false)
@@ -472,6 +484,10 @@ func _on_signal(arg: Variant) -> void:
 			var sc := get_tree().current_scene
 			if sc and sc.has_method("npc_exit"):
 				sc.npc_exit(rest)
+		"npc_walk_off":                 # postać w pokoju odwraca się i odchodzi (jak na korytarzu)
+			var sc2 := get_tree().current_scene
+			if sc2 and sc2.has_method("npc_walk_off"):
+				sc2.npc_walk_off(rest)
 		"offscreen":
 			_offscreen = "" if rest in ["", "off"] else rest
 		"sfx":

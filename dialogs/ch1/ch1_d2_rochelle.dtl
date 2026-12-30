@@ -4,7 +4,8 @@ Rochelle (salute): Name, destination, and purpose of walking!
 leave --All--
 Frankie: Frankie. Breakfast. {p 0.3}Breakfast?
 [voice path="res://audio/voice/ROC/ROC_CORRECT.wav" volume="0.0" bus="Voice"]
-Rochelle (neutral): Correct. You may pass. I have patrolled all night. I heard two doors, two snores and, behind the door of Biteology, three frogs. Nobody was murdered. I had already filled in the form, so I will keep it for another day.
+Rochelle (neutral): Correct. You may pass. I have patrolled all night.
+Rochelle (rule): I heard two doors, two snores and, behind the door of Biteology, frogs. Nobody was murdered. I had already filled in the form, so I will keep it for another day.
 Rochelle (neutral): And there were steps at the end of the dormitory, but there was nobody making them.
 leave --All--
 Frankie: Steps with nobody in them?
@@ -17,7 +18,7 @@ Rochelle (shout): {angry}I weigh exactly what a lady of granite should weigh!
 Rochelle (rule): Also, I was not the one asleep on top of the lockers.
 leave --All--
 [voice path="res://audio/voice/TOR/TOR_UGH.wav" volume="0.0" bus="Voice"]
-Toralei (blush): I was thinking. With my eyes shut. Up high. Where dogs aren't.
+Toralei (blush): I was thinking. With my eyes shut. Up high.
 leave --All--
 Frankie: Whose doors were they?
 [voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]

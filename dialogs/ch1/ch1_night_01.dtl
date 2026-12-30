@@ -60,7 +60,6 @@ Monstromi: Sleep tight. {p 0.3}Your parents would want you to.
 [signal arg="sfx monitor_off"]
 The monitors go black.
 [signal arg="room dorm_frankie"]
-[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
 [wait time="0.8"]
 Room 1. I plug in. The socket hums.
 On the ceiling, the camera's little red light goes on. {p 0.4}Goes off. {p 0.4}Goes on.

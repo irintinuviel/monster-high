@@ -1,0 +1,67 @@
+# Scene 11a. The Royal Exit  (dzień 2, po Scene 13 z żabami, przed Interlude 2)
+[signal arg="time day"]
+[signal arg="music stop 1"]
+[signal arg="room entrance"]
+set {ch1.scena} = "ch1_scene_11a_entrance"
+[background fade="1.0"]
+I take the long way back from the pool, through the entrance hall. I want to look at the front door one more time, in daylight. Just in case it looks different.
+It doesn't. But halfway across I hear it. Scratch. Scratch. Scratch.
+Cleo's at the barricaded window by the front gate, with a butter knife and a hairpin from her headdress. There's a row of tiny scratches along the edge of one board.
+She's been at it for a while. There's sawdust on her sandals.
+Frankie: Cleo? What are you doing?
+[voice path="res://audio/voice/CLE/CLE_UGH.wav" volume="0.0" bus="Voice"]
+Cleo (annoyed): Leaving. Do keep up.
+leave --All--
+[signal arg="sfx story_board_pull"]
+She drives the knife into the gap between two boards and pulls. The board doesn't move. Behind the wood there's something grey and smooth.
+[signal arg="shake"]
+[voice path="res://audio/voice/CLE/CLE_NEVER_BEEN_SO_ANGRY.wav" volume="0.0" bus="Voice"]
+Cleo (outburst): Steel. They put steel behind the wood. Who puts steel behind the wood in a [i]school[/i]?
+leave --All--
+Frankie: Somebody who didn't want us looking out.
+[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
+Cleo (haughty): Somebody who didn't want a de Nile getting out. There's a difference, Stein, and the difference is me.
+leave --All--
+[signal arg="sfx story_lock_click"]
+She tries the hairpin in the lock of the front gate. A tiny, useless click.
+Cleo (lecturing): I was promised a car at six. My father's man is never late. If he is late, he is no longer my father's man.
+Cleo (lecturing): So either everybody outside has forgotten me, or somebody outside is stopping them. I refuse to believe the first one.
+leave --All--
+Her hands are shaking. Only a little. She holds the hairpin tighter, so it doesn't show.
+[signal arg="music res://audio/music/1-04.-EXISAL-TRIBE.mp3"]
+[signal arg="sfx monstromi_appear"]
+set {ch1.scena} = "ch1_scene_11a_entrance_m"
+[voice path="res://audio/voice/MON/MON_HEY_HEY.wav" volume="0.0" bus="Voice"]
+Monstromi (happy): Ooh, a jailbreak! Do go on, Miss de Nile. People love a princess with a hobby.
+leave --All--
+[voice path="res://audio/voice/CLE/CLE_HOW_DARE_YOU.wav" volume="0.0" bus="Voice"]
+Cleo (outburst): I am not a hobby. I am an heiress.
+leave --All--
+[voice path="res://audio/voice/MON/MON_PUHUHU.wav" volume="0.0" bus="Voice"]
+Monstromi (laugh): Then you know all about inheritance, darling. Somebody always has to go first!
+leave --All--
+[signal arg="sfx monstromi_leave"]
+[signal arg="npc_exit Monstromi"]
+[wait time="0.6"]
+set {ch1.scena} = "ch1_scene_11a_entrance"
+[signal arg="music stop 1.5"]
+And she's gone, as if she was never there.
+Cleo (neutral): ...
+leave --All--
+She puts the knife down on the windowsill, very neatly, blade towards the wall.
+Cleo (side_glance): Sixteen of us. One door. One graduate. I can do sums, Stein.
+leave --All--
+Frankie: You don't mean that.
+[voice path="res://audio/voice/CLE/CLE_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Cleo (elegant_smile): Of course not. I mean that I am leaving. How the rest of you feel about it is your own affair.
+leave --All--
+She turns to go. On her way past the windowsill she picks the knife up again.
+[signal arg="npc_walk_off Cleo"]
+[wait time="0.4"]
+set {ch1.scena} = "ch1_scene_11a_entrance_end"
+I don't think she notices. {p 0.4}I do.
+[signal arg="sfx story_footsteps"]
+Before I can go after her, there's a stampede of footsteps in the corridor.
+set {ch1.scena} = "ch1_interlude_02_entrance"
+Clawd marches into the hall with half the school behind him. Cleo drifts back in last, arms folded, the knife nowhere to be seen.
+jump ch1_interlude_02/

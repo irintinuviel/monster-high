@@ -103,6 +103,8 @@ directories/dtl_directory={
 "bite_desk": "res://dialogs/biteology/bite_desk.dtl",
 "bite_frogs": "res://dialogs/biteology/bite_frogs.dtl",
 "bite_frogs_empty": "res://dialogs/biteology/bite_frogs_empty.dtl",
+"bite_jar_empty": "res://dialogs/biteology/bite_jar_empty.dtl",
+"bite_jar_frogs": "res://dialogs/biteology/bite_jar_frogs.dtl",
 "bite_jar_shelf": "res://dialogs/biteology/bite_jar_shelf.dtl",
 "bite_monitor": "res://dialogs/biteology/bite_monitor.dtl",
 "bite_plants": "res://dialogs/biteology/bite_plants.dtl",
@@ -178,6 +180,7 @@ directories/dtl_directory={
 "ch1_pool_bottles": "res://dialogs/ch1/ch1_pool_bottles.dtl",
 "ch1_pool_net": "res://dialogs/ch1/ch1_pool_net.dtl",
 "ch1_pool_puddle": "res://dialogs/ch1/ch1_pool_puddle.dtl",
+"ch1_scene_11a": "res://dialogs/ch1/ch1_scene_11a.dtl",
 "ch1_scene_21a": "res://dialogs/ch1/ch1_scene_21a.dtl",
 "clawculus_abacus": "res://dialogs/rooms/clawculus/clawculus_abacus.dtl",
 "clawculus_blackboard": "res://dialogs/rooms/clawculus/clawculus_blackboard.dtl",
@@ -510,6 +513,7 @@ variables={
 "akademik": false,
 "butelki": false,
 "d2_rano": false,
+"d2_sniadanie": false,
 "film_clock": "",
 "ft1": false,
 "ft2": false,
@@ -521,6 +525,7 @@ variables={
 "s_aula": false,
 "scena": "",
 "zabki_zniknely": false,
+"zaby_zabrane": false,
 "zbrodnia": false
 },
 "friendship": {

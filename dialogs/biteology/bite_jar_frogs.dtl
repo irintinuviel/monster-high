@@ -1,0 +1,4 @@
+if {ch0.w_prologu} == true:
+	Frankie: Something's moving in that jar. {p 0.4}I don't want to know what that is.
+else:
+	Frankie: A big jar full of frogs, labelled "Dissection". Too many to count. They're very quiet. Like they know.

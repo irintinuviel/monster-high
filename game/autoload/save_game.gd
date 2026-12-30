@@ -160,6 +160,7 @@ func load_slot(slot: int) -> bool:
 		state.event_index = -1
 	Dialogic.paused = false
 	await Dialogic.load_full_state(state)
+	GameState.ensure_vars()
 	if in_dialog:
 		GameState.set_var("ch1.scena", _scene_part_at(dlg_timeline, dlg_index))
 	GameState.examined = game.get("examined", {}).duplicate()
@@ -184,6 +185,12 @@ func load_slot(slot: int) -> bool:
 	Flow.explore_leave_room = game.get("explore_leave_room", "")
 	Flow.arrive_room = String(game.get("arrive_room", ""))
 	Flow.arrive_next = String(game.get("arrive_next", ""))
+	# zapisy sprzed zmiany: śniadanie dnia 2 startowało samo po wejściu do creepaterii,
+	# teraz wszyscy tam stoją i zaczyna się po kliknięciu kogokolwiek
+	if Flow.arrive_next == "ch1_day2_02":
+		Flow.arrive_room = ""
+		Flow.arrive_next = ""
+		GameState.set_var("ch1.d2_sniadanie", true)
 	Hud.set_chapter(game.get("chapter", "01"))
 	var t: Array = game.get("time", ["day", ""])
 	Hud.set_time(t[0], t[1])
@@ -203,6 +210,7 @@ func load_slot(slot: int) -> bool:
 		state.event_index = dlg_index
 		var part := _scene_part_at(dlg_timeline, dlg_index)
 		await Dialogic.load_full_state(state)   # postacie, tło, okienko i ta sama kwestia
+		GameState.ensure_vars()
 		GameState.set_var("ch1.scena", part)   # zmienne ze stanu nadpisałyby część sceny
 		# ta sama kwestia wraca bez zdarzenia "event_handled": kamera na mówiącego jak w trakcie gry
 		await get_tree().process_frame

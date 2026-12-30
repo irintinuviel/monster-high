@@ -463,7 +463,7 @@ func _walk_off(n: Node3D) -> void:
 ## Klucz odejścia: korytarz, postać i warunek jej wpisu (ta sama postać w innej części
 ## fabuły to inny wpis i znowu stoi).
 func _walk_key(n: Node3D) -> String:
-	return "walked_off/%s/%s/%s" % [str(n.get_meta("npc_room")), str(n.get_meta("npc_who")), str(n.get_meta("npc_if"))]
+	return GameState.walk_off_key(str(n.get_meta("npc_who")), str(n.get_meta("npc_if")))
 
 
 func _walked_off(n: Node3D) -> bool:

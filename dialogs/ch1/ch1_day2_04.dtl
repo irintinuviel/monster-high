@@ -3,18 +3,16 @@
 set {ch1.scena} = "ch1_day2_04_biteology"
 [signal arg="time day"]
 [background fade="1.0"]
-[signal arg="music res://audio/music/1-10.-Become-Friends.mp3"]
-# [Biteology, late morning. FRANKIE has come to look for her other glove. LAGOONA is standing in front of a shelf of glass jars with her ear against the glass. DRACULAURA is standing on a chair.]
+Lagoona is bent over the little table by the blackboard, with her ear against a big glass jar. Draculaura is standing on a chair.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: Draculaura? Why are you on a chair?
 [voice path="res://audio/voice/DRA/DRA_SCARED2.wav" volume="0.0" bus="Voice"]
 Draculaura (scared): There's something in here, and it's alive!
 leave --All--
-[voice path="res://audio/voice/LAG/LAG_OH_NO!.wav" volume="0.0" bus="Voice"]
 Lagoona (nervous): Rochelle said that she heard frogs in the night. I thought she was having a laugh. But listen.
-# [SFX: very faint croaking.]
 [signal arg="sfx story_croak"]
 leave --All--
-On the shelf where I woke up yesterday there's a row of big jars. I'd thought that they were all empty. The last three aren't. There's a frog in each of them.
+On the table where I woke up yesterday there's a big jar. There are frogs in it.
 [voice path="res://audio/voice/DRA/DRA_UMM.wav" volume="0.0" bus="Voice"]
 Draculaura (nervous): There's a label. "Biteology, Unit One. Dissection." What does dissection mean? Is it like a make-over?
 leave --All--
@@ -22,41 +20,44 @@ Frankie: It means they cut them open to see how they work.
 [voice path="res://audio/voice/DRA/DRA_PANIC.wav" volume="0.0" bus="Voice"]
 Draculaura (scared): While they're in there?!
 leave --All--
-It's a funny thing. My dad has the same kind of shelf. I was put together next to a shelf like this. Nobody asked the jars.
+It's a funny thing. My dad has jars like this one. I was put together right next to them. Nobody asked the jars.
 [voice path="res://audio/voice/LAG/LAG_HOLD_UP.wav" volume="0.0" bus="Voice"]
 Lagoona (scolding): Well, nobody's cutting anybody. Not today. Frankie, hold this one. Drac, get that bucket. Mind the lid, it's... ow!
-# [SFX: glass clink.]
 [signal arg="sfx story_glass_clink"]
 leave --All--
-[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_GASP.wav" volume="0.0" bus="Voice"]
 Frankie: You're bleeding!
 [signal arg="shake"]
 [voice path="res://audio/voice/DRA/DRA_SCARED.wav" volume="0.0" bus="Voice"]
-Draculaura (scared): BL...?! Don't say it! Don't say it, don't show me, I'll go down, I always go down, I once fainted at a lasagne...
+Draculaura (scared): BL...?! Don't say it! Don't say it, don't show me, I'll go down, I always go down.
+[signal arg="music stop"]
 leave --All--
-[voice path="res://audio/voice/LAG/LAG_GHOUL!.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_NO_WORRIES.wav" volume="0.0" bus="Voice"]
 Lagoona (apologetic): It's only a nick, love. Look, it's hardly... oh, sorry, don't look!
-# [DRACULAURA has already looked. Pause. She blinks.]
 leave --All--
+Draculaura has already looked. She blinks.
 [voice path="res://audio/voice/DRA/DRA_OH.wav" volume="0.0" bus="Voice"]
-Draculaura (neutral): ...Oh. It's green.
+Draculaura (neutral): ...Oh. It's **green**.
+[signal arg="music res://audio/music/1-10.-Become-Friends.mp3"]
 Draculaura (happy): I'm still standing! Frankie, I'm still standing! It's like nail polish! It doesn't count!
 leave --All--
 [voice path="res://audio/voice/LAG/LAG_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Lagoona (kind): Glad to be of service.
 leave --All--
 One of the frogs has scraped its leg on the glass as well. There's a tiny green line on the inside of the jar. The same green, exactly.
-# [LAGOONA crouches down and cups the frog in both hands.]
+Lagoona crouches down and cups the frog in both hands.
 leave --All--
-[signal arg="music res://audio/music/2-17.-Wonderful-Story.mp3"]
 [wait time="0.8"]
+set {ch1.zaby_zabrane} = true
 [voice path="res://audio/voice/LAG/LAG_HI.wav" volume="0.0" bus="Voice"]
-Lagoona (frogs): Look at that. Hello, little one. The same green blood flows through our veins, yours and mine. So you're family, and I don't leave family in a jar.
+Lagoona (frogs): Look at that. Hello, little one. The same green blood flows through our veins, yours and mine.
+Lagoona (frogs): So you're family, and I don't leave family in a jar.
 leave --All--
 She says it like it's nothing. Like of course that's how it works.
 Frankie: Where will you take them? We can't let them out. We can't let us out.
 [voice path="res://audio/voice/LAG/LAG_SOO.wav" volume="0.0" bus="Voice"]
-Lagoona (frogs): I know. I've been thinking. There's a washroom at the back of the pool, with a whole row of sinks. I'll plug the last one and run it fresh. No salt, no chlorine, just water that's been left to stand. They can live there till somebody opens a door.
+Lagoona (frogs): I know. I've been thinking. There's a washroom at the back of the pool, with a whole row of sinks.
+Lagoona (frogs): I'll plug the last one and run it fresh. No salt, no chlorine, just water that's been left to stand. They can live there till somebody opens a door.
 leave --All--
 [voice path="res://audio/voice/DRA/DRA_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Draculaura (idol_wink): And I'll name them! That one's Count Croakula!
@@ -67,14 +68,14 @@ leave --All--
 Draculaura (happy): Guest Croakula.
 leave --All--
 [signal arg="sfx story_footsteps"]
-[signal arg="room hall_north"]
-set {ch1.scena} = "ch1_day2_04_hall_north"
-# [Walking transition. FRANKIE, LAGOONA and DRACULAURA carry the bucket from Biteology to the pool. SFX: footsteps, slow and careful. One offended croak.]
+[signal arg="room hall_south"]
+set {ch1.scena} = "ch1_day2_04_hall_walk"
 leave --All--
 I'm wearing two pairs of rubber gloves and holding the bucket as far away from my neck as I can.
 Frankie: Is it hard to look after frogs?
-Lagoona (neutral): Not if you're careful with the water. Frogs don't drink with their mouths, see. They drink with their skin. Everything in the water goes straight into them. If there's one bad drop in there, they'll know it before any of us do.
-Lagoona (neutral): So I'll change some of it every night. I'm there at eleven for my dive anyway, after everyone's gone to bed. It's nicest then. Quiet.
+Lagoona (neutral): Not if you're careful with the water. Frogs don't drink with their mouths, see. They drink with their skin.
+Lagoona (neutral): Everything in the water goes straight into them. If there's one bad drop in there, they'll know it before any of us do.
+Lagoona (neutral): So I'll change some of it every night. I'm there for my dive anyway, after everyone's gone to bed. It's nicest then. Quiet.
 leave --All--
 # [The main corridor. OPERETTA is leaning on the lockers with her eyes shut. She puts up one finger. The bucket stops. SFX: croak.]
 [signal arg="room hall_south"]
@@ -102,19 +103,19 @@ leave --All--
 It sounds like a joke. {p 0.4}She's the only one who isn't laughing. And she hasn't opened her eyes once.
 [signal arg="room locker_room"]
 set {ch1.scena} = "ch1_day2_04_locker_room"
-At the pool door I hand over the bucket and stay on the dry side. Somewhere at the back a tap runs, and stops. I hear three small splashes. Then one croak, then another one, answering.
+At the pool door I hand over the bucket and stay on the dry side. Somewhere at the back a tap runs, and stops.
+I hear three small splashes. Then one croak, then another one, answering.
 [signal arg="sfx story_splash"]
 [signal arg="sfx story_croak"]
-[voice path="res://audio/voice/LAG/LAG_GEE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/LAG/LAG_EXCITED.wav" volume="0.0" bus="Voice"]
 Lagoona (kind): They like it! Frankie, they like it!
-# [DRACULAURA comes up behind her, waving a net on a long metal pole.]
 leave --All--
+Draculaura comes up behind her, waving a net on a long metal pole.
 [voice path="res://audio/voice/DRA/DRA_LAUGH.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): What's this for? Ooh, it's so much lighter than it looks! En garde!
-# [SFX: whoosh.]
 [signal arg="sfx story_whoosh"]
 leave --All--
-Lagoona (kind): Easy, love! It's only for fishing things out of the pool. It's hollow, but it's got a bit of a swing on it. It lives in the washroom. I'll rinse it off when I do the frogs.
+Lagoona (kind): Easy, love! It's only for fishing things out of the pool. It's hollow, but it's got a bit of a swing on it.
 leave --All--
 Lagoona's beaming at me through the gap in the door, dripping on the floor, with green on her thumb.
 I remember thinking\: this is the kind of person I came to school to meet.
@@ -123,4 +124,4 @@ leave --All--
 [background arg="res://art/scenes/black.png" fade="1.2"]
 [wait time="1.2"]
 [background fade="0.8"]
-jump ch1_interlude_02/
+jump ch1_scene_11a/

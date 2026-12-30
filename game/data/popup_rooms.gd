@@ -129,6 +129,11 @@ const ROOMS := {
 				"depth": [[1620, 7.0]]},
 			{"file": "table", "kind": "floor", "decor": true,
 				"depth": [[2528, 6.35]]},
+			# słój na stole: z żabami do chwili, gdy Lagoona zabiera je do basenu (scena 13), potem pusty
+			{"file": "jar_frogs", "label": "Glass Jar", "kind": "floor", "timeline": "bite_jar_frogs", "show_if": "!ch1.zaby_zabrane",
+				"depth": [[2470, 6.3]]},
+			{"file": "jar_empty", "label": "Glass Jar", "kind": "floor", "timeline": "bite_jar_empty", "show_if": "ch1.zaby_zabrane",
+				"depth": [[2470, 6.3]]},
 			{"file": "desk", "label": "Teacher's Desk", "kind": "floor", "timeline": "bite_desk",
 				"depth": [[1737, 6.3]]},
 			{"file": "bin", "knock": true, "kind": "floor", "decor": true,

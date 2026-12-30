@@ -36,9 +36,9 @@ const CAST := {
 	],
 	"hall_south": [
 		{"who": "Toralei", "scale": 1.12, "z": -14.0, "x": 1.5, "timeline": "pro_toralei", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.72 m * 1.12 = 1.93 m
-		{"who": "Rochelle", "z": -10.0, "x": -1.3, "timeline": "ch1_d2_rochelle", "show_if": "ch1.d2_rano"},
+		{"who": "Rochelle", "scale": 1.12, "z": -10.0, "x": -1.3, "timeline": "ch1_d2_rochelle", "show_if": "ch1.d2_rano"},
 		# ROZDZIAŁ 1, noc 1: Rochelle na patrolu
-		{"who": "Rochelle", "z": -6.0, "x": -1.3, "timeline": "ch1_n1_rochelle", "show_if": "ch1.n1_spacer"},
+		{"who": "Rochelle", "scale": 1.12, "z": -6.0, "x": -1.3, "timeline": "ch1_n1_rochelle", "show_if": "ch1.n1_spacer"},
 		{"who": "Toralei", "scale": 1.12, "z": -10.8, "x": 1.4, "timeline": "ch1_d2_rochelle", "show_if": "ch1.d2_rano"},
 		# dzień 2, Free Time: Draculaura i Clawdeen przy szafkach, chipsy
 		{"who": "Draculaura", "z": -12.0, "x": 1.5, "show_if": "ch1.ft2"},
@@ -52,9 +52,9 @@ const CAST := {
 		{"who": "Jackson", "scale": 1.12, "z": -11.0, "x": -1.2, "timeline": "pro_jackson", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.80 m * 1.12 = 2.0 m, wyższy od Frankie
 		{"who": "Jackson", "scale": 1.12, "z": -11.0, "x": -1.2, "show_if": "ch1.ft1"},
 		# dzień 2 rano: Lagoona przy drzwiach do szatni / basenu
-		{"who": "Lagoona", "z": -19.5, "x": -1.3, "timeline": "ch1_d2_lagoona", "show_if": "ch1.d2_rano"},
+		{"who": "Lagoona", "scale": 1.12, "z": -19.5, "x": -1.3, "timeline": "ch1_d2_lagoona", "show_if": "ch1.d2_rano"},
 		# dzień 2, Free Time: Lagoona sama przy drzwiach do basenu
-		{"who": "Lagoona", "z": -19.5, "x": -1.3, "show_if": "ch1.ft2"},
+		{"who": "Lagoona", "scale": 1.12, "z": -19.5, "x": -1.3, "show_if": "ch1.ft2"},
 	],
 	"casketball_court": [
 		{"who": "Draculaura", "at": Vector2(2060, 1520), "scale": 0.75, "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie
@@ -373,7 +373,7 @@ const SCENES := {
 		{"who": "Heath", "at": Vector2(1000, 1450), "show_if": "@ch1_interlude_01_creepateria*"},
 		{"who": "Draculaura", "at": Vector2(1400, 1450), "show_if": "@ch1_interlude_01_creepateria*"},
 		{"who": "Clawdeen", "at": Vector2(3100, 1720), "show_if": "@ch1_interlude_01_creepateria*"},
-		{"who": "Rochelle", "at": Vector2(680, 1450), "show_if": "@ch1_interlude_01_creepateria_knock"},
+		{"who": "Rochelle", "at": Vector2(560, 1450), "show_if": "@ch1_interlude_01_creepateria_knock"},
 		{"who": "Cleo", "at": Vector2(2130, 1450), "show_if": "@ch1_interlude_01_creepateria*"},
 		{"who": "Lagoona", "at": Vector2(1800, 1720), "show_if": "@ch1_interlude_01_creepateria*"},
 		{"who": "Operetta", "at": Vector2(2450, 1700), "show_if": "@ch1_interlude_01_creepateria*"},
@@ -383,20 +383,20 @@ const SCENES := {
 		{"who": "Jackson", "at": Vector2(1570, 1180), "show_if": "@ch1_interlude_01_creepateria*"},
 		{"who": "Ghoulia", "at": Vector2(2655, 1180), "show_if": "@ch1_interlude_01_creepateria*"},
 		{"who": "Scarah", "at": Vector2(3350, 1180), "show_if": "@ch1_interlude_01_creepateria*"},
-		{"who": "Heath", "at": Vector2(2300, 1400), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Clawdeen", "at": Vector2(2600, 1350), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Deuce", "at": Vector2(2000, 1500), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Cleo", "at": Vector2(2850, 1550), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Rochelle", "at": Vector2(1700, 1600), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Clawd", "at": Vector2(2450, 1650), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Abbey", "at": Vector2(2150, 1750), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Draculaura", "at": Vector2(2750, 1800), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Operetta", "at": Vector2(1500, 1800), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Lagoona", "at": Vector2(2200, 1200), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Jackson", "at": Vector2(2500, 1150), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Toralei", "at": Vector2(1850, 1900), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Ghoulia", "at": Vector2(2700, 1150), "show_if": "@ch1_day2_02_creepateria"},
-		{"who": "Scarah", "at": Vector2(1300, 1500), "show_if": "@ch1_day2_02_creepateria"},
+		{"who": "Heath", "at": Vector2(1000, 1450), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Clawdeen", "at": Vector2(3100, 1720), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Deuce", "at": Vector2(825, 1180), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Cleo", "at": Vector2(2130, 1450), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Rochelle", "at": Vector2(560, 1450), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Clawd", "at": Vector2(1300, 1180), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Abbey", "at": Vector2(2795, 1200), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Draculaura", "at": Vector2(1400, 1450), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Operetta", "at": Vector2(2450, 1700), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Lagoona", "at": Vector2(1800, 1720), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Jackson", "at": Vector2(1570, 1180), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Toralei", "at": Vector2(3460, 1620), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Ghoulia", "at": Vector2(2655, 1180), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
+		{"who": "Scarah", "at": Vector2(3350, 1180), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
 		{"who": "Ghoulia", "at": Vector2(2300, 1400), "show_if": "@ch1_day2_05_creepateria"},
 		{"who": "Heath", "at": Vector2(2600, 1350), "show_if": "@ch1_day2_05_creepateria"},
 		{"who": "Draculaura", "at": Vector2(2000, 1500), "show_if": "@ch1_day2_05_creepateria"},
@@ -410,7 +410,8 @@ const SCENES := {
 		{"who": "Scarah", "at": Vector2(2300, 1400), "show_if": "@ch1_interlude_04_creepateria"},
 	],
 	"entrance": [
-		{"who": "Cleo", "at": Vector2(2700, 1700), "show_if": "@ch1_day2_02_entrance"},
+		{"who": "Cleo", "at": Vector2(2700, 1700), "show_if": "@ch1_scene_11a_entrance|@ch1_scene_11a_entrance_m"},
+		{"who": "Monstromi", "at": Vector2(2150, 1960), "front": true, "show_if": "@ch1_scene_11a_entrance_m"},
 		{"who": "Clawd", "at": Vector2(2700, 1700), "show_if": "@ch1_interlude_02_entrance"},
 		{"who": "Rochelle", "at": Vector2(1400, 1700), "show_if": "@ch1_interlude_02_entrance"},
 		{"who": "Toralei", "at": Vector2(3050, 1800), "show_if": "@ch1_interlude_02_entrance"},
@@ -427,6 +428,8 @@ const SCENES := {
 	"dorms": [
 		{"who": "Clawdeen", "z": -5.0, "x": 1.2, "show_if": "@ch1_day2_03_dorms"},
 		{"who": "Ghoulia", "z": -5.6, "x": -1.2, "show_if": "@ch1_day2_03_dorms"},
+		{"who": "Lagoona", "scale": 1.12, "z": -3.2, "x": 1.0, "show_if": "@ch1_day2_03_dorms_b"},
+		{"who": "Draculaura", "scale": 1.12, "z": -3.6, "x": -1.0, "show_if": "@ch1_day2_03_dorms_b"},
 		{"who": "Toralei", "scale": 1.12, "z": -5.0, "x": 1.2, "show_if": "@ch1_scene_21a_dorms"},
 	],
 	"biteology": [
@@ -434,11 +437,10 @@ const SCENES := {
 		{"who": "Lagoona", "at": Vector2(2450, 1500), "show_if": "@ch1_day2_04_biteology"},
 	],
 	"hall_north": [
-		{"who": "Lagoona", "z": -5.0, "x": 1.2, "show_if": "@ch1_day2_04_hall_north"},
 	],
 	"hall_south": [
-		{"who": "Operetta", "z": -5.0, "x": -1.2, "show_if": "@ch1_day2_04_hall_south"},
-		{"who": "Lagoona", "z": -5.6, "x": 1.2, "show_if": "@ch1_day2_04_hall_south"},
+		{"who": "Operetta", "z": -6.0, "x": -1.3, "show_if": "@ch1_day2_04_hall_south"},
+		{"who": "Lagoona", "scale": 1.12, "z": -8.6, "x": 1.5, "show_if": "@ch1_day2_04_hall_walk|@ch1_day2_04_hall_south"},
 	],
 	"aula": [
 		{"who": "Operetta", "at": Vector2(2500, 2080), "scale": 0.6, "show_if": "@ch1_day2_05_aula"},

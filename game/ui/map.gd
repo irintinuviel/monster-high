@@ -309,11 +309,18 @@ func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes
 			_draw_icons(c, names, Rect2(box.position.x + 4, top + side + 6, box.size.x - 8, icons_h - 4), grid)
 	if not Hud.ICOFFIN.prologue():
 		for p in _pins[DATA.FLOORS.find(f)]:
-			_draw_pin(c, p.at, p.id == _pin_hover)
+			_draw_pin(c, p.at, p.id == _pin_hover, p.id == Flow.story_scene_room())
 
 
 ## Pinezka szybkiej podróży; po najechaniu nad nią dymek GO.
-func _draw_pin(c: Control, tip: Vector2, hot: bool) -> void:
+func _draw_pin(c: Control, tip: Vector2, hot: bool, blocked := false) -> void:
+	if blocked:                       # obowiązkowa scena: tam się dochodzi samemu
+		var hb := tip - Vector2(0, 26)
+		c.draw_colored_polygon(PackedVector2Array([tip, hb + Vector2(-9, 4), hb + Vector2(9, 4)]), Color("#1d0a2a"))
+		c.draw_circle(hb, 13.0, Color("#1d0a2a"))
+		c.draw_circle(hb, 10.5, Color("#6b5a78"))
+		c.draw_circle(hb, 4.0, Color("#b9aec4"))
+		return
 	var k := 1.25 if hot else 1.0
 	var head := tip - Vector2(0, 26) * k
 	c.draw_colored_polygon(PackedVector2Array([tip, head + Vector2(-9, 4) * k, head + Vector2(9, 4) * k]), Color("#1d0a2a"))
@@ -518,7 +525,8 @@ func _update_here() -> void:
 		var id := _map_id(room)
 		var names: Array = _here.get(id, [])
 		for info in _cast[room]:
-			if GameState.check(info.show_if) and not names.has(info.name):
+			if GameState.check(info.show_if) and not names.has(info.name) \
+					and not GameState.examined.has(GameState.walk_off_key(info.name, info.show_if)):
 				names.append(info.name)
 		if not names.is_empty():
 			_here[id] = names
@@ -711,6 +719,8 @@ func _on_floor_input(event: InputEvent, v: Dictionary) -> void:
 		accept_event()
 		if id == _map_id(Router.current_room_id):
 			Hud.toggle_map()
+		elif id == Flow.story_scene_room():     # obowiązkowa scena czeka: bez skrótu
+			Hud.toast("Everyone's waiting there. I should walk over myself.")
 		elif Router.room_exists(id):
 			Hud.toggle_map()
 			var lock := GameState.room_lock(id)
@@ -769,6 +779,8 @@ func _set_hover(v: Dictionary, idx: int) -> void:
 		_room_name.text += "\n(" + String(r.sub) + ")"
 	if _indices_of(v, id).has(_indices_of(v, _map_id(Router.current_room_id)).front() if not _indices_of(v, _map_id(Router.current_room_id)).is_empty() else -2):
 		_room_info.text = "You are here."
+	elif _pin_hover != "" and _pin_hover == Flow.story_scene_room():
+		_room_info.text = "No fast travel here right now. Walk there yourself."
 	elif _pin_hover != "":
 		_room_info.text = "Click GO to go there."
 	else:

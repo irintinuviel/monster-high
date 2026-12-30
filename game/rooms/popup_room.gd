@@ -213,6 +213,8 @@ var _busy := false
 # reszta pokoju się rozmywa, a ona sama zmienia minę na miejscu (bez portretu Dialogic).
 # Przy zmianie mówiącego kamera przeskakuje na nową osobę (cięcie, jak w DRV3).
 const TALK_ZOOM := 0.42            # jaka część zwykłego kadru zostaje (mniej = bliżej)
+## Mali mówiący: w rozmowie cała postać z nogami nad okienkiem dialogu, nie od pasa w górę.
+const TALK_FULL_BODY := ["Monstromi"]
 const TALK_BLUR := 0.0             # rozmycie całego ekranu (wyłączone: mówiący stoi w pokoju)
 const TALK_SOFT := 2.5             # rozmycie wszystkiego poza mówiącym, w px obrazu pokoju
 const WIDE_BLUR := preload("res://game/rooms/wide_blur.gdshader")
@@ -628,7 +630,7 @@ func _sort_cards() -> void:
 				continue
 			for j in items.size():
 				var b: Card = items[j]
-				if j != i and b.npc != null and b.depth > a.depth and _overlap_x(a, b):
+				if j != i and b.npc != null and b.depth > a.depth and _overlap_wide(a, b):
 					wait[i] += 1
 					after_me[j].append(i)
 		var done := []
@@ -649,6 +651,14 @@ func _sort_cards() -> void:
 		_cards.assign(doors + sorted_items + front)
 	for i in _cards.size():
 		_cards[i].mat.render_priority = i + 2
+
+
+## Jak _overlap_x, ale z zapasem po bokach: inne miny (wyciągnięta ręka, skrzyżowane ramiona)
+## wychodzą poza obrys zwykłej pozy, więc postacie stojące blisko też muszą mieć dobrą kolejność.
+static func _overlap_wide(a: Card, b: Card) -> bool:
+	var pa := a.px.x * 0.35
+	var pb := b.px.x * 0.35
+	return a.at.x - pa < b.at.x + b.px.x + pb and b.at.x - pb < a.at.x + a.px.x + pa
 
 
 ## Czy dwie kartki zachodzą na siebie w poziomie (w pikselach obrazka pokoju).
@@ -1122,7 +1132,7 @@ func _on_dialog_event(ev: DialogicEvent) -> void:
 		var tex := STORY_CAST.stage_texture(c.npc.label, pose)
 		if tex:
 			c.mat.set_shader_parameter("tex", tex)
-	_talk_zoom = clampf(c.px.y * 0.6 / (_img.y * _view), 0.16, 0.6)   # od bioder w górę (jak dawny portret)
+	_talk_zoom = clampf(c.px.y * (1.5 if _full_body(c) else 0.6) / (_img.y * _view), 0.16, 0.6)   # od bioder w górę (jak dawny portret)
 	var look := _aim_at(c)
 	if _talk and _talk_card != c:
 		_look = look                     # kolejny mówiący: cięcie, bez przejazdu przez salę
@@ -1192,10 +1202,52 @@ func npc_exit(who: String) -> void:
 	c.root.set_meta("exiting", true)
 	var r := Vector4(c.at.x, c.at.y, c.px.x, c.px.y)
 	var tw := create_tween()
-	tw.tween_method(func(v: float): c.mat.set_shader_parameter("rect", Vector4(r.x, r.y + v, r.z, r.w)), 0.0, c.px.y * 1.05, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	# odbicie w górę: cała kartka skacze ponad kadr,
+	# najpierw krótkie przykucnięcie; nie zapada się pod podłogę i nie ucina głowy
+	var world_h := 0.0
+	for ch in c.root.get_children():
+		if ch is MeshInstance3D:
+			world_h = maxf(world_h, (ch as MeshInstance3D).get_aabb().size.y * (ch as MeshInstance3D).global_basis.get_scale().y)
+	var y0 := c.root.position.y
+	for sh in c.shadows:
+		sh.visible = false
+	var hop := func(k: float):          # k = ile wysokości postaci w górę (ujemne = w dół)
+		c.root.position.y = y0 + world_h * k      # obraz liczony z "origin" jedzie razem z kartką
+	tw.tween_method(hop, 0.0, -0.06, 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_method(hop, -0.06, 3.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(func():
 		c.root.visible = false
+		c.root.position.y = y0
 		c.mat.set_shader_parameter("rect", r)
+		c.root.remove_meta("exiting"))
+
+
+## Postać odwraca się bokiem jak kartka (czarny tył) i odchodzi, jak uczniowie na korytarzu:
+## [signal arg="npc_walk_off Cleo"]
+func npc_walk_off(who: String) -> void:
+	var c := _npc_card(who)
+	if c == null:
+		return
+	if _talk_card == c:
+		_end_talk(true)
+	c.root.set_meta("exiting", true)
+	Sfx.play("npc_walk_off")
+	var r := Vector4(c.at.x, c.at.y, c.px.x, c.px.y)
+	var tint0: Vector3 = c.mat.get_shader_parameter("tint")
+	var squeeze := func(k: float):
+		var w := maxf(r.z * k, 1.0)
+		c.mat.set_shader_parameter("rect", Vector4(r.x + (r.z - w) / 2.0, r.y, w, r.w))
+	var tw := create_tween()
+	tw.tween_method(squeeze, 1.0, 0.0, 0.07).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func(): c.mat.set_shader_parameter("tint", Vector3.ZERO))
+	tw.tween_method(squeeze, 0.0, 1.0, 0.07).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.06)
+	tw.tween_callback(func():
+		c.root.visible = false
+		for sh in c.shadows:
+			sh.visible = false
+		c.mat.set_shader_parameter("rect", r)
+		c.mat.set_shader_parameter("tint", tint0)
 		c.root.remove_meta("exiting"))
 
 
@@ -1209,9 +1261,13 @@ func _aim_at(c: Card) -> Vector2:
 	var view := _img * _view * _talk_zoom
 	var slack := (_img - view) / 2.0 - Vector2(85, 35)
 	var cx := c.at.x + c.px.x / 2.0
-	var cy := c.at.y + c.px.y * 0.30               # pierś: głowa w górnej części kadru
+	var cy := c.at.y + c.px.y * (0.78 if _full_body(c) else 0.30)   # pierś: głowa w górnej części kadru (mali: cali nad okienkiem)
 	return Vector2((cx - _img.x / 2.0) / maxf(slack.x, 1.0),
 		(cy - _img.y / 2.0) / maxf(slack.y, 1.0)).clamp(-Vector2.ONE, Vector2.ONE)
+
+
+func _full_body(c: Card) -> bool:
+	return c.npc != null and TALK_FULL_BODY.has(c.npc.label)
 
 
 func _end_talk(now := false) -> void:
