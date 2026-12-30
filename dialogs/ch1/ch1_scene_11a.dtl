@@ -16,7 +16,7 @@ leave --All--
 She drives the knife into the gap between two boards and pulls. The board doesn't move. Behind the wood there's something grey and smooth.
 [signal arg="shake"]
 [voice path="res://audio/voice/CLE/CLE_NEVER_BEEN_SO_ANGRY.wav" volume="0.0" bus="Voice"]
-Cleo (outburst): Steel. They put steel behind the wood. Who puts steel behind the wood in a [i]school[/i]?
+Cleo (outburst): Steel. They put steel behind the wood. Who puts steel behind the wood in a school?
 leave --All--
 Frankie: Somebody who didn't want us looking out.
 [voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
@@ -63,5 +63,5 @@ I don't think she notices. {p 0.4}I do.
 [signal arg="sfx story_footsteps"]
 Before I can go after her, there's a stampede of footsteps in the corridor.
 set {ch1.scena} = "ch1_interlude_02_entrance"
-Clawd marches into the hall with half the school behind him. Cleo drifts back in last, arms folded, the knife nowhere to be seen.
+Clawd marches into the hall with half the school behind him. Operetta strolls in last, like she's only here for the show.
 jump ch1_interlude_02/

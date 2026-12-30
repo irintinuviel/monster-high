@@ -416,7 +416,7 @@ const SCENES := {
 		{"who": "Rochelle", "at": Vector2(1400, 1700), "show_if": "@ch1_interlude_02_entrance"},
 		{"who": "Toralei", "at": Vector2(3050, 1800), "show_if": "@ch1_interlude_02_entrance"},
 		{"who": "Clawdeen", "at": Vector2(1100, 1800), "show_if": "@ch1_interlude_02_entrance"},
-		{"who": "Cleo", "at": Vector2(2850, 2000), "show_if": "@ch1_interlude_02_entrance"},
+		{"who": "Operetta", "at": Vector2(2850, 2000), "show_if": "@ch1_interlude_02_entrance"},
 		{"who": "Abbey", "at": Vector2(1250, 2000), "show_if": "@ch1_interlude_02_entrance"},
 		{"who": "Heath", "at": Vector2(3300, 1650), "show_if": "@ch1_interlude_02_entrance"},
 		{"who": "Cleo", "at": Vector2(2700, 1700), "show_if": "@ch1_interlude_06a_entrance"},

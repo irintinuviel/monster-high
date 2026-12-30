@@ -2,7 +2,7 @@
 [signal arg="room entrance"]
 set {ch1.scena} = "ch1_interlude_02_entrance"
 [signal arg="music res://audio/music/1-09-100-Mile-Junk-Food-Dash.ogg"]
-# [Entrance hall. BGM: marching drums. The great front doors are bolted. CLAWD is stretching. CLAWDEEN, ABBEY, HEATH, ROCHELLE, CLEO and TORALEI are standing around him. FRANKIE comes in from the corridor.]
+# [Entrance hall. 
 [voice path="res://audio/voice/CWD/CWD_DUDE.wav" volume="0.0" bus="Voice"]
 Clawd (point): Ghoulia said leave Room Sixteen alone. She didn't say anything about the front door!
 leave --All--
@@ -10,7 +10,8 @@ leave --All--
 Rochelle (rule): Once more, for the minutes\: it is against all safety rules to close the only exit. For this reason, and only for this reason, I allow you to break it.
 leave --All--
 [voice path="res://audio/voice/TOR/TOR_SO.wav" volume="0.0" bus="Voice"]
-Toralei (neutral): And before anybody asks, forget about the vents. I had a sniff at every grille on the first night. Kitchen, library, pool, everyone's socks. They join up all the rooms and never go outside. And the gaps are this big. My paw fits. I don't.
+Toralei (neutral): And before anybody asks, forget about the vents. I had a sniff at every grille on the first night.
+Toralei (neutral): Kitchen, library, pool, everyone's socks. They join up all the rooms and never go outside. And the gaps are this big. My paw fits. I don't.
 leave --All--
 [voice path="res://audio/voice/CWD/CWD_COME_ON!.wav" volume="0.0" bus="Voice"]
 Clawd (shout): THREE! TWO! ONE! GO TEAM!
@@ -18,28 +19,30 @@ Clawd (shout): THREE! TWO! ONE! GO TEAM!
 [signal arg="sfx dlg_impact"]
 [signal arg="shake"]
 [wait time="0.6"]
+Clawd slides slowly down the door.
+[voice path="res://audio/voice/CWD/CWD_SOB.wav" volume="0.0" bus="Voice"]
 Clawd (sad): ...I think I loosened it.
 leave --All--
-[voice path="res://audio/voice/CLD/CLD_ANGRY.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_OH_COME_ON.wav" volume="0.0" bus="Voice"]
 Clawdeen (angry): Move over. My turn!
-# [SFX: impact. Growling. Impact. Impact.]
 [signal arg="sfx dlg_impact"]
 [signal arg="shake"]
 [wait time="0.4"]
 [signal arg="sfx dlg_impact"]
 [signal arg="shake"]
 leave --All--
-[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
-Cleo (side_glance): And they say brains run in families.
+[voice path="res://audio/voice/OPE/OPE_SHORT_LAUGH.wav" volume="0.0" bus="Voice"]
+Operetta (amused): Bless his heart. All shoulders, no wiring.
 leave --All--
 [voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Toralei (smirk): I could watch this all day.
 leave --All--
 [voice path="res://audio/voice/ABB/ABB_CONFUSED.wav" volume="0.0" bus="Voice"]
-Abbey (chin): Stop. You hit it like it is enemy. It is only metal. In mountains, when pot is stuck, we do not hit pot. We make it hot, then we make it cold. Then it breaks itself.
-# [Everyone looks at HEATH.]
+Abbey (chin): Stop. You hit it like it is enemy. It is only metal. In mountains, when pot is stuck, we do not hit pot.
+Abbey (presenting): We make it hot, then we make it cold. Then it breaks itself.
+Everybody looks at Heath.
 leave --All--
-[voice path="res://audio/voice/HEA/HEA_AM_I_RIGHT.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="0.0" bus="Voice"]
 Heath (neutral): What? What did I do?
 leave --All--
 Frankie: Heath. You're hot.
@@ -62,26 +65,26 @@ Heath (neutral): I'm not on fire, though. Look! I'm standing right next to you, 
 leave --All--
 [voice path="res://audio/voice/ABB/ABB_OH!.wav" volume="0.0" bus="Voice"]
 Abbey (surprised): ...Yes. This is strange.
-# [SFX: CRACK. The bolt snaps. The doors move. Everybody goes quiet.]
+The bolt snaps. The doors move. Everybody goes quiet.
 [signal arg="sfx story_crack"]
 [signal arg="shake"]
 [signal arg="music stop 2"]
 [wait time="1.2"]
 leave --All--
-[voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_OH_BOYYY.wav" volume="0.0" bus="Voice"]
 Clawdeen (serious): ...It's open. You guys. It's open.
 leave --All--
 Clawdeen gets there first. She's got her fingers in the gap. She's laughing. I've never seen her laugh like that, with her whole face.
 [voice path="res://audio/voice/CLD/CLD_LAUGH.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): Mom's gonna freak! We'll be home for lunch! We'll be...
-# [BGM stops. The lights go out, and on again. MONSTROMI is standing in the gap between the doors, with half of the broken bolt in each paw.]
 leave --All--
 [signal arg="music stop"]
 [background arg="res://art/scenes/black.png" fade="0.1"]
 [wait time="0.6"]
 [background fade="0.1"]
+The lights go out, and on again.
 [signal arg="sfx monstromi_appear"]
-[signal arg="music res://audio/music/1-09.-Monstromi-Appearance.mp3"]
+[signal arg="music res://audio/music/1-04.-EXISAL-TRIBE.mp3"]
 leave --All--
 [signal arg="shake"]
 [voice path="res://audio/voice/MON/MON_HEY_HEY.wav" volume="0.0" bus="Voice"]
@@ -101,9 +104,7 @@ Rochelle (bow): ...It is true. It is in the rules. I had hoped that an exit did 
 leave --All--
 [voice path="res://audio/voice/MON/MON_NOW_THEN.wav" volume="0.0" bus="Voice"]
 Monstromi (neutral): Every door counts, Miss Goyle. The front door. Your bedroom doors. Room Sixteen, too, in case anybody was getting ideas.
-# [She takes out a big needle and black thread and sews the two halves of the bolt together, as if metal were cloth. It takes her three seconds.]
 leave --All--
-Small, even stitches, and a double knot at the end. That's how you close a seam that must never open again. I'd have done it exactly like that.
 [voice path="res://audio/voice/MON/MON_HMM_HMM.wav" volume="0.0" bus="Voice"]
 Monstromi (scary): The first time, I mend the lock. The second time, I'll have to mend the student.
 leave --All--
@@ -112,12 +113,11 @@ Clawdeen (angry): Get out of my way. It was open. I saw it. It was OPEN!
 leave --All--
 [voice path="res://audio/voice/MON/MON_OH.wav" volume="0.0" bus="Voice"]
 Monstromi (neutral): Oh, sweetheart. Would you like to see what you were so excited about? Go on. Have a look.
-# [She pushes the doors wide open with one paw. Behind them there is another pair of doors. Exactly the same.]
 leave --All--
-Behind the doors there is another pair of doors. Exactly the same.
+She pushes the doors wide open with one paw.
+Behind the doors there is another pair of **doors**. Exactly the same.
 [voice path="res://audio/voice/MON/MON_NYAHAHAHAHA.wav" volume="0.0" bus="Voice"]
 Monstromi (laugh): There are lots!
-# [The doors slam shut. The bolt slides home. MONSTROMI is gone. Long silence.]
 leave --All--
 [signal arg="sfx door"]
 [signal arg="shake"]
@@ -125,28 +125,28 @@ leave --All--
 [signal arg="music stop"]
 [wait time="1.5"]
 leave --All--
-[voice path="res://audio/voice/CLE/CLE_HMM.wav" volume="0.0" bus="Voice"]
-Cleo (neutral): ...How many is "lots"?
+[voice path="res://audio/voice/OPE/OPE_UGHH.wav" volume="0.0" bus="Voice"]
+Operetta (serious): ...Define "lots".
 leave --All--
 [signal arg="shake"]
 [voice path="res://audio/voice/CLD/CLD_NO!.wav" volume="0.0" bus="Voice"]
 Clawdeen (angry): RRRAAAAAAGH!
-# [SFX: impact. Impact. Impact. CLAWD takes hold of her shoulders from behind and doesn't let go.]
 [signal arg="sfx dlg_impact"]
 [signal arg="shake"]
 [signal arg="music res://audio/music/2-13.-Heartless-Journey.mp3"]
 leave --All--
+ She rushes to pound at the door. Clawd takes hold of her shoulders from behind and doesn't let go.
 [voice path="res://audio/voice/CWD/CWD_PLEASE.wav" volume="0.0" bus="Voice"]
 Clawd (worried): Deenie. Hey. Deenie. That's your hand. That's just your hand you're hurting.
 leave --All--
 [voice path="res://audio/voice/CLD/CLD_WAIT.wav" volume="0.0" bus="Voice"]
 Clawdeen (crying_angry): I could smell it! I could smell outside! It was right there!
 leave --All--
-[voice path="res://audio/voice/TOR/TOR_HUH.wav" volume="0.0" bus="Voice"]
 Toralei (neutral): ...
 leave --All--
 Toralei doesn't say anything smart. She walks off to the kitchen, comes back with a bag of ice, puts it on the floor a safe distance from Clawdeen, and walks off again.
-And I understand why they need it to be Room Sixteen. You can't fight a door that has another door behind it. A person would be so much easier. But now we can't break that door down either. Whoever's in there will have to come out by themselves.
+And I understand why they need it to be Room Sixteen. You can't fight a door that has another door behind it.
+A person would be so much easier. But now we can't break that door down either. Whoever's in there will have to come out by themselves.
 leave --All--
 [signal arg="music stop 3"]
 [background arg="res://art/scenes/black.png" fade="1.2"]
