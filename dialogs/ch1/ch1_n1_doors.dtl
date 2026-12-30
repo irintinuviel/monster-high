@@ -1,0 +1,49 @@
+# Scene 8 (przed rozmową z Cleo): Frankie sama wraca do akademika - komentarze przy drzwiach
+label dorm_abbey
+Cold air comes out from under the door. Real cold. There aren't any windows in there. She's made it cold all by herself.
+[end_timeline]
+label dorm_clawd
+Snoring. Loud, honest snoring. It might be the most comforting sound in the whole building.
+[end_timeline]
+label dorm_clawdeen
+A sewing machine, very quietly. Stop. Start. Stop. She isn't sleeping either.
+[end_timeline]
+label dorm_deuce
+Dark. He's still in the kitchen with the pans.
+[end_timeline]
+label dorm_draculaura
+The heart-shaped note on her mirror still says "I look great, thanks!"
+Underneath, in fresh pink ink, there's a new one. "Daddy - I'm in Room 2!"
+[end_timeline]
+label dorm_frankie
+Cleo's door is open, and she's looking right at me. I can't just walk past her.
+[end_timeline]
+label dorm_ghoulia
+The tiny click of a game console. Somebody's on a very long level.
+[end_timeline]
+label dorm_heath
+It's warm outside his door. The carpet smells a little bit like toast.
+[end_timeline]
+label dorm_jackson
+The handle goes down, but the door doesn't move at all. Something soft and heavy is pushed up against it from the inside.
+[end_timeline]
+label dorm_lagoona
+It smells like the sea. There's a puddle on the carpet in the shape of a flip-flop.
+[end_timeline]
+label dorm_operetta
+Nobody answers. I don't think she's in there.
+[end_timeline]
+label dorm_rochelle
+Fourteen safety rules are taped to the door. Number nine is "Please do not lean on the safety rules."
+She isn't in. She's on patrol.
+[end_timeline]
+label dorm_scarah
+Completely silent. And still I get the strangest feeling that somebody just said goodnight to me.
+[end_timeline]
+label dorm_spectra
+I don't know this skullette. I haven't seen anybody wearing it. No light. No sound.
+I knock. Nothing. {p 0.4}Somebody's a heavy sleeper.
+[end_timeline]
+label dorm_toralei
+A sign\: KEEP OUT. Under it, smaller\: this means you.
+[end_timeline]

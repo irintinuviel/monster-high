@@ -38,6 +38,8 @@ uniform float focal;
 uniform vec4 glint = vec4(0.0);     // blysk na szkle: prostokat w uv kartki (0 = brak)
 uniform float scan_d = -1.0;       // skanowanie: odległość czoła fali (m), < 0 = brak
 uniform float scan_a = 0.0;
+uniform float soft = 0.0;
+uniform float fade = 1.0;          // przezroczystość (rozmowa: ktoś stoi przed mówiącym)          // rozmycie w px obrazu pokoju (rozmowa: wszystko poza mówiącym)
 varying vec3 pos;
 void vertex() {
 	pos = VERTEX + origin;
@@ -46,6 +48,16 @@ void fragment() {
 	// miejsce w obrazie liczone z pozycji, zeby ukosne kartki nie mialy zabkow
 	vec2 uv = (vec2(vp.x + pos.x / -pos.z * focal, vp.y - pos.y / -pos.z * focal) - rect.xy) / rect.zw;
 	vec4 c = texture(tex, uv);
+	if (soft > 0.0) {
+		vec2 o = soft / rect.zw;
+		vec4 s = c;
+		for (int i = 0; i < 8; i++) {
+			float a = float(i) * 0.7854;
+			vec2 d = vec2(cos(a), sin(a)) * o;
+			s += texture(tex, uv + d) + texture(tex, uv + d * 0.5);
+		}
+		c = s / 17.0;
+	}
 	float m = 0.0;
 	if (hover > 0.0 && outline > 0.0) {
 		vec2 px = 9.0 / vec2(textureSize(tex, 0));
@@ -71,7 +83,7 @@ void fragment() {
 		col += mix(vec3(1.0, 0.18, 0.6), vec3(1.0, 0.85, 0.95), front) * front * 0.7 * scan_a;
 	}
 	ALBEDO = mix(col, vec3(1.0, 0.03, 0.26), edge);
-	ALPHA = max(c.a, edge);
+	ALPHA = max(c.a, edge) * fade;
 }"""
 
 ## cień sylwetki na podłodze
@@ -197,16 +209,23 @@ var _look := Vector2.ZERO
 var _busy := false
 
 # ---------- kamera rozmowy (jak w DRV3) ----------
-# Gdy w pokoju mówi postać, która tu stoi: widok przybliża się i przesuwa na nią,
-# tło się rozmywa, a jej mała figurka chowa się pod portretem. Przy zmianie mówiącego
-# kamera przesuwa się na bok, tam, gdzie stoi nowa osoba.
+# Gdy w pokoju mówi postać, która tu stoi: widok przybliża się na nią (od kolan w górę),
+# reszta pokoju się rozmywa, a ona sama zmienia minę na miejscu (bez portretu Dialogic).
+# Przy zmianie mówiącego kamera przeskakuje na nową osobę (cięcie, jak w DRV3).
 const TALK_ZOOM := 0.42            # jaka część zwykłego kadru zostaje (mniej = bliżej)
-const TALK_BLUR := 7.0             # promień rozmycia tła w px (ekran 1080p)
+const TALK_BLUR := 0.0             # rozmycie całego ekranu (wyłączone: mówiący stoi w pokoju)
+const TALK_SOFT := 2.5             # rozmycie wszystkiego poza mówiącym, w px obrazu pokoju
 const WIDE_BLUR := preload("res://game/rooms/wide_blur.gdshader")
 var _zoom := 1.0
 var _talk := false                 # trwa rozmowa z postacią z tego pokoju
 var _talk_look := Vector2.ZERO
-var _talk_hidden: Card             # figurka mówiącego (schowana pod portretem)
+var _talk_hidden: Card             # (już nieużywane: mówiący zostaje w pokoju)
+var _talk_card: Card               # do kogo teraz celuje kamera rozmowy
+var _soft_on := false
+var _ask := 1.0                  # 0 = na ekranie pytanie z wyborem (bez rozmycia)
+var _empty := 0.0                  # 1 = postacie w pokoju schowane (na ekranie portret Frankie)
+var _empty_on := false
+var _talk_zoom := TALK_ZOOM        # przybliżenie dobrane do wzrostu mówiącego
 var _blur_mat: ShaderMaterial
 var _blur_rect: ColorRect
 
@@ -231,6 +250,7 @@ func _ready() -> void:
 	Dialogic.VAR.variable_changed.connect(_on_variable_changed)
 	_build_talk_blur()
 	Dialogic.event_handled.connect(_on_dialog_event)
+	Dialogic.timeline_started.connect(func(): _preset_poses.call_deferred())
 	Dialogic.timeline_ended.connect(_end_talk)
 	await _assemble()
 	if first_visit_timeline != "" and not _visited.has(room_id) and Flow.mode == Flow.Mode.FREE:
@@ -273,7 +293,7 @@ func _on_variable_changed(_info: Dictionary) -> void:
 ## Pokazuje i chowa przedmioty zależnie od zmiennych fabularnych (show_if).
 func _refresh() -> void:
 	for c in _cards:
-		c.root.visible = GameState.check(c.show_if) and c != _talk_hidden
+		c.root.visible = (GameState.cast_visible(c.show_if) if c.npc else GameState.check(c.show_if)) and c != _talk_hidden
 		for sh in c.shadows:
 			sh.visible = c.root.visible
 
@@ -437,7 +457,7 @@ func _add_characters() -> void:
 	var cast := get_node_or_null("Characters") as Node2D
 	var bg := get_node_or_null("Background") as Sprite2D
 	var k := bg.scale.x if bg else 1.0
-	var story: Array = STORY_CAST.CAST.get(room_id, [])
+	var story: Array = STORY_CAST.for_room(room_id)
 	if cast == null and not story.is_empty():
 		cast = Node2D.new()
 		cast.name = "Characters"
@@ -462,6 +482,7 @@ func _add_characters() -> void:
 		var z := _floor_depth(foot.y)
 		var c := _add_card(n.texture, foot + n.offset * sc, n.texture.get_size() * sc, [[foot.x, z]], "")
 		c.npc = n
+		c.front = bool(n.get_meta("front", false))
 		c.id = n.name
 		c.timeline = n.timeline
 		c.repeat_label = n.repeat_label
@@ -480,7 +501,7 @@ func _add_characters() -> void:
 func _add_story_cast(cast: Node2D, story: Array, k: float) -> void:
 	for e in story:
 		var who: String = e.who
-		var tex := STORY_CAST.texture(who)
+		var tex := STORY_CAST.stage_texture(who, str(e.get("pose", "")))
 		if tex == null:
 			continue
 		var fig := STORY_CAST.figure_rect(tex)
@@ -498,6 +519,7 @@ func _add_story_cast(cast: Node2D, story: Array, k: float) -> void:
 		n.timeline = e.get("timeline", "")
 		n.repeat_label = e.get("again", "again")
 		n.show_if = e.get("show_if", "")
+		n.set_meta("front", e.get("front", false))   # rysowana przed całą scenografią (np. Monstromi na scenie)
 		cast.add_child(n)
 
 
@@ -553,20 +575,56 @@ func _sort_cards() -> void:
 		var front := rest.filter(func(c): return c.front)
 		rest = rest.filter(func(c): return not c.front)
 		# przedmioty zostają w kolejności z listy (garnki na wyspie, rzeczy na blatach),
-		# a każda postać wchodzi przed pierwszy przedmiot, który stoi bliżej niej
+		# a każda postać wchodzi za wszystkie przedmioty stojące dalej od niej, które
+		# na nią nachodzą, i przed pierwszy bliższy, który na nią nachodzi
 		var items := rest.filter(func(c): return c.npc == null)
 		var npcs := rest.filter(func(c): return c.npc != null)
 		npcs.sort_custom(func(a, b): return a.depth > b.depth)
 		for n in npcs:
-			var at := items.size()
+			var after := -1                     # ostatni dalszy przedmiot nachodzący na postać
+			var before := items.size()          # pierwszy bliższy przedmiot nachodzący na postać
 			for i in items.size():
-				if items[i].npc == null and items[i].depth < n.depth:
-					at = i
-					break
+				var it: Card = items[i]
+				if it.npc != null or not _overlap_x(it, n):
+					continue
+				if it.depth > n.depth:
+					after = i
+				elif before == items.size():
+					before = i
+			var at := after + 1 if after + 1 <= before else before
+			if after == -1 and before == items.size():   # nic nie nachodzi: jak dawniej
+				for i in items.size():
+					if items[i].npc == null and items[i].depth < n.depth:
+						at = i
+						break
 			items.insert(at, n)
+		# postacie między sobą: bliższa zawsze po dalszej, jeśli na siebie nachodzą
+		var moved := true
+		var guard := 0
+		while moved and guard < 20000:
+			moved = false
+			guard += 1
+			for i in items.size():
+				var a: Card = items[i]
+				if a.npc == null:
+					continue
+				for j in range(i + 1, items.size()):
+					var b: Card = items[j]
+					if b.npc != null and b.depth > a.depth and _overlap_x(a, b):
+						items.remove_at(i)
+						items.insert(j, a)          # a (bliższa) za b (dalszą)
+						moved = true
+						break
+				if moved:
+					break
 		_cards.assign(doors + items + front)
 	for i in _cards.size():
 		_cards[i].mat.render_priority = i + 2
+
+
+## Czy dwie kartki zachodzą na siebie w poziomie (w pikselach obrazka pokoju).
+static func _overlap_x(a: Card, b: Card) -> bool:
+	return a.at.x < b.at.x + b.px.x and b.at.x < a.at.x + a.px.x
 
 
 ## Głębokość w kolumnie x z listy punktów [x, metry] (liniowo zmienia się odwrotność).
@@ -950,7 +1008,8 @@ func _door_locked(c: Card) -> bool:
 func _click(c: Card) -> void:
 	if c.target != "" and not (_door_locked(c)):
 		_set_hover(null)
-		Router.go_to(c.target, false, true)
+		if await Flow.ask_leave():            # drzwi pytają, tak jak R
+			Router.go_to(c.target, false, true)
 		return
 	_busy = true
 	var key := "%s/%s" % [room_id, c.id]
@@ -1014,7 +1073,7 @@ func _build_talk_blur() -> void:
 ## Postać w tym pokoju o tym imieniu (null, gdy jej tu nie ma).
 func _npc_card(who: String) -> Card:
 	for c in _cards:
-		if c.npc and c.npc.label == who and GameState.check(c.show_if):
+		if c.npc and c.npc.label == who and GameState.cast_visible(c.show_if):
 			return c
 	return null
 
@@ -1029,40 +1088,143 @@ func _on_dialog_event(ev: DialogicEvent) -> void:
 		c = _npc_card(ev.character.get_character_name())
 	if c == null:
 		return                           # mówi ktoś, kogo tu nie ma (albo Frankie): kamera zostaje
+	# postać zostaje w pokoju i zmienia minę (cała sylwetka z art/sprites), bez portretu Dialogic
+	var pose := str(ev.portrait)
+	if pose != "":
+		var tex := STORY_CAST.stage_texture(c.npc.label, pose)
+		if tex:
+			c.mat.set_shader_parameter("tex", tex)
+	_talk_zoom = clampf(c.px.y * 0.6 / (_img.y * _view), 0.16, 0.6)   # od bioder w górę (jak dawny portret)
+	var look := _aim_at(c)
+	if _talk and _talk_card != c:
+		_look = look                     # kolejny mówiący: cięcie, bez przejazdu przez salę
+		_zoom = _talk_zoom
 	_talk = true
-	_talk_look = _aim_at(c)
-	if _talk_hidden != c:
-		_talk_hidden = c
-		_refresh()
+	_talk_card = c
+	_talk_look = look
+
+
+func _apply_pose(who: String, pose: String) -> void:
+	var c := _npc_card(who)
+	if c == null:
+		return
+	var tex := STORY_CAST.stage_texture(c.npc.label, pose)
+	if tex:
+		c.mat.set_shader_parameter("tex", tex)
+
+
+## Na starcie rozmowy od razu ustaw każdej stojącej postaci minę z jej pierwszej kwestii,
+## żeby przy najeździe kamery nie mignęła poprzednia mina.
+func _preset_poses() -> void:
+	# tylko gdy rozmowa zaczyna się od kwestii stojącej postaci (mina zmienia się dopiero, gdy ktoś mówi)
+	var t = Dialogic.current_timeline
+	if t == null or not is_inside_tree():
+		return
+	var i: int = maxi(Dialogic.current_event_idx, 0)
+	var n: int = mini(t.events.size(), i + 40)
+	while i < n:
+		var ev = t.events[i]
+		i += 1
+		if ev is DialogicJumpEvent or ev is DialogicEndBranchEvent:
+			return
+		if ev is DialogicTextEvent:
+			if ev.character and str(ev.portrait) != "":
+				_apply_pose(ev.character.get_identifier(), str(ev.portrait))
+			return
+
+
+## Czy postać c stoi przed mówiącym t i zasłania go (środkowa część sylwetek się pokrywa).
+func _blocks(c: Card, t: Card) -> bool:
+	if c.at.y + c.px.y <= t.at.y + t.px.y:          # stopy wyżej w obrazie = dalej od kamery
+		return false
+	var c0 := c.at.x + c.px.x * 0.3
+	var c1 := c.at.x + c.px.x * 0.7
+	var t0 := t.at.x + t.px.x * 0.3
+	var t1 := t.at.x + t.px.x * 0.7
+	return c0 < t1 and t0 < c1
+
+
+## Postać zeskakuje w dół za mównicę/scenę i znika (jak wyjście Monokumy w DRV3).
+func npc_exit(who: String) -> void:
+	var c := _npc_card(who)
+	if c == null:
+		return
+	if _talk_card == c:
+		_end_talk(true)
+	c.root.set_meta("exiting", true)
+	var r := Vector4(c.at.x, c.at.y, c.px.x, c.px.y)
+	var tw := create_tween()
+	tw.tween_method(func(v: float): c.mat.set_shader_parameter("rect", Vector4(r.x, r.y + v, r.z, r.w)), 0.0, c.px.y * 1.05, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func():
+		c.root.visible = false
+		c.mat.set_shader_parameter("rect", r)
+		c.root.remove_meta("exiting"))
+
+
+## Czy ta postać stoi teraz w pokoju (wtedy mówi z miejsca, bez portretu Dialogic).
+func stages(who: String) -> bool:
+	return _npc_card(who) != null
 
 
 ## Ustawienie kamery (look), przy którym postać stoi na środku przybliżonego kadru.
 func _aim_at(c: Card) -> Vector2:
-	var view := _img * _view * TALK_ZOOM
+	var view := _img * _view * _talk_zoom
 	var slack := (_img - view) / 2.0 - Vector2(85, 35)
 	var cx := c.at.x + c.px.x / 2.0
-	var cy := c.at.y + c.px.y * 0.35               # wysokość piersi
+	var cy := c.at.y + c.px.y * 0.30               # pierś: głowa w górnej części kadru
 	return Vector2((cx - _img.x / 2.0) / maxf(slack.x, 1.0),
 		(cy - _img.y / 2.0) / maxf(slack.y, 1.0)).clamp(-Vector2.ONE, Vector2.ONE)
 
 
-func _end_talk() -> void:
+func _end_talk(now := false) -> void:
 	if not _talk:
+		return
+	if not now:
+		_end_talk_later()
 		return
 	_talk = false
 	_talk_hidden = null
+	_talk_card = null
+	_refresh()
+
+
+func _end_talk_later() -> void:
+	# następna oś czasu zaraz rusza (free time: powitanie -> pytanie o prezent): zostań na postaci
+	await get_tree().create_timer(0.3).timeout
+	if not is_inside_tree() or Dialogic.current_timeline != null:
+		return
+	_talk = false
+	_talk_hidden = null
+	_talk_card = null
 	_refresh()
 
 
 func _update_talk(delta: float) -> void:
-	var want_zoom := TALK_ZOOM if _talk else 1.0
+	var want_zoom := _talk_zoom if _talk else 1.0
 	var k := 1.0 - exp(-6.0 * delta)
 	_zoom = lerpf(_zoom, want_zoom, k)
 	if _talk:
 		_look = _look.lerp(_talk_look, k)
 	if _talk or absf(_zoom - 1.0) > 0.002:
 		_update_camera(_look)
-	var blur := (1.0 - _zoom) / (1.0 - TALK_ZOOM) * TALK_BLUR
+	var amount := clampf((1.0 - _zoom) / (1.0 - _talk_zoom), 0.0, 1.0)
+	_ask = 1.0   # tło za postacią zostaje rozmyte także przy pytaniu z wyborem
+	var soft_k := amount * _ask      # pytanie z wyborem: tło ostre
+	# na ekranie jest portret Dialogic (Frankie albo ktoś spoza pokoju): pokój ma być pusty
+	var portrait := Dialogic.current_timeline != null and Flow.frankie_on_screen()
+	_empty = move_toward(_empty, 1.0 if portrait else 0.0, delta * 4.0)
+	if soft_k > 0.001 or amount > 0.001 or _soft_on or _empty > 0.0 or _empty_on:
+		_soft_on = amount > 0.001
+		_empty_on = _empty > 0.0
+		for c in _cards:
+			c.mat.set_shader_parameter("soft", 0.0 if c == _talk_card else soft_k * TALK_SOFT)
+			var f := 1.0
+			if c.npc and _talk_card and c != _talk_card and _blocks(c, _talk_card):
+				f = lerpf(1.0, 0.0, amount)        # stoi przed mówiącym: znika zupełnie
+			if c.npc:
+				f *= 1.0 - _empty
+			c.mat.set_shader_parameter("fade", f)
+	var blur := soft_k * TALK_BLUR
 	_blur_mat.set_shader_parameter("radius", blur)
 	_blur_rect.visible = blur > 0.05
 

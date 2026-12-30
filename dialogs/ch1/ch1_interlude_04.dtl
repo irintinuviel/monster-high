@@ -1,5 +1,6 @@
 # Interlude 4. The Smallest Mousetrap
 [signal arg="room creepateria"]
+set {ch1.scena} = "ch1_interlude_04_creepateria"
 [background fade="1.0"]
 [signal arg="music stop"]
 [signal arg="sfx story_clock"]

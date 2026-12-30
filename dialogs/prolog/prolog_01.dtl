@@ -23,6 +23,7 @@ leave Frankie
 [background arg="res://art/scenes/1_school.png" fade="0.6"]
 I put my hand on the door handle. It's cold. Heavy.
 The door swings open, and I step inside.
+[background arg="res://art/scenes/black.png" fade="0.4"]
 set {ch0.w_prologu} = true
 [signal arg="room entrance res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
 [background fade="0.8"]
@@ -70,6 +71,7 @@ I pat down my pockets. The only thing I've got is my phone.
 Frankie (thinking): At least that's still here. I'll just text Dad that I made it and...
 Frankie (shocked): {shock}No signal. {p 0.3}No Wi-Fi either. Not even one little bar.
 Frankie (thinking): And it's... empty. No photos, no messages. Just my name on the lock screen.
+[voice path="res://audio/voice/FRA/FRA_WELL.wav" volume="0.0" bus="Voice"]
 Frankie (neutral): Well, it's brand new. Dad gave it to me last week. I guess I haven't had time to fill it up yet.
 leave Frankie
 [voice path="res://audio/voice/DRA/DRA_OMYGOTH.wav" volume="0.0" bus="Voice"]
@@ -121,6 +123,7 @@ Draculaura (happy): Fifteen DAYS? Like, days days? That's so cute I could scream
 Frankie (neutral): Dad says I'm a fast learner. And sixteen hundred years? You don't look a day over sixteen.
 [voice path="res://audio/voice/DRA/DRA_THATSSO_SWEET.wav" volume="0.0" bus="Voice"]
 Draculaura (idol_wink): {laugh}Oh my ghoul, I LIKE you.
+[voice path="res://audio/voice/FRA/FRA_SO.wav" volume="0.0" bus="Voice"]
 Frankie (thinking): So... if you woke up here and I woke up here, maybe there are other students here too.
 Draculaura (nervous): You think everyone's scattered around the school?
 Frankie (determined): Only one way to find out. We should find them. Somebody must know what's going on.

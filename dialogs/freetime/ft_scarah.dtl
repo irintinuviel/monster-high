@@ -1,18 +1,20 @@
-## Wolny czas: Scarah. Kolejność (game/autoload/flow.gd, Flow.hang_out):
-##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
-##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
-##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
-##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
-##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
-##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+# ## Wolny czas: Scarah. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+# ##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+# ##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+# ##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+# ##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+# ##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+# ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
 if {ch1.ft2} == true:
-	[voice path="res://audio/voice/SCA/SCA_HMM.wav" volume="0.0" bus="Voice"]
+	[voice path="res://audio/voice/SCA/SCA_HELLO_SOFT.wav" volume="0.0" bus="Voice"]
 	Scarah (neutral): I knew you were coming. {p 0.4}...Sorry. I'll try to look surprised.
 elif {ch1.ft1} == true:
+	[voice path="res://audio/voice/SCA/SCA_CHUCKLE.wav" volume="0.0" bus="Voice"]
 	Scarah (neutral): I saved you a seat. I don't know why I was so sure.
 else:
+	[voice path="res://audio/voice/SCA/SCA_HI.wav" volume="0.0" bus="Voice"]
 	Scarah (neutral): Oh, hello, Frankie. Come to share my quiet corner?
 	Scarah (worried): Everyone's been so tense since the announcement. The whole school feels loud, even when it's quiet.
 Should I spend time with Scarah?
@@ -30,7 +32,7 @@ I spent some time with Scarah.
 "Tea? I only have one cup. We'll take turns. It's tradition. I've just decided," said Scarah.
 We sat in silence for an hour. It was the nicest hour of my day.
 I feel like we grew a little closer together.
-[background arg="" fade="0.6"]
+[background fade="0.6"]
 [end_timeline]
 label gift_ask
 join Scarah (neutral) center
@@ -73,11 +75,12 @@ leave --All--
 [end_timeline]
 label talk1
 # Event 1. A Story About a Banshee
-[voice path="res://audio/voice/SCA/SCA_HMM.wav" volume="0.0" bus="Voice"]
 Scarah (neutral): There was once a girl in a village who said "mind the step", and a man fell down the step. After that they said she'd cursed him.
 Frankie: But she was warning him.
 [voice path="res://audio/voice/SCA/SCA_OH.wav" volume="0.0" bus="Voice"]
-Scarah (neutral): So she learned to say only nice things. "Lovely weather." It rained for a month. In the end she hardly said anything at all, and everybody told her how pleasant she'd become.
+Scarah (neutral): So she learned to say only nice things. "Lovely weather." It rained for a month.
+Scarah (neutral): In the end she hardly said anything at all, and everybody told her how pleasant she'd become.
+[voice path="res://audio/voice/FRA/FRA_SO.wav" volume="0.0" bus="Voice"]
 Frankie: Did it ever stop raining?
 Scarah (neutral): On the day she left the village. Everybody said what a pity it was that she was going. And then they hung out their washing.
 [voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
@@ -88,7 +91,7 @@ Frankie: If you ever have something to say, even something bad, you can say it t
 Scarah (neutral): Even if it sounds like a curse?
 Frankie: Even then.
 Scarah (neutral): ...Mind the step, Frankie.
-I look down. My bootlace is undone.
+I look down. My left foot's stitch is undone.
 leave --All--
 [end_timeline]
 label talk2
@@ -97,46 +100,52 @@ label talk2
 Frankie: Why do people think that banshees bring bad luck?
 Scarah (neutral): Because we're always there. If you only ever see somebody with an umbrella when it's raining, you start to blame the umbrella.
 Frankie: So what do you really do?
-Scarah (neutral): My gran used to walk for miles. There'd be an old man in a cottage, with no one left. She'd never met him. And she'd sit under the window and sing for him, so that he wouldn't have to go without a song.
+Scarah (neutral): My gran used to walk for miles. There'd be an old man in a cottage, with no one left.
+Scarah (neutral): She'd never met him. And she'd sit under the window and sing for him, so that he wouldn't have to go without a song.
 Frankie: That's not bad luck. That's company.
 Scarah (worried): She'd write his name down afterwards. She had a list. And in the evenings she'd say them all, over the washing-up. There were forty, by the end.
 Frankie: Do you know them?
-# [SCARAH nods. She dries a cup that's already dry.]
-Scarah (neutral): Michael Dunne. Old Peg from the lighthouse. The two Seans...
+Scarah nods. She dries a cup that's already dry.
+Scarah (worried): Michael Dunne. Old Peg from the lighthouse. The two Seans...
 I take a towel, and I dry the next cup. She says all forty. We run out of cups at twenty-six, and we start again from the beginning.
 leave --All--
 [end_timeline]
 label talk3
 # Event 3. The Lake
 Frankie: Do banshees really scream?
-Scarah (neutral): We're supposed to. Once, at least. My gran did it when she was young. There's a crack across the lake at home, from one side to the other. People have picnics there.
+Scarah (neutral): We're supposed to. Once, at least. My gran did it when she was young.
+Scarah (neutral): There's a crack across the lake at home, from one side to the other. People have picnics there.
 Frankie: What does yours sound like?
 Scarah (worried): I don't know. I've never done it.
 Frankie: Never ever? Not even when you stubbed your toe?
+[voice path="res://audio/voice/SCA/SCA_LAUGH_SOFT.wav" volume="0.0" bus="Voice"]
 Scarah (neutral): I say "bother".
 Frankie: Are you afraid that you'd break something?
-Scarah (worried): I'm afraid that it'd be true. That's how it goes, you see. If a banshee screams, somebody's going to die. Nobody ever asks if she's only screaming because she's fond of them.
+Scarah (worried): I'm afraid that it'd be true. That's how it goes, you see. If a banshee screams, somebody's going to die.
+Scarah (worried): Nobody ever asks if she's only screaming because she's fond of them.
 Frankie: ...What if you only shout "bother"? That can't hurt anyone. But really loudly?
-# [SCARAH looks left. She looks right. She takes a deep breath.]
+She looks left. She looks right. She takes a deep breath.
 [voice path="res://audio/voice/SCA/SCA_AH!.wav" volume="0.0" bus="Voice"]
 Scarah (shocked): BOTHER!
-# [SFX: one light bulb goes out. They look at it.]
-Scarah (neutral): ...Let's not tell Rochelle.
+One light bulb goes out.
+Scarah (worried): ...Let's not tell Rochelle.
 leave --All--
 [end_timeline]
 label talk4
 # Event 4. Toast
 # UWAGA: ten event mówi wprost, że Scarah słyszy myśli. W rozdziale 1 (przed procesem) to łamie zasadę, że jej moc wychodzi dopiero na procesie 1.
 # [Library. SCARAH has her head down on the table and both hands over her ears.]
+Scarah has her head down on the table and both hands over her ears.
 Frankie: Is it loud?
 Scarah (worried): Everybody's sad at the same time. They don't mean to be noisy.
 Frankie: Would it help if somebody thought about something nice? You can listen to me. I'm asking you to.
-# [FRANKIE sits down so close that their shoulders touch. She shuts her eyes. Pause.]
+I sit down so close that our shoulders touch. She shuts her eyes.
 Scarah (mind_read): ...Toast.
 Frankie: Is it all right?
 Scarah (neutral): There's butter on it.
 Frankie: I can do jam.
-Scarah (neutral): No. No, leave it like that. That's lovely.
+[voice path="res://audio/voice/SCA/SCA_LOVELY.wav" volume="0.0" bus="Voice"]
+Scarah (happy): No. No, leave it like that. That's lovely.
 Scarah (neutral): How do you do it? Only the toast, and nothing else?
 Frankie: It was the first thing that Dad ever made me. I was one day old. There wasn't much else in my head yet, so it got a lot of space.
 Scarah (neutral): It's a bit burnt at the corner.
@@ -172,7 +181,8 @@ Scarah (neutral): There's a picture that comes up a lot. A workbench and a lamp,
 Frankie: That's Mum and Dad.
 Scarah (neutral): I know. They've lovely faces.
 Frankie: What about other people?
-Scarah (worried): Mostly it's lists. What they should have said yesterday. That's why I like the library. A book only ever thinks one thing at a time, and it's already decided to tell you.
+Scarah (worried): Mostly it's lists. What they should have said yesterday.
+Scarah (happy): That's why I like the library. A book only ever thinks one thing at a time, and it's already decided to tell you.
 leave --All--
 [end_timeline]
 label talk

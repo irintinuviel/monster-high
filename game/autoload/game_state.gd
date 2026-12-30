@@ -200,9 +200,33 @@ func room_lock(room_id: String) -> String:
 	return ""
 
 
+## Komentarz przy drzwiach (game/data/story_locks.gd DOOR_NOTES): [oś czasu, etykieta] albo [].
+func door_note(room_id: String) -> Array:
+	if demo or room_id == "":
+		return []
+	for rule in STORY_LOCKS.DOOR_NOTES:
+		if not check(str(rule.get("if", ""))):
+			continue
+		if not room_id.begins_with(str(rule.get("prefix", ""))):
+			continue
+		return [str(rule.get("timeline", "")), room_id]
+	return []
+
+
 ## Czy Frankie zna już tę postać (imię zamiast "???": plansza przedstawienia albo sygnał "met").
 func knows(who: String) -> bool:
+	if who == "Monstromi" and is_true("ch0.zebranie") and not is_true("ch0.w_prologu"):
+		return true                     # przedstawiła się w prologu (prolog_03); starsze zapisy tego nie mają
 	return demo or who == "" or who == "Frankie" or examined.has("met/" + who)
+
+
+## Czy postać z obsady (story_cast) ma teraz stać w pokoju: podczas sceny (ch1.scena)
+## stoją tylko postacie tej sceny (wpisy z "@"), poza sceną zwykłe warunki.
+func cast_visible(show_if: String) -> bool:
+	var scena := str(get_var("ch1.scena"))
+	if scena != "" and scena != "<null>" and not show_if.contains("@"):
+		return false
+	return check(show_if)
 
 
 func check(condition: String) -> bool:
@@ -210,7 +234,15 @@ func check(condition: String) -> bool:
 		var c := part.strip_edges()
 		if c.is_empty():
 			continue
-		var ok := not is_true(c.substr(1)) if c.begins_with("!") else is_true(c)
+		var neg := c.begins_with("!")
+		if neg:
+			c = c.substr(1)
+		var ok := is_true(c)
+		if c.begins_with("@"):      # "@id" = ta część sceny, "@id*" = każda część zaczynająca się od id
+			var sc := str(get_var("ch1.scena"))
+			ok = sc.begins_with(c.substr(1, c.length() - 2)) if c.ends_with("*") else sc == c.substr(1)
+		if neg:
+			ok = not ok
 		if not ok:
 			return false
 	return true

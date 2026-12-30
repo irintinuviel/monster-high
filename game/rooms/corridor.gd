@@ -196,12 +196,14 @@ func _exit_tree() -> void:
 
 const TALK_FOV := 50.0             # kąt widzenia w rozmowie (zwykły: 70)
 const TALK_DIST := 1.6             # z jakiej odległości (m) Frankie stoi naprzeciw rozmówcy
+var _tc_ask := 1.0                 # 0 = pytanie z wyborem na ekranie: bez rozmycia
 const TALK_BLUR := 7.0             # promień rozmycia tła w px (ekran 1080p)
 const TALK_CHEST := 1.25           # na jakiej wysokości (m) kamera celuje w postać
 const WIDE_BLUR := preload("res://game/rooms/wide_blur.gdshader")
 var _tc_on := false
 var _tc_target: Node3D             # postać, na którą patrzy kamera
-var _tc_hidden: Node3D             # figurka mówiącego (schowana pod portretem)
+var _tc_hidden: Node3D             # (już nieużywane: mówiący zostaje w korytarzu)
+var _tc_empty := false
 var _tc_blur: ShaderMaterial
 var _tc_rect: ColorRect
 
@@ -221,13 +223,18 @@ func _build_talk_cam() -> void:
 	_tc_rect.visible = false
 	layer.add_child(_tc_rect)
 	Dialogic.event_handled.connect(_on_talk_event)
+	Dialogic.timeline_started.connect(func(): _preset_poses.call_deferred())
 	Dialogic.timeline_ended.connect(_end_talk_cam)
 
 
 ## Postać o tym imieniu stojąca teraz w korytarzu (także w odcinkach sieci korytarzy).
 func _npc_node(who: String) -> Node3D:
-	for n in find_children("npc_*", "Node3D", true, false):
-		if n.has_meta("npc_who") and str(n.get_meta("npc_who")) == who and n.is_visible_in_tree():
+	if is_instance_valid(_companion) and str(_companion.get_meta("npc_who")) == who:
+		return _companion
+	# po grupie i meta, nie po nazwie: drugi wpis tej samej postaci dostaje od Godota nazwę
+	# "@Node3D@…"; grupa zamiast przeszukiwania całego korytarza (szybko przy każdej kwestii)
+	for n in get_tree().get_nodes_in_group("story_npc"):
+		if is_ancestor_of(n) and n.has_meta("npc_who") and str(n.get_meta("npc_who")) == who and n.is_visible_in_tree():
 			return n
 	if _tc_hidden and str(_tc_hidden.get_meta("npc_who")) == who:
 		return _tc_hidden
@@ -242,12 +249,171 @@ func _on_talk_event(ev: DialogicEvent) -> void:
 		n = _npc_node(ev.character.get_character_name())
 	if n == null:
 		return                         # mówi ktoś, kogo tu nie ma (albo Frankie): kamera zostaje
+	_tc_target = n
+	_bring_companion()
+	# postać zostaje w korytarzu i zmienia minę (cała sylwetka), bez portretu Dialogic
+	if str(ev.portrait) != "":
+		var tex := STORY_CAST.stage_texture(str(n.get_meta("npc_who")), str(ev.portrait))
+		if tex:
+			_set_npc_texture(n, tex)
 	_tc_on = true
 	_tc_target = n
-	if _tc_hidden != n:
-		_show_npc_sprite(_tc_hidden, true)
-		_tc_hidden = n
-		_show_npc_sprite(n, false)
+	_bring_companion()
+
+
+func _apply_pose(who: String, pose: String) -> void:
+	var n := _npc_node(who)
+	if n == null:
+		return
+	var tex := STORY_CAST.stage_texture(str(n.get_meta("npc_who")), pose)
+	if tex:
+		_set_npc_texture(n, tex)
+
+
+## Na starcie rozmowy od razu ustaw każdej stojącej postaci minę z jej pierwszej kwestii,
+## żeby przy najeździe kamery nie mignęła poprzednia mina.
+func _preset_poses() -> void:
+	# tylko gdy rozmowa zaczyna się od kwestii stojącej postaci (mina zmienia się dopiero, gdy ktoś mówi)
+	var t = Dialogic.current_timeline
+	if t == null or not is_inside_tree():
+		return
+	var i: int = maxi(Dialogic.current_event_idx, 0)
+	var n: int = mini(t.events.size(), i + 40)
+	while i < n:
+		var ev = t.events[i]
+		i += 1
+		if ev is DialogicJumpEvent or ev is DialogicEndBranchEvent:
+			return
+		if ev is DialogicTextEvent:
+			if ev.character and str(ev.portrait) != "":
+				_apply_pose(ev.character.get_identifier(), str(ev.portrait))
+			return
+
+
+const TALK_BLUR_3D := """shader_type spatial;
+render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled;
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
+uniform float radius = 0.0;
+void vertex() {
+	POSITION = vec4(VERTEX.xy, 1.0, 1.0);
+}
+void fragment() {
+	vec2 px = radius / VIEWPORT_SIZE;
+	vec3 c = vec3(0.0);
+	float n = 0.0;
+	for (int i = -3; i <= 3; i++) {
+		for (int j = -3; j <= 3; j++) {
+			vec2 o = vec2(float(i), float(j)) / 3.0;
+			if (dot(o, o) > 1.0) continue;
+			c += textureLod(screen_tex, SCREEN_UV + o * px, 0.0).rgb;
+			n += 1.0;
+		}
+	}
+	ALBEDO = c / n;
+	ALPHA = 1.0;
+}"""
+var _tc_quad: MeshInstance3D
+var _tc_quad_mat: ShaderMaterial
+var _sharp: Array = []
+
+
+func _ensure_talk_blur() -> void:
+	if _tc_quad:
+		return
+	_tc_quad = MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(2, 2)
+	_tc_quad.mesh = q
+	_tc_quad.extra_cull_margin = 16384.0
+	_tc_quad_mat = ShaderMaterial.new()
+	var sh := Shader.new()
+	sh.code = TALK_BLUR_3D
+	_tc_quad_mat.shader = sh
+	_tc_quad_mat.render_priority = -10
+	_tc_quad.material_override = _tc_quad_mat
+	_tc_quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_tc_quad.position = Vector3(0, 0, -0.5)
+	_tc_quad.visible = false
+	_cam.add_child(_tc_quad)
+
+
+## Postacie rysowane ostro na rozmytym tle (przezroczyste, po quadzie rozmycia).
+func _set_sharp(a: Node3D, b: Node3D) -> void:
+	var want: Array = []
+	for n in [a, b]:
+		if n and is_instance_valid(n):
+			var spr := n.get_node_or_null("Sprite") as Sprite3D
+			if spr:
+				want.append(spr)
+	for spr in _sharp:
+		if is_instance_valid(spr) and not want.has(spr):
+			spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+			spr.render_priority = 0
+			spr.no_depth_test = false
+	for spr: Sprite3D in want:
+		if spr.render_priority != 10:
+			spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+			spr.render_priority = 10
+			spr.no_depth_test = true
+	_sharp = want
+
+
+## Prolog: Draculaura chodzi z Frankie, więc w rozmowie na korytarzu staje obok rozmówcy.
+const COMPANION := "Draculaura"
+const COMPANION_IF := "ch0.w_prologu&ch0.wyjscie_z_klasy&!ch0.zebranie"
+var _companion: Node3D
+
+func _bring_companion() -> void:
+	if not is_instance_valid(_tc_target):
+		return
+	if str(_tc_target.get_meta("npc_who")) == COMPANION or not GameState.check(COMPANION_IF):
+		return
+	if is_instance_valid(_companion) and _companion.get_meta("anchor", null) == _tc_target:
+		return                          # już stoi przy tej osobie
+	if not is_instance_valid(_companion):
+		var n := _make_npc({"who": COMPANION, "scale": 1.12})   # jak inni w korytarzach (Toralei, Jackson)
+		if n == null:
+			return
+		n.name = "npc_companion"
+		n.set_meta("npc_timeline", "res://dialogs/prolog/meet/pro_dra_corridor.dtl")
+		n.set_meta("npc_again", "")
+		n.set_meta("npc_if", COMPANION_IF)        # inna nazwa niż schowane wpisy Draculaury w tym korytarzu
+		_companion = n
+	var parent := _tc_target.get_parent()
+	if _companion.get_parent() != parent:
+		if _companion.get_parent():
+			_companion.get_parent().remove_child(_companion)
+		parent.add_child(_companion)
+	# tuż obok rozmówcy, od strony środka korytarza (oś korytarza: x lokalne = 0), trochę bliżej Frankie
+	var tp := _tc_target.position
+	var me: Vector3 = parent.to_local(_head.global_position) if parent is Node3D else _head.global_position
+	var dir := -signf(tp.x) if absf(tp.x) > 0.1 else 1.0
+	_companion.position = tp + Vector3(dir * 1.0, 0.0, -signf(me.z - tp.z) * 0.15)   # w jednej linii z rozmówcą, nie przed nim
+	_companion.set_meta("anchor", _tc_target)
+
+
+## Czy ta postać stoi teraz w korytarzu (wtedy mówi z miejsca, bez portretu Dialogic).
+func stages(who: String) -> bool:
+	if who == COMPANION and _tc_on and GameState.check(COMPANION_IF):
+		_bring_companion()
+	return _npc_node(who) != null
+
+
+static var _fig_cache := {}
+
+## Podmienia sprite postaci; wzrost i stopy zostają na miejscu.
+func _set_npc_texture(n: Node3D, tex: Texture2D) -> void:
+	var spr := n.get_node_or_null("Sprite") as Sprite3D
+	if spr == null:
+		return
+	if not _fig_cache.has(tex):
+		_fig_cache[tex] = STORY_CAST.figure_rect(tex)
+	var fig: Rect2i = _fig_cache[tex]
+	var ps := float(n.get_meta("npc_h", 1.75)) / maxf(fig.size.y, 1.0)
+	spr.texture = tex
+	spr.pixel_size = ps
+	spr.offset = Vector2(tex.get_width() / 2.0 - (fig.position.x + fig.size.x / 2.0), 0.0)
+	spr.position.y = (tex.get_height() / 2.0 - float(fig.end.y)) * -ps
 
 
 func _show_npc_sprite(n: Node3D, on: bool) -> void:
@@ -260,32 +426,85 @@ func _show_npc_sprite(n: Node3D, on: bool) -> void:
 func _end_talk_cam() -> void:
 	if not _tc_on:
 		return
+	# rozmowa często od razu ciągnie się w następnej osi czasu (free time: powitanie ->
+	# "Should I give X a present?"): kamera zostaje na postaci, jeśli zaraz coś rusza
+	await get_tree().create_timer(0.3).timeout
+	if not is_inside_tree() or Dialogic.current_timeline != null:
+		return
 	_tc_on = false
+	# Draculaura zostaje na korytarzu obok poznanej osoby (znika, gdy Frankie wyjdzie z korytarza)
 	_show_npc_sprite(_tc_hidden, true)
 	_tc_hidden = null
 	_tc_target = null
+
+
+## Ile miejsca jest za kamerą (do ściany), do cofania kadru, gdy Frankie stoi za blisko.
+func _room_behind() -> float:
+	var from := _head.global_position
+	var back := _head.global_transform.basis.z.normalized()
+	var q := PhysicsRayQueryParameters3D.create(from, from + back * 2.5)
+	q.exclude = [_player.get_rid()] if _player is CollisionObject3D else []
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	return 2.5 if hit.is_empty() else from.distance_to(hit.position)
 
 
 func _update_talk_cam(delta: float) -> void:
 	if _cam == null or _tc_rect == null:
 		return
 	var k := 1.0 - exp(-6.0 * delta)
-	_cam.fov = lerpf(_cam.fov, TALK_FOV if _tc_on else 70.0, k)
+	var want_fov := TALK_FOV if _tc_on else 70.0
 	if _tc_on and is_instance_valid(_tc_target):
-		var aim := _tc_target.global_position + Vector3(0, TALK_CHEST, 0)
-		var d := aim - _head.global_position
-		var yaw := atan2(-d.x, -d.z)
-		var pitch := atan2(d.y, Vector2(d.x, d.z).length())
-		_player.rotation.y = lerp_angle(_player.rotation.y, yaw, k)
-		_head.rotation.x = lerpf(_head.rotation.x, pitch, k)
-		# kamera podchodzi do rozmówcy, jakby Frankie stała naprzeciw niej
-		var step := maxf(d.length() - TALK_DIST, 0.0)
-		_cam.position.z = lerpf(_cam.position.z, -step, k)
+		# kadr jak w pokojach 3D: od bioder w górę (60% wzrostu), środek na 70% wzrostu
+		var th := float(_tc_target.get_meta("npc_h", 1.6))
+		# kadr 0.68 wzrostu, środek na 69%: nad głową trochę miejsca, okienko dialogu zakrywa nogi
+		var aim := _tc_target.global_position + Vector3(0, th * 0.69, 0)
+		var talk_dist := th * 0.68 / (2.0 * tan(deg_to_rad(TALK_FOV) / 2.0))
+		# kamera na wysokości kadru, naprzeciw rozmówcy, w odległości kadru (bez patrzenia z góry);
+		# za blisko albo za daleko: przesuwa się na to miejsce, najwyżej do ściany
+		var flat := _head.global_position - _tc_target.global_position
+		flat.y = 0.0
+		flat = flat.normalized() if flat.length() > 0.01 else _player.global_transform.basis.z
+		var want := aim + flat * talk_dist
+		var q := PhysicsRayQueryParameters3D.create(aim, want)
+		var ex: Array[RID] = []
+		for n in [_tc_target, _companion]:
+			if is_instance_valid(n):
+				for b in n.get_children():
+					if b is CollisionObject3D:
+						ex.append(b.get_rid())
+		if _player is CollisionObject3D:
+			ex.append(_player.get_rid())
+		q.exclude = ex
+		var hit := get_world_3d().direct_space_state.intersect_ray(q)
+		if not hit.is_empty():
+			want = aim + flat * maxf(aim.distance_to(hit.position) - 0.25, 0.3)
+		var eff := aim.distance_to(want)
+		if eff < talk_dist - 0.01:
+			want_fov = minf(rad_to_deg(2.0 * atan(th * 0.68 / (2.0 * eff))), 100.0)
+		var d := aim - want
+		_player.rotation.y = lerp_angle(_player.rotation.y, atan2(-d.x, -d.z), k)
+		_head.rotation.x = lerpf(_head.rotation.x, 0.0, k)
+		_cam.global_position = _cam.global_position.lerp(want, k)
 	else:
-		_cam.position.z = lerpf(_cam.position.z, 0.0, k)
-	var blur := clampf((70.0 - _cam.fov) / (70.0 - TALK_FOV), 0.0, 1.0) * TALK_BLUR
-	_tc_blur.set_shader_parameter("radius", blur)
-	_tc_rect.visible = blur > 0.05
+		_cam.position = _cam.position.lerp(Vector3.ZERO, k)
+	_cam.fov = lerpf(_cam.fov, want_fov, k)
+	# portret Frankie na ekranie: korytarz za nią pusty
+	var empty := Dialogic.current_timeline != null and Flow.frankie_on_screen()
+	if empty != _tc_empty:
+		_tc_empty = empty
+		for n in get_tree().get_nodes_in_group("story_npc"):
+			if is_ancestor_of(n):
+				_show_npc_sprite(n, not empty)
+	# rozmycie korytarza za rozmówcą: pełnoekranowy quad w 3D czyta obraz i go rozmywa,
+	# a rozmówca (i Draculaura obok) rysują się po nim ostro
+	var amount := clampf((70.0 - _cam.fov) / (70.0 - TALK_FOV), 0.0, 1.0)
+	_ensure_talk_blur()
+	var on := amount > 0.01 and _tc_on and is_instance_valid(_tc_target)
+	_tc_ask = 1.0   # tło za postacią zostaje rozmyte także przy pytaniu z wyborem
+	_tc_quad.visible = amount * _tc_ask > 0.01
+	_tc_quad_mat.set_shader_parameter("radius", amount * _tc_ask * TALK_BLUR)
+	_set_sharp(_tc_target if on else null, _companion if on else null)
+	_tc_rect.visible = false
 
 
 # ---------- sterowanie ----------
@@ -363,7 +582,8 @@ func _move(delta: float) -> void:
 	# delikatne kołysanie kamery przy chodzeniu
 	var flat := Vector2(_player.velocity.x, _player.velocity.z).length()
 	_bob += delta * flat * 2.2
-	_cam.position.y = sin(_bob) * 0.035 * clampf(flat / walk_speed, 0, 1)
+	if not _tc_on and _cam.position.length() < 0.05:
+		_cam.position.y = sin(_bob) * 0.035 * clampf(flat / walk_speed, 0, 1)
 
 
 ## Drzwi na środku ekranu (promień z kamery), albo null.
@@ -416,6 +636,13 @@ func _shoot(door: Door3D) -> void:
 	await tw.finished
 	var target: String = door.data.get("target", "")
 	var story_lock := GameState.room_lock(target)
+	var note := GameState.door_note(target)
+	if not note.is_empty() and (story_lock != "" or not Router.room_exists(target)):
+		Sfx.play("door_locked")
+		await door.rattle()
+		_busy = false
+		Flow.play(note[0], note[1])
+		return
 	if target != "" and Router.room_exists(target) and story_lock == "":
 		# drzwi się otwierają, a kamera robi krok w stronę ciemnego przejścia
 		door.set_glow(false)
@@ -466,6 +693,9 @@ func _talk(npc: Node3D) -> void:
 	GameState.examined[key] = true
 	var tl := str(npc.get_meta("npc_timeline"))
 	if tl != "":
+		_tc_on = true                   # kamera od razu na rozmówcę (Draculaura staje obok)
+		_tc_target = npc
+		_bring_companion()
 		Flow.play(tl, again_label if again else "")
 
 
@@ -508,59 +738,63 @@ const NPC_TINT := Color(0.86, 0.82, 0.94)
 func _build_npcs() -> void:
 	# samodzielny korytarz (np. akademik) bierze postacie z story_cast.gd po swoim room_id
 	if npcs.is_empty() and not segment_mode:
-		npcs.assign(STORY_CAST.CAST.get(room_id, []))
+		npcs.assign(STORY_CAST.for_room(room_id))
 	for e in npcs:
-		var who: String = e.get("who", "")
-		var tex := STORY_CAST.texture(who)
-		if tex == null:
-			continue
-		var fig := STORY_CAST.figure_rect(tex)
-		var h: float = float(STORY_CAST.HEIGHTS.get(who, 1.75)) * float(e.get("scale", 1.0))
-		var ps := h / maxf(fig.size.y, 1.0)
-		var root := Node3D.new()
-		root.name = "npc_" + who
-		root.position = Vector3(float(e.get("x", 0.0)), 0.0, float(e.get("z", -5.0)))
-		root.set_meta("npc_who", who)
-		root.set_meta("npc_room", room_id)
-		root.set_meta("npc_timeline", e.get("timeline", ""))
-		root.set_meta("npc_again", e.get("again", "again"))
-		root.set_meta("npc_if", e.get("show_if", ""))
-		add_child(root)
-		var spr := Sprite3D.new()
-		spr.name = "Sprite"
-		spr.texture = tex
-		spr.pixel_size = ps
-		spr.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-		spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-		spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		spr.modulate = NPC_TINT
-		spr.offset = Vector2(tex.get_width() / 2.0 - (fig.position.x + fig.size.x / 2.0), 0.0)
-		spr.position.y = (tex.get_height() / 2.0 - float(fig.end.y)) * -ps
-		root.add_child(spr)
-		# miękki cień pod stopami
-		var sh := MeshInstance3D.new()
-		var q := PlaneMesh.new()
-		q.size = Vector2(0.9, 0.45)
-		sh.mesh = q
-		var sm := StandardMaterial3D.new()
-		sm.albedo_texture = RoomNpc._contact_texture(0.8)
-		sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		sh.material_override = sm
-		sh.position.y = 0.012
-		root.add_child(sh)
-		var body := StaticBody3D.new()
-		body.set_meta("npc3d", root)
-		var cs := CollisionShape3D.new()
-		var box := BoxShape3D.new()
-		box.size = Vector3(0.7, h, 0.5)
-		cs.shape = box
-		cs.position.y = h / 2.0
-		body.add_child(cs)
-		root.add_child(body)
+		var n := _make_npc(e)
+		if n:
+			add_child(n)
 	_refresh_npcs()
 	if not npcs.is_empty() and not Dialogic.VAR.variable_changed.is_connected(_on_npc_vars):
 		Dialogic.VAR.variable_changed.connect(_on_npc_vars)
+
+
+## Jedna postać stojąca w korytarzu (wpis z story_cast.gd).
+func _make_npc(e: Dictionary) -> Node3D:
+	var who: String = e.get("who", "")
+	var tex := STORY_CAST.stage_texture(who, str(e.get("pose", "")))
+	if tex == null:
+		return null
+	var h: float = float(STORY_CAST.HEIGHTS.get(who, 1.75)) * float(e.get("scale", 1.0))
+	var root := Node3D.new()
+	root.name = "npc_" + who
+	root.position = Vector3(float(e.get("x", 0.0)), 0.0, float(e.get("z", -5.0)))
+	root.set_meta("npc_who", who)
+	root.add_to_group("story_npc")
+	root.set_meta("npc_room", room_id)
+	root.set_meta("npc_timeline", e.get("timeline", ""))
+	root.set_meta("npc_again", e.get("again", "again"))
+	root.set_meta("npc_if", e.get("show_if", ""))
+	root.set_meta("npc_h", h)
+	var spr := Sprite3D.new()
+	spr.name = "Sprite"
+	spr.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	spr.modulate = NPC_TINT
+	root.add_child(spr)
+	_set_npc_texture(root, tex)
+	# miękki cień pod stopami
+	var sh := MeshInstance3D.new()
+	var q := PlaneMesh.new()
+	q.size = Vector2(0.9, 0.45)
+	sh.mesh = q
+	var sm := StandardMaterial3D.new()
+	sm.albedo_texture = RoomNpc._contact_texture(0.8)
+	sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sh.material_override = sm
+	sh.position.y = 0.012
+	root.add_child(sh)
+	var body := StaticBody3D.new()
+	body.set_meta("npc3d", root)
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.7, h, 0.5)
+	cs.shape = box
+	cs.position.y = h / 2.0
+	body.add_child(cs)
+	root.add_child(body)
+	return root
 
 
 func _on_npc_vars(_info: Dictionary) -> void:
@@ -570,7 +804,7 @@ func _on_npc_vars(_info: Dictionary) -> void:
 func _refresh_npcs() -> void:
 	for n in get_children():
 		if n.has_meta("npc_who"):
-			var on := GameState.check(str(n.get_meta("npc_if")))
+			var on := GameState.cast_visible(str(n.get_meta("npc_if")))
 			n.visible = on
 			for b in n.get_children():
 				if b is StaticBody3D:
@@ -780,7 +1014,7 @@ func _build_pillars_and_lights() -> void:
 			_box(Vector3(0.92, 0.4, 0.92), Vector3(x, 0.32, z), stone, false)
 			_box(Vector3(0.92, 0.22, 0.92), Vector3(x, wall_height - 0.38, z), stone, false)
 			_box(Vector3(1.05, 0.16, 1.05), Vector3(x, wall_height - 0.19, z), stone, false)
-			if (i + int(side > 0)) % 2 == 0:
+			if false and (i + int(side > 0)) % 2 == 0:   # nietoperze na kolumnach wyłączone
 				var b := MeshInstance3D.new()
 				var q := QuadMesh.new()
 				q.size = Vector2(0.62, 0.62)

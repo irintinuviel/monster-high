@@ -1,9 +1,9 @@
 extends RefCounted
-## Serce przyjaźni z Report Card: 6 kawałków z poszarpanymi brzegami.
+## Serce przyjaźni z Report Card: 5 kawałków z poszarpanymi brzegami.
 ## Używają go: karta ucznia (game/ui/report_card.gd) i plansza zdobycia fragmentu
 ## (game/ui/friendship_fragment.gd).
 
-const MAX_LEVEL := 6
+const MAX_LEVEL := 5
 const PINK := Color("#ff2e8b")
 
 
@@ -18,7 +18,7 @@ static func heart_points(scale: float) -> PackedVector2Array:
 
 
 ## Rysuje serce na ci (środek w (0,0)), s = skala (4.1 = serce z Report Card).
-## lv kawałków jest wypełnionych; kawałek nr fresh (0..5) dostaje świeży błysk o sile glow (0..1).
+## lv kawałków jest wypełnionych; kawałek nr fresh (0..4) dostaje świeży błysk o sile glow (0..1).
 static func paint(ci: CanvasItem, lv: int, s: float, fresh := -1, glow := 0.0) -> void:
 	var n := MAX_LEVEL
 	var heart := heart_points(s)

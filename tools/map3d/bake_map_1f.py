@@ -31,11 +31,11 @@ HALLS = [("hall_west", "West Hallway", (804, 689, 953, 1365)), ("hall_north", "N
          ("hall_east", "East Hallway", (1128, 689, 1278, 1365)), ("hall_south", "South Hallway", (1278, 1215, 1536, 1365)),
          ("dorms", "Dorm Hallway", (177, 989, 804, 1140))]
 ROOMS = [("entrance", "entrance hall", "", (720, 1365, 1387, 1765)), ("library", "library", "", (574, 1217, 804, 1365)),
-         ("projector_room", "projector room", "history class", (953, 1005, 1128, 1365)),
-         ("creepateria", "creepateria", "", (953, 762, 1128, 1005)), ("toilets", "girls' toilets", "", (499, 516, 734, 750)),
+         ("projector_room", "projector room", "history class", (953, 1110, 1128, 1365)),
+         ("creepateria", "creepateria", "", (953, 850, 1128, 1110)), ("toilets", "girls' toilets", "", (499, 516, 734, 750)),
          ("casketball_court", "casketball court", "", (841, 315, 1084, 559)), ("locker_room", "locker room", "", (1084, 315, 1328, 559)),
          ("aula", "aula", "", (1278, 979, 1536, 1215)), ("biteology", "biteology", "", (1387, 1365, 1536, 1601)),
-         ("school_shop", "school shop", "", (1536, 1163, 1748, 1425)), ("kitchen", "kitchen", "", (953, 689, 1128, 762)),
+         ("school_shop", "school shop", "", (1536, 1163, 1748, 1425)), ("kitchen", "kitchen", "", (953, 689, 1128, 850)),
          ("backstage", "backstage", "", (1278, 735, 1536, 979)), ("bathrooms", "bathrooms", "", (1298, 143, 1565, 315)),
          ("pool", "pool", "", (1328, 315, 1565, 559)), ("boys_toilets", "boys' toilets", "", (1278, 559, 1565, 735)),
          ("@1", "2F", "", (734, 1140, 804, 1217)), ("@3", "B", "", (1278, 979, 1348, 1108))]
@@ -45,8 +45,8 @@ DORMS = [("Toralei Scarah Operetta Jackson Ghoulia Draculaura Cleo Clawd", 912, 
 # (przejście locker room - pool, oś 1328, jest dodane: nie ma go na plan_1f.png;
 # ściana w projector room na y 1292 jest na planie przez pomyłkę i jest pominięta)
 DOORS = [("h", 315, 1425, 1474, -1), ("v", 1084, 412, 462, -1), ("v", 1328, 412, 462, -1), ("h", 559, 981, 1030, -1), ("h", 559, 1138, 1187, -1),
-         ("v", 734, 599, 648, -1), ("v", 1278, 599, 648, 1), ("h", 762, 1016, 1065, -1), ("v", 953, 858, 908, 1),
-         ("v", 953, 1124, 1173, 1), ("v", 1128, 1124, 1173, -1), ("v", 804, 1246, 1295, -1), ("h", 1365, 852, 901, 1),
+         ("v", 734, 599, 648, -1), ("v", 1278, 599, 648, 1), ("h", 850, 1016, 1065, -1), ("v", 953, 858, 908, 1),
+         ("v", 953, 1124, 1173, 1), ("v", 804, 1246, 1295, -1), ("h", 1365, 852, 901, 1),
          ("h", 1365, 1285, 1333, 1), ("h", 1365, 1437, 1486, 1), ("h", 1215, 1437, 1486, -1), ("h", 979, 1437, 1486, 1),
          ("v", 1536, 1272, 1321, 1), ("v", 804, 1145, 1186, 0), ("v", 1278, 1035, 1102, 0)]
 

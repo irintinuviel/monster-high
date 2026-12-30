@@ -1,5 +1,6 @@
 The next morning...
 [signal arg="room bathrooms"]
+set {ch1.scena} = "ch1_02_bathrooms"
 join Clawdeen (angry) center
 [voice path="res://audio/voice/CLD/CLD_SHOCK.wav" bus="Voice"]
 Clawdeen (angry): Lagoona?! Lagoona, wake up! What the...

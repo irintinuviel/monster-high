@@ -1,15 +1,17 @@
-## Wolny czas: Jackson. Kolejność (game/autoload/flow.gd, Flow.hang_out):
-##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
-##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
-##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
-##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
-##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
-##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+# ## Wolny czas: Jackson. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+# ##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+# ##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+# ##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+# ##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+# ##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+# ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
 if {ch1.ft1} == true:
+	[voice path="res://audio/voice/JAC/JAC_SO_HEY.wav" volume="0.0" bus="Voice"]
 	Jackson (nervous): Is there music anywhere? No? Then hi.
 else:
+	[voice path="res://audio/voice/JAC/JAC_HI_FRANKIE.wav" volume="0.0" bus="Voice"]
 	Jackson (nervous): Oh! Frankie. Hi. Did you... want something? Not that you have to want something.
 	Jackson (nervous): I keep checking the windows. Still boarded up. I don't know why I expected anything different.
 Should I spend time with Jackson?
@@ -27,7 +29,7 @@ I spent some time with Jackson.
 "Want to see something cool? If you mix these two... wait, not those two. Not those two!" said Jackson.
 Nothing exploded. That was apparently a first.
 I feel like we grew a little closer together.
-[background arg="" fade="0.6"]
+[background fade="0.6"]
 [end_timeline]
 label gift_ask
 join Jackson (neutral) center
@@ -46,24 +48,24 @@ Jackson (nervous): Nobody ever... I mean. Thank you, Frankie. Really.
 [end_timeline]
 label like
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/JAC/JAC_THANKS_UM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/JAC/JAC_AWESOME.wav" volume="0.0" bus="Voice"]
 Jackson (shy): That's really nice. Thank you.
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/JAC/JAC_OKAY.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/JAC/JAC_THANKS_UM.wav" volume="0.0" bus="Voice"]
 Jackson (nervous): Oh! For me? Um, thanks.
 [end_timeline]
 label dislike
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/JAC/JAC_UGH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/JAC/JAC_DISAPPOINTED_AW_MAN.wav" volume="0.0" bus="Voice"]
 Jackson (nervous): Ah, um. That's... I'm not really... sorry.
 Jackson (self_deprecating): I'm gonna go sit in a corner and be awkward by myself. It's a talent.
 leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/JAC/JAC_MUSIC_OHNO.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/JAC/JAC_HOW_CAN_YOU.wav" volume="0.0" bus="Voice"]
 Jackson (scared): {nervous}N-no, no, no. Please don't play that. Please. Not here.
 Jackson (accusing): You don't understand what happens! Just... take it away. Please.
 leave --All--
@@ -76,22 +78,21 @@ Frankie: I sort of guessed.
 [voice path="res://audio/voice/JAC/JAC_EMBARASSED.wav" volume="0.0" bus="Voice"]
 Jackson (shy): Clawdeen's asked me nine times what I am. I don't really belong here, you know. Everyone's a something. I'm a boy with a library card.
 Frankie: Maybe you're something too, and nobody's told you yet.
-[voice path="res://audio/voice/JAC/JAC_HEY_UM.wav" volume="0.0" bus="Voice"]
 Jackson (nervous): There's something on my mum's side. Something a bit... warm. It skipped me. Mostly.
 [voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
 Frankie: What's in the notebook?
 [voice path="res://audio/voice/JAC/JAC_WELL....wav" volume="0.0" bus="Voice"]
 Jackson (nervous): A diary! Of times! I write down where I am every hour. It's just a hobby. Some people do stamps.
-# [UI: close-up of the open page. A tidy column of hours in blue ink. Across two empty lines, in huge orange letters: "RELAX SPECS".]
+ A tidy column of hours in blue ink. Across two empty lines, in huge orange letters\: "RELAX SPECS".
 Frankie: That's not your handwriting.
 [voice path="res://audio/voice/JAC/JAC_PANIC.wav" volume="0.0" bus="Voice"]
 Jackson (scared): No. It isn't, is it?
 Jackson (confused): ...It's a funny thing to be scared of. Half past nine.
 Frankie: Can I write something in it, too?
-# [She takes the pen. UI: "Talked to Frankie. It was nice."]
+I take the pen. "Talked to Frankie. It was nice."
 [voice path="res://audio/voice/JAC/JAC_THANKS_UM.wav" volume="0.0" bus="Voice"]
 Jackson (shy): That's the first thing in there that isn't by me.
-# [Pause. He looks at the orange letters.]
+He looks at the orange letters.
 Jackson (nervous): ...The second.
 leave --All--
 [end_timeline]
@@ -101,7 +102,8 @@ label talk2
 Jackson (self_deprecating): I've had this library card since I was five. It's the only card I've got that says something nice about me.
 Frankie: It says that you owe them money.
 [voice path="res://audio/voice/JAC/JAC_PANICKING_I_I.wav" volume="0.0" bus="Voice"]
-Jackson (nervous): That's a mistake! It's for fourteen books that I've never borrowed. "Loud and Louder." "How to Fill a Dance Floor." "Drums: Why Not?"
+Jackson (nervous): That's a mistake! It's for fourteen books that I've never borrowed.
+Jackson (nervous): "Loud and Louder." "How to Fill a Dance Floor." "Drums\: Why Not?"
 [voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: Did you tell the librarian?
 Jackson (confused): She said that I was very charming when I took them out. Me. She said that I kissed her hand.
@@ -119,7 +121,7 @@ Jackson (self_deprecating): I've never got that far. There's a beat, and I think
 Frankie: I could tell you how one ends.
 Jackson (shy): ...Could you? Just talking. Not a tune.
 Frankie: She walks all the way home. And the light's still on.
-# [Pause.]
+[wait time="1.0"]
 Jackson (shy): That's how it ends? ...That's so much better than a car park.
 Frankie: There's another one, about a boy at a station. The train comes in, and she isn't on it.
 Jackson (nervous): Is that the end?
@@ -138,24 +140,23 @@ Jackson (shy): And she looked so happy on those mornings, Frankie. As if she'd h
 Frankie: Did you ever stay up, to see who it was?
 Jackson (self_deprecating): Once. I put a chair against the door, and I made very strong tea. I woke up in the garden. There was a note stuck to my forehead.
 Frankie: What did it say?
-[voice path="res://audio/voice/JAC/JAC_HUUUH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/JAC/JAC_UGH.wav" volume="0.0" bus="Voice"]
 Jackson (scared): "Nice try."
 leave --All--
 [end_timeline]
 label talk5
 # Event 5. Dear Whoever (from Chapter 2)
-# [UI: close-up of a note in blue ink. "Dear whoever. If I fall over, please take my glasses off first. They were expensive. Many thanks, J. Jekyll."]
-Frankie: Do you leave these everywhere?
-[voice path="res://audio/voice/JAC/JAC_UGH.wav" volume="0.0" bus="Voice"]
+A note in blue ink. "Dear whoever. If I fall over, please take my glasses off first. They were expensive. Many thanks, J. Jekyll."
+[voice path="res://audio/voice/JAC/JAC_STUPID_HUH.wav" volume="0.0" bus="Voice"]
 Jackson (self_deprecating): Just in my pocket. In case somebody finds me. It seemed polite.
 Frankie: And does it work?
 Jackson (confused): That's the thing. I used to wake up with them bent, or on a lamp post. And now they're always next to my bed. Folded. On a clean hankie.
 Jackson (shy): I don't know who does it. But somebody's being really careful with me.
 Frankie: You could say thank you. In the next note.
-# [JACKSON thinks about it. He takes out his pen. UI: "P.S. Thank you. Are you eating properly?"]
+He thinks about it. He takes out his pen. "P.S. Thank you. Are you eating properly?"
 Jackson (nervous): Is that silly?
 Frankie: No. That's manners.
-# [He turns the note over. On the back, in orange: "NO PROB, SPECS".]
+He turns the note over. On the back, in orange\: "NO PROB, SPECS".
 leave --All--
 [end_timeline]
 label talk

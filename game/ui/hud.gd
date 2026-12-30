@@ -402,6 +402,8 @@ func _is_talking() -> bool:
 	var scene := get_tree().current_scene
 	if scene and scene.has_method("trial_command"):
 		return false
+	if Flow.asking():
+		return false
 	return not Dialogic.Portraits.portraits.is_empty()
 
 
@@ -1360,6 +1362,13 @@ func cg_on() -> bool:
 	return _cg_on
 
 
+## Ilustracja z postaciami na obrazku (nie sama czerń): wtedy bez sprite'ów Dialogic.
+func cg_picture() -> bool:
+	return _cg_on and not _cg_black
+
+var _cg_black := false
+
+
 func set_chapter_title(title: String, subtitle := "") -> void:
 	_last_chapter = title
 	_last_chapter_sub = subtitle
@@ -1896,6 +1905,7 @@ func _check_textbox() -> void:
 ## nawet jeśli w tym czasie leci dialog.
 func _on_background_changed(info: Dictionary) -> void:
 	_cg_on = str(info.get("scene", "")) != "" or str(info.get("argument", "")) != ""
+	_cg_black = str(info.get("argument", "")).ends_with("/black.png")
 	_update_bar()
 	_update_frame_parts()        # na ilustracji bez tabliczki rozdziału i głośnika z piosenką
 

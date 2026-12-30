@@ -62,6 +62,15 @@
 "scale": 1,
 "scene": ""
 },
+"frogs": {
+"export_overrides": {
+"image": "\"res://art/sprites_half/LAG/LAG_09_frogs.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "moved": {
 "export_overrides": {
 "image": "\"res://art/sprites_half/LAG/LAG_08_moved.png\""

@@ -1,6 +1,6 @@
 # Scene 6. Movie Night
 [signal arg="room projector_room"]
-[signal arg="music stop"]
+set {ch1.scena} = "ch1_movie_projector_room"
 [wait time="0.8"]
 The History classroom. Old desks in three rows. On the wall there's a map of a country that somebody's crossed out.
 A white sheet is pinned over the blackboard, and in front of it stands a projector.
@@ -9,82 +9,76 @@ Deuce is kneeling in front of a cupboard full of film cans. Ghoulia, Clawd, Tora
 Toralei (arms_crossed): You're late. We've started being bored without you.
 leave --All--
 Frankie: I only looked in at the pool. They're having a really nice time.
-[voice path="res://audio/voice/HEA/HEA_AW_NO.wav" volume="0.0" bus="Voice"]
-Heath (hesitant): There's dip.
+[voice path="res://audio/voice/HEA/HEA_AW_YEAH.wav" volume="0.0" bus="Voice"]
+Heath (neutral): There's dip.
 leave --All--
 If nobody talks, you can hear them from here. Somebody shrieks, and somebody laughs.
 I kneel down next to Deuce.
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
 Frankie: Okay, let's see. "Four Weddings and a Full Moon."
-[voice path="res://audio/voice/TOR/TOR_SO.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/TOR/TOR_NO.wav" volume="0.0" bus="Voice"]
 Toralei (neutral): No.
 leave --All--
-[voice path="res://audio/voice/DEU/DEU_OKAY_SO.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): "Twelve Angry Mermen."
 leave --All--
-[voice path="res://audio/voice/CWD/CWD_RIGHT_QUESTION.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_HUH.wav" volume="0.0" bus="Voice"]
 Clawd (neutral): Is it about rowing?
 leave --All--
 [voice path="res://audio/voice/DEU/DEU_WELL....wav" volume="0.0" bus="Voice"]
 Deuce (neutral): It's about twelve angry mermen.
 leave --All--
-[voice path="res://audio/voice/HEA/HEA_SO_COOL.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
 Heath (excited): Ooh, ooh, that one! "The Fang and the Furriest"!
 leave --All--
 Frankie: It's three hours long. And there's a seven on it.
 [voice path="res://audio/voice/GHO/GHO_DISAPPOINTED.wav" volume="0.0" bus="Voice"]
 Ghoulia (sleepy): "How to Boil an Egg\: The Director's Cut."
 leave --All--
-[voice path="res://audio/voice/ABB/ABB_THIS_I_WOULD_LIKE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/ABB/ABB_HAH.wav" volume="0.0" bus="Voice"]
 Abbey (chin): This I would watch.
 leave --All--
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
 Frankie: "Do Not Open Until Summer." "Untitled Rabbit Project." "My Dinner With a Slightly Different Rabbit." Who bought these?
 [voice path="res://audio/voice/OPE/OPE_UGHH.wav" volume="0.0" bus="Voice"]
-Operetta (horns): "Wuthering Bites." Seen it. Everybody dies and nobody sings.
+Operetta (hair): "Wuthering Bites." Seen it. Everybody dies and nobody sings.
 leave --All--
-[voice path="res://audio/voice/CWD/CWD_COME_ON!.wav" volume="0.0" bus="Voice"]
-Clawd (shout): {surprise}"Casketball\: The Movie\: The Rules"! YES!
+[voice path="res://audio/voice/CWD/CWD_NICE.wav" volume="0.0" bus="Voice"]
+Clawd (thumbs_up): {surprise}"Casketball\: The Movie\: The Rules"! YES!
 leave --All--
 [voice path="res://audio/voice/TOR/TOR_SHEEESH.wav" volume="0.0" bus="Voice"]
 Toralei (arms_crossed): No.
 leave --All--
-[voice path="res://audio/voice/GHO/GHO_AGREE.wav" volume="0.0" bus="Voice"]
 Ghoulia (neutral): "The Invisible Man\: Lost Footage." It's ninety minutes of an empty chair. The critics were divided.
 leave --All--
 Frankie: There's one more right at the back. It's not even dusty. The label's handwritten. **"The Last Row."**
-[voice path="res://audio/voice/TOR/TOR_HUH.wav" volume="0.0" bus="Voice"]
 Toralei (neutral): How long?
 Frankie: Nineteen minutes.
 [voice path="res://audio/voice/TOR/TOR_OKAY_AMUSED.wav" volume="0.0" bus="Voice"]
 Toralei (smirk): Masterpiece. Put it on.
 leave --All--
+[signal arg="music stop"]
 I hand the reel to Deuce. Ghoulia threads the projector without looking, then frowns at her own hands.
 The lights go down. {p 0.4}Whirr.
 It's a silent film. Black and white, all scratches. And over the top, an organ, very low.
-[voice path="res://audio/voice/JAC/JAC_PANICKING_I_I.wav" volume="0.0" bus="Voice"]
+[signal arg="music res://audio/music/2-03.-Finding-Peace-Party.mp3"]
+[voice path="res://audio/voice/JAC/JAC_MUSIC_OHNO.wav" volume="0.0" bus="Voice"]
 Jackson (scared): {shake}There's MUSIC?!
 leave --All--
-[voice path="res://audio/voice/DEU/DEU_HM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_DUDE.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): It's a silent movie, dude. They kind of all have music.
 leave --All--
-[voice path="res://audio/voice/JAC/JAC_ENTHUSIASTIC_YES.wav" volume="0.0" bus="Voice"]
-Jackson (nervous): Right! Yes! Of course they do! It's just that I've remembered I left my homework in the oven!
-leave --All--
-[voice path="res://audio/voice/HEA/HEA_IKNOW.wav" volume="0.0" bus="Voice"]
-Heath (neutral): We haven't had any homework.
-leave --All--
-[voice path="res://audio/voice/JAC/JAC_PANIC.wav" volume="0.0" bus="Voice"]
-Jackson (scared): {shake 0.6}THAT'S WHY IT'S SO IMPORTANT!
+Jackson (nervous): Right! Yes! Of course they do! It's just that I've something else to to.
+Jackson (nervous): Something... um... important!
 leave --All--
 Jackson runs out with both hands over his ears. The door bangs.
 [voice path="res://audio/voice/HEA/HEA_HUH.wav" volume="0.0" bus="Voice"]
 Heath (neutral): ...Huh. What a weird guy. You know, he looks kinda like my cousin. If somebody ironed my cousin.
 leave --All--
+[signal arg="music stop"]
 Heath laughs. But he watches the door for a long time after it closes.
 # Scene 7. CG: The Last Row
 [background arg="res://art/scenes/4_movie.png" fade="1.2"]
 [wait time="1.0"]
-[voice path="res://audio/voice/HEA/HEA_WHATSUP.wav" volume="0.0" bus="Voice"]
+[signal arg="music res://audio/music/1-03.-Rise-of-the-Ultimates.mp3"]
 Heath: So that's the hero. The guy with the moustache. No, wait, that's the guy with the moustache. No, that's a curtain.
 [voice path="res://audio/voice/CWD/CWD_DUDE.wav" volume="0.0" bus="Voice"]
 Clawd: Dude.
@@ -93,12 +87,13 @@ Operetta: Whoever's on that organ's playin' like there's somebody standin' behin
 Heath: I bet the butler did it. Is there a butler? There should be a butler.
 Clawd: Dude.
 On the screen there's a school. Students are walking into a dark room and sitting down. They're going to watch a film.
-[voice path="res://audio/voice/DEU/DEU_YEAH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_HM.wav" volume="0.0" bus="Voice"]
 Deuce: So it's a movie about people watching a movie.
+[voice path="res://audio/voice/TOR/TOR_DISAPPOINTED.wav" volume="0.0"]
 Toralei: And I didn't think it could get worse.
 A small snore.
-[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: Is Ghoulia asleep?
+[voice path="res://audio/voice/OPE/OPE_CHUCKLE.wav" volume="0.0"]
 Operetta: Went down like a piano, sugar. Four minutes in.
 In the film, one of the girls has fallen asleep on her desk too. {p 0.4}At least, I think that she's asleep.
 [voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
@@ -113,7 +108,6 @@ Deuce: Hey. The clock.
 [voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
 Frankie: What clock?
 [signal arg="clock"]
-[voice path="res://audio/voice/DEU/DEU_UH.wav" volume="0.0" bus="Voice"]
 Deuce: In the movie. On the wall, over their door. It's right.
 The clock in the film says {ch1.film_clock}. {p 0.4}It's exactly right. The minute hand moves while I'm looking at it.
 [background arg="res://art/scenes/4_movie.png" fade="0.4"]
@@ -121,19 +115,16 @@ The clock in the film says {ch1.film_clock}. {p 0.4}It's exactly right. The minu
 Operetta: I don't much care for this picture.
 [voice path="res://audio/voice/ABB/ABB_LISTEN.wav" volume="0.0" bus="Voice"]
 Abbey: Count them.
-[voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0"]
 Frankie: What?
-[voice path="res://audio/voice/ABB/ABB_LISTEN.wav" volume="0.0" bus="Voice"]
 Abbey: We are eight in this room. In film they are nine.
 One, two in the front. Three, four, five, six. A tall girl by herself at the back, with her arms crossed. {p 0.4}Eight... {p 0.4}seven, eight...
 [signal arg="sfx heartbeat"]
 And one in the chair behind her.
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
 Frankie: Abbey. Is there somebody behind you?
 [voice path="res://audio/voice/ABB/ABB_NO.wav" volume="0.0" bus="Voice"]
 Abbey: No.
 Frankie: Did you look?
-[voice path="res://audio/voice/ABB/ABB_SCARED.wav" volume="0.0" bus="Voice"]
 Abbey: I did not say I looked.
 Abbey turns round slowly. The chair behind her is empty.
 {shock}A wooden seat creaks and folds itself up, as if someone had just stood.
@@ -153,10 +144,9 @@ Not us. That's what's wrong with it. It's looking straight at the camera, and it
 [center]GOOD. THERE ARE FIVE MORE ACTS.[/center]
 Did someone say something? I had the strangest feeling that somebody very nearly answered.
 On the screen the girl gets up. We only see her back. She walks to the door of the little room. She takes something small out of her pocket.
-[voice path="res://audio/voice/OPE/OPE_WHATD_I_DO_QUESTION.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_YOURE_JOKING.wav" volume="0.0" bus="Voice"]
 Operetta: What's she got? A key?
-Frankie: A needle.
-She sews the door shut. Neat little stitches, from the inside. She's very good at it.
+She locks the door shut.
 [center]WHO LOCKED THE DOOR? THEY ASKED.[/center]
 [center]AND SHE ASKED IT LOUDEST OF ALL.[/center]
 {flash}{shake 1.4}My bolts spark. The picture bubbles brown in the middle and burns through. {p 0.3}Bang.
@@ -164,15 +154,14 @@ She sews the door shut. Neat little stitches, from the inside. She's very good a
 [signal arg="sfx fight_hit"]
 [wait time="1.0"]
 [background fade="0.6"]
-[voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
 Heath (scared): {shake}AAAAAAAAH!
 leave --All--
-[voice path="res://audio/voice/CWD/CWD_HOWL.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_SHOCKED.wav" volume="0.0" bus="Voice"]
 Clawd (shout): Everybody stay calm! WHO'S HOLDING MY HAND?
 leave --All--
 Deuce (neutral): Heath is.
 leave --All--
-[voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
 Heath (scared): Heath is!
 leave --All--
 Click. The lights come on. Abbey is standing by the door.
@@ -181,20 +170,19 @@ Frankie: I'm so sorry. I think I blew the bulb. I spark when I'm... when things 
 [voice path="res://audio/voice/GHO/GHO_SAD.wav" volume="0.0" bus="Voice"]
 Ghoulia (sleepy): Mm. Is it over? Did the egg boil?
 leave --All--
-[voice path="res://audio/voice/TOR/TOR_UGH_RAWR.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/TOR/TOR_HISS.mp3" volume="0.0" bus="Voice"]
 Toralei (gritted): It's a prank. It's Monstromi and a camera and some extras. I've seen better in a shop window.
 leave --All--
 Her tail is the size of a feather duster.
 [voice path="res://audio/voice/DEU/DEU_GUYS.wav" volume="0.0" bus="Voice"]
 Deuce (serious): Guys. Look at the reel.
 Deuce holds the film strip up to the light.
-[voice path="res://audio/voice/DEU/DEU_GUYS.wav" volume="0.0" bus="Voice"]
 Deuce (serious): {shock}There's nothing on it. It's clear. All the way through.
 leave --All--
 [voice path="res://audio/voice/ABB/ABB_CONFUSED.wav" volume="0.0" bus="Voice"]
 Abbey (chin): Then what did we watch?
 leave --All--
-[voice path="res://audio/voice/OPE/OPE_IM_SERIOUS.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_YOU_KNOW_WHAT_AM_SAYIN.wav" volume="0.0" bus="Voice"]
 Operetta (determined): Wrong question, snowflake. I'd wanna know what was watchin' us.
 leave --All--
 On the inside of the lid somebody has written the credits by hand. "Written and directed by."
@@ -206,18 +194,18 @@ leave --All--
 Toralei (smirk): Perfect. One victim and one suspect. That'll save time.
 leave --All--
 [signal arg="room entrance"]
+set {ch1.scena} = "ch1_movie_entrance"
 [wait time="0.6"]
 Four ghouls in towels come round the corner, dripping and out of breath. Draculaura, Clawdeen, Lagoona and Scarah.
-[voice path="res://audio/voice/DRA/DRA_OOH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DRA/DRA_GREET.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): How was the movie?!
 leave --All--
-[voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_PHEW.wav" volume="0.0" bus="Voice"]
 Heath (scared): {shake 0.6}It LOOKED at us!
 leave --All--
 [voice path="res://audio/voice/CLD/CLD_SMIRK_HA.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): So... good?
 leave --All--
-[voice path="res://audio/voice/ABB/ABB_HAH.wav" volume="0.0" bus="Voice"]
 Abbey (neutral): Two stars. One is for chair.
 leave --All--
 They smell of chlorine and they're still laughing. Nobody tells them what she means about the chair.

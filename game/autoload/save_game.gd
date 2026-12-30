@@ -111,6 +111,8 @@ func save(slot: int) -> bool:
 			"backlog": GameState.backlog.duplicate(),
 			"explore_next": Flow.explore_next,
 			"explore_vars": Flow.explore_vars,
+			"explore_leave": Flow.explore_leave,
+			"explore_leave_room": Flow.explore_leave_room,
 			"arrive_room": Flow.arrive_room,
 			"arrive_next": Flow.arrive_next,
 			"chapter": Hud.get_chapter(),
@@ -176,6 +178,8 @@ func load_slot(slot: int) -> bool:
 	GameState.backlog = game.get("backlog", []).duplicate()
 	Flow.explore_next = game.get("explore_next", "")
 	Flow.explore_vars = game.get("explore_vars", PackedStringArray())
+	Flow.explore_leave = game.get("explore_leave", false)
+	Flow.explore_leave_room = game.get("explore_leave_room", "")
 	Flow.arrive_room = String(game.get("arrive_room", ""))
 	Flow.arrive_next = String(game.get("arrive_next", ""))
 	Hud.set_chapter(game.get("chapter", "01"))

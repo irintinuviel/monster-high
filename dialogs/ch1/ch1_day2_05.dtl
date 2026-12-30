@@ -1,5 +1,6 @@
 # Scene 14. The Worst Actors in the World
 [signal arg="room creepateria"]
+set {ch1.scena} = "ch1_day2_05_creepateria"
 [background fade="1.0"]
 [signal arg="music res://audio/music/1-16.-Living-in-a-Lazy-Parallel-World.mp3"]
 # [Creepateria, dinner. BGM: tiptoe spy theme. A note is passed round under the tables. Each student reads it, nods too hard, and passes it on.]
@@ -61,12 +62,14 @@ leave --All--
 [wait time="0.8"]
 # Scene 15. A Better Mousetrap
 [signal arg="room kitchen"]
+set {ch1.scena} = "ch1_day2_05_kitchen"
 [signal arg="time night"]
 [background fade="1.0"]
 [signal arg="music res://audio/music/2-03.-Finding-Peace-Party.mp3"]
 # [Kitchen, nine in the evening. DEUCE, CLAWD and ROCHELLE are carrying crates out of the cold store. The cooling is switched off and the steel door is propped open. GHOULIA directs with a pencil.]
 [voice path="res://audio/voice/DEU/DEU_UH.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): Milk goes there. Fish goes there, on the ice, Heath, not near you. Juice up on the shelf by the window.
+[voice path="res://audio/voice/DEU/DEU_WOOW.wav" volume="0.0" bus="Voice"]
 Deuce (cool): Whoa, Rochelle. That's, like, four crates.
 leave --All--
 [voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
@@ -197,26 +200,28 @@ leave --All--
 [wait time="0.8"]
 # Scene 16. The Empty House
 [signal arg="room aula"]
+set {ch1.scena} = "ch1_day2_05_aula"
 [background fade="1.0"]
 [signal arg="music stop"]
 A little after ten. I'm on my way to bed. The stage is dark, but there's light underneath the curtain.
-[signal arg="sfx story_organ_key"]
+[signal arg="sfx story_twang"]
 [wait time="0.8"]
-[signal arg="sfx story_organ_key"]
+[signal arg="sfx story_twang"]
 [wait time="0.6"]
 Then somebody uses a bad word.
-# [The aula, a little after ten. FRANKIE is on her way to bed. The stage is dark, but there's light underneath the curtain. SFX: one organ key. Then the same one again. Then somebody uses a bad word.]
+# [The aula, a little after ten. FRANKIE is on her way to bed. The stage is dark, but there's light underneath the curtain. SFX: one guitar string. Then the same one again. Then somebody uses a bad word.]
 Operetta (neutral): If you're the mastermind, sugar, you're early. If you ain't, hold this.
 [signal arg="room backstage"]
-# [Backstage. Ropes, hatboxes, an old organ with its front off, and six tall mirrors on wheels. OPERETTA is lying underneath the organ. Only her boots are showing. A hand comes out and gives FRANKIE a spring.]
+set {ch1.scena} = "ch1_day2_05_backstage"
+# [Backstage. Ropes, hatboxes, and six tall mirrors on wheels. OPERETTA is sitting cross-legged on the floor with an old guitar in her lap. Its back is off, and she has a screwdriver between her teeth. Without looking up, she gives FRANKIE a tuning peg.]
 leave --All--
-[color=#9a8fb0][i]Ropes, hatboxes, an old organ with its front off, and six tall mirrors on wheels. Operetta is lying underneath the organ. Only her boots are showing. A hand comes out and gives Frankie a spring.[/i][/color]
+[color=#9a8fb0][i]Ropes, hatboxes, and six tall mirrors on wheels. Operetta is sitting cross-legged on the floor with an old guitar in her lap. Its back is off, and she has a screwdriver between her teeth. Without looking up, she gives Frankie a tuning peg.[/i][/color]
 leave --All--
-I hold the spring. It's nice to be useful.
+I hold the tuning peg. It's nice to be useful.
 [voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: What's wrong with it?
 [voice path="res://audio/voice/OPE/OPE_IM_TELLIN_YALL.wav" volume="0.0" bus="Voice"]
-Operetta (determined): Nothin'. That's what's wrong with it. It's a hundred years old, it's been standin' in a school full of monsters, and there ain't one mouse in it. Somebody's been lookin' after this. Regular.
+Operetta (determined): Nothin'. That's what's wrong with it. It's a hundred years old, it's been sittin' in a cupboard in a school full of monsters, and it's in tune. Fresh strings. Somebody's been lookin' after this. Regular.
 # [A hatbox sneezes.]
 leave --All--
 [color=#9a8fb0][i]A hatbox sneezes.[/i][/color]
@@ -306,10 +311,10 @@ Lagoona (kind): Right. I've got frogs. They get grumpy if I'm late. Night, all!
 leave --All--
 [voice path="res://audio/voice/OPE/OPE_FINE.wav" volume="0.0" bus="Voice"]
 Operetta (neutral): Tell the tenor to watch his breathin'.
-# [They drift off, one after the other. OPERETTA shuts the lid of the organ.]
+# [They drift off, one after the other. OPERETTA puts the back on the guitar.]
 [signal arg="music stop 3"]
 leave --All--
-[color=#9a8fb0][i]They drift off, one after the other. Operetta shuts the lid of the organ.[/i][/color]
+[color=#9a8fb0][i]They drift off, one after the other. Operetta screws the back onto the guitar.[/i][/color]
 Operetta (neutral): Best show I ever did. Nobody got hurt.
 leave --All--
 Frankie: Is that how you count?
@@ -317,19 +322,20 @@ Operetta (determined): It's the only way I count.
 # [FRANKIE is already at the curtain, holding on to the wall.]
 leave --All--
 [color=#9a8fb0][i]Frankie is already at the curtain, holding on to the wall.[/i][/color]
-Operetta (determined): Hey, Stein. That picture yesterday, with the organ. You ever hear that tune before?
+Operetta (determined): Hey, Stein. That picture yesterday. The music. You ever hear that tune before?
 leave --All--
 Frankie: No. Why?
 Operetta (determined): Me neither.
-# [She plays four bars, very quietly, with her eyes shut. It's the tune from "The Last Row". She doesn't get a single note wrong.]
-[signal arg="sfx story_organ"]
+# [She plays four bars on the guitar, very quietly, with her eyes shut. It's the tune from "The Last Row". She doesn't get a single note wrong.]
+[signal arg="sfx story_guitar_tune"]
 leave --All--
-[color=#9a8fb0][i]She plays four bars, very quietly, with her eyes shut. It's the tune from "The Last Row". She doesn't get a single note wrong.[/i][/color]
+[color=#9a8fb0][i]She plays four bars on the guitar, very quietly, with her eyes shut. It's the tune from "The Last Row". She doesn't get a single note wrong.[/i][/color]
 Operetta (determined): So who's been teachin' it to my hands?
 leave --All--
 It's only when she stops that I notice I've been humming along.
 # [Corridor. FRANKIE walks back to her room. The lights hum. As she passes Room 16, the light underneath the door goes out.]
 [signal arg="room dorms"]
+set {ch1.scena} = "ch1_day2_05_dorms"
 leave --All--
 [color=#9a8fb0][i]Frankie walks back to her room. The lights hum. As she passes Room 16, the light underneath the door goes out.[/i][/color]
 ...It was on. I'm sure it was on.

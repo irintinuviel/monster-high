@@ -40,6 +40,7 @@ Draculaura (nervous): Oh. Oh, they're shaped like little bats. That's... cute? {
 Frankie (thinking): You noticed all that just by sitting here?
 Abbey (neutral): Sitting is good for noticing. Talking is good for not noticing.
 Heath (dumb): Was that... about me?
+[voice path="res://audio/voice/ABB/ABB_YES.wav" volume="0.0" bus="Voice"]
 Abbey (neutral): Yes.
 Heath (hesitant): {sad}Okay. Fair.
 Frankie (determined): We're trying to find everyone. Do you want to come with us?

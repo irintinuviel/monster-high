@@ -1,18 +1,20 @@
-## Wolny czas: Rochelle. Kolejność (game/autoload/flow.gd, Flow.hang_out):
-##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
-##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
-##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
-##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
-##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
-##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+# ## Wolny czas: Rochelle. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+# ##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+# ##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+# ##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+# ##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+# ##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+# ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
 if {ch1.ft2} == true:
 	[voice path="res://audio/voice/ROC/ROC_HALT.wav" volume="0.0" bus="Voice"]
 	Rochelle (salute): Halt! This is a very important door.
 elif {ch1.ft1} == true:
+	[voice path="res://audio/voice/ROC/ROC_AH_IT_IS_YOU.wav" volume="0.0" bus="Voice"]
 	Rochelle (bow): Halt! {p 0.3}Ah. It is you. Continue.
 else:
+	[voice path="res://audio/voice/ROC/ROC_BONJOUR.wav" volume="0.0" bus="Voice"]
 	Rochelle (bow): Bonjour, Frankie! You look like someone who needs a friend. I am very good at being one.
 	Rochelle (worried): Since last night I have checked every door twice. All locked. It is very unsettling, mon amie.
 Should I spend time with Rochelle?
@@ -30,7 +32,7 @@ I spent some time with Rochelle.
 "And this rooftop is the most beautiful in all of Scaris. And this one. And this one," said Rochelle.
 She showed me every page of her guidebook. Every single page.
 I feel like we grew a little closer together.
-[background arg="" fade="0.6"]
+[background fade="0.6"]
 [end_timeline]
 label gift_ask
 join Rochelle (neutral) center
@@ -43,7 +45,7 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/ROC/ROC_OH_EXCITED.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/ROC/ROC_PERFECTION.wav" volume="0.0" bus="Voice"]
 Rochelle (moved): {surprise}Mon dieu! Frankie, this is magnifique!
 Rochelle (waterfall_tears): I am so moved, I could cry. In fact, I am crying. Gargoyle tears are very heavy.
 [end_timeline]
@@ -66,69 +68,72 @@ leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/ROC/ROC_FORBIDDEN.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/ROC/ROC_AH_TERRIBLE.wav" volume="0.0" bus="Voice"]
 Rochelle (shout): {angry}Non! Absolutely not! Gargoyles are made of stone, Frankie!
 Rochelle (worried): Do you know what happens to stone in water? It sinks! Straight to the bottom!
 leave --All--
 [end_timeline]
 label talk1
 # Event 1. The Watch
-[voice path="res://audio/voice/ROC/ROC_HMPH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/ROC/ROC_ALWAYS_VIGILANT.wav" volume="0.0" bus="Voice"]
 Rochelle (rule): A gargoyle sits on a roof for four hundred years. Rain, snow, pigeons. Do you know what she thinks about?
 Frankie: Pigeons?
-[voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/ROC/ROC_NO.wav" volume="0.0" bus="Voice"]
 Rochelle (neutral): The people under the roof. They never look up. That's how you know you're doing it well.
-Frankie: Doesn't it make you sad?
-Rochelle (neutral): There's a boy in Scaris. Garrott. He looks up. He writes to me each week. This week I can't answer, and he'll think that I was careless with him.
-[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
-Frankie: What does he say, when he looks up?
-[voice path="res://audio/voice/ROC/ROC_AH.wav" volume="0.0" bus="Voice"]
-Rochelle (neutral): "Good morning." Every day. To a piece of roof.
-Frankie: Do you say it back?
-Rochelle (rule): It is not permitted on duty.
-# [Pause.]
-Rochelle (neutral): I drop a small piece of gutter. He understands.
-# [DEUCE walks by, yawning, and pushes his sunglasses up to rub his eyes.]
-leave --All--
-[voice path="res://audio/voice/DEU/DEU_WHOA_WHOA.wav" volume="0.0" bus="Voice"]
-Deuce (defensive): WOAH! Rochelle! Sorry! Don't look, don't...
-leave --All--
-Rochelle (neutral): Good afternoon.
-leave --All--
-[voice path="res://audio/voice/DEU/DEU_I_JUST...wav" volume="0.0" bus="Voice"]
-Deuce (neck_rub): ...You're okay?
-leave --All--
-[voice path="res://audio/voice/ROC/ROC_HM_QUESTION.wav" volume="0.0" bus="Voice"]
-Rochelle (neutral): I'm already stone. What would you turn me into? More stone?
+Frankie: Doesn't it get lonely up there?
+Rochelle (moved): Not on my roof. Across the square there is another one, on the cathedral. Garrott. My boyfriend. One hundred and sixty years now.
+Frankie: He's a gargoyle too?
+Rochelle (rule): Naturally. I would not go out with a drainpipe.
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+Frankie: What do you talk about, if you're both on duty?
+Rochelle (neutral): "Good morning." Every day, from one roof to the other. For one hundred and sixty years.
+Frankie: Out loud?
+Rochelle (rule): Talking is not permitted on duty.
+[wait time="1.0"]
+Rochelle (neutral): I drop a small piece of gutter. He drops one back. We understand each other.
+Rochelle (worried): Tomorrow he will drop his piece, and nothing will come back from my roof. He will think that I was careless with him.
 leave --All--
 [end_timeline]
 label talk2
-# Event 2. Dear Chair
-Frankie: You can sit down, you know.
-Rochelle (neutral): I cannot. The last chair has not forgiven me.
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
-Frankie: You broke it?
-Rochelle (rule): I sat. It stopped. I have written to it.
-# [UI: close-up of a letter. "Dear Chair. You were a good chair. The fault was not yours."]
-Frankie: Do you write to all of them?
-Rochelle (neutral): Of course. The piano stool got a poem. We had been together for a week.
-Frankie: Do they ever write back?
-Rochelle (rule): They are chairs, Frankie.
-Frankie: What about the floor? You can't break a floor.
-# [ROCHELLE thinks about it. She sits down, very carefully, next to FRANKIE. Three seconds pass. SFX: a long, slow crack.]
-Rochelle (neutral): ...I will need more paper.
+# Event 2. Green, With a Little Grey
+[voice path="res://audio/voice/ROC/ROC_HM_QUESTION.wav" volume="0.0" bus="Voice"]
+Rochelle (rule): Frankie. A question. It is for a report.
+[voice path="res://audio/voice/FRA/FRA_OOOKAYYY.wav" volume="0.0" bus="Voice"]
+Frankie: Okay?
+Rochelle (neutral): What colour are Deuce's eyes?
+Frankie: Nobody knows. He never takes his glasses off.
+[voice path="res://audio/voice/ROC/ROC_HMPH.wav" volume="0.0" bus="Voice"]
+Rochelle (rule): He does. At ten minutes to five, in the kitchen, when he makes the bread.
+Rochelle (neutral): He thinks that nobody is there. I am there, on duty.
+[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
+Frankie: You've seen them?! But wouldn't you... oh. You're already stone.
+[voice path="res://audio/voice/ROC/ROC_CORRECT.wav" volume="0.0" bus="Voice"]
+Rochelle (rule): Correct. In this whole school I am the only one he cannot hurt. He does not know this yet.
+Frankie: So what colour are they?
+Rochelle (moved): Green. With a little grey, near the middle. Like rain on a roof.
+Frankie: Rochelle... do you like him?
+[voice path="res://audio/voice/ROC/ROC_OCH!.wav" volume="0.0" bus="Voice"]
+Rochelle (shout): It is not permitted! I have Garrott! One hundred and sixty years! This is a rule that I made myself!
+[wait time="1.0"]
+Rochelle (worried): Garrott says good morning to a roof. Deuce says good morning to me. Even with his glasses on, he looks at the place where my eyes are.
+Rochelle (worried): People do not do that. People look at a gargoyle's feet.
+[voice path="res://audio/voice/FRA/FRA_WELL.wav" volume="0.0" bus="Voice"]
+Frankie: You could tell him. That he can take his glasses off when you're there.
+Rochelle (neutral): Then he would look at me. Every morning.
+Rochelle (worried): And I would have to report it to Garrott. Every morning. I do not have that much paper.
 leave --All--
 [end_timeline]
 label talk3
 # Event 3. One Joke
 Rochelle (bow): I have been told that I am serious. So I have learned a joke.
-[voice path="res://audio/voice/FRA/FRA_HEY_WAIT.wav" volume="0.0" bus="Voice"]
 Frankie: Go on!
 Rochelle (rule): Why did the gargoyle cross the road?
 Frankie: I don't know! Why did the gargoyle cross the road?
 Rochelle (neutral): She did not. There was no crossing.
-# [FRANKIE laughs until one of her stitches goes.]
+[voice path="res://audio/voice/FRA/FRA_LAUGH.wav" volume="0.0" bus="Voice"]
+I laugh until one of my stitches goes.
 Rochelle (neutral): Wait. That was not the end. There is a second part, about the fine.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: There's a fine?!
 [voice path="res://audio/voice/ROC/ROC_YES.wav" volume="0.0" bus="Voice"]
 Rochelle (salute): Forty euros. Voilà.
@@ -143,41 +148,39 @@ label talk4
 Rochelle (neutral): There were fireworks in Scaris. Two hundred years ago. I had never seen them. I turned my head.
 Frankie: What did they look like?
 Rochelle (neutral): I do not remember. I remember the wall behind me. There was a boy who liked to climb on it. When I turned back, he was on the ground.
+[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
 Frankie: Was he...?
 Rochelle (neutral): A broken arm. It healed. He became a baker, he had nine grandchildren, he died in his bed at eighty-eight. I went to the funeral. I stood at the back.
-[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
 Frankie: So he was fine!
 Rochelle (rule): Yes. He was fine. It was between eight minutes past ten and nine minutes past ten.
 Frankie: Did he ever find out that you were sorry?
 Rochelle (neutral): Every morning there was a roll on that wall. For sixty years. For the pigeons, he said. I am certain that he did not like pigeons.
 Frankie: Maybe it was for you.
 Rochelle (rule): Gargoyles do not eat rolls.
-Rochelle (neutral): ...They were good rolls.
+Rochelle (moved): ...They were good rolls.
 She says it like an address. Like somewhere she still lives.
 leave --All--
 [end_timeline]
 label talk5
 # Event 5. No Incidents (from Chapter 2)
 Rochelle (neutral): I am writing to Garrott. For when there is post. He writes me four pages, with a rose drawn in the corner. Please check mine.
-# [UI: close-up of a letter. "Dear Garrott. The roof is well. No incidents. Rochelle."]
+"Dear Garrott. The roof is well. No incidents. Rochelle."
 Frankie: It's very... clear. What do you want to tell him?
-Rochelle (neutral): That every day at four I look at the gate, in case he walks through it. This is not possible, he is in Scaris and he is made of stone. I look anyway.
+Rochelle (neutral): That every day at four I look at the gate, in case he walks through it. This is not possible, he is in Scaris, but I look anyway.
 Frankie: Write that.
 [voice path="res://audio/voice/ROC/ROC_OCH!.wav" volume="0.0" bus="Voice"]
 Rochelle (shout): It is not relevant to the roof!
-[voice path="res://audio/voice/FRA/FRA_OMG.wav" volume="0.0" bus="Voice"]
 Frankie: It's the most relevant thing I've ever heard!
 Rochelle (neutral): If I write that I miss him, he will worry. If he worries, he will leave his post. If he leaves his post...
 Frankie: ...he'd come here?
-# [Pause.]
 [voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
-Rochelle (neutral): That would be very irresponsible of him.
-# [Beat. She writes something, slowly. She underlines it with a ruler.]
-# [UI: the letter. "The roof is well. I look for you at four o'clock. One incident."]
+Rochelle (worried): That would be very irresponsible of him.
+She writes something, slowly. She underlines it with a ruler.
+"The roof is well. I look for you at four o'clock. One incident."
 leave --All--
 [end_timeline]
 label talk
-[voice path="res://audio/voice/ROC/ROC_PARDON.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/ROC/ROC_MERCI.wav" volume="0.0" bus="Voice"]
 Rochelle (moved): Thanks for today, Frankie. Same time next time?
 leave --All--
 [end_timeline]

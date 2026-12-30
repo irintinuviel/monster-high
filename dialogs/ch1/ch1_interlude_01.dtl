@@ -1,10 +1,11 @@
 # Interlude 1. Everybody Listens for the Door
 set {ch1.ft1} = false
 [signal arg="room kitchen"]
+set {ch1.scena} = "ch1_interlude_01_kitchen"
 [wait time="0.6"]
 Seven in the evening. Something is bubbling on the stove, and something else is being chopped.
 Deuce is at the stove. Heath is holding a chilli like a microphone. I've been given a carrot.
-[voice path="res://audio/voice/DEU/DEU_CHUCKLE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_HEY.wav" volume="0.0" bus="Voice"]
 Deuce (feeding): Okay, team. Big pan. Rice, tomatoes, thyme. Nothing weird. Everybody eats something different, so it's got to be plain.
 leave --All--
 [voice path="res://audio/voice/HEA/HEA_AW_YEAH.wav" volume="0.0" bus="Voice"]
@@ -13,10 +14,9 @@ leave --All--
 [voice path="res://audio/voice/DEU/DEU_HOLDUP_ASEC.wav" volume="0.0" bus="Voice"]
 Deuce (serious): Heath, that's the chilli with a lock on the jar.
 leave --All--
-[voice path="res://audio/voice/HEA/HEA_YO_YO.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
 Heath (excited): The lock was warm! It came right off! It's a sign!
 Frankie: What happens if you eat it?
-[voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
 Heath (neutral): Only one way to find out!
 leave --All--
 Crunch. {p 0.6}Silence.
@@ -26,17 +26,17 @@ Frankie: How can you burn your mouth?!
 [voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
 Heath (fright): {shake 0.6}THAT'S WHAT I'D LIKE TO KNOW!
 leave --All--
-[voice path="res://audio/voice/DEU/DEU_I_JUST...wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_WHATEVERDUDE.wav" volume="0.0" bus="Voice"]
 Deuce (neck_rub): ...And that's why there's a lock. Frankie, how's the carrot?
 [voice path="res://audio/voice/FRA/FRA_YES_EXCITED.wav" volume="0.0" bus="Voice"]
 Frankie: It's done! I cut it really evenly!
-[voice path="res://audio/voice/DEU/DEU_DUDE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_WOOW.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): Whoa. Those are perfect. Those are, like, scary perfect.
 Frankie: There's a finger in there somewhere. It's mine. Don't serve it.
-[voice path="res://audio/voice/DEU/DEU_UH_OKAY.wav" volume="0.0" bus="Voice"]
 Deuce (serious): {surprise}...In which pan?
 leave --All--
 [signal arg="room creepateria"]
+set {ch1.scena} = "ch1_interlude_01_creepateria"
 [signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
 [wait time="0.6"]
 Fifteen of us round the long table. The pan is steaming. Nobody's eating.
@@ -45,10 +45,9 @@ Everybody's watching everybody else's fork.
 Toralei (smirk): Well? Somebody go first. Preferably somebody we can spare.
 leave --All--
 Every head turns to Heath.
-[voice path="res://audio/voice/HEA/HEA_CHECK_ME_OUT.wav" volume="0.0" bus="Voice"]
 Heath (flirt): Is it because I'm brave?
 He eats a spoonful. Everybody watches him chew. {p 0.6}Ten seconds go by.
-[voice path="res://audio/voice/HEA/HEA_SCORCHIN.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_CHECK_ME_OUT.wav" volume="0.0" bus="Voice"]
 Heath (excited): {surprise}I'm not dead!
 leave --All--
 [voice path="res://audio/voice/TOR/TOR_HUH.wav" volume="0.0" bus="Voice"]
@@ -59,11 +58,8 @@ Every time the pipes knock, or a chair creaks, fifteen heads go up at the same t
 [voice path="res://audio/voice/DRA/DRA_YEAH.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): Mine will be first. You'll see. He'll come under the door, all misty, and he'll be so embarrassing.
 leave --All--
-[voice path="res://audio/voice/CLD/CLD_EXCITED_HOWL.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_OH_COME_ON.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): No way. My mom's gonna come through the door.
-leave --All--
-[voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
-Rochelle (neutral): Then someone must open it. Doors are expensive.
 leave --All--
 [voice path="res://audio/voice/CLE/CLE_MY_MY.wav" volume="0.0" bus="Voice"]
 Cleo (elegant_smile): My father doesn't knock. He sends someone ahead to announce that he's about to knock.
@@ -83,7 +79,6 @@ leave --All--
 [voice path="res://audio/voice/ABB/ABB_HAH.wav" volume="0.0" bus="Voice"]
 Abbey (neutral): My people are eight days from here by yak.
 leave --All--
-[voice path="res://audio/voice/HEA/HEA_AM_I_RIGHT.wav" volume="0.0" bus="Voice"]
 Heath (neutral): So... when do they get here?
 leave --All--
 [voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
@@ -93,7 +88,7 @@ leave --All--
 [voice path="res://audio/voice/FRA/FRA_OH.wav" volume="0.0" bus="Voice"]
 Frankie: {surprise}Oh, that's mine! Thank you! I've been looking for it everywhere!
 Snap. It's back on.
-[voice path="res://audio/voice/CLE/CLE_FINE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_ANYWHOO.wav" volume="0.0" bus="Voice"]
 Cleo (neutral): I'm no longer hungry.
 leave --All--
 [signal arg="music stop"]
@@ -102,12 +97,13 @@ Everybody is on their feet. Chairs fall over. Draculaura is already halfway to t
 [voice path="res://audio/voice/DRA/DRA_EEE.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): {shake}DADDY!
 leave --All--
+set {ch1.scena} = "ch1_interlude_01_creepateria_knock"
 The door opens. {p 0.6}It's Rochelle, with a clipboard.
 [voice path="res://audio/voice/ROC/ROC_ALWAYS_VIGILANT.wav" volume="0.0" bus="Voice"]
 Rochelle (salute): Creepateria door, tested. It knocks correctly.
 Nobody says anything. Draculaura is still holding her arms out.
 [voice path="res://audio/voice/ROC/ROC_AH.wav" volume="0.0" bus="Voice"]
-Rochelle (neutral): ...I have done something wrong.
+Rochelle (moved): ...I have done something wrong.
 leave --All--
 [voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Toralei (scheming): Nobody had "gargoyle". The house wins.
@@ -163,4 +159,10 @@ leave --All--
 They leave one by one. I stay and help Deuce with the dishes.
 Fifteen plates, fifteen forks, fifteen knives. {p 0.5}We count the knives twice.
 [signal arg="music stop"]
-jump ch1_night_01/
+# Scene 8 (start): Frankie sama wraca z kuchni do akademika; Cleo czeka w drzwiach pokoju 5
+set {ch1.n1_spacer} = true
+[signal arg="time evening"]
+[signal arg="room kitchen"]
+set {ch1.scena} = "ch1_interlude_01_kitchen"
+[signal arg="music area"]
+[signal arg="toast Go back to your room in the dormitory."]

@@ -1,10 +1,10 @@
-## Wolny czas: Clawdeen. Kolejność (game/autoload/flow.gd, Flow.hang_out):
-##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
-##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
-##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
-##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
-##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
-##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+# ## Wolny czas: Clawdeen. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+# ##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+# ##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+# ##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+# ##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+# ##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+# ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
 if {ch1.ft2} == true:
@@ -26,8 +26,10 @@ if {ch1.ft2} == true:
 		It's a really nice window, for a wall.
 	Clawdeen (sassy): If you've got a rip, I've got a needle.
 elif {ch1.ft1} == true:
+	[voice path="res://audio/voice/CLD/CLD_OH_HEY_HAPPY.wav" volume="0.0" bus="Voice"]
 	Clawdeen (sassy): If you've got a rip, I've got a needle.
 else:
+	[voice path="res://audio/voice/CLD/CLD_HEY.wav" volume="0.0" bus="Voice"]
 	Clawdeen (sassy): Hey, ghoul. You look like you need some company. Or a makeover. Maybe both.
 	Clawdeen (arms_crossed): A locked pantry. Seriously. That stitched-up ragdoll really knows how to ruin a ghoul's appetite.
 Should I spend time with Clawdeen?
@@ -45,7 +47,7 @@ I spent some time with Clawdeen.
 "Turn around. Slowly. Yep, that jacket needs a new hem. Leave it with me," said Clawdeen.
 She fixed it in five minutes flat, and it looked better than new.
 I feel like we grew a little closer together.
-[background arg="" fade="0.6"]
+[background fade="0.6"]
 [end_timeline]
 label gift_ask
 join Clawdeen (neutral) center
@@ -58,13 +60,13 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/CLD/CLD_AMAZING.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_VERY_GLAD.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): {surprise}No way. Frankie, do you know how hard it is to get one of these?
 Clawdeen (sassy): Okay, you officially have taste. I'm designing you something fierce as a thank you.
 [end_timeline]
 label like
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/CLD/CLD_VERY_GLAD.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_AMAZING.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): Ooh, nice pick. You've got a good eye, ghoul.
 [end_timeline]
 label okay
@@ -90,15 +92,17 @@ label talk1
 # Event 1. Invisible Mending
 [voice path="res://audio/voice/CLD/CLD_HEY.wav" volume="0.0" bus="Voice"]
 Clawdeen (neutral): Give me your wrist. No, the other one. That seam's coming loose, and it's been bugging me since yesterday.
-# [SFX: needle and thread. She works fast.]
-Clawdeen (arms_crossed): I'm gonna have my own label. Not "help out in a shop". My name, on the door, in lights. I've got a whole pack of brothers and sisters. You know how much stuff I own that nobody wore before me? None.
+She works fast.
+# [SFX: needle and thread. ]
+Clawdeen (arms_crossed): I'm gonna have my own label. Not "help out in a shop". My name, on the door, in lights.
+Clawdeen (arms_crossed):  I've got a whole pack of brothers and sisters. You know how much stuff I own that nobody wore before me? None.
 Frankie: I'm sort of the same. All of me belonged to someone else first.
-# [CLAWDEEN stops sewing. Then she laughs, really laughs.]
 [voice path="res://audio/voice/CLD/CLD_LAUGH.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): Okay. You win hand-me-downs. You win forever.
 Frankie: Is it bad? That everything was somebody else's first?
 [voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
-Clawdeen (neutral): It's not the clothes. It's that nobody asks. It's always "here, this is yours now". Nobody ever went, "Hey, Clawdeen, what do you like?"
+Clawdeen (neutral): It's not the clothes. It's that nobody asks. It's always "here, this is yours now".
+Clawdeen (neutral):  Nobody ever went, "Hey, Clawdeen, what do you like?"
 [voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: What do you like?
 [voice path="res://audio/voice/CLD/CLD_HUH.wav" volume="0.0" bus="Voice"]
@@ -110,41 +114,46 @@ leave --All--
 label talk2
 # Event 2. Four Inches
 # [SFX: heels, very fast, getting closer. CLAWDEEN runs past, turns on the spot and runs back.]
-[voice path="res://audio/voice/CLD/CLD_LAUGH_YEAH.wav" volume="0.0" bus="Voice"]
+ Clawdeen runs past, turns on the spot and runs back.
+[voice path="res://audio/voice/CLD/CLD_EXCELLENT_LAUGH.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): Time?
 Frankie: I didn't know I was timing you.
-[voice path="res://audio/voice/CLD/CLD_PLEASE_SARCASTIC.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_UGH.wav" volume="0.0" bus="Voice"]
 Clawdeen (arms_crossed): Ugh. Fine. That was a good one, too.
 Frankie: How do you run in those? I fall over in socks.
 Clawdeen (neutral): Big house, one bathroom. If you're last up the stairs, there's no hot water. And I wasn't gonna take my shoes off, 'cause then somebody'd wear them.
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_SO.wav" volume="0.0" bus="Voice"]
 Frankie: Did you ever lose?
-[voice path="res://audio/voice/CLD/CLD_WAIT.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_UMM.wav" volume="0.0" bus="Voice"]
 Clawdeen (serious): Once. Once. I had shampoo in my ears till Thursday.
 Frankie: Who beat you?
-[voice path="res://audio/voice/CLD/CLD_OH_COME_ON.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_OH_WELL.wav" volume="0.0" bus="Voice"]
 Clawdeen (arms_crossed): Clawd. He used the whole tank. He came out smelling like a fruit salad, and I sat outside that door in a towel, planning.
 Frankie: Planning what?
-[voice path="res://audio/voice/CLD/CLD_EXCITED_HOWL.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): The heels. Four inches closer to the door.
 leave --All--
 [end_timeline]
 label talk3
 # Event 3. Six O'Clock
-# [CLAWDEEN is in the middle of a sentence. She stops. Her ears go up. Then they go down again.]
+[voice path="res://audio/voice/CLD/CLD_AND_I_WAS_LIKE.wav" volume="0.0" bus="Voice"]
+Clawdeen (sassy): And I was like...
+She stops in the middle of a sentence. Her ears go up. Then they go down again.
 Frankie: What is it?
-[voice path="res://audio/voice/CLD/CLD_HEY.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_UMM.wav" volume="0.0" bus="Voice"]
 Clawdeen (neutral): Nothing. It's six.
-Clawdeen (neutral): My mom doesn't phone when dinner's ready. She goes out on the porch and howls. You can hear it four miles away. You could be anywhere, doing anything, and you just go home.
+Clawdeen (neutral): My mom doesn't phone when dinner's ready. She goes out on the porch and howls.
+Clawdeen (neutral): You can hear it four miles away. You could be anywhere, doing anything, and you just go home.
 Frankie: What does it sound like?
+[voice path="res://audio/voice/CLD/CLD_EXCITED_HOWL.wav" volume="0.0" bus="Voice"]
+Clawdeen (grin): <Empty Text Event>
 Clawdeen (sassy): ...Like this.
-# [SFX: a long, low, quiet howl.]
 Frankie: Can I try?
-# [SFX: a noise.]
+[wait time="1.0"]
 [voice path="res://audio/voice/CLD/CLD_LAUGH.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): That was a goose. Frankie, that was a goose.
-# [FRANKIE tries again. SFX: a worse noise.]
+[wait time="1.0"]
 Clawdeen (grin): Okay, now it's a goose falling down the stairs.
+[voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
 Frankie: What am I supposed to think about?
 Clawdeen (neutral): Not about the sound. You think about who's supposed to hear it.
 Clawdeen (serious): I've been thinking about it really loud.
@@ -152,26 +161,26 @@ leave --All--
 [end_timeline]
 label talk4
 # Event 4. Something New
-# [CLAWDEEN is pinning a dress. It's much too small for her.]
+Clawdeen is pinning a dress. It's much too small for her.
 Frankie: Who's that one for?
 [voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
 Clawdeen (neutral): My little sister. She's always got my old stuff. I take it in, I fix the hem, I say "there you go, good as new".
 Clawdeen (serious): And I sat here moaning to you about hand-me-downs. Me. And I never thought about who gets them after me.
-[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_SO.wav" volume="0.0" bus="Voice"]
 Frankie: So this one's made of...?
 Clawdeen (neutral): Nothing. It's not made of anything. It's just new. Nobody's ever worn it. It hasn't even got a smell yet.
 Frankie: How do you know that it'll fit her?
 Clawdeen (neutral): I've carried her up to bed, like, a thousand times. I know exactly how big she is.
-# [She holds out her arms, as if there was somebody asleep in them.]
+She holds out her arms, as if there was somebody asleep in them.
 Clawdeen (serious): She'll have grown, though. They do it when you're not looking. It's so rude.
-# [UI: close-up of a purple label inside the collar. The stitching says "No. 1".]
+There's a purple label inside the collar. The stitching says "No. 1".
 Clawdeen (serious): First one off the label. She's gonna spill juice on it in, like, a minute.
 Clawdeen (serious): ...I really want to see her spill juice on it.
 leave --All--
 [end_timeline]
 label talk5
 # Event 5. Headcount (from Chapter 2)
-[voice path="res://audio/voice/CLD/CLD_HUH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_HEY.wav" volume="0.0" bus="Voice"]
 Clawdeen (neutral): You know why wolves howl?
 Frankie: Because of the moon?
 [voice path="res://audio/voice/CLD/CLD_NOPE.wav" volume="0.0" bus="Voice"]
@@ -183,12 +192,13 @@ Clawdeen (serious): I'd give anything for a complaint.
 Frankie: I'd answer.
 Clawdeen (neutral): You sound like a goose.
 Frankie: Then you'll always know which one's me.
-# [Beat. CLAWDEEN lifts her chin and howls, quietly. FRANKIE answers. It's terrible. Somewhere down the corridor, behind a closed door, somebody else joins in.]
-Clawdeen (crying_angry): ...Shut up. I'm counting.
+Clawdeen lifts her chin and howls, quietly. I answer. It's terrible.
+Somewhere down the corridor, behind a closed door, somebody else joins in.
+Clawdeen (angry): ...Shut up. I'm counting.
 leave --All--
 [end_timeline]
 label talk
-[voice path="res://audio/voice/CLD/CLD_LAUGH_YEAH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLD/CLD_EXCELLENT_LAUGH.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): Thanks for today, Frankie. Same time next time?
 leave --All--
 [end_timeline]

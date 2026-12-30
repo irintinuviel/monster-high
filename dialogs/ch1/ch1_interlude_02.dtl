@@ -1,5 +1,6 @@
 # Interlude 2. The Strongest Shoulder in School
 [signal arg="room entrance"]
+set {ch1.scena} = "ch1_interlude_02_entrance"
 [background fade="1.0"]
 [signal arg="music res://audio/music/1-09-100-Mile-Junk-Food-Dash.ogg"]
 # [Entrance hall. BGM: marching drums. The great front doors are bolted. CLAWD is stretching. CLAWDEEN, ABBEY, HEATH, ROCHELLE, CLEO and TORALEI are standing around him. FRANKIE comes in from the corridor.]

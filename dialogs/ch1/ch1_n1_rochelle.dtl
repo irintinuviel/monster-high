@@ -1,0 +1,12 @@
+[voice path="res://audio/voice/ROC/ROC_HALT.wav" volume="0.0" bus="Voice"]
+Rochelle (salute): Halt! Name, destination, and purpose of walking!
+leave --All--
+Frankie: Frankie. Bed. Sleeping?
+[voice path="res://audio/voice/ROC/ROC_CORRECT.wav" volume="0.0" bus="Voice"]
+Rochelle (rule): Correct. Proceed. I will be here until morning. Somebody must listen to the doors.
+leave --All--
+[end_timeline]
+label again
+Rochelle (neutral): You have already been cleared for bed, Frankie. Proceed.
+leave --All--
+[end_timeline]

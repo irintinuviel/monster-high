@@ -1,3 +1,4 @@
+set {ch1.scena} = "ch1_day2_02_creepateria"
 # Day 2. Scene 10. Practically Blood
 set {ch1.d2_rano} = false
 [signal arg="sfx door"]
@@ -361,6 +362,7 @@ leave --All--
 [signal arg="time day"]
 [signal arg="music stop 1"]
 [signal arg="room entrance"]
+set {ch1.scena} = "ch1_day2_02_entrance"
 [background fade="1.0"]
 # [Entrance hall, afternoon. The front gate is shut. CLEO is at the barricaded window next to it, with a butter knife and a hairpin from her headdress. BGM: none.]
 Cleo's at the barricaded window by the front gate, with a butter knife and a hairpin from her headdress. There's a row of tiny scratches along the edge of one board.

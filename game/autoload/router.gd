@@ -34,6 +34,8 @@ func is_busy() -> bool:
 func go_to(room_id: String, force := false, door := false) -> void:
 	if _busy or (room_id == current_room_id and not force):
 		return
+	if Flow.leave_handover():                  # wyjście z pokoju zaczyna następną scenę
+		return
 	if not room_exists(room_id):
 		Hud.toast("Room \"%s\" does not exist yet (%s)" % [room_id, room_path(room_id)])
 		return

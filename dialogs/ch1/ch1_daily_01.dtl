@@ -38,6 +38,7 @@ leave --All--
 Lagoona (scolding): Easy, you two. Nobody's got a nice one. Mine says I constantly need moisturizing, which, fair enough.
 leave --All--
 [voice path="res://audio/voice/ABB/ABB_HAH.wav" volume="0.0"]
+[voice path="res://audio/voice/ABB/ABB_IS_NOT.wav" volume="0.0" bus="Voice"]
 Abbey (neutral): Mine says "being untactful". This is not flaw. This is everyone else's flaw.
 leave --All--
 [voice path="res://audio/voice/DEU/DEU_HM.wav" volume="0.0" bus="Voice"]
@@ -52,7 +53,12 @@ leave --All--
 The room goes quiet again.[signal=sfx heartbeat] It's a different quiet this time.
 leave --All--
 [voice path="res://audio/voice/ROC/ROC_CORRECT.wav" volume="0.0" bus="Voice"]
-Rochelle (neutral): Mine is also correct. "Being heavy." Four hundred and twelve kilos. I have not been weighed since 1609. How can a school know a thing that I have not told it?
+Rochelle (worried): Mine is also correct. "Being heavy." And under it, my weight. To the kilo.
+leave --All--
+Rochelle (worried): I have never told this number to anybody. When I stand on a scale, I break it.
+leave --All--
+[voice path="res://audio/voice/ROC/ROC_WHAT.wav" volume="0.0" bus="Voice"]
+Rochelle (shout): How can a school know a thing that I have not told it?
 leave --All--
 Operetta (neutral): Same way a snake knows you're barefoot, sugar. It's been lookin' at you a while.
 leave --All--
@@ -261,7 +267,9 @@ Fifteen faces turn round. No. Fourteen. I'm the fifteenth. My bolts are fizzing.
 join Frankie (neutral) center
 Frankie (neutral): I waited my whole life to come to this school. All fifteen days of it. And I know it's not what anyone was promised.
 Frankie (determined): But Monstromi's plan only works if we hate it here. Right? If everybody wants to leave so badly that they'd do anything.
+[voice path="res://audio/voice/FRA/FRA_SO_DETERMINED.wav" volume="0.0" bus="Voice"]
 Frankie (determined): So let's make it a place nobody's desperate to leave. Just until our parents come. If we're having a nice time, there's no game.
+[wait time="1.0"]
 leave --All--
 [signal arg="music res://audio/music/1-10.-Become-Friends.mp3"]
 Lagoona (kind): Now that's the best thing I've heard all day. Good on ya, Frankie.
@@ -353,9 +361,10 @@ leave --All--
 [voice path="res://audio/voice/ROC/ROC_ALWAYS_VIGILANT.wav" volume="0.0" bus="Voice"]
 Rochelle (salute): I will do neither. Somebody must remain unhappy and alert.
 leave --All--
+set {ch1.s_aula} = false
 set {ch1.akademik} = true
 [signal arg="music res://audio/music/1-12.-Beautiful-Lie.mp3"]
 [signal arg="arrive dorms ch1_dorms_arrive"]
-[signal arg="explore aula ch1_daily_02 ch1.s3_lozko"]
+[signal arg="explore aula ch1_daily_02 - leave:dorm_frankie"]
 Everybody's drifting off in twos and threes. Nobody says where they're going. I suppose I should find my room in the dormitory.
 [signal arg="toast Find your room in the dormitory"]

@@ -1,15 +1,17 @@
-## Wolny czas: Operetta. Kolejność (game/autoload/flow.gd, Flow.hang_out):
-##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
-##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
-##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
-##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
-##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
-##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+# ## Wolny czas: Operetta. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+# ##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+# ##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+# ##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+# ##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+# ##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+# ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
 if {ch1.ft1} == true:
+	[voice path="res://audio/voice/OPE/OPE_HI.wav" volume="0.0" bus="Voice"]
 	Operetta (smile): Mind the mirrors, sugar. They bite.
 else:
+	[voice path="res://audio/voice/OPE/OPE_GREET.wav" volume="0.0" bus="Voice"]
 	Operetta (smile): Well, howdy, sugar. Come to keep a girl company?
 	Operetta (thinking): That ragdoll's voice is stuck in my head like a scratched record. And trust me, sugar, I know records.
 Should I spend time with Operetta?
@@ -27,7 +29,7 @@ I spent some time with Operetta.
 "Clap on the two and the four, darlin'! No, the OTHER two!" said Operetta.
 I never found the beat, but she said I had heart.
 I feel like we grew a little closer together.
-[background arg="" fade="0.6"]
+[background fade="0.6"]
 [end_timeline]
 label gift_ask
 join Operetta (neutral) center
@@ -40,7 +42,7 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/OPE/OPE_SO_TOUCHED.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_NOW_WEARE_ROCKIN!.wav" volume="0.0" bus="Voice"]
 Operetta (horns): {surprise}Well, butter my biscuit! Now THAT is what I call a gift!
 Operetta (smile): Darlin', you just earned yourself a front-row seat at my next show.
 [end_timeline]
@@ -51,19 +53,19 @@ Operetta (smile): Ain't that sweet. Thank ya kindly, sugar.
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/OPE/OPE_FINE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_THANKS.wav" volume="0.0" bus="Voice"]
 Operetta (neutral): Well, thank ya. I reckon I'll find a spot for it.
 [end_timeline]
 label dislike
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/OPE/OPE_UGHH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_DISAPPOINTED.wav" volume="0.0" bus="Voice"]
 Operetta (thinking): Hmm. That ain't exactly my style, sugar.
 Operetta (hair): Tell ya what, let's pick this up another day.
 leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/OPE/OPE_BACK_OFF.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/OPE/OPE_I_SHOULDNT_BE_TALKIN_TO_YOU.wav" volume="0.0" bus="Voice"]
 Operetta (determined): {angry}Oh, no. No, no, no. That sugary noise ain't music!
 Operetta (scared): Get it outta here before it rots my ears clean off!
 leave --All--
@@ -72,43 +74,44 @@ label talk1
 # Event 1. Mirrors
 # [Aula, backstage. Tall dressing-room mirrors stand facing each other. FRANKIE sees fifty Operettas and no end to them.]
 [voice path="res://audio/voice/OPE/OPE_FINE.wav" volume="0.0" bus="Voice"]
+Tall dressing-room mirrors stand facing each other. I see fifty Operettas and no end to them.
 Operetta (neutral): Pretty, ain't it? Turn 'em wrong and you can see your own back leavin'.
 Frankie: Would you sing something?
-[voice path="res://audio/voice/OPE/OPE_IM_SERIOUS.wav" volume="0.0" bus="Voice"]
-Operetta (determined): Can't, sugar. Not live. My voice gets in folks' heads. They go all soft and do what I tell 'em, and some of 'em don't come back right for a day.
+[voice path="res://audio/voice/OPE/OPE_ITS_CRAZY.wav" volume="0.0" bus="Voice"]
+Operetta (hair): Can't, sugar. Not live. My voice gets in folks' heads.
+Operetta (hair): They go all soft and do what I tell 'em, and some of 'em don't come back right for a day.
 Frankie: What about a recording?
 [voice path="res://audio/voice/OPE/OPE_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Operetta (peace): Oh, that's safe. On a record I'm just good. It's only the real thing that bites.
 Operetta (determined): So I play to an empty house. Best crowd there is. Nobody coughs.
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_WELL.wav" volume="0.0" bus="Voice"]
 Frankie: Has anybody ever heard you live?
-[voice path="res://audio/voice/OPE/OPE_IM_TELLIN_YALL.wav" volume="0.0" bus="Voice"]
-Operetta (determined): One fella. Our postman. I was practisin' with the window open. He stood in the yard till Thursday.
+Operetta (amused): One fella. Our postman. I was practisin' my scales with the window open. He stood in the yard till Thursday.
 Frankie: What did you do?
-Operetta (determined): Told him to go home, and he went. And I got to thinkin', he'd have gone anywhere I said. I shut that window, and I ain't opened it since.
+Operetta (neutral): Told him to go home, and he went. And I got to thinkin', he'd have gone anywhere I said.
+Operetta (determined): I shut that window, and I ain't opened it since.
 Frankie: It sounds a bit lonely.
 [voice path="res://audio/voice/OPE/OPE_AMUSED.wav" volume="0.0" bus="Voice"]
-Operetta (amused): It sounds in tune. ...Come by tomorrow. You can turn my pages. Wear earplugs.
+Operetta (amused): It sounds in tune. ...Come by tomorrow. You can turn my pages. I'll only play, sugar. A guitar never hypnotised nobody. Just annoyed the neighbours.
 leave --All--
 [end_timeline]
 label talk2
 # Event 2. Turning Pages
-# [Aula, backstage. FRANKIE is wearing earplugs. No BGM and no SFX: the player hears nothing either. OPERETTA is playing the organ with her whole back.]
-I can't hear a thing. I watch her hands. How do I know when to turn the page?
-Oh. The floor. It's coming up through my boots. It goes up, and up, and there's a little step at the top, and...
-# [FRANKIE turns the page. OPERETTA looks up. She keeps on playing, but she grins.]
-# [SFX: earplugs out. The sound comes back, just the last chord dying away.]
-[voice path="res://audio/voice/OPE/OPE_UGHH.wav" volume="0.0" bus="Voice"]
+Operetta is playing her guitar. It's loud and twangy and wonderful.
+Her lips are moving. She's singing the words, without letting any sound out.
+So I watch her mouth instead of the music. It goes up, and up, and there's a little step at the top, and...
+I turn the page. She looks up. She keeps on playing, but she grins, until the last chord dies away.
+[voice path="res://audio/voice/OPE/OPE_PITCH_PERFECT.wav" volume="0.0" bus="Voice"]
 Operetta (horns): Right on the beat, sugar! How'd you know?
-Frankie: The floor told me.
-Operetta (determined): Huh. Took me six years to hear the floor.
-[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: I read your lips. What are the words?
+Operetta (neutral): Ain't nobody ever heard 'em. Not even me, not out loud.
+Operetta (determined): If I sang 'em to you, you'd love 'em. You wouldn't have a choice. And that ain't the same thing, is it?
 Frankie: What's it called? The piece?
-[voice path="res://audio/voice/OPE/OPE_SAME.wav" volume="0.0" bus="Voice"]
 Operetta (neutral): Ain't got a name. There was never anybody here to ask.
 Frankie: You could call it "The One With the Little Step".
-Operetta (peace): ...That's terrible.
-# [She takes the pencil from behind her ear and writes it at the top of the page.]
+[voice path="res://audio/voice/OPE/OPE_SHORT_LAUGH.wav" volume="0.0" bus="Voice"]
+Operetta (amused): ...That's terrible.
+She takes the pencil from behind her ear and writes it at the top of the page.
 leave --All--
 [end_timeline]
 label talk3
@@ -118,7 +121,7 @@ Frankie: Where's your accent from?
 Operetta (amused): Gnarleston. But I was born in France, sugar. In a box. Box five, third balcony. Mid-aria.
 Frankie: Why did you move?
 Operetta (neutral): Daddy had a disagreement with a critic. And then with a chandelier. And then with the police.
-[voice path="res://audio/voice/FRA/FRA_HEY_WAIT.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_SHOCKING.wav" volume="0.0" bus="Voice"]
 Frankie: The police?!
 Operetta (amused): He only wanted folks to sit through the second act.
 Frankie: Do you miss it? France?
@@ -126,8 +129,9 @@ Frankie: Do you miss it? France?
 Operetta (neutral): I was two. I miss how he talks about it. He's carryin' a whole city round in his mouth, sugar, and half of it ain't there any more.
 Frankie: Do you still speak French?
 Operetta (peace): Only when I hit my thumb.
-# [SFX: the lid of the organ slams shut. A long, beautiful sentence in French.]
-[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
+[signal arg="sfx story_case_slam"]
+She goes to put her guitar away, and the lid of the case slams shut on her thumb. What comes out next is a long, beautiful sentence in French.
+[voice path="res://audio/voice/FRA/FRA_VOLTAGIOUS.wav" volume="0.0" bus="Voice"]
 Frankie: That was lovely!
 [voice path="res://audio/voice/OPE/OPE_IM_SERIOUS.wav" volume="0.0" bus="Voice"]
 Operetta (determined): Don't you ever repeat it.
@@ -135,18 +139,20 @@ leave --All--
 [end_timeline]
 label talk4
 # Event 4. The Empty Bar
-# [OPERETTA plays the same line again and again. Every time, there's a gap in the same place.]
+Operetta plays the same line again and again. Every time, there's a gap in the same place.
 Frankie: Did you forget a bit?
 [voice path="res://audio/voice/OPE/OPE_FINE.wav" volume="0.0" bus="Voice"]
-Operetta (neutral): Nope. That's how it's written. This one's Daddy's. He leaves one bar empty in every single thing he writes. Has done since the year I was born.
+Operetta (neutral): Nope. That's how it's written. This one's Daddy's.
+Operetta (neutral): He leaves one bar empty in every single thing he writes. Has done since the year I was born.
 Frankie: What's it for?
 [voice path="res://audio/voice/OPE/OPE_IM_TELLIN_YALL.wav" volume="0.0" bus="Voice"]
-Operetta (determined): He never said. I never asked. I figured it out when I was ten, and I went and sat in the crypt and bawled like a baby.
-Operetta (determined): It's mine. He leaves it for me. And I never put a note in. I kept thinkin', I'll do it when I'm good enough.
+Operetta (determined): He never said, I never asked. I figured it out when I was ten, and I went and sat in the crypt and bawled like a baby.
+Operetta (determined): It's mine. He leaves it for me. And I never put a note in.
+Operetta (determined): I kept thinkin', I'll do it when I'm good enough.
 [voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
 Frankie: And you never told him that you'd noticed?
 Operetta (neutral): He plays it for me. He gets to that bar, and he looks out the window, real casual. And I look at my boots. We're a very talkative family.
-# [She plays the line again. This time, in the gap, she plays one note. It hangs in the air.]
+She plays the line again. This time, in the gap, she plays one note. It hangs in the air.
 Operetta (peace): ...Well. That's a start.
 leave --All--
 [end_timeline]
@@ -154,26 +160,28 @@ label talk5
 # Event 5. The List (from Chapter 2)
 [voice path="res://audio/voice/OPE/OPE_AMUSED.wav" volume="0.0" bus="Voice"]
 Operetta (amused): I keep a list. Every soul who ever said a bad word about my music.
-# [UI: a long, narrow roll of paper. The names go on and on.]
+A long, narrow roll of paper. The names go on and on.
+[voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
 Frankie: What do you do to them?
-Operetta (determined): Somethin' terrible. I send 'em free tickets. Front row. Every show, for life. They've gotta come, sugar. It'd be rude not to.
+Operetta (neutral): Somethin' terrible. I send 'em free tickets.
+[voice path="res://audio/voice/OPE/OPE_LAUGH.wav" volume="0.0" bus="Voice"]
+Operetta (amused): Front row. Every show, for life. They've gotta come, sugar. It'd be rude not to.
 Frankie: Do they come?
 Operetta (amused): Every one! There's a fella from Paris who's hated me for nine years straight. He's never missed a night.
 Frankie: Maybe he likes you.
 [voice path="res://audio/voice/OPE/OPE_DANGIT.wav" volume="0.0" bus="Voice"]
 Operetta (horns): 'Course he does. Don't you go tellin' him.
-[voice path="res://audio/voice/FRA/FRA_OMG.wav" volume="0.0" bus="Voice"]
-Frankie: ...That's me. At the bottom. That's my name!
-[voice path="res://audio/voice/OPE/OPE_SAME.wav" volume="0.0" bus="Voice"]
+Frankie: ...That's me. At the bottom. {shock}That's my name!
 Operetta (neutral): You said that it sounded lonely.
+[voice path="res://audio/voice/FRA/FRA_SORRY.wav" volume="0.0" bus="Voice"]
 Frankie: I'm so sorry! I didn't mean...
 [voice path="res://audio/voice/OPE/OPE_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Operetta (peace): Don't be. Forty years of critics on that roll, countin' Daddy's, and you're the only one who got it right.
-Operetta (horns): Front row, Frankie. For life.
+Operetta (smile): Front row, Frankie. For life.
 leave --All--
 [end_timeline]
 label talk
-[voice path="res://audio/voice/OPE/OPE_WHATD_I_DO_QUESTION.wav" volume="0.0" bus="Voice"]
-Operetta (smile): Thanks for today, Frankie. Same time next time?
+[voice path="res://audio/voice/OPE/OPE_YEEHAW.wav" volume="0.0" bus="Voice"]
+Operetta (horns): Thanks for today, Frankie. Same time next time?
 leave --All--
 [end_timeline]

@@ -1,15 +1,17 @@
-## Wolny czas: Heath. Kolejność (game/autoload/flow.gd, Flow.hang_out):
-##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
-##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
-##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
-##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
-##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
-##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+# ## Wolny czas: Heath. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+# ##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+# ##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+# ##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+# ##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+# ##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+# ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
 if {ch1.ft1} == true:
+	[voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
 	Heath (flirt): Finally! An audience!
 else:
+	[voice path="res://audio/voice/HEA/HEA_IS_IT_HOT_IN_HERE.wav" volume="0.0" bus="Voice"]
 	Heath (flirt): Well, hey there, Frankie. Lookin' electric today. Get it? Because... bolts.
 	Heath (hesitant): Not gonna lie, that whole 'kill to graduate' speech kinda killed my vibe. Heh. Bad choice of words.
 Should I spend time with Heath?
@@ -27,7 +29,7 @@ I spent some time with Heath.
 "Watch this! I can toast bread with my hands! ...Okay, I can burn bread with my hands," said Heath.
 We ate the less burnt half. It was still pretty burnt.
 I feel like we grew a little closer together.
-[background arg="" fade="0.6"]
+[background fade="0.6"]
 [end_timeline]
 label gift_ask
 join Heath (neutral) center
@@ -51,7 +53,7 @@ Heath (excited): Sweet! Thanks, Frankie, you're the coolest. I mean, hottest. Wh
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/HEA/HEA_HUH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_ASHES.wav" volume="0.0" bus="Voice"]
 Heath (chill): Oh, hey, thanks. Neat.
 [end_timeline]
 label dislike
@@ -63,7 +65,7 @@ leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_DISAPPOINTED.wav" volume="0.0" bus="Voice"]
 Heath (fright): {shock}AAH! Cold! Cold cold cold! Are you trying to put me out?!
 Heath (crying): My flames! Look at my flames, Frankie! They're tiny now!
 leave --All--
@@ -73,15 +75,14 @@ label talk1
 [voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
 Heath (flirt): So, Frankie. You, me, a candlelit dinner. I am the candle.
 Frankie: No, thank you.
-[voice path="res://audio/voice/HEA/HEA_WHATSUP.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_PHEW.wav" volume="0.0" bus="Voice"]
 Heath (neutral): Cool, cool. Good talk.
-# [Pause. He looks at the wall. There's a fire extinguisher next to his chair. There's one next to every chair he sits on.]
+Heath (neutral): He looks at the wall. There's a fire extinguisher.
 Heath (neutral): They put those there, you know. At every school. First day, before I've done anything. "Hi, Heath, welcome, that's your extinguisher."
 Frankie: That's horrible.
 Heath (neutral): Nah, it's fair. I burned down a bouncy castle. But, like, once I came in early to help put out chairs, and the guy went "okay, what are you up to?"
-[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_WELL.wav" volume="0.0" bus="Voice"]
 Frankie: And were you up to something?
-[voice path="res://audio/voice/HEA/HEA_YO_YO.wav" volume="0.0" bus="Voice"]
 Heath (excited): I was putting out chairs! I put out forty! In rows! They were so straight, Frankie!
 Frankie: What did you say?
 [voice path="res://audio/voice/HEA/HEA_SCORCHIN.wav" volume="0.0" bus="Voice"]
@@ -90,21 +91,21 @@ leave --All--
 [end_timeline]
 label talk2
 # Event 2. Golden
-# [HEATH has his back to the door. There's a marshmallow on a fork, and he's holding one fingertip under it. The flame is tiny and perfectly still.]
+Heath has his back to the door. There's a marshmallow on a fork, and he's holding one fingertip under it. The flame is tiny and perfectly still.
 He hasn't seen me. I've never seen him this quiet. He turns the fork a tiny bit, and waits, and turns it again.
+[voice path="res://audio/voice/FRA/FRA_OMG.wav" volume="0.0" bus="Voice"]
 Frankie: That's perfect!
-# [SFX: whoosh.]
 [voice path="res://audio/voice/HEA/HEA_YIKES.wav" volume="0.0" bus="Voice"]
 Heath (fright): It WAS!
-[voice path="res://audio/voice/FRA/FRA_WHOAH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_SORRY.wav" volume="0.0" bus="Voice"]
 Frankie: I'm sorry! But you can do it! It was completely gold!
-[voice path="res://audio/voice/HEA/HEA_IKNOW.wav" volume="0.0" bus="Voice"]
 Heath (neutral): Yeah, well. Nobody's ever scared of what I'm gonna do to a marshmallow.
+[voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
 Heath (excited): You want the black one? The black one's got crunch!
 Frankie: How do you do it, when it works?
 Heath (neutral): You've got to not want it. The second that I think "ooh, this is going well", whoosh.
 Frankie: That's really hard.
-[voice path="res://audio/voice/HEA/HEA_SO_COOL.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_IKNOW.wav" volume="0.0" bus="Voice"]
 Heath (excited): I KNOW! Try not thinking "ooh"!
 Frankie: (I try.) ...Ooh.
 Heath (excited): SEE?!
@@ -114,60 +115,68 @@ label talk3
 # Event 3. One Hundred and Twelve
 [voice path="res://audio/voice/HEA/HEA_CHECK_ME_OUT.wav" volume="0.0" bus="Voice"]
 Heath (flirt): Hey, Frankie. Are you a smoke alarm?
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
 Frankie: No?
-[voice path="res://audio/voice/HEA/HEA_HEYYY.wav" volume="0.0" bus="Voice"]
 Heath (flirt): 'Cause you go off every time I walk in.
 Frankie: ...Is that supposed to be nice?
 [voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
 Heath (neutral): I dunno! I've got a hundred and twelve of them! I write them on my arm, but they burn off!
 Frankie: Has one ever worked?
 Heath (excited): They all work! Look, when I come in, everybody goes like this.
-# [He pulls his shoulders up to his ears.]
+He pulls his shoulders up to his ears.
 Heath (neutral): And then I say the thing, and everybody goes "ugh, Heath". And their shoulders come down.
 [voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: So you don't want anybody to say yes?
 [voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
 Heath (scared): Are you kidding? What if somebody did? What would I do with my hands?
-# [Beat. FRANKIE rolls her eyes, as hard as she can.]
 Frankie: Ugh. Heath.
-[voice path="res://audio/voice/HEA/HEA_YO_YO.wav" volume="0.0" bus="Voice"]
 Heath (excited): See?! Works every time!
 leave --All--
 [end_timeline]
 label talk4
 # Event 4. Oven Gloves
-[voice path="res://audio/voice/HEA/HEA_AW_NO.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/HEA/HEA_PHEW.wav" volume="0.0" bus="Voice"]
 Heath (hesitant): You know how you hold a fire baby?
 Frankie: How?
-[voice path="res://audio/voice/HEA/HEA_PHEW.wav" volume="0.0" bus="Voice"]
 Heath (hesitant): Oven gloves. There's photos. My mom's got me at the beach, at a wedding, on her lap at the dentist's. Big flowery oven gloves in every one.
 Heath (hesitant): And then I'm about two, and in the photos there aren't any gloves. I wasn't any cooler. She just took them off.
+[voice path="res://audio/voice/FRA/FRA_UMM.wav" volume="0.0" bus="Voice"]
 Frankie: Didn't it hurt?
 Heath (hesitant): She's got these little scars. Here, and here. I asked her once. She said they're from cooking.
 Heath (hesitant): I always thought, I'm gonna learn it. Not being hot. And then I'll go home, and I'll hug her. A really long one. Like, a whole minute.
 Frankie: What's your record?
 Heath (hesitant): Nine seconds. She counted. She said that they were the best nine seconds of her week.
-# [Beat.]
 Heath (hesitant): Frankie, she can't cook. We have cereal.
 leave --All--
 [end_timeline]
 label talk5
-# Event 5. The Candle (from Chapter 2)
-# [Very early morning. The empty places in the Creepateria. In front of each one there's a photograph and a candle. HEATH is standing in front of a candle that's gone out.]
-He's got one finger out. His hand's shaking. I stay behind the door.
-# [SFX: a tiny, soft "fff". The candle's burning. Nothing else is.]
-Heath (hesitant): There you go. Sorry. There's a draught in here.
-# [He notices FRANKIE.]
-Heath (scared): I wasn't...! I didn't do anything! It was already...!
-Frankie: I know. I saw.
-[voice path="res://audio/voice/HEA/HEA_WHATSUP.wav" volume="0.0" bus="Voice"]
-Heath (neutral): ...Don't tell anyone, okay? I've got a reputation.
-Frankie: How long have you been doing it?
-Heath (hesitant): Since the first one. They burn for seven hours. If you come at five, there's never a gap.
-[voice path="res://audio/voice/FRA/FRA_OMG.wav" volume="0.0" bus="Voice"]
-Frankie: I could take a turn. I could bring the matches!
-Heath (neutral): Frankie. I'm made of matches.
+# Event 5. No "But"
+Heath is lying on a creepateria bench, staring at the ceiling.
+[voice path="res://audio/voice/HEA/HEA_YO_YO.wav" volume="0.0" bus="Voice"]
+Heath (chill): Yo. I'm being ignored. On purpose. It's a prank. Nobody's noticed yet.
+Frankie: Heath. I noticed.
+Heath (dumb): Then it's working.
+[voice path="res://audio/voice/FRA/FRA_SO.wav" volume="0.0" bus="Voice"]
+Frankie: Can I tell you something?
+Heath (scared): Is it about the bouncy castle? 'Cause there were witnesses, but they were all very small.
+Frankie: You're a really good friend.
+[signal arg="sfx fire"]
+His hair goes up like a gas stove. Right up to the ceiling.
+[signal arg="sfx story_splash"]
+The sprinkler above the bench goes off. Only that one. Only on him.
+[voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
+Heath (fright): ...Sorry. That happens when people say stuff like that.
+Frankie: How often do people say stuff like that?
+Heath (hesitant): That's the first time. Usually there's a "but". "You're funny, but." "You're a good friend, but stay over there."
+Heath (hesitant): The "but" is, like, my fire blanket.
+He's steaming. He doesn't get up.
+[voice path="res://audio/voice/HEA/HEA_EMBARASSED.wav" volume="0.0" bus="Voice"]
+Heath (hesitant): ...Can you say it again? Without the "but"?
+Frankie: You're a really good friend, Heath.
+[signal arg="sfx fire"]
+[signal arg="sfx story_splash"]
+[voice path="res://audio/voice/HEA/HEA_AW_YEAH.wav" volume="0.0" bus="Voice"]
+Heath (excited): Totally worth it.
 leave --All--
 [end_timeline]
 label talk

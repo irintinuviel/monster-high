@@ -1,6 +1,7 @@
 # Interlude 3. The Good Shoulder
 # Miejsce: schody w West Hallway (zamiast holu ze scenariusza)
 [signal arg="room hall_west"]
+set {ch1.scena} = "ch1_interlude_03_hall_west"
 [background fade="1.0"]
 [signal arg="music res://audio/music/1-16.-Living-in-a-Lazy-Parallel-World.mp3"]
 Ten minutes later, everybody's gone. Except Clawd, sitting on the bottom step of the stairs. His arm is hanging at an angle that arms don't have.
@@ -100,6 +101,7 @@ leave --All--
 Clawd (sad): ...Is she still looking?
 leave --All--
 Frankie: No.
+[voice path="res://audio/voice/CWD/CWD_OKAY.wav" volume="0.0" bus="Voice"]
 Clawd (worried): Okay. Ow.
 leave --All--
 [signal arg="music stop 3"]

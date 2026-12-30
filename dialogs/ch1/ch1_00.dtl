@@ -1,3 +1,5 @@
+# wszyscy stoją w auli (game/data/story_cast.gd), kamera skacze do mówiącego
+set {ch1.s_aula} = true
 [background arg="res://art/scenes/2_rules.png" fade="1.2"]
 Something buzzes against my hip.
 The iCoffin. I'd almost forgotten it was there.

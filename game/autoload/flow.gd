@@ -8,6 +8,8 @@ extends Node
 ##   arrive <pokój> <następna_oś>       swobodne zwiedzanie; gdy Frankie wejdzie do <pokój>, startuje <następna_oś>
 ##   explore <id> <następna_oś> <a,b,c> swobodne zwiedzanie; gdy zmienne a,b,c
 ##                                      będą true, sama startuje następna oś
+##   explore <id> <oś> <a,b> leave      jak wyżej, ale następna oś startuje dopiero przy wyjściu z pokoju (drzwi / R)
+##   explore <id> <oś> - leave:<pokój>  następna oś przy wyjściu z tego pokoju (- = bez zmiennych)
 ##   free                               swobodne zwiedzanie bez celu
 ##   title <tytuł>|<podtytuł>           plansza rozdziału
 ##   whos_left [Imię ...]               plansza "Who's left?" - sylwetki uczniów; wymienieni odpadają
@@ -81,6 +83,8 @@ const DEMO_VARS := ["ch0.ogloszenie", "attic.secret_door"]
 var mode := Mode.MENU
 var explore_next := ""
 var explore_vars := PackedStringArray()
+var explore_leave := false     # następna scena dopiero przy wyjściu z pokoju (drzwi / R)
+var explore_leave_room := ""   # ...i tylko z tego pokoju ("" = z dowolnego)
 var _ft_banner_pending := false   # FREE TIME: plansza dopiero po zamknięciu okienka dialogu
 var arrive_room := ""             # arrive: pokój, którego wejście uruchamia arrive_next
 var arrive_next := ""
@@ -97,6 +101,7 @@ func _ready() -> void:
 	Dialogic.signal_event.connect(_on_signal)
 	Dialogic.text_signal.connect(_on_signal)     # [signal=...] w środku tekstu
 	Dialogic.timeline_started.connect(_on_timeline_started)
+	Dialogic.Portraits.character_joined.connect(_on_character_joined)
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
 	Dialogic.Text.about_to_show_text.connect(_on_text)
 	Dialogic.Text.speaker_updated.connect(_on_speaker)
@@ -154,6 +159,8 @@ func _reset_game() -> void:
 	GameState.backlog.clear()
 	explore_next = ""
 	explore_vars = PackedStringArray()
+	explore_leave = false
+	explore_leave_room = ""
 	arrive_room = ""
 	arrive_next = ""
 
@@ -239,6 +246,9 @@ func _on_timeline_started() -> void:
 
 
 func _on_timeline_ended() -> void:
+	# koniec sceny: postacie wracają na swoje zwykłe miejsca
+	if str(GameState.get_var("ch1.scena")) not in ["", "<null>"]:
+		GameState.set_var("ch1.scena", "")
 	if mode == Mode.MENU:
 		return
 	mode = Mode.FREE
@@ -248,10 +258,27 @@ func _on_timeline_ended() -> void:
 		_ft_banner_pending = false
 		_free_time_banner_later.call_deferred()
 	_rule_music_later.call_deferred()
-	if explore_next != "" and GameState.all_true(explore_vars):
+	if explore_next != "" and not explore_leave and GameState.all_true(explore_vars):
 		var next := explore_next
 		explore_next = ""
 		play.call_deferred(next)
+
+
+## "explore ... leave": gdy warunki spełnione, wyjście z pokoju (drzwi, R) zaczyna następną
+## scenę zamiast przejścia. Gracz może do tego czasu spokojnie zbadać pokój.
+func leave_handover() -> bool:
+	if explore_next == "" or not explore_leave or mode != Mode.FREE:
+		return false
+	if explore_leave_room != "" and Router.current_room_id != explore_leave_room:
+		return false
+	if not GameState.all_true(explore_vars):
+		return false
+	var next := explore_next
+	explore_next = ""
+	explore_leave = false
+	explore_leave_room = ""
+	play.call_deferred(next)
+	return true
 
 
 ## FREE TIME: plansza po tym, jak okienko dialogu zdąży zniknąć.
@@ -294,7 +321,12 @@ func _on_signal(arg: Variant) -> void:
 				Hud.fade_frame_in()
 		"explore":
 			explore_next = parts[2] if parts.size() > 2 else ""
-			explore_vars = parts[3].split(",", false) if parts.size() > 3 else PackedStringArray()
+			explore_vars = PackedStringArray()
+			if parts.size() > 3 and parts[3] != "-":
+				explore_vars = parts[3].split(",", false)
+			var lv := str(parts[4]) if parts.size() > 4 else ""
+			explore_leave = lv == "leave" or lv.begins_with("leave:")
+			explore_leave_room = lv.substr(6) if lv.begins_with("leave:") else ""
 			_go_room(parts[1])
 		"arrive":
 			if parts.size() > 2:
@@ -418,6 +450,10 @@ func _on_signal(arg: Variant) -> void:
 				Hud.play_music(Router.area_music)
 		"met":
 			meet(rest)
+		"npc_exit":                     # postać stojąca w pokoju odskakuje i znika (np. Monstromi)
+			var sc := get_tree().current_scene
+			if sc and sc.has_method("npc_exit"):
+				sc.npc_exit(rest)
 		"offscreen":
 			_offscreen = "" if rest in ["", "off"] else rest
 		"sfx":
@@ -520,7 +556,7 @@ func _hang_out(who: String) -> void:
 				if level < REPORT_CARDS.MAX_LEVEL:
 					GameState.set_var("friendship." + who, level + 1)
 					await Hud.friendship_fragment(who, level, level + 1)
-	_use_free_time()
+	await _after_free_time(who)
 
 
 func _friendship(who: String) -> int:
@@ -533,6 +569,24 @@ func _rule_music_later() -> void:
 	await get_tree().process_frame
 	if Dialogic.current_timeline == null and mode == Mode.FREE:
 		Router.refresh_rule_music()
+
+
+## Po evencie Free Time: Frankie wraca do swojego pokoju i myśli o tym, z kim spędziła czas.
+## Zostały sloty: "What should I do now?" i znowu baner Free Time.
+## Po pierwszym Free Time w grze (przed kolacją): zdanie o kolacji w Creepaterii.
+const FT_AFTER := "res://dialogs/freetime/ft_after.dtl"
+func _after_free_time(who: String) -> void:
+	var first := GameState.free_time_next == "ch1_interlude_01"
+	await Router.go_to("dorm_frankie", true)
+	await _play_and_wait(FT_AFTER, who)
+	if GameState.free_time_left > 1:
+		_use_free_time()
+		await _play_and_wait(FT_AFTER, "more")
+		Hud.free_time_banner()
+		return
+	if first:
+		await _play_and_wait(FT_AFTER, "dinner")
+	_use_free_time()
 
 
 func _use_free_time() -> void:
@@ -726,7 +780,8 @@ func _on_event_handled(ev: DialogicEvent) -> void:
 			Dialogic.Portraits.leave_all_characters("Instant Out", 0.0, false)
 		return
 	# pełnoekranowa ilustracja: rozmowa toczy się na samym obrazku, bez sprite'ów
-	if Hud.cg_on():
+	# (czarne tło to nie ilustracja: Frankie przedstawia się na czerni)
+	if Hud.cg_picture():
 		if not Dialogic.Portraits.get_joined_characters().is_empty():
 			Dialogic.Portraits.leave_all_characters("Instant Out", 0.0, false)
 		return
@@ -740,12 +795,59 @@ func _on_event_handled(ev: DialogicEvent) -> void:
 			return            # sam głos (np. ogłoszenie z głośników)
 		if is_instance_valid(_cutscene_node) or ch.portraits.is_empty():
 			return
+		if scene and scene.has_method("stages") and scene.stages(ch.get_identifier()):
+			# stoi w tym pokoju: mówi z miejsca (popup_room), bez portretu na środku
+			if not Dialogic.Portraits.get_joined_characters().is_empty():
+				Dialogic.Portraits.leave_all_characters("Instant Out", 0.0, false)
+			return
 		_stage_alone(ch, ev.portrait)
 	elif ev is DialogicCharacterEvent and ev.action == DialogicCharacterEvent.Actions.JOIN:
 		var ch: DialogicCharacter = ev.character
 		if ch == null:
 			return
+		if not _is_protagonist(ch) and scene and scene.has_method("stages") and scene.stages(ch.get_identifier()):
+			_leave_instant(ch)   # Dialogic już ją dołączył: stoi w pokoju, więc bez portretu
+			return
 		_stage_alone(ch, "")      # Join (także Frankie, np. przy jej przedstawieniu) = sama na środku
+
+
+## Ktoś dołączył jako portret Dialogic, a stoi w pokoju/korytarzu: od razu bez portretu
+## (Join czeka na koniec animacji wejścia, więc samo event_handled byłoby za późno).
+func _on_character_joined(info: Dictionary) -> void:
+	var ch: DialogicCharacter = info.get("character")
+	if ch == null or _is_protagonist(ch):
+		return
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("stages") and scene.stages(ch.get_identifier()):
+		# nie usuwamy w trakcie animacji wejścia (Join czeka na nią); tylko chowamy,
+		# a po zakończeniu Joina gałąź JOIN w _on_event_handled zdejmuje portret
+		var node = Dialogic.Portraits.character_nodes.get(ch.get_identifier())
+		if node is CanvasItem:
+			node.visible = false
+			node.modulate.a = 0.0       # animacja wejścia rusza modulate, nie visible
+
+
+## Czy na ekranie stoi portret Frankie (wtedy pokój za nią jest pusty).
+## Na ekranie jest pytanie z wyborem (np. "Should I give X a present?"): wtedy bez rozmycia.
+func asking() -> bool:
+	if Dialogic.current_timeline == null or not Dialogic.has_subsystem("Choices"):
+		return false
+	var evs := Dialogic.current_timeline_events
+	var i := Dialogic.current_event_idx
+	if i < 0 or i >= evs.size():
+		return false
+	# także chwilę przed pytaniem (join, etykieta, głos): bez mignięcia rozmycia
+	for j in range(i, mini(i + 6, evs.size())):
+		if evs[j] is DialogicTextEvent or evs[j] is DialogicChoiceEvent:
+			return Dialogic.Choices.is_question(j)
+	return false
+
+
+func frankie_on_screen() -> bool:
+	for ch in Dialogic.Portraits.get_joined_characters():
+		if _is_protagonist(ch):
+			return true
+	return false
 
 
 func _is_protagonist(ch: DialogicCharacter) -> bool:

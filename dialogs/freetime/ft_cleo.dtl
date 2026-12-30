@@ -1,15 +1,17 @@
-## Wolny czas: Cleo. Kolejność (game/autoload/flow.gd, Flow.hang_out):
-##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
-##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
-##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
-##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
-##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
-##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+# ## Wolny czas: Cleo. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+# ##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+# ##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+# ##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+# ##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+# ##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+# ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
 if {ch1.ft1} == true:
+	[voice path="res://audio/voice/CLE/CLE_YOU_MAY_APPROACH_ME_NOW.wav" volume="0.0" bus="Voice"]
 	Cleo (haughty): You may approach.
 else:
+	[voice path="res://audio/voice/CLE/CLE_YOU_MAY_SPEAK.wav" volume="0.0" bus="Voice"]
 	Cleo (haughty): Oh, it's you. I suppose I could spare a moment for one of my loyal subjects.
 	Cleo (annoyed): Boarded windows, locked doors, and now a locked pantry. When my father hears about this, Monstromi will be a pile of loose thread.
 Should I spend time with Cleo?
@@ -24,10 +26,10 @@ label together
 leave --All--
 [background arg="res://art/scenes/black.png" fade="0.6"]
 I spent some time with Cleo.
-"Lesson one in being fabulous: never let them see you sweat. Lesson two: never sweat," said Cleo.
+"Lesson one in being fabulous\: never let them see you sweat. Lesson two\: never sweat," said Cleo.
 I sat through a full royal etiquette class. I think I passed.
 I feel like we grew a little closer together.
-[background arg="" fade="0.6"]
+[background fade="0.6"]
 [end_timeline]
 label gift_ask
 join Cleo (neutral) center
@@ -96,7 +98,7 @@ label talk2
 [voice path="res://audio/voice/CLE/CLE_LOOK....wav" volume="0.0" bus="Voice"]
 Cleo (lecturing): Chin up. Shoulders down. You walk like somebody carrying shopping.
 She's put a history book on my head. It's a thick one. It's mostly about her family.
-[voice path="res://audio/voice/CLE/CLE_VERY_WELL.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
 Cleo (haughty): I learned this when I was four. With a jug. A full one.
 [voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: What was in it?
@@ -104,12 +106,12 @@ Cleo (neutral): My father's opinion.
 Frankie: ...What happened if you spilled it?
 Cleo (side_glance): I wouldn't know.
 Frankie: Did it hurt?
-[voice path="res://audio/voice/CLE/CLE_UM_HELLOO.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_WHAT_ARE_YOU_TALKING_ABOUT.wav" volume="0.0" bus="Voice"]
 Cleo (neutral): Did what hurt?
 Frankie: Your neck.
-# [CLEO opens her mouth. Nothing comes out. She closes it again.]
+Cleo opens her mouth. Nothing comes out. She closes it again.
 Cleo (side_glance): ...Nobody's ever asked about the neck. They usually ask about the crown.
-# [SFX: the book falls. So does FRANKIE's left ear.]
+The book falls down. So does my ear
 Cleo (elegant_smile): Pick up your ear, Stein. Again. From the window.
 leave --All--
 [end_timeline]
@@ -128,24 +130,25 @@ Cleo (side_glance): What's that supposed to be?
 Frankie: A cup. It says "First".
 Cleo (neutral): First at what?
 Frankie: I ran out of foil.
-# [CLEO moves a gold statue to one side and puts the foil cup in front of it. She turns it a little, so that it catches the lamp.]
+Cleo moves a gold statue to one side and puts the foil cup in front of it. She turns it a little, so that it catches the lamp.
 leave --All--
 [end_timeline]
 label talk4
 # Event 4. Suppose
 Cleo (neutral): Suppose somebody had a sister.
+[voice path="res://audio/voice/FRA/FRA_OK.wav" volume="0.0" bus="Voice"]
 Frankie: Okay.
 Cleo (haughty): And suppose that the sister was vain, and spiteful, and had never done one kind thing in five thousand years.
 Frankie: Okay.
-Cleo (neutral): And suppose that one left one's doll on a barge, when one was very small. And in the morning the doll was back, and the sister had sand up to her knees. She said that she'd been out for the exercise.
-# [Beat.]
+Cleo (neutral): And suppose that one left one's doll on a barge, when one was very small. And in the morning the doll was back, and the sister had sand up to her knees.
+Cleo (neutral): She said that she'd been out for the exercise.
 Cleo (neutral): One would feel rather stupid, wouldn't one. For only thinking of it now.
 Frankie: Do you miss her?
-[voice path="res://audio/voice/CLE/CLE_UGH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CLE/CLE_NO.wav" volume="0.0" bus="Voice"]
 Cleo (annoyed): Certainly not.
+[voice path="res://audio/voice/FRA/FRA_OK.wav" volume="0.0" bus="Voice"]
 Frankie: Okay.
 Cleo (neutral): She sings while she's getting dressed. Badly. One can hear it through four walls.
-# [Pause.]
 Cleo (neutral): It's very quiet here.
 Frankie: One could tell her. When one gets home.
 [voice path="res://audio/voice/CLE/CLE_UGHHH.wav" volume="0.0" bus="Voice"]
@@ -154,26 +157,25 @@ leave --All--
 [end_timeline]
 label talk5
 # Event 5. The Jar (from Chapter 2)
-# [CLEO is standing in front of a jar of honey. She's been standing there for some time.]
+Cleo is standing in front of a jar of honey. She's been standing there for some time.
 [voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
 Cleo (haughty): Stein. Open this. That's an ord...
-# [She stops.]
 Cleo (side_glance): ...No. I'm trying something. Go out and come in again.
-# [FRANKIE goes out and comes in again.]
+I go out and come in again.
 Cleo (neutral): Frankie. I can't open the jar.
 Frankie: Do you want help?
 Cleo (annoyed): Obviously I want help, I've been here for an hour! Is it always like this? Does everybody just walk about saying it?
+[voice path="res://audio/voice/FRA/FRA_WELL.wav" volume="0.0" bus="Voice"]
 Frankie: Mostly they say "please".
 Cleo (elegant_smile): Let's not run before we can walk.
 Frankie: You could just have ordered me to do it, you know. I'd have opened it.
-[voice path="res://audio/voice/CLE/CLE_HMM.wav" volume="0.0" bus="Voice"]
 Cleo (neutral): Yes. And then you'd have gone away again.
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
 Frankie: ...Did you want the honey, or did you want somebody to come?
 Cleo (annoyed): I wanted the HONEY, Stein.
-# [Pause.]
+[wait time="1.0"]
+[voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
 Cleo (side_glance): Both.
-# [SFX: pop. FRANKIE's hand comes off with the lid.]
 leave --All--
 [end_timeline]
 label talk

@@ -1,10 +1,7 @@
-# Scene 8. Nobody's Coming Tonight
+# Scene 8. Nobody's Coming Tonight (start: rozmowa z Cleo w korytarzu akademika)
+set {ch1.n1_spacer} = false
 [signal arg="time evening"]
-[signal arg="room dorms"]
-[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
-[wait time="0.6"]
-The dormitory corridor, almost eleven. The dishes are done. I'm walking back alone.
-Halfway down, a door opens a crack, and light spills out across the floor.
+Cleo's standing in her doorway, with the light behind her. It spills right across the carpet.
 [voice path="res://audio/voice/CLE/CLE_HMM.wav" volume="0.0" bus="Voice"]
 Cleo (side_glance): Stein. You are late.
 leave --All--
@@ -21,7 +18,8 @@ leave --All--
 [wait time="2.0"]
 Frankie: Who's that?
 [voice path="res://audio/voice/CLE/CLE_UGH.wav" volume="0.0" bus="Voice"]
-Cleo (annoyed): Operetta. She's been looking for the same tune ever since she sat down. One does wish that she'd find it. And Jackson has put his mattress against his door. From the inside. One hears these things.
+Cleo (annoyed): Operetta. She's been looking for the same tune ever since she sat down. One does wish that she'd find it.
+Cleo (annoyed): And Jackson has put his mattress against his door. From the inside. One hears these things.
 leave --All--
 It's the tune from the film. {p 0.4}She's only heard it once. {p 0.4}So have I.
 [voice path="res://audio/voice/CLE/CLE_SAD.wav" volume="0.0" bus="Voice"]
@@ -33,7 +31,7 @@ Cleo (side_glance): It's eleven at night.
 leave --All--
 [voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
 Frankie: Maybe there's traffic?
-[wait time="0.8"]
+[wait time="0.6"]
 Cleo almost laughs.
 [voice path="res://audio/voice/CLE/CLE_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Cleo (elegant_smile): Yes. I'm sure the army is stuck behind a tractor. Go to bed, Stein.
@@ -70,8 +68,8 @@ Monstromi has very good stitches.
 Goodnight, Mum. Goodnight, Dad. {p 0.4}I'm all right. {p 0.4}I'm at a sleepover.
 [signal arg="music stop"]
 set {ch0.noc} = true
-[background arg="res://art/scenes/black.png" fade="1.5"]
-[wait time="1.5"]
-[background fade="0.8"]
+[background arg="res://art/scenes/black.png" fade="2.0"]
+[wait time="5.0"]
 [signal arg="time morning"]
+[background fade="1.2"]
 jump ch1_day2_01/

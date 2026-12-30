@@ -1,15 +1,17 @@
-## Wolny czas: Deuce. Kolejność (game/autoload/flow.gd, Flow.hang_out):
-##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
-##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
-##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
-##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
-##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
-##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+# ## Wolny czas: Deuce. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+# ##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+# ##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+# ##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+# ##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+# ##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+# ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
 if {ch1.ft1} == true:
+	[voice path="res://audio/voice/DEU/DEU_GREETING.wav" volume="0.0" bus="Voice"]
 	Deuce (cool): You hungry? You look hungry. Do you get hungry?
 else:
+	[voice path="res://audio/voice/DEU/DEU_HEY.wav" volume="0.0" bus="Voice"]
 	Deuce (cool): Yo, Frankie! What's up? Wanna chill for a bit?
 	Deuce (serious): I counted Draculaura's iron juice again. Still six bottles. I just... need to keep checking.
 Should I spend time with Deuce?
@@ -27,7 +29,7 @@ I spent some time with Deuce.
 "One-on-one, me and you. Casketball. I'll even play with one hand," said Deuce.
 He played with one hand. He still won by forty points.
 I feel like we grew a little closer together.
-[background arg="" fade="0.6"]
+[background fade="0.6"]
 [end_timeline]
 label gift_ask
 join Deuce (neutral) center
@@ -63,22 +65,26 @@ leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/DEU/DEU_WATCHIT_YO.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_WHOA_WHOA.wav" volume="0.0" bus="Voice"]
 Deuce (angry): {angry}Whoa, whoa! Point that thing somewhere else!
 Deuce (defensive): Do you know what happens when I see myself in one of those? Neither do I, and I don't wanna find out!
 leave --All--
 [end_timeline]
 label talk1
 # Event 1. Still Life
-# [Kitchen. Between the pots stands a small figure of a fish, carved from a turnip.]
+# [Kitchen.]
+Between the pots stands a small figure of a fish, carved from a turnip.
+[voice path="res://audio/voice/FRA/FRA_WHOAH_2.wav" volume="0.0" bus="Voice"]
 Frankie: Did you make that? It's beautiful!
-[voice path="res://audio/voice/DEU/DEU_UH.wav" volume="0.0" bus="Voice"]
-Deuce (neck_rub): Nah. I mean, yeah. It's a turnip. Don't tell the guys. And don't tell them I like the cooking either. I say I'm stuck with it.
+[voice path="res://audio/voice/DEU/DEU_NAH.wav" volume="0.0" bus="Voice"]
+Deuce (neck_rub): Nah. I mean, yeah. It's a turnip.
+Deuce (defensive): Don't tell the guys. And don't tell them I like the cooking either. I say I'm stuck with it.
+[voice path="res://audio/voice/FRA/FRA_WHY.wav" volume="0.0" bus="Voice"]
 Frankie: Why?
 [voice path="res://audio/voice/DEU/DEU_WELL....wav" volume="0.0" bus="Voice"]
 Deuce (neutral): 'Cause when I like stuff, I look at it properly. And I'm the one guy who can't look at anything properly.
 Deuce (serious): That's why I carve. It's the only kind of statue nobody screams at.
-[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_SO.wav" volume="0.0" bus="Voice"]
 Frankie: How long does one take you?
 Deuce (neutral): A night. I start when I can't sleep, and then it's four a.m., and I've got, like, a trout.
 Frankie: What do you do with them all?
@@ -90,20 +96,21 @@ leave --All--
 [end_timeline]
 label talk2
 # Event 2. Eyes Shut
-[voice path="res://audio/voice/DEU/DEU_CHUCKLE.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_LAUGH.wav" volume="0.0" bus="Voice"]
 Deuce (feeding): Okay. Close your eyes and open your mouth.
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_I_KNOW.wav" volume="0.0" bus="Voice"]
 Frankie: (It's warm. It's soft. It's...) Yellow?
 [voice path="res://audio/voice/DEU/DEU_TOTALLY.wav" volume="0.0" bus="Voice"]
 Deuce (cool): That's not a taste, but I know what you mean. Lemon. What else?
 Frankie: Something green. And something that's a bit cross.
-[voice path="res://audio/voice/DEU/DEU_WHOA_WHOA.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/DEU/DEU_WOOW.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): Basil. Pepper. You're good at this!
 Deuce (neck_rub): My mom taught me like that. Dish towel round my head, spoon in my face. She says that eyes just get in the way. ...I mean, she would say that.
 Frankie: Do you cook together a lot?
 [voice path="res://audio/voice/DEU/DEU_YEAH.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): It's kinda the only time we don't argue. You can't yell and stir. The sauce knows.
 Frankie: Does she know that you like it?
+[voice path="res://audio/voice/DEU/DEU_NAH.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): Nah. I tell her that it's a chore. She says "poor baby" and gives me the good knife.
 Frankie: I think that she knows.
 Deuce (neck_rub): ...Yeah. She labels the jars for me. Nobody labels the jars for a guy who's only doing chores.
@@ -112,32 +119,50 @@ leave --All--
 label talk3
 # Event 3. Green, Probably
 Frankie: What colour are your eyes?
+[voice path="res://audio/voice/DEU/DEU_UH.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): Uh. Huh. Dunno.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0"]
 Frankie: You don't know?
-Deuce (neck_rub): I can't exactly check. Mirror, boom, statue. My mom says green. But she also says I've got a nice singing voice.
+Deuce (neck_rub): I can't exactly check. Mirror, boom, statue.
+Deuce (neck_rub): My mom says green. But she also says I've got a nice singing voice.
 Frankie: Hasn't anybody else ever seen them?
-Deuce (sad): There was a pigeon. I sneezed, and the shades came off. He was fine by the next day. He looked at me like I'd told him something really personal.
+[voice path="res://audio/voice/DEU/DEU_WELL....wav" volume="0.0" bus="Voice"]
+Deuce (sad): There was a pigeon. I sneezed, and the shades came off. He was fine by the next day.
+Deuce (sad): He looked at me like I'd told him something really personal.
 Frankie: What did you do?
-Deuce (neck_rub): I put him on the windowsill, so he'd have a view when he woke up. And some bread. And I stayed up. I didn't want him to wake up with nobody there to explain it.
+Deuce (neck_rub): I put him on the windowsill, so he'd have a view when he woke up.
+Deuce (neck_rub): And some bread.
+[voice path="res://audio/voice/FRA/FRA_SO.wav" volume="0.0" bus="Voice"]
 Frankie: And what colour would the pigeon say?
 Deuce (neutral): ...Grey. For him it all went pretty grey.
 leave --All--
 [end_timeline]
 label talk4
-# Event 4. The Garden Gate
-Deuce (neutral): Everyone thinks that my mom made the statues. In the garden. You know, made made.
-Frankie: Didn't she?
-Deuce (neck_rub): She buys them. At auctions. She's got receipts, she's got a folder.
-Deuce (sad): When I was a kid, she worked late, and I hated coming home. Big house, nobody in it. So one day I get to the gate, and she's turned them round. Every single one. All facing the gate.
-Deuce (sad): So there'd be somebody looking out for me.
-Frankie: What did you say to her?
-Deuce (neck_rub): I said, "That's weird, Mom."
-[voice path="res://audio/voice/FRA/FRA_OMG.wav" volume="0.0" bus="Voice"]
-Frankie: Deuce!
-[voice path="res://audio/voice/DEU/DEU_EXCITED_WICKED!.wav" volume="0.0" bus="Voice"]
-Deuce (sad): I know! I was nine! But I said hi to them. Every day. All of them. They've got names. There's a Gary.
-I remember what he said about his film. The statues were all facing the wall.
-Deuce (serious): Yeah. So. That's how I know that something's wrong.
+# Event 4. The Small One
+Deuce's sitting on the counter. He's feeding his snakes bits of boiled egg off a teaspoon.
+[voice path="res://audio/voice/DEU/DEU_HEY.wav" volume="0.0" bus="Voice"]
+Deuce (feeding): Hey. Don't mind them. They don't bite.
+[signal arg="sfx story_snake_hiss"]
+The smallest snake bites his ear.
+Deuce (neck_rub): Ow. Okay. That one bites.
+[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+Frankie: Why did it do that?
+Deuce (neutral): He does it when I lie. Since I was like six. Mom says he's my conscience. I say he's a jerk.
+Frankie: So if I asked you something...
+Deuce (defensive): Don't.
+Frankie: Do you like it here?
+[voice path="res://audio/voice/DEU/DEU_YEAH_I_THINK_SO.wav" volume="0.0" bus="Voice"]
+Deuce (cool): Sure. Great kitchen. Free food. Nobody's mom yelling at them.
+[signal arg="sfx story_snake_hiss"]
+[voice path="res://audio/voice/DEU/DEU_WHOA_WHOA.wav" volume="0.0" bus="Voice"]
+Deuce (neck_rub): Ow! Okay, okay.
+Deuce (serious): They've been jumpy since we woke up. Snakes can smell scared. Every breakfast they hiss at somebody different.
+Frankie: Who did they hiss at today?
+Deuce (sad): ...Everybody. Me too.
+He gives the small one the last bit of egg. It doesn't let go of the spoon.
+Deuce (serious): I keep telling them that it's gonna be fine.
+The small one doesn't bite him this time. It just rests its head against his ear, very gently.
+Like it's sorry.
 leave --All--
 [end_timeline]
 label talk5
@@ -145,19 +170,24 @@ label talk5
 Frankie: Do people always talk to your chin?
 [voice path="res://audio/voice/DEU/DEU_UH.wav" volume="0.0" bus="Voice"]
 Deuce (neck_rub): You noticed? Yeah. Chin, ear, that spot over my shoulder. It's cool. It's just safer.
-# [FRANKIE steps up to him and looks straight into his sunglasses.]
+I step up to him and look straight into his sunglasses.
+[voice path="res://audio/voice/DEU/DEU_HEY_ANGRY.wav" volume="0.0" bus="Voice"]
 Deuce (defensive): Whoa, hey. What are you doing?
 Frankie: Looking at you.
 [voice path="res://audio/voice/DEU/DEU_YOU_OKAY.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): ...What do you see?
 Frankie: Me. Two of me. And a bit of you, behind them.
 Frankie: You blink a lot.
-[voice path="res://audio/voice/DEU/DEU_EASY_BRO.wav" volume="0.0" bus="Voice"]
 Deuce (defensive): You can see that?
 Frankie: I can see that something moves. Like a fish in a pond.
 [voice path="res://audio/voice/DEU/DEU_WELL....wav" volume="0.0" bus="Voice"]
-Deuce (sad): Huh. Nobody's ever... My mom looked once. When I was born. She had to use a colander.
-# [A long pause. He clears his throat. He turns round and starts looking for a frying pan that's already in his hand.]
+Deuce (sad): Huh. Nobody's ever looked that long. People check where my glasses are, and then they check where the door is.
+Deuce (neck_rub): My mom's the only one who looks me right in the eye. Gorgon thing, it bounces off her. She says it's like looking in a mirror that won't do its hair.
+Frankie: So now it's two of us.
+[voice path="res://audio/voice/DEU/DEU_YEAH.wav" volume="0.0" bus="Voice"]
+Deuce (neutral): ...Yeah. I guess it is.
+He clears his throat. He turns round and starts looking for a frying pan that's already in his hand.
+[voice path="res://audio/voice/DEU/DEU_UH.wav" volume="0.0" bus="Voice"]
 Deuce (feeding): So, uh. You want some eggs?
 leave --All--
 [end_timeline]

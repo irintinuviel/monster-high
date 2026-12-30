@@ -1,0 +1,12 @@
+[voice path="res://audio/voice/TOR/TOR_WHY_YOU_LOOKIN_AT_ME.wav" volume="0.0" bus="Voice"]
+Toralei (arms_crossed): What. I'm not waiting up for anybody. I just like corridors at night. Nobody barks in them.
+leave --All--
+Frankie: The dorms are that way.
+[voice path="res://audio/voice/TOR/TOR_MEOW_BORED.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): Wow. Thanks, Stein. I'd have been lost for years.
+leave --All--
+[end_timeline]
+label again
+Toralei (arms_crossed): Still not waiting. Keep walking.
+leave --All--
+[end_timeline]

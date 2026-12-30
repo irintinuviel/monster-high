@@ -1,18 +1,20 @@
-## Wolny czas: Clawd. Kolejność (game/autoload/flow.gd, Flow.hang_out):
-##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
-##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
-##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
-##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
-##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
-##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+# ## Wolny czas: Clawd. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+# ##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+# ##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+# ##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+# ##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+# ##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+# ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
 if {ch1.ft2} == true:
-	[voice path="res://audio/voice/CWD/CWD_GRR.wav" volume="0.0" bus="Voice"]
+	[voice path="res://audio/voice/CWD/CWD_HI.wav" volume="0.0" bus="Voice"]
 	Clawd (defiant): Hey, Frankie. Careful. Nobody touches the hearts. {p 0.3}Grr.
 elif {ch1.ft1} == true:
+	[voice path="res://audio/voice/CWD/CWD_HEY.wav" volume="0.0" bus="Voice"]
 	Clawd (thumbs_up): Drop and give me... {p 0.3}oh, hey, Frankie.
 else:
+	[voice path="res://audio/voice/CWD/CWD_GREETING.wav" volume="0.0" bus="Voice"]
 	Clawd (thumbs_up): Hey, Frankie! Perfect timing. I was going stir-crazy over here.
 	Clawd (serious): Everyone's been on edge since that announcement. Somebody's gotta keep morale up, right?
 Should I spend time with Clawd?
@@ -30,7 +32,7 @@ I spent some time with Clawd.
 "You throw, I catch. Ready? Go long!" said Clawd.
 He caught every single one. Even the terrible ones.
 I feel like we grew a little closer together.
-[background arg="" fade="0.6"]
+[background fade="0.6"]
 [end_timeline]
 label gift_ask
 join Clawd (neutral) center
@@ -43,7 +45,7 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/CWD/CWD_HOWL_BOUT_THAT.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_THATS_WHAT_IM_HOWLIN_ABOUT.wav" volume="0.0" bus="Voice"]
 Clawd (thumbs_up): {surprise}Aw yeah! Frankie, you're the best!
 Clawd (flex): I owe you one. Seriously. Anyone bugs you, you come find me.
 [end_timeline]
@@ -66,7 +68,7 @@ leave --All--
 [end_timeline]
 label hate
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/CWD/CWD_GRR.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_ANGRY_I_HOPE_YOU_PROUD_OF_YOURSELF.wav" volume="0.0" bus="Voice"]
 Clawd (shout): {angry}Gah! My nose! Frankie, my nose!
 Clawd (sad): I can't smell anything now. Everything is that. Please go.
 leave --All--
@@ -77,16 +79,17 @@ label talk1
 [voice path="res://audio/voice/CWD/CWD_HOWL.wav" volume="0.0" bus="Voice"]
 Clawd (flex): Ninety-eight! Ninety-nine! Ninety-nine and a half!
 Frankie: You dropped something. Is this yours?
-# [UI: close-up of a pink ribbon, worn soft.]
-[voice path="res://audio/voice/CWD/CWD_PLEASE.wav" volume="0.0" bus="Voice"]
-Clawd (worried): Uh. Yeah. No. It was in my pocket when I woke up. It's not Deenie's, I asked. It smells like... I dunno. Like I'm late for something.
+It's a pink ribbon, worn soft.
+[voice path="res://audio/voice/CWD/CWD_HUH.wav" volume="0.0" bus="Voice"]
+Clawd (worried): Uh. Yeah. No. It was in my pocket when I woke up.
+Clawd (worried): It's not Deenie's, I asked. It smells like... I dunno. Like I'm late for something.
 Frankie: Why did you keep it?
 [voice path="res://audio/voice/CWD/CWD_I_MEAN.wav" volume="0.0" bus="Voice"]
 Clawd (serious): If it's somebody's, they're gonna want it back. You don't just throw away a thing because you forgot who gave it to you.
 [voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: What do you think they're like? The person?
 Clawd (neutral): I dunno. Small. Talks a lot. Laughs with her whole face.
-# [Pause.]
+[wait time="1.0"]
 Clawd (worried): ...Huh. I don't know where I got that from.
 Clawd (thumbs_up): Anyway! You want to do a push-up? One push-up! I'll count!
 I do one push-up. My arm stays on the floor. He counts it.
@@ -94,15 +97,13 @@ leave --All--
 [end_timeline]
 label talk2
 # Event 2. Fractions
-[voice path="res://audio/voice/CWD/CWD_DUDE.wav" volume="0.0" bus="Voice"]
 Clawd (neutral): Three sevenths. No, wait, Frankie doesn't eat crusts. Five fourteenths.
 Frankie: Are you doing maths?
-[voice path="res://audio/voice/CWD/CWD_SHOCKED.wav" volume="0.0" bus="Voice"]
 Clawd (worried): Don't sound so surprised.
 Frankie: I'm not! I'm bad at it. I run out of fingers. Sometimes literally.
-[voice path="res://audio/voice/CWD/CWD_COME_ON!.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_NOT_COOL.wav" volume="0.0" bus="Voice"]
 Clawd (neutral): People see the jacket and they talk slower. "Hey, big guy. Ball go in hoop." I've got an A in this!
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_SO.wav" volume="0.0" bus="Voice"]
 Frankie: How did you get so good?
 [voice path="res://audio/voice/CWD/CWD_NO.wav" volume="0.0" bus="Voice"]
 Clawd (serious): One pizza. A whole pack of brothers and sisters. You get it wrong once, once, and somebody bites you.
@@ -123,17 +124,20 @@ Frankie: Can you smell what people are feeling?
 Clawd (neutral): Kinda. Scared's like metal. Sad's like a wet coat. When somebody's lying, it goes all minty.
 Frankie: Have I ever smelled minty?
 Clawd (neutral): Once. But I figured that you'd brushed your teeth.
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
 Frankie: (I lean in and sniff.) You smell of coconut.
+[voice path="res://audio/voice/CWD/CWD_NO.wav" volume="0.0" bus="Voice"]
 Clawd (worried): No, I don't.
 Frankie: You do. It's really strong.
 Clawd (worried): ...It's Deenie's conditioner. She counts the squirts, Frankie. If she finds out, there won't be a body.
-# [Pause.]
+[wait time="1.0"]
 Clawd (neutral): ...Okay, that's not so funny in here. But my hair is really soft.
 leave --All--
 [end_timeline]
 label talk4
 # Event 4. The Round
 # [Dorm corridor. CLAWD walks from door to door and pushes each handle down with one finger.]
+Clawd walks from door to door and pushes each handle down with one finger.
 Frankie: What are you doing?
 Clawd (neutral): My round. At home it's back door, windows, stove. And then I count heads. When the number's right, I go to bed.
 Clawd (serious): I started when I was eight. Nobody asked me to. I just couldn't sleep till I'd done it.
@@ -143,7 +147,7 @@ Frankie: What if the number was wrong?
 Clawd (neutral): Then I looked under the table. They were always under the table.
 Frankie: And here?
 Clawd (worried): Here I get to the last door, and the number's right. And I still can't sleep. 'Cause it's the wrong heads.
-# [FRANKIE walks to the next door and pushes the handle down.]
+I walk to the next door and push the handle down.
 Frankie: Locked.
 [voice path="res://audio/voice/CWD/CWD_YEAHH.wav" volume="0.0" bus="Voice"]
 Clawd (thumbs_up): ...Good. Next.
@@ -155,12 +159,15 @@ Clawd (serious): You know what a captain does when you lose? He goes into the lo
 Frankie: Even if it isn't?
 Clawd (serious): Especially if it isn't. That's, like, the whole job. Then everybody can sleep, and you can't.
 He hasn't slept. His jacket's on inside out.
-# [FRANKIE stands up straight and clears her throat.]
+I stand up straight and clear my throat.
+[voice path="res://audio/voice/FRA/FRA_NERVOUS_LAUGH.wav" volume="0.0" bus="Voice"]
 Frankie: My fault, guys.
+[voice path="res://audio/voice/CWD/CWD_NO.wav" volume="0.0"]
 Clawd (worried): What? No. You can't just take it. You didn't do anything.
 Frankie: Neither did you.
-# [Beat. He laughs. It's short and hoarse, but it's a real one.]
-[voice path="res://audio/voice/CWD/CWD_RIGHT_QUESTION.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/CWD/CWD_CHUCKLE.wav" volume="0.0" bus="Voice"]
+He laughs. It's short and hoarse, but it's a real one.
+[voice path="res://audio/voice/CWD/CWD_PROMISE.wav" volume="0.0" bus="Voice"]
 Clawd (neutral): ...Halves?
 Frankie: Halves.
 Frankie: How do we do it?

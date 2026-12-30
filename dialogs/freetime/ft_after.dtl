@@ -1,0 +1,56 @@
+# ## Po każdym evencie Free Time (game/autoload/flow.gd, Flow._after_free_time):
+# ##   Frankie wraca do swojego pokoju, jedna myśl o osobie, z którą spędziła czas (etykieta = imię),
+# ##   potem "more" (zostały jeszcze sloty, znowu baner Free Time)
+# ##   albo "dinner" (koniec pierwszego Free Time w grze, przed kolacją w Creepaterii).
+[end_timeline]
+label Abbey
+Abbey says exactly what she sees. I think she saw me today, and she didn't seem to mind.
+[end_timeline]
+label Clawd
+Clawd counts everybody before he can relax. Today, for a little while, I think I was one of the heads he didn't have to worry about.
+[end_timeline]
+label Clawdeen
+Clawdeen talks fast and laughs loud, but she listens even louder. I feel a bit more like part of the pack.
+[end_timeline]
+label Cleo
+Cleo gave me about forty orders this afternoon. I'm almost sure one of them was "stay".
+[end_timeline]
+label Deuce
+Deuce never looked at me once, and somehow it was the nicest conversation I've had all day.
+[end_timeline]
+label Draculaura
+Draculaura asked me if her eyeliner was even. It was. I think that means she trusts me.
+[end_timeline]
+label Ghoulia
+Ghoulia plans her days in blocks of four minutes. I hope I fit in one of them.
+[end_timeline]
+label Heath
+Heath didn't set anything on fire. I'm counting that as a very good afternoon.
+[end_timeline]
+label Jackson
+Jackson apologised eleven times for nothing. I want to find out what he's actually sorry about.
+[end_timeline]
+label Lagoona
+Lagoona makes everything feel like it's going to be fine. I really want her to be right.
+[end_timeline]
+label Operetta
+Operetta pretends she doesn't care who's listening. She kept checking that I was.
+[end_timeline]
+label Rochelle
+Rochelle knows the rules of every room she walks into. I think I've just been added to one of her lists.
+[end_timeline]
+label Scarah
+Scarah always seems to know what I'm about to say. It's a little spooky, and a little nice.
+[end_timeline]
+label Spectra
+Spectra collects other people's secrets. I wonder what she wrote down about me.
+[end_timeline]
+label Toralei
+Toralei smiled at me the whole time. I still can't tell if that was a good thing.
+[end_timeline]
+label more
+There's still a bit of time left. What should I do now?
+[end_timeline]
+label dinner
+It's time to head to the Creepateria for dinner. I heard Deuce is cooking.
+[end_timeline]

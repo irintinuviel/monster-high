@@ -20,6 +20,7 @@ Monstromi: "Thing"? How rude! I am **Monstromi**, your new headmistress!
 [voice path="res://audio/voice/MON/MON_PUHUHU_3.wav" volume="0.0" bus="Voice"]
 Monstromi: And from today, this school belongs to me. And so do you, my precious little monsters!
 [signal arg="cutscene end"]
+set {ch0.m_scena} = true
 [voice path="res://audio/voice/MON/MON_WOW.wav" volume="0.0" bus="Voice"]
 Monstromi (happy): Look at you all! Fifteen... {p 0.3}oh, give or take... beautiful faces!
 It's a plush rabbit toy... talking.
@@ -97,7 +98,10 @@ update Monstromi (scary)
 [voice path="res://audio/voice/MON/MON_PUHUHUHU_SEE_YOU_LATER.wav" volume="0.0" bus="Voice"]
 Monstromi (scary): ...Or don't. I'm always watching. See yaaaa!
 [signal arg="sfx monstromi_leave"]
+[signal arg="npc_exit Monstromi"]
 leave Monstromi [animation="Slide Out Up" length="0.4"]
+[wait time="0.6"]
+set {ch0.m_scena} = false
 [signal arg="music stop"]
 [wait time="1.5"]
 Nobody moves.

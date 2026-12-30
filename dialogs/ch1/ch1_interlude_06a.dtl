@@ -1,6 +1,7 @@
 # Interlude 6a. Terms  (dzień 3, po Interlude 6, przed Free Time dnia 3)
 # Dzień 3 nie jest jeszcze wczytany do gry: ta scena czeka, aż ją podłączymy w łańcuchu.
 [signal arg="room entrance"]
+set {ch1.scena} = "ch1_interlude_06a_entrance"
 [signal arg="music stop 1"]
 [background fade="1.0"]
 # [Entrance hall. CLEO is standing in front of the monitor above the gate. Her iCoffin is in her hand, with the envelope open. Her eyes are dry. Her eyeliner is perfect. BGM: none.]

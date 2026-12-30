@@ -1,6 +1,7 @@
 # Scene 21a. Nine Lives  (dzień 3, noc morderstwa, przed Scene 22)
 # Dzień 3 nie jest jeszcze wczytany do gry: ta scena czeka, aż ją podłączymy w łańcuchu.
 [signal arg="room dorms"]
+set {ch1.scena} = "ch1_scene_21a_dorms"
 [signal arg="time night"]
 [signal arg="music stop 1"]
 [background fade="1.0"]

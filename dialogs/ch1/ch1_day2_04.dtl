@@ -1,5 +1,6 @@
 # Scene 13. The Same Green Blood
 [signal arg="room biteology"]
+set {ch1.scena} = "ch1_day2_04_biteology"
 [signal arg="time day"]
 [background fade="1.0"]
 [signal arg="music res://audio/music/1-10.-Become-Friends.mp3"]
@@ -47,28 +48,27 @@ leave --All--
 One of the frogs has scraped its leg on the glass as well. There's a tiny green line on the inside of the jar. The same green, exactly.
 # [LAGOONA crouches down and cups the frog in both hands.]
 leave --All--
-[background arg="res://art/scenes/5_frogs.png" fade="1.2"]
 [signal arg="music res://audio/music/2-17.-Wonderful-Story.mp3"]
 [wait time="0.8"]
 [voice path="res://audio/voice/LAG/LAG_HI.wav" volume="0.0" bus="Voice"]
-Lagoona (moved): Look at that. Hello, little one. The same green blood flows through our veins, yours and mine. So you're family, and I don't leave family in a jar.
+Lagoona (frogs): Look at that. Hello, little one. The same green blood flows through our veins, yours and mine. So you're family, and I don't leave family in a jar.
 leave --All--
 She says it like it's nothing. Like of course that's how it works.
 Frankie: Where will you take them? We can't let them out. We can't let us out.
 [voice path="res://audio/voice/LAG/LAG_SOO.wav" volume="0.0" bus="Voice"]
-Lagoona (moved): I know. I've been thinking. There's a washroom at the back of the pool, with a whole row of sinks. I'll plug the last one and run it fresh. No salt, no chlorine, just water that's been left to stand. They can live there till somebody opens a door.
+Lagoona (frogs): I know. I've been thinking. There's a washroom at the back of the pool, with a whole row of sinks. I'll plug the last one and run it fresh. No salt, no chlorine, just water that's been left to stand. They can live there till somebody opens a door.
 leave --All--
 [voice path="res://audio/voice/DRA/DRA_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Draculaura (idol_wink): And I'll name them! That one's Count Croakula!
 leave --All--
-Lagoona (kind): No names. They're not pets, Drac. They're guests.
+Lagoona (frogs): No names. They're not pets, Drac. They're guests.
 leave --All--
 [voice path="res://audio/voice/DRA/DRA_YEAH.wav" volume="0.0" bus="Voice"]
 Draculaura (happy): Guest Croakula.
 leave --All--
-[background fade="1.0"]
 [signal arg="sfx story_footsteps"]
 [signal arg="room hall_north"]
+set {ch1.scena} = "ch1_day2_04_hall_north"
 # [Walking transition. FRANKIE, LAGOONA and DRACULAURA carry the bucket from Biteology to the pool. SFX: footsteps, slow and careful. One offended croak.]
 leave --All--
 I'm wearing two pairs of rubber gloves and holding the bucket as far away from my neck as I can.
@@ -78,6 +78,7 @@ Lagoona (neutral): So I'll change some of it every night. I'm there at eleven fo
 leave --All--
 # [The main corridor. OPERETTA is leaning on the lockers with her eyes shut. She puts up one finger. The bucket stops. SFX: croak.]
 [signal arg="room hall_south"]
+set {ch1.scena} = "ch1_day2_04_hall_south"
 [signal arg="sfx story_croak"]
 Operetta is leaning on the lockers with her eyes shut. She puts up one finger. The bucket stops.
 [voice path="res://audio/voice/OPE/OPE_AMUSED.wav" volume="0.0" bus="Voice"]
@@ -100,6 +101,7 @@ Operetta (determined): 'Specially not for frogs. They'd never get over it.
 leave --All--
 It sounds like a joke. {p 0.4}She's the only one who isn't laughing. And she hasn't opened her eyes once.
 [signal arg="room locker_room"]
+set {ch1.scena} = "ch1_day2_04_locker_room"
 At the pool door I hand over the bucket and stay on the dry side. Somewhere at the back a tap runs, and stops. I hear three small splashes. Then one croak, then another one, answering.
 [signal arg="sfx story_splash"]
 [signal arg="sfx story_croak"]

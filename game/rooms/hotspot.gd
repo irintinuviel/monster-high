@@ -57,7 +57,8 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 func activate() -> void:
 	_on_exit()
 	if target_room != "":
-		Router.go_to(target_room, false, true)
+		if await Flow.ask_leave():            # drzwi pytają, tak jak R
+			Router.go_to(target_room, false, true)
 		return
 	var key := "%s/%s" % [Router.current_room_id, name]
 	var t := timeline

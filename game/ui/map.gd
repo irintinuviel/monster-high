@@ -16,10 +16,11 @@ extends Control
 ## pozycja w świecie przeliczana przez "world" w map_data.gd).
 ##
 ## W czasie wolnym (Flow.Mode.FREE) na planie widać skulette uczniów w pokojach, w których
-## stoją: dzieci węzła "Characters" w scenach pokoi (z ich warunkiem show_if), a Frankie
-## tam, gdzie jest gracz. Ikony: art/ui/skulettes/<Imię>.png.
+## stoją: dzieci węzła "Characters" w scenach pokoi (z ich warunkiem show_if). Frankie nie ma
+## ikony. Ikony: art/ui/skulettes/<Imię>.png.
 
 const DATA := preload("res://game/ui/map_data.gd")
+const STORY_CAST := preload("res://game/data/story_cast.gd")
 const SHADER := preload("res://game/ui/map_floor.gdshader")
 const LABEL_FONT := preload("res://art/ui/fonts/Graduate-Regular.ttf")
 const SUB_FONT := preload("res://art/ui/fonts/Nunito.ttf")
@@ -258,6 +259,15 @@ func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes
 				var dsz := ts * k
 				c.draw_texture_rect(tex, Rect2(bx.get_center() - dsz / 2.0, dsz), false)
 			continue
+		if r.pos == null and String(r.id) != "" and _here.has(String(r.id)) and boxes.has("in%d" % int(r.index)):
+			# korytarz: ikony uczniów, którzy w nim stoją (bez napisu)
+			var hn: Array = _here[String(r.id)].filter(func(n): return _icon(n) != null)
+			if not hn.is_empty():
+				var at: Vector2 = boxes["in%d" % int(r.index)]
+				var g := Vector3(ICON_MAX * 0.8, mini(hn.size(), 4), ceili(hn.size() / 4.0))
+				var ih := g.z * g.x * 0.82 + g.x * 0.18
+				_draw_icons(c, hn, Rect2(at.x - 80.0, at.y - ih / 2.0, 160.0, ih), g)
+			continue
 		if r.pos == null or r.label == "":
 			continue
 		var pos: Vector2 = r.pos
@@ -384,6 +394,8 @@ func _icon(name: String) -> Texture2D:
 func _room_boxes(img: Image, px: float) -> Dictionary:
 	var lo := {}
 	var hi := {}
+	var sum := {}
+	var cnt := {}
 	for y in img.get_height():
 		for x in img.get_width():
 			var idx := int(round(img.get_pixel(x, y).r * 255.0))
@@ -392,12 +404,30 @@ func _room_boxes(img: Image, px: float) -> Dictionary:
 			if not lo.has(idx):
 				lo[idx] = Vector2i(x, y)
 				hi[idx] = Vector2i(x, y)
+				sum[idx] = Vector2.ZERO
+				cnt[idx] = 0
 			else:
 				lo[idx] = lo[idx].min(Vector2i(x, y))
 				hi[idx] = hi[idx].max(Vector2i(x, y))
+			sum[idx] += Vector2(x, y)
+			cnt[idx] += 1
 	var out := {}
 	for idx in lo:
 		out[idx] = Rect2(Vector2(lo[idx]) * px, Vector2(hi[idx] - lo[idx] + Vector2i.ONE) * px)
+	# punkt na pewno wewnątrz obszaru (np. korytarza w kształcie L): piksel najbliższy środka ciężkości
+	var best := {}
+	var best_d := {}
+	for y in img.get_height():
+		for x in img.get_width():
+			var idx := int(round(img.get_pixel(x, y).r * 255.0))
+			if idx == 0:
+				continue
+			var d: float = Vector2(x, y).distance_squared_to(sum[idx] / float(cnt[idx]))
+			if not best_d.has(idx) or d < best_d[idx]:
+				best_d[idx] = d
+				best[idx] = Vector2(x, y)
+	for idx in best:
+		out["in%d" % idx] = (best[idx] + Vector2(0.5, 0.5)) * px
 	return out
 
 
@@ -416,6 +446,12 @@ static func _scan_cast() -> void:
 		var list := _cast_from_text(ROOM_DIR + f) if not remapped else _cast_from_scene(ROOM_DIR + f)
 		if not list.is_empty():
 			_cast[f.get_basename()] = list
+	# uczniowie rozstawieni przez fabułę (pokoje 3D i korytarze, np. w czasie wolnym)
+	for room in STORY_CAST.CAST:
+		var list: Array = _cast.get(room, [])
+		for e in STORY_CAST.CAST[room]:
+			list.append({"name": str(e.get("who", "")), "show_if": str(e.get("show_if", ""))})
+		_cast[room] = list
 
 
 static func _cast_from_text(path: String) -> Array:
@@ -482,15 +518,10 @@ func _update_here() -> void:
 		var id := _map_id(room)
 		var names: Array = _here.get(id, [])
 		for info in _cast[room]:
-			if GameState.check(info.show_if):
+			if GameState.check(info.show_if) and not names.has(info.name):
 				names.append(info.name)
 		if not names.is_empty():
 			_here[id] = names
-	if Router.current_room_id != "":
-		var id := _map_id(Router.current_room_id)
-		var mine: Array = _here.get(id, [])
-		mine.push_front(PLAYER)
-		_here[id] = mine
 
 
 ## Pokój na planie: pokoje uczniów leżą w akademiku.

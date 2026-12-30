@@ -1,5 +1,5 @@
-## Wolny czas: Spectra. Eventy ze scenariusza (talk1..talk5).
-## Uwaga: Spectra nie ma jeszcze greet/together/gift_ask ani prezentów i nie jest w GIFTS.CAST.
+# ## Wolny czas: Spectra. Eventy ze scenariusza (talk1..talk5).
+# ## Uwaga: Spectra nie ma jeszcze greet/together/gift_ask ani prezentów i nie jest w GIFTS.CAST.
 [end_timeline]
 label talk1
 # Event 1. Sources
@@ -7,13 +7,15 @@ label talk1
 Spectra (polite): May I ask you something, for the record? There isn't a record. I just like saying it.
 Frankie: Go on.
 [voice path="res://audio/voice/SPE/SPE_I_SMELL_A_SCOOP.wav" volume="0.0" bus="Voice"]
-Spectra (curious): What do you do if you find a notebook in your own desk, and it's full of notes about people you've never met? Which one snores. Who's in love. Who cries in the girls' bathroom on Thursdays.
+Spectra (curious): What do you do if you find a notebook in your own desk, and it's full of notes about people you've never met?
+Spectra (curious): Which one snores. Who's in love. Who cries in the girls' bathroom on Thursdays.
 Frankie: I'd ask who wrote it.
 [voice path="res://audio/voice/SPE/SPE_AS_SUCH.wav" volume="0.0" bus="Voice"]
 Spectra (neutral): I did. I compared the writing.
-[voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_OOOKAYYY.wav" volume="0.0" bus="Voice"]
 Frankie: And?
-Spectra (neutral): And I'm afraid I've lost the notebook. Isn't that a shame? I do make things up, you know. It says so on my card.
+Spectra (neutral): And I'm afraid I've lost the notebook. Isn't that a shame?
+Spectra (laugh): I do make things up, you know. It says so on my card.
 Frankie: Was there anything in it about me?
 Spectra (polite): Only one line. "Hums when she sews." It was underlined.
 Frankie: But we've only just met!

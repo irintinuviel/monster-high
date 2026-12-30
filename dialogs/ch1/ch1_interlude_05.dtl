@@ -2,6 +2,7 @@
 set {ch1.ft1} = false
 set {ch1.ft2} = false
 [signal arg="room aula"]
+set {ch1.scena} = "ch1_interlude_05_aula"
 [signal arg="time evening"]
 [background fade="1.0"]
 [signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]

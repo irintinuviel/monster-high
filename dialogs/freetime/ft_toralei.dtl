@@ -1,15 +1,17 @@
-## Wolny czas: Toralei. Kolejność (game/autoload/flow.gd, Flow.hang_out):
-##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
-##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
-##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
-##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
-##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
-##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
+# ## Wolny czas: Toralei. Kolejność (game/autoload/flow.gd, Flow.hang_out):
+# ##   greet     - dwie kwestie o niedawnych wydarzeniach, pytanie Yes/No ({ft.answer}), po Yes jedna kwestia
+# ##   together  - na czarnym tle: co robimy razem, potem "we grew a little closer", powrót do sceny
+# ##   gift_ask  - pytanie o prezent (tylko gdy Frankie ma jakiś prezent)
+# ##   love/like/okay/dislike/hate - reakcja na prezent ({ft.present} = nazwa prezentu)
+# ##   talk1, talk2... - długa rozmowa po prezencie love/like/okay na danym poziomie przyjaźni
+# ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
 if {ch1.ft1} == true:
+	[voice path="res://audio/voice/TOR/TOR_WHATS_THE_MATTER.wav" volume="0.0" bus="Voice"]
 	Toralei (smirk): What.
 else:
+	[voice path="res://audio/voice/TOR/TOR_MEOW_BORED.wav" volume="0.0" bus="Voice"]
 	Toralei (smirk): Ugh, it's you again. What, nothing better to do, stitches?
 	Toralei (scheming): Everyone's been tiptoeing around since that ragdoll's little speech. Honestly? Best entertainment I've had all week.
 Should I spend time with Toralei?
@@ -27,7 +29,7 @@ I spent some time with Toralei.
 "So here's the plan. We swap the salt and sugar in the creepateria. Nobody will ever know," said Toralei.
 Everybody knew. She blamed me. I think that means we're friends now.
 I feel like we grew a little closer together.
-[background arg="" fade="0.6"]
+[background fade="0.6"]
 [end_timeline]
 label gift_ask
 join Toralei (neutral) center
@@ -40,23 +42,23 @@ leave --All--
 [end_timeline]
 label love
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/TOR/TOR_PURRFECT.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/TOR/TOR_I_ADMIRE_IT.wav" volume="0.0" bus="Voice"]
 Toralei (blush): {surprise}...Hmph. Well. I suppose this is... acceptable. Purrfectly acceptable.
 Toralei (smirk): Don't let it go to your head, stitches. But I'm keeping it.
 [end_timeline]
 label like
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/TOR/TOR_OKAY_AMUSED.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/TOR/TOR_PURRFECT.wav" volume="0.0" bus="Voice"]
 Toralei (smirk): Hm. Not bad, for you. I'll take it.
 [end_timeline]
 label okay
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/TOR/TOR_SO.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/TOR/TOR_THANKS.wav" volume="0.0" bus="Voice"]
 Toralei (arms_crossed): Okay. Whatever. Thanks, I guess.
 [end_timeline]
 label dislike
 Frankie: I got you something. {ft.present}!
-[voice path="res://audio/voice/TOR/TOR_SHEEESH.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/TOR/TOR_NICE_TRY.wav" volume="0.0" bus="Voice"]
 Toralei (gritted): Ew. What am I supposed to do with this?
 Toralei (arms_crossed): Shoo. I've got better things to do.
 leave --All--
@@ -87,7 +89,6 @@ Frankie: Like this? (I hum.)
 [voice path="res://audio/voice/TOR/TOR_UGH_RAWR.wav" volume="0.0" bus="Voice"]
 Toralei (gritted): Lower. No. Higher. Stop. That's it. Great, now there's two of you.
 Frankie: Why are you always so mean at the exact moment somebody's being nice?
-[voice path="res://audio/voice/TOR/TOR_ENOUGH!.wav" volume="0.0" bus="Voice"]
 Toralei (gritted): Saves time. They get there eventually. This way I pick when.
 Toralei (blush): ...You can have the towel back in ten minutes.
 leave --All--
@@ -102,7 +103,9 @@ Frankie: You're facing the wall.
 [voice path="res://audio/voice/TOR/TOR_HUH.wav" volume="0.0" bus="Voice"]
 Toralei (neutral): It's a good wall.
 # [SFX: far away, one single bark of laughter. TORALEI's tail doubles in size.]
+[voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
 Frankie: Are you scared of dog...
+[voice path="res://audio/voice/TOR/TOR_UGH_RAWR.wav" volume="0.0" bus="Voice"]
 Toralei (gritted): Finish that word and you'll be sewing for a week.
 Frankie: I'm scared of vacuum cleaners. One of them ate my finger.
 # [Beat.]
@@ -115,23 +118,23 @@ Don't laugh. Don't laugh. Think about homework.
 Toralei (neutral): It had a bow on its head. It looked like a cake.
 Toralei (gritted): If you laugh, I'll find out what you're scared of.
 Frankie: Vacuum cleaners. I've just told you.
-Toralei (blush): ...You're really bad at this.
+Toralei (neutral): ...You're really bad at this.
 leave --All--
 [end_timeline]
 label talk3
 # Event 3. A Hundred to One
-[voice path="res://audio/voice/TOR/TOR_PURRFECT.wav" volume="0.0" bus="Voice"]
 Toralei (scheming): I take bets on everything. Who cries first, who snores, what's in the soup. I've never lost.
+Toralei (neutral): Learned it young. Every Saturday, the whole room bet on who'd get picked. Nobody ever bet on me, so I always won.
 Frankie: What are the odds that we'll be friends?
-[voice path="res://audio/voice/TOR/TOR_OKAY_AMUSED.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
 Toralei (smirk): You and me? A hundred to one.
-[voice path="res://audio/voice/FRA/FRA_OMG.wav" volume="0.0" bus="Voice"]
+[voice path="res://audio/voice/FRA/FRA_YES_EXCITED.wav" volume="0.0" bus="Voice"]
 Frankie: I'll take it!
 Toralei (neutral): You haven't got any money.
 # [FRANKIE pulls a button off her cuff and puts it down.]
+[voice path="res://audio/voice/TOR/TOR_HEH.wav" volume="0.0" bus="Voice"]
 Toralei (arms_crossed): That's a button.
 Frankie: It's my favourite button.
-[voice path="res://audio/voice/TOR/TOR_WHATS_YOUR_DEAL.wav" volume="0.0" bus="Voice"]
 Toralei (neutral): ...You do know that if you win, I owe you a hundred buttons?
 Frankie: Yes!
 Toralei (gritted): Stop looking so happy. You haven't won.
@@ -145,51 +148,75 @@ Toralei (smirk): You wouldn't. That's how I stay rich.
 leave --All--
 [end_timeline]
 label talk4
-# Event 4. Packed Lunch
+# Event 4. Three in a Basket
 [voice path="res://audio/voice/TOR/TOR_SO.wav" volume="0.0" bus="Voice"]
 Toralei (neutral): Everybody thinks that there's a story. Mean cat, tragic childhood. Cold street, one fish.
 Frankie: Isn't there?
+[voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): No street. A shelter. Saint Whisker's Home for Unclaimed Kittens. Warm, dry, three meals a day. Very boring.
+Toralei (neutral): Every Saturday, families came to pick one. You sat in your basket and did your cutest face.
+[voice path="res://audio/voice/FRA/FRA_HUH_QUIET.wav" volume="0.0" bus="Voice"]
+Frankie: What was your cutest face?
+Toralei (arms_crossed): This one.
+# [It's exactly the face that she always makes.]
+Frankie: Oh.
 [voice path="res://audio/voice/TOR/TOR_UGH_RAWR.wav" volume="0.0" bus="Voice"]
-Toralei (gritted): My parents are lovely. They came to every school play. They clapped when I was a tree. It's so embarrassing.
-Toralei (neutral): Mum put notes in my packed lunch. Every day. The same note.
-Frankie: What did it say?
+Toralei (gritted): Yeah. "Oh." That's what the families said too.
+Toralei (neutral): There were two more that nobody picked. Twins. Purrsephone and Meowlody. One hisses, one purrs, and you never know which one's which.
+[voice path="res://audio/voice/TOR/TOR_HEH.wav" volume="0.0" bus="Voice"]
+Toralei (scheming): So we made a deal. Anybody who wanted one of us had to take all three. Or nobody.
+Frankie: Did anybody want all three?
+Toralei (smirk): We made very sure that they didn't. Hairballs in handbags. Fake fleas. One lady went home in a different hat.
+[voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
+Frankie: You scared away your own families?
+Toralei (neutral): We were the family. Everybody else was just visiting.
 # [TORALEI takes a tiny square of paper out of her glove. It's been folded so often that it's gone soft. UI: close-up. "Be nice. x"]
 [voice path="res://audio/voice/TOR/TOR_MEOW_BORED.wav" volume="0.0" bus="Voice"]
-Toralei (arms_crossed): Two thousand lunches. You'd think that she'd have tried something else.
-Frankie: Maybe she was still waiting for you to do it.
-# [TORALEI's ears go flat.]
-[voice path="res://audio/voice/TOR/TOR_ENOUGH!.wav" volume="0.0" bus="Voice"]
-Toralei (gritted): Okay, no. You're not allowed to be good at that.
-[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
-Frankie: At what?
+Toralei (arms_crossed): The warden pinned that to our basket. Every Saturday. The same note. You'd think that she'd have tried something else.
+Frankie: Did it ever work?
+Toralei (blush): ...Once. A little girl held me for a whole minute. Then the twins looked at me, and I bit her.
+Frankie: Where are they now?
 [voice path="res://audio/voice/TOR/TOR_HUH.wav" volume="0.0" bus="Voice"]
-Toralei (neutral): Being right. By accident. It's creepy.
-Frankie: You kept it.
-Toralei (blush): It was in my glove. Things get in gloves.
+Toralei (neutral): Another school. We write. Badly. They always land on their feet.
+Frankie: You kept the note.
+Toralei (gritted): It was in my glove. Things get in gloves. And if you tell anybody that I said "family", I'll tell everybody that your stitches came from a bargain bin.
+Frankie: They did, though.
+[voice path="res://audio/voice/TOR/TOR_SHEEESH.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): ...See? You're no fun to threaten.
 leave --All--
 [end_timeline]
 label talk5
-# Event 5. Eight (from Chapter 2)
+# Event 5. Eight
+[voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
 Frankie: Do you really have nine lives?
+[voice path="res://audio/voice/TOR/TOR_SO.wav" volume="0.0" bus="Voice"]
 Toralei (neutral): Eight. I spent one on something stupid.
 Frankie: On what?
+Toralei (arms_crossed): The shelter had a washing machine. Every week the socks went in in pairs and came out alone. I had to know where the other ones went.
+Frankie: So you climbed in.
+[voice path="res://audio/voice/TOR/TOR_CHUCKLE.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): Spin cycle. Forty minutes. I came out fluffier than I've ever been, and very, very dead. For about a minute.
+Frankie: Did you find the socks?
+Toralei (scheming): No. But I found out that curiosity doesn't actually kill the cat. It just takes one life and gives you an answer that you didn't want.
+Frankie: What was the answer?
+Toralei (neutral): That some things just go missing. And nobody's coming to look for them.
+# [Beat.]
+Frankie: I'd come and look.
 [voice path="res://audio/voice/TOR/TOR_UGH.wav" volume="0.0" bus="Voice"]
-Toralei (arms_crossed): There was this little troll kid, out on a frozen pond. Thin ice, wrong shoes, the usual. Everyone was on the bank yelling "don't move". Very helpful.
-Frankie: So you saved them?
-Toralei (gritted): I wanted to know if the ice would hold. That's all. I was curious.
-Frankie: Did it?
-[voice path="res://audio/voice/TOR/TOR_OKAY_AMUSED.wav" volume="0.0" bus="Voice"]
-Toralei (smirk): Held the kid.
-Frankie: And you?
-Toralei (neutral): I found out how cold it gets down there.
-Frankie: Did he say thank you?
-[voice path="res://audio/voice/TOR/TOR_SHEEESH.wav" volume="0.0" bus="Voice"]
-Toralei (arms_crossed): He threw a snowball at me. He was crying so hard that he couldn't see.
-Toralei (blush): ...It was a really good snowball.
-# [SFX: rattling. She drops a small paper bag into FRANKIE's lap and is already walking away.]
+Toralei (gritted): You'd get lost in the lint trap.
+# [SFX: rattling. She drops a small paper bag into FRANKIE's lap.]
 [voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: What's this?
-Toralei (blush): Buttons. Don't count them out loud.
+Toralei (blush): Buttons. A hundred of them. Don't count them out loud.
+[voice path="res://audio/voice/FRA/FRA_YES_EXCITED.wav" volume="0.0" bus="Voice"]
+Frankie: Does that mean that I won?
+[voice path="res://audio/voice/TOR/TOR_MEOW_PLAYFUL.wav" volume="0.0" bus="Voice"]
+Toralei (smirk): It means that the odds changed, and I'm paying early. I hate owing.
+Frankie: You said you'd have to do something nice with nobody watching.
+Toralei (neutral): Nobody is watching.
+Frankie: The cameras are.
+[voice path="res://audio/voice/TOR/TOR_SHEEESH.wav" volume="0.0" bus="Voice"]
+Toralei (arms_crossed): Cameras don't count. They can't laugh.
 leave --All--
 [end_timeline]
 label talk

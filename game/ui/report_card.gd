@@ -5,7 +5,7 @@ extends "res://game/ui/icoffin_sheet.gd"
 ##
 ## Góra: pasek skulettes wszystkich uczniów (Q/E, PageUp/PageDown, LB/RB albo klik = zmiana ucznia).
 ## Pas z imieniem i sercem z kawałków: wypełnione kawałki = poziom przyjaźni.
-## Zakładki 1..7 (strzałki lewo/prawo albo klik): 1 = podstawowe dane, 2..7 = teksty
+## Zakładki 1..6 (strzałki lewo/prawo albo klik): 1 = podstawowe dane, 2..6 = teksty
 ## odblokowywane z kolejnymi poziomami przyjaźni. Prawa strona: portret.
 ## Dane: game/data/report_cards.gd, poziom: zmienna Dialogic friendship.<Imię>.
 
@@ -90,8 +90,9 @@ func _build() -> void:
 	banner.add_child(_heart)
 
 	# zakładki
-	var tw := (LEFT_W - 6 * 8.0) / 7.0
-	for k in 7:
+	var nt := DATA.MAX_LEVEL + 1
+	var tw := (LEFT_W - (nt - 1) * 8.0) / nt
+	for k in nt:
 		var p := _panel(Vector2(20 + k * (tw + 8), 452), Vector2(tw, 84), GREY_DARK)
 		p.mouse_filter = Control.MOUSE_FILTER_STOP
 		p.gui_input.connect(func(e: InputEvent):
@@ -323,8 +324,8 @@ func handle_input(event: InputEvent) -> bool:
 
 func _step_tab(dir: int) -> void:
 	var k := tab
-	for _i in 7:
-		k = posmod(k + dir, 7)
+	for _i in DATA.MAX_LEVEL + 1:
+		k = posmod(k + dir, DATA.MAX_LEVEL + 1)
 		if tab_unlocked(k):
 			show_tab(k)
 			return

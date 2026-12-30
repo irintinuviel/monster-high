@@ -60,7 +60,6 @@ static func segments() -> Array:
 			"pos": Vector3(xe, 0, zn + W / 2.0), "open_back": true,
 			"doors": [
 				{"label": "Catacombs", "side": "left", "z": -24.0, "target": "catacombs", "style": "crypt", "width": 3.4},
-				{"label": "History Class", "side": "right", "z": -27.0, "target": "projector_room"},
 				{"side": "left", "z": -L_EAST + W / 2.0, "style": "opening", "width": GAP},
 			],
 			"decorations": [{"type": "fountain", "side": "left", "z": -10.0}, {"type": "trophies", "side": "right", "z": -13.0}]},
@@ -116,7 +115,7 @@ func _ready() -> void:
 		dec.assign(s.decorations)
 		c.decorations = dec
 		var cast: Array[Dictionary] = []
-		cast.assign(STORY_CAST.CAST.get(s.id, []))
+		cast.assign(STORY_CAST.for_room(s.id))
 		c.npcs = cast
 		c.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(s.yaw)), s.pos)
 		add_child(c)
