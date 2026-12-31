@@ -77,6 +77,7 @@ var _slot_list: ItemList
 var _search: LineEdit
 var _cat: OptionButton
 var _slot_filter: OptionButton
+var _slot_search: LineEdit
 var _autoplay: CheckBox
 var _title: Label
 var _info: RichTextLabel
@@ -248,6 +249,12 @@ func _build() -> void:
 		_slot_filter.set_item_metadata(_slot_filter.item_count - 1, k)
 	_slot_filter.item_selected.connect(func(_i): _refresh_slots())
 	slot_head.add_child(_slot_filter)
+	_slot_search = LineEdit.new()
+	_slot_search.placeholder_text = "Search slots (name or description: realization, door, word…)"
+	_slot_search.add_theme_font_size_override("font_size", 18)
+	_slot_search.clear_button_enabled = true
+	_slot_search.text_changed.connect(func(_t): _refresh_slots())
+	right.add_child(_slot_search)
 	_slot_list = ItemList.new()
 	_slot_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_slot_list.add_theme_font_size_override("font_size", 18)
@@ -348,6 +355,21 @@ func _refresh_slots() -> void:
 					only.append(k)
 					break
 		_slots = only
+	var q := _slot_search.text.strip_edges().to_lower() if _slot_search else ""
+	if q != "":
+		var hit := PackedStringArray()
+		for k in _slots:
+			var d := str(Sfx.SLOTS.get(k, "")).to_lower()
+			var ok := true
+			for w in q.split(" ", false):
+				# "realization" ma też trafić "dlg_realize": porównujemy także rdzeń słowa (bez końcówki)
+				var stem := w.substr(0, maxi(4, w.length() - 4)) if w.length() > 6 else w
+				if not (w in k.to_lower() or w in d or stem in k.to_lower() or stem in d):
+					ok = false
+					break
+			if ok:
+				hit.append(k)
+		_slots = hit
 	_slot_list.clear()
 	for k in _slots:
 		var file: String = Sfx.map.get(k, "")

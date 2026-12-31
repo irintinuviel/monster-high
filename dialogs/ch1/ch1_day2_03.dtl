@@ -3,27 +3,24 @@
 set {ch1.scena} = "ch1_day2_03_dorms"
 [background fade="1.0"]
 [signal arg="music res://audio/music/1-11.-Nightmare-in-the-Locker.mp3"]
-Room Sixteen. Ghoulia asked Clawdeen and me to "walk past" it. Just walk past. Very slowly. Three times.
+So Clawdeen and I walk past Room Sixteen. Very slowly. This is the third time.
 [voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
 Clawdeen (serious): (sniff) Okay. That's weird. Somebody's in and out of here all the time. Lavender. Old newspaper. Ink. But it's all up here.
 She holds her hand flat at the height of her own nose.
 Clawdeen (confused): There's nothing on the floor. No feet. It's like someone carried the smell in on a tray.
-[signal arg="sfx examine"]
 [voice path="res://audio/voice/CLD/CLD_UMM.wav" volume="0.0" bus="Voice"]
-Clawdeen (confused): I've asked everybody. Nobody's ever seen that skulette before.
+Clawdeen (confused): I've asked everybody. Nobody's ever seen that **skulette** before.
 leave --All--
 It isn't any of ours. But it's just like ours. It was made by the same hand, with the same care.
 Whoever hung it up knew exactly who was going to live here.
 leave --All--
-[signal arg="sfx examine"]
-In front of every other door the carpet's already flat from walking. Here it's fluffy.
+In front of every other door the carpet’s already flat from walking. Here it’s **fluffy**.
 Nobody has stood on it. Heath stood on it. There are Heath's two footprints and a scorch mark.
 leave --All--
-[signal arg="sfx examine"]
 [voice path="res://audio/voice/GHO/GHO_HMM.wav" volume="0.0" bus="Voice"]
 Ghoulia (thinking): I put a strip of tape across the gap last night, before bed. I had a feeling.
 leave --All--
-Frankie: It isn't broken. So nobody's opened the door.
+Frankie: It **isn't broken**. So nobody's opened the door.
 [voice path="res://audio/voice/GHO/GHO_TOLD_YOU.wav" volume="0.0" bus="Voice"]
 Ghoulia (explaining): And yet the food is gone. So they don't use doors. That's not a problem. It is a clue.
 leave --All--

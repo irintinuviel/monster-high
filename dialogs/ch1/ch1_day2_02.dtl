@@ -100,7 +100,7 @@ Clawd (worried): I was being polite!
 leave --All--
 It takes her a minute to come round. Clawd spends it on his knees, fanning her with a slice of toast and telling everybody that it's a really good blood type.
 Clawdeen spends it eating Draculaura's breakfast.
-[wait time="1.0"]
+[wait time="1.6"]
 [voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
 Clawdeen (neutral): You know what's weird, though? That there's a whole crate of exactly her thing. My room's like that.
 Clawdeen (neutral): It's got everything. Sewing machine, good scissors, the shampoo I like. It's like they knew me. There's even a **razor** in the bathroom.
@@ -163,6 +163,7 @@ Toralei (smirk): Aw. He's doing paperwork. Hiding it in plain sight. Classic.
 leave --All--
 Everybody laughs, and Deuce laughs too. Then he looks down at his hands for a second, as if he's checking that they're his.
 Everybody's laughing. Lagoona too, with her hand over her face. But I'm still thinking about the shampoo.
+[voice path="res://audio/voice/FRA/FRA_WELL.wav" volume="0.0" bus="Voice"]
 Frankie: Mine's like that as well. My room, I mean. There's a charger, right by the pillow, exactly where my bolts are. And a closet full of my uniform.
 [voice path="res://audio/voice/HEA/HEA_WHOOAH.wav" volume="0.0" bus="Voice"]
 Heath (neutral): So? That's nice!
@@ -179,7 +180,7 @@ leave --All--
 Lagoona (nervous): I've got a bath instead of a bed. And sea salt, a whole sack. It's from my bit of the reef. It says so on the label.
 leave --All--
 [voice path="res://audio/voice/HEA/HEA_HUH.wav" volume="0.0" bus="Voice"]
-Heath (dumb): My sheets are fireproof. I thought all sheets were fireproof here! I thought it was just a really good school!
+Heath (thinking): My sheets are fireproof. I thought all sheets were fireproof here! I thought it was just a really good school!
 leave --All--
 [voice path="res://audio/voice/ROC/ROC_HM.wav" volume="0.0" bus="Voice"]
 Rochelle (neutral): My bed is standing on steel beams. It is the first bed that has not broken under me. I was so happy that I did not ask why.
@@ -327,13 +328,19 @@ The napkin says\:
 Heath (excited): OH, YOU HAVE A P... mmf!
 Clawd has put another bread roll in Heath's mouth.
 leave --All--
-[signal arg="sfx dlg_impact"]
+[signal arg="shake"]
 [voice path="res://audio/voice/CWD/CWD_OK_DETERMINED.wav" volume="0.0" bus="Voice"]
 Clawd (shout): WHAT A NORMAL BREAKFAST. I LOVE HOW WE HAVE NO PLAN.
 leave --All--
 Abbey (neutral): We are going to die here.
 leave --All--
-[signal arg="music stop 2"]
+Chairs scrape. Everybody gets up at once, very naturally, and nobody looks at anybody.
+On my way past, Ghoulia discreetly passes a second napkin into my hand without turning round.
+[center][b]YOU + CLAWDEEN. ROOM 16. WALK PAST IT. SLOWLY. THREE TIMES. SNIFF.[/b][/center]
+leave --All--
+Clawdeen (suspicious): "Sniff." Sure.
+leave --All--
 [background arg="res://art/scenes/black.png" fade="1.0"]
 [wait time="1.0"]
+[signal arg="music stop 2"]
 jump ch1_day2_03/

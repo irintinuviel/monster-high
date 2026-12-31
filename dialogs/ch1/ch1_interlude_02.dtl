@@ -84,6 +84,7 @@ leave --All--
 [background fade="0.1"]
 The lights go out, and on again.
 [signal arg="sfx monstromi_appear"]
+set {ch1.scena} = "ch1_interlude_02_entrance_m"
 [signal arg="music res://audio/music/1-04.-EXISAL-TRIBE.mp3"]
 leave --All--
 [signal arg="shake"]
@@ -91,7 +92,8 @@ leave --All--
 Monstromi (happy): KNOCK KNOCK!
 # [Everyone jumps back. CLAWDEEN doesn't.]
 [voice path="res://audio/voice/MON/MON_HOW_DARE_YOU_DEFY_ME.wav" volume="0.0" bus="Voice"]
-Monstromi (threatening): Who broke my lock? Who broke my lovely lock? It's in the rules, my darlings! A locked door stays locked! No breaking in! No breaking out! No melting, no freezing, and no shoulders!
+Monstromi (threatening): Who broke my lock? Who broke my lovely lock? It's in the rules, my darlings! A locked door stays locked!
+Monstromi (threatening): No breaking in! No breaking out! No melting, no freezing, and no shoulders!
 leave --All--
 [voice path="res://audio/voice/HEA/HEA_SCARED.wav" volume="0.0" bus="Voice"]
 Heath (scared): She told me to be hot!
@@ -122,6 +124,9 @@ leave --All--
 [signal arg="sfx door"]
 [signal arg="shake"]
 [signal arg="sfx monstromi_leave"]
+[signal arg="npc_exit Monstromi"]
+[wait time="0.6"]
+set {ch1.scena} = "ch1_interlude_02_entrance"
 [signal arg="music stop"]
 [wait time="1.5"]
 leave --All--
@@ -135,7 +140,7 @@ Clawdeen (angry): RRRAAAAAAGH!
 [signal arg="shake"]
 [signal arg="music res://audio/music/2-13.-Heartless-Journey.mp3"]
 leave --All--
- She rushes to pound at the door. Clawd takes hold of her shoulders from behind and doesn't let go.
+She rushes to pound at the door. Clawd takes hold of her shoulders from behind and doesn't let go.
 [voice path="res://audio/voice/CWD/CWD_PLEASE.wav" volume="0.0" bus="Voice"]
 Clawd (worried): Deenie. Hey. Deenie. That's your hand. That's just your hand you're hurting.
 leave --All--
@@ -145,10 +150,14 @@ leave --All--
 Toralei (neutral): ...
 leave --All--
 Toralei doesn't say anything smart. She walks off to the kitchen, comes back with a bag of ice, puts it on the floor a safe distance from Clawdeen, and walks off again.
+[signal arg="npc_walk_off Toralei"]
+[wait time="0.4"]
+set {ch1.scena} = "ch1_interlude_02_entrance_b"
 And I understand why they need it to be Room Sixteen. You can't fight a door that has another door behind it.
 A person would be so much easier. But now we can't break that door down either. Whoever's in there will have to come out by themselves.
 leave --All--
 [signal arg="music stop 3"]
 [background arg="res://art/scenes/black.png" fade="1.2"]
 [wait time="1.2"]
-jump ch1_interlude_03/
+set {ch1.scena} = "ch1_interlude_02_entrance_end"
+jump ch1_ft_02/

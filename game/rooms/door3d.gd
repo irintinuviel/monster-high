@@ -1292,6 +1292,16 @@ func open(time := 0.75) -> void:
 	await tw.finished
 
 
+## Uchyl skrzydła (ktoś otwiera od środka).
+func open_ajar(frac := 0.3, time := 0.5) -> void:
+	if _hinges.is_empty():
+		return
+	var tw := create_tween().set_parallel()
+	for h in _hinges:
+		tw.tween_property(h.node, "rotation:y", h.angle * frac, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await tw.finished
+
+
 func close(time := 0.5) -> void:
 	if _hinges.is_empty():
 		return

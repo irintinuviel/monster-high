@@ -9,7 +9,8 @@
 label greet
 if {ch1.ft2} == true:
 	[voice path="res://audio/voice/CWD/CWD_HI.wav" volume="0.0" bus="Voice"]
-	Clawd (defiant): Hey, Frankie. Careful. Nobody touches the hearts. {p 0.3}Grr.
+	Clawd (defiant): Hey, Frankie. If anybody asks, I'm not sulking about the door. I'm resting my shoulder.
+	Clawd (serious): Doors behind doors. Who even builds that? {p 0.3}...Don't answer. She's listening.
 elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/CWD/CWD_HEY.wav" volume="0.0" bus="Voice"]
 	Clawd (thumbs_up): Drop and give me... {p 0.3}oh, hey, Frankie.

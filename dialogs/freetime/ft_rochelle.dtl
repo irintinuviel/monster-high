@@ -9,7 +9,7 @@
 label greet
 if {ch1.ft2} == true:
 	[voice path="res://audio/voice/ROC/ROC_HALT.wav" volume="0.0" bus="Voice"]
-	Rochelle (salute): Halt! This is a very important door.
+	Rochelle (salute): Halt! {p 0.3}Ah, Frankie. I am guarding the kitchen. If somebody wants the knives, they will have to go through me. I am a lot of granite.
 elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/ROC/ROC_AH_IT_IS_YOU.wav" volume="0.0" bus="Voice"]
 	Rochelle (bow): Halt! {p 0.3}Ah. It is you. Continue.

@@ -62,6 +62,7 @@
 	"dlg_surprise": "HS_SE_028.wav",
 	"dlg_word": "HS_SE_026.wav",
 	"door": "HS_SE_147.wav",
+	"door_bell": "HS_SE_158.wav",
 	"door_locked": "HS_SE_152.wav",
 	"examine": "DRV3_Question_Mark_short.mp3",
 	"fight_armor": "MH_FIGHT_ARMOR.wav",

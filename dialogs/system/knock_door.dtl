@@ -1,0 +1,108 @@
+# Drzwi ucznia w czasie wolnym (corridor.gd -> Flow.ask_knock): etykieta = imię ucznia.
+# Wynik w {ft.answer}: "yes" albo "no".
+[end_timeline]
+label Abbey
+It's Abbey's room. Should I spend time with Abbey?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Clawd
+It's Clawd's room. Should I spend time with Clawd?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Clawdeen
+It's Clawdeen's room. Should I spend time with Clawdeen?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Cleo
+It's Cleo's room. Should I spend time with Cleo?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Deuce
+It's Deuce's room. Should I spend time with Deuce?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Draculaura
+It's Draculaura's room. Should I spend time with Draculaura?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Ghoulia
+It's Ghoulia's room. Should I spend time with Ghoulia?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Heath
+It's Heath's room. Should I spend time with Heath?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Jackson
+It's Jackson's room. Should I spend time with Jackson?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Lagoona
+It's Lagoona's room. Should I spend time with Lagoona?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Operetta
+It's Operetta's room. Should I spend time with Operetta?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Rochelle
+It's Rochelle's room. Should I spend time with Rochelle?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Scarah
+It's Scarah's room. Should I spend time with Scarah?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Toralei
+It's Toralei's room. Should I spend time with Toralei?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]
+label Spectra
+It's Spectra's room. Should I spend time with Spectra?
+- Yes
+	set {ft.answer} = "yes"
+- No
+	set {ft.answer} = "no"
+[end_timeline]

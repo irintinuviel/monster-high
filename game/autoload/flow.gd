@@ -243,19 +243,20 @@ func meet(id: String) -> void:
 			label.text = Dialogic.Text.get_character_name_parsed(ch)
 
 
+func _process(_delta: float) -> void:
+	if _cast_script:
+		_cast_script.pump()
+
+
+var _cast_script: Script = null
+
+
 func _prewarm_cast() -> void:
 	var sc = load("res://game/data/story_cast.gd")
+	_cast_script = sc
 	var pairs: Array = sc.all_cast_pairs()
-	# po kilka na klatkę: samo odczytanie tekstury (ok. 4 ms) robi się w głównym wątku
-	for i in range(0, pairs.size(), 3):
-		sc.prewarm(pairs.slice(i, i + 3), false)
-		await get_tree().process_frame
-	# gotowe obrazy od razu na kartę graficzną (po jednym na klatkę), zamiast czekać w pamięci
-	for _i in 600:
-		if not sc.finish_ready_job():
-			if sc._jobs.is_empty():
-				break
-		await get_tree().process_frame
+	# do kolejki: _process -> pump() buduje po jednej minie na klatkę, bez zacinania gry i muzyki
+	sc.prewarm(pairs, false)
 
 
 ## Pokój, w którym czeka obowiązkowa scena (start po wejściu albo po kliknięciu kogokolwiek):
@@ -343,6 +344,8 @@ func _on_signal(arg: Variant) -> void:
 		"room":
 			if parts.size() > 2 and parts[1] != Router.current_room_id:
 				Router.next_music = load(parts[2])
+			else:
+				Router.keep_music = true    # przejście w trakcie dialogu: muzyka (albo cisza) z dialogu gra dalej
 			_go_room(parts[1])
 		"hud":
 			if rest == "off":
@@ -557,14 +560,34 @@ func hang_out(who: String) -> void:
 	_hanging = false
 
 
-func _hang_out(who: String) -> void:
-	var t := GIFTS.timeline(who)
-	# 1. dwie kwestie o niedawnych wydarzeniach i pytanie Yes / No (-> ft.answer);
-	#    po Yes uczeń mówi jeszcze jedno zdanie
+## Pytanie przy drzwiach ucznia w czasie wolnym: "Should I spend time with ...?" (true = Yes).
+func ask_knock(who: String) -> bool:
 	GameState.set_var("ft.answer", "")
-	await _play_and_wait(t, "greet")
-	if GameState.get_var("ft.answer") != "yes":
+	await _play_and_wait("res://dialogs/system/knock_door.dtl", who)
+	return GameState.get_var("ft.answer") == "yes"
+
+
+## Po zapukaniu: pytanie już padło, uczeń wita się w drzwiach (etykieta "door") i od razu spędzamy czas.
+func knock_hang_out(who: String) -> void:
+	if _hanging:
 		return
+	_hanging = true
+	await _hang_out(who, true)
+	_hanging = false
+
+
+func _hang_out(who: String, knocked := false) -> void:
+	var t := GIFTS.timeline(who)
+	if knocked:
+		if GIFTS.has_label(who, "door"):
+			await _play_and_wait(t, "door")
+	else:
+		# 1. dwie kwestie o niedawnych wydarzeniach i pytanie Yes / No (-> ft.answer);
+		#    po Yes uczeń mówi jeszcze jedno zdanie
+		GameState.set_var("ft.answer", "")
+		await _play_and_wait(t, "greet")
+		if GameState.get_var("ft.answer") != "yes":
+			return
 	# 2. czarne tło: co robimy razem, "we grew a little closer", powrót do sceny
 	await _play_and_wait(t, "together")
 	# 3. prezent; okay i lepiej = długa rozmowa i fragment przyjaźni
@@ -615,6 +638,8 @@ func _after_free_time(who: String) -> void:
 	await _play_and_wait(FT_AFTER, who)
 	if GameState.free_time_left > 1:
 		_use_free_time()
+		if GameState.is_true("ch1.ft2"):
+			GameState.set_var("ch1.ft3", true)     # dzień 2, drugi slot: uczniowie zmieniają miejsca
 		await _play_and_wait(FT_AFTER, "more")
 		Hud.free_time_banner()
 		return

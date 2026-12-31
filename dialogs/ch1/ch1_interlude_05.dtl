@@ -4,8 +4,7 @@ set {ch1.ft2} = false
 [signal arg="room aula"]
 set {ch1.scena} = "ch1_interlude_05_aula"
 [signal arg="time evening"]
-[background fade="1.0"]
-[signal arg="music res://audio/music/1-06.-Beautiful-Days-_Piano-Arrange_.ogg"]
+[signal arg="music res://audio/music/1-03.-Rise-of-the-Ultimates.mp3"]
 The whole class is standing in a crooked row on the stage. On the blackboard it says\: [b]THEY LISTEN. SO NOBODY TALKS.[/b]
 # [The aula, late afternoon. The whole class is standing in a crooked row on the stage. OPERETTA is sitting in the front row with her boots up and a pile of cards on her knees. On a blackboard it says: "THEY LISTEN. SO NOBODY TALKS." BGM: silent-film piano. In this scene nobody makes a sound. Everything that's said is written on a card.]
 Ghoulia's asked Operetta to teach us how to act. We've got to be able to do it by dinner.

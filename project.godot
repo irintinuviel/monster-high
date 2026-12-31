@@ -164,7 +164,6 @@ directories/dtl_directory={
 "ch1_go_dorm_locked": "res://dialogs/ch1/ch1_go_dorm_locked.dtl",
 "ch1_interlude_01": "res://dialogs/ch1/ch1_interlude_01.dtl",
 "ch1_interlude_02": "res://dialogs/ch1/ch1_interlude_02.dtl",
-"ch1_interlude_03": "res://dialogs/ch1/ch1_interlude_03.dtl",
 "ch1_interlude_04": "res://dialogs/ch1/ch1_interlude_04.dtl",
 "ch1_interlude_05": "res://dialogs/ch1/ch1_interlude_05.dtl",
 "ch1_interlude_06a": "res://dialogs/ch1/ch1_interlude_06a.dtl",
@@ -310,6 +309,7 @@ directories/dtl_directory={
 "kitchen_pots": "res://dialogs/rooms/kitchen/kitchen_pots.dtl",
 "kitchen_stove": "res://dialogs/rooms/kitchen/kitchen_stove.dtl",
 "kitchen_trash_can": "res://dialogs/rooms/kitchen/kitchen_trash_can.dtl",
+"knock_door": "res://dialogs/system/knock_door.dtl",
 "leave_room": "res://dialogs/system/leave_room.dtl",
 "library_bookshelves": "res://dialogs/rooms/library/library_bookshelves.dtl",
 "library_camera_left": "res://dialogs/rooms/library/library_camera_left.dtl",
@@ -518,6 +518,7 @@ variables={
 "ft1": false,
 "ft2": false,
 "ft2_chipsy": false,
+"ft3": false,
 "kaluza": false,
 "lodowka": false,
 "n1_spacer": false,
@@ -642,3 +643,7 @@ open_evidence={
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[threading]
+
+worker_pool/low_priority_thread_ratio=0.5

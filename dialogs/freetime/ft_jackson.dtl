@@ -7,7 +7,10 @@
 # ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-if {ch1.ft1} == true:
+if {ch1.ft2} == true:
+	[voice path="res://audio/voice/JAC/JAC_SO_HEY.wav" volume="0.0" bus="Voice"]
+	Jackson (nervous): Hi. I've been doing the maths on Room Sixteen. Sixteen chairs, fifteen of us. The maths is not my friend today.
+elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/JAC/JAC_SO_HEY.wav" volume="0.0" bus="Voice"]
 	Jackson (nervous): Is there music anywhere? No? Then hi.
 else:
@@ -20,6 +23,13 @@ Should I spend time with Jackson?
 	Jackson (shy): R-really? Okay. Yeah. Let's go.
 - No
 	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label door
+# po zapukaniu do jego pokoju (dzień 2): drzwi się uchylają
+[voice path="res://audio/voice/JAC/JAC_SO_HEY.wav" volume="0.0" bus="Voice"]
+Jackson (nervous): Oh! Frankie. Hi. I was... reading. Not hiding. Reading.
+Jackson (nervous): I've been doing the maths on Room Sixteen. Sixteen chairs, fifteen of us. The maths is not my friend today.
 leave --All--
 [end_timeline]
 label together

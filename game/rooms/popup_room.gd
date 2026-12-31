@@ -166,6 +166,7 @@ class Card:
 	var group := ""                  # kartki z tą samą grupą wstają jednocześnie
 	var passthru := false            # kliknięcia przechodzą na kartkę pod spodem (np. garnki na wyspie)
 	var knock := false               # drobiazg do strącenia (jak w DRV3): bez skanera i nazwy, daje monety
+	var fixed := false               # stoi w pokoju od początku: bez animacji pojawiania się
 	var knocking := false
 	var locked_if := ""          # warunek, przy którym drzwi są zamknięte (gra wtedy timeline)
 	var repeat_label := ""
@@ -298,6 +299,9 @@ func _refresh() -> void:
 		c.root.visible = (GameState.cast_visible(c.show_if) if c.npc else GameState.check(c.show_if)) and c != _talk_hidden
 		for sh in c.shadows:
 			sh.visible = c.root.visible
+	# osoba, na którą patrzyła kamera rozmowy, zniknęła z pokoju (odeszła): kamera wraca do pełnego widoku
+	if _talk and _talk_card and not _talk_card.root.visible and _talk_card != _talk_hidden:
+		_end_talk(true)
 
 
 # ---------- budowa ----------
@@ -378,6 +382,7 @@ func _add_item(it: Dictionary) -> void:
 	c.bg = it.get("bg", false)
 	c.passthru = it.get("pass", false)
 	c.knock = it.get("knock", false)
+	c.fixed = it.get("fixed", false)
 	c.group = it.get("group", "")
 	c.action = it.get("action", "")
 	if it.get("hit_only", false):        # tylko obszar do kliknięcia: obrazek jest już na innym elemencie
@@ -1366,6 +1371,8 @@ func _assemble() -> void:
 	_set_hover(null)
 	_busy = true
 	for c in _cards:
+		if c.fixed:                             # jest w pokoju od początku (np. herb na podłodze)
+			continue
 		c.root.rotation = Vector3(-PI / 2, 0, 0) if c.kind in ["floor", "hang"] and not c.bg else Vector3.ZERO
 		c.root.scale = Vector3.ONE * 0.01
 		for sh in c.shadows:
@@ -1376,6 +1383,8 @@ func _assemble() -> void:
 	var t := 0.15 + FOLD * 0.85                 # przedmioty ruszają, zanim ściany całkiem staną
 	var groups := {}                            # grupa -> czas startu pierwszej kartki
 	for c in _order:
+		if c.fixed:
+			continue
 		var t_next := -1.0
 		if c.group != "":
 			if groups.has(c.group):

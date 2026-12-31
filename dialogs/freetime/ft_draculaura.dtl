@@ -8,7 +8,7 @@
 [end_timeline]
 label greet
 if {ch1.ft2} == true:
-	if {ch1.ft2_chipsy} == false:
+	if {ch1.ft2_chipsy} == false and {ch1.ft3} == false:
 		set {ch1.ft2_chipsy} = true
 		# [Main corridor. They're leaning on the lockers next to each other, sharing a bag of crisps, both looking at a boarded-up window.]
 		They're leaning on the lockers next to each other, sharing a bag of crisps. They're both looking at a boarded-up window.
@@ -24,7 +24,12 @@ if {ch1.ft2} == true:
 		Clawdeen (grin): I know, right?
 		leave --All--
 		It's a really nice window, for a wall.
-	Draculaura (happy): Tell me the truth. Eyeliner. Even?
+	if {ch1.ft3} == true:
+		# slot 3: na boisku z Clawdem
+		[voice path="res://audio/voice/DRA/DRA_FANGTASTIC.wav" volume="0.0" bus="Voice"]
+		Draculaura (happy): Clawd's teaching me casketball! I've scored zero points. But my form is fangtastic.
+	else:
+		Draculaura (happy): Did you see the frogs? They're so happy! Somebody in here should be.
 elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/DRA/DRA_GREET.wav" volume="0.0" bus="Voice"]
 	Draculaura (happy): Tell me the truth. Eyeliner. Even?
@@ -131,7 +136,7 @@ Frankie: And the duchess?
 Draculaura (idol_wink): She did it twice.
 Frankie: So what did you eat after that?
 Draculaura (neutral): Nothing, for three days. And then the cook came upstairs. He was nine feet tall, and nobody had ever heard him speak.
-Draculaura (neutral):  He put a bowl down in front of me, and it was purple. And he said, "It's a root. It's never met anybody."
+Draculaura (neutral): He put a bowl down in front of me, and it was purple. And he said, "It's a root. It's never met anybody."
 Frankie: That's the kindest thing I've ever heard anyone say about soup.
 Draculaura (happy): I've had it every day since!
 leave --All--
@@ -161,7 +166,7 @@ The door opens by one finger's width. I see a strip of pink light.
 [voice path="res://audio/voice/DRA/DRA_THATSSO_SWEET.wav" volume="0.0" bus="Voice"]
 Draculaura: You're so sweet. You don't have to stay. My mask's still wet.
 Frankie: I could just sit here. On this side.
- I sit down with my back to the door. On the other side, somebody does the same.
+I sit down with my back to the door. On the other side, somebody does the same.
 Draculaura: ...Tell me something boring.
 Frankie: My left foot's a size bigger than my right one.
 Draculaura: That's perfect. Do another one.
@@ -173,7 +178,7 @@ Draculaura: Then say hello to him. He's called Daddy.
 [voice path="res://audio/voice/FRA/FRA_LAUGH.wav" volume="0.0" bus="Voice"]
 Frankie: HELLO, DADDY!
 Draculaura: I'm going to be sixteen hundred, you know. In February. There's a list. Lanterns, and cake, and everybody's in pink.
-Draculaura:  Daddy's doing a speech. He's been practising it for about forty years.
+Draculaura: Daddy's doing a speech. He's been practising it for about forty years.
 Frankie: Am I on the list?
 Draculaura: You're all on it. I wrote it on the first night.
 [wait time="1.0"]

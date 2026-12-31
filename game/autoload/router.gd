@@ -11,6 +11,7 @@ var current_room_id := ""
 var previous_room_id := ""
 ## muzyka na najbliższe wejście do pokoju zamiast jego własnej (sygnał: room <id> <ścieżka muzyki>)
 var next_music: AudioStream
+var keep_music := false          # pokój zmieniony przez dialog: nie ruszaj tego, co teraz gra
 ## Muzyka obszaru (sygnał "area_music"): gra zamiast własnej muzyki pokoi, dopóki ktoś jej nie wyłączy.
 var area_music: AudioStream
 var _busy := false
@@ -112,6 +113,10 @@ var in_corridor := false
 ## Korytarz (corridor = true) gra muzykę wg pory dnia zamiast własnej.
 func play_room_music(own: AudioStream, corridor := false) -> void:
 	in_corridor = corridor
+	if keep_music:
+		keep_music = false
+		next_music = null
+		return
 	var stream: AudioStream = next_music
 	next_music = null
 	if stream == null:

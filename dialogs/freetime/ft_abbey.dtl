@@ -7,7 +7,10 @@
 # ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-if {ch1.ft1} == true:
+if {ch1.ft2} == true:
+	[voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
+	Abbey (neutral): Clawdeen's hand is in my ice now. Is good ice. It will heal.
+elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
 	Abbey (neutral): I am sitting. You may also sit.
 else:
@@ -84,7 +87,7 @@ Abbey (neutral): I will answer one. Pick.
 Frankie: Why did you ask about the headmistress?
 [voice path="res://audio/voice/ABB/ABB_OH!.wav" volume="0.0" bus="Voice"]
 Abbey (presenting): ...She is friend of my family. She wrote letter, asked for me to come. She promised my mother she would meet me at the door with hot tea.
-Abbey (neutral):  I hate hot tea. She knows this. It was joke.
+Abbey (neutral): I hate hot tea. She knows this. It was joke.
 Abbey (side_glance): I woke up and nobody was at the door. She doesn't break promise. So something is broken, and it isn't her.
 Frankie: What's she like?
 Abbey (chin): When she thinks, she takes off her head and puts it on the table. Then she walks up and down.

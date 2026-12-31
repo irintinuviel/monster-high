@@ -7,7 +7,11 @@
 # ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-if {ch1.ft1} == true:
+if {ch1.ft2} == true:
+	[voice path="res://audio/voice/CLE/CLE_YOU_MAY_APPROACH_ME_NOW.wav" volume="0.0" bus="Voice"]
+	Cleo (haughty): You may approach. Quietly. Apparently the walls have ears, and I refuse to give them a performance.
+	Cleo (annoyed): And whatever you think you saw in the hall this morning, you didn't.
+elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/CLE/CLE_YOU_MAY_APPROACH_ME_NOW.wav" volume="0.0" bus="Voice"]
 	Cleo (haughty): You may approach.
 else:
@@ -20,6 +24,13 @@ Should I spend time with Cleo?
 	Cleo (haughty): Very well. You may accompany me. Try to keep up.
 - No
 	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label door
+# po zapukaniu do jej pokoju (dzień 2): drzwi się uchylają
+[voice path="res://audio/voice/CLE/CLE_YOU_MAY_APPROACH_ME_NOW.wav" volume="0.0" bus="Voice"]
+Cleo (haughty): You knocked. How civilised. Fine. I was getting bored of my own magnificence.
+Cleo (annoyed): And whatever you think you saw in the hall this morning, you didn't.
 leave --All--
 [end_timeline]
 label together

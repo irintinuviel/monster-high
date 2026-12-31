@@ -686,6 +686,10 @@ func _shoot(door: Door3D) -> void:
 	tw.parallel().tween_property(_reticle, "rotation", 0.0, 0.0)
 	await tw.finished
 	var target: String = door.data.get("target", "")
+	var inside := _npc_behind(target)
+	if inside:
+		await _knock(door, inside)
+		return
 	var story_lock := GameState.room_lock(target)
 	var note := GameState.door_note(target)
 	if not note.is_empty() and (story_lock != "" or not Router.room_exists(target)):
@@ -715,6 +719,71 @@ func _shoot(door: Door3D) -> void:
 			lt = story_lock                  # zamknięte przez fabułę (game/data/story_locks.gd)
 		if lt != "":
 			Flow.play(lt)
+
+## Uczeń, który siedzi za tymi drzwiami w czasie wolnym (jeszcze nie wyszedł), albo null.
+func _npc_behind(target: String) -> Node3D:
+	if target == "" or GameState.free_time_left <= 0:
+		return null
+	for n in get_children():
+		if n.has_meta("npc_who") and str(n.get_meta("behind_door", "")) == target \
+				and GameState.cast_visible(str(n.get_meta("npc_if"))) and not _walked_off(n) \
+				and not GameState.examined.has(_knock_key(n)):
+			return n
+	return null
+
+
+## Frankie odsuwa się od drzwi na drugą stronę korytarza, żeby wychodząca postać
+## nie wyskoczyła jej przed samą twarz.
+func _step_back_for(n: Node3D) -> void:
+	var parent := n.get_parent() as Node3D
+	var side := -signf(n.position.x) if n.position.x != 0.0 else -1.0
+	var spot := parent.to_global(Vector3(side * 0.9, 0.0, n.position.z + 1.6))
+	spot.y = _player.global_position.y
+	var aim := n.global_position
+	aim.y = spot.y
+	var yaw := Transform3D(Basis.looking_at(aim - spot, Vector3.UP), spot).basis.get_euler().y
+	var tw := create_tween().set_parallel()
+	tw.tween_property(_player, "global_position", spot, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(_player, "rotation:y", _player.rotation.y + wrapf(yaw - _player.rotation.y, -PI, PI), 0.45)
+	tw.tween_property(_head, "rotation:x", 0.0, 0.45)
+	await tw.finished
+
+
+func _knock_key(n: Node3D) -> String:
+	return "knock/%s/%s" % [n.get_meta("npc_who"), n.get_meta("npc_if")]
+
+
+## Drzwi ucznia w czasie wolnym: pytanie, pukanie, drzwi się uchylają i uczeń staje obok nich.
+func _knock(door: Door3D, n: Node3D) -> void:
+	var who := str(n.get_meta("npc_who"))
+	if not await Flow.ask_knock(who):
+		_busy = false
+		return
+	door.set_glow(false)
+	_aimed = null
+	await _step_back_for(n)
+	Sfx.play("door_bell")
+	await get_tree().create_timer(0.9).timeout
+	Sfx.play("door")
+	await door.open_ajar()
+	GameState.examined[_knock_key(n)] = true
+	_refresh_npcs()
+	# wychodzi zza drzwi: krótki ruch od strony drzwi na swoje miejsce
+	var spot := n.position
+	n.position = n.position + Vector3(0, 0, -0.6)
+	var tw := create_tween()
+	tw.tween_property(n, "position", spot, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await tw.finished
+	await get_tree().create_timer(0.2).timeout
+	_busy = false
+	_tc_on = true                       # kamera od razu na rozmówcę, jak po kliknięciu postaci
+	_tc_target = n
+	_tc_leavers.clear()
+	_bring_companion()
+	await Flow.knock_hang_out(who)
+	if is_inside_tree():
+		door.close(0.4)
+
 
 ## Postać pod celownikiem (albo null).
 func ray_npc() -> Node3D:
@@ -820,6 +889,7 @@ func _make_npc(e: Dictionary) -> Node3D:
 	root.add_to_group("story_npc")
 	root.set_meta("npc_room", room_id)
 	root.set_meta("npc_timeline", e.get("timeline", ""))
+	root.set_meta("behind_door", str(e.get("behind_door", "")))
 	root.set_meta("npc_again", e.get("again", "again"))
 	root.set_meta("npc_if", e.get("show_if", ""))
 	root.set_meta("npc_h", h)
@@ -864,6 +934,8 @@ func _refresh_npcs() -> void:
 		if n.has_meta("npc_who"):
 			# odeszła po rozmowie: już nie wraca (zapisane w GameState.examined)
 			var on := GameState.cast_visible(str(n.get_meta("npc_if"))) and not _walked_off(n)
+			if on and str(n.get_meta("behind_door", "")) != "" and not GameState.examined.has(_knock_key(n)):
+				on = false                # siedzi u siebie, dopóki Frankie nie zapuka
 			n.visible = on
 			for b in n.get_children():
 				if b is StaticBody3D:

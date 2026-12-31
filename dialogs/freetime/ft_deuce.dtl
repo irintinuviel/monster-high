@@ -7,7 +7,10 @@
 # ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-if {ch1.ft1} == true:
+if {ch1.ft2} == true:
+	[voice path="res://audio/voice/DEU/DEU_GREETING.wav" volume="0.0" bus="Voice"]
+	Deuce (cool): Hey. Ghoulia says act natural. This is me, acting natural. How'm I doing?
+elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/DEU/DEU_GREETING.wav" volume="0.0" bus="Voice"]
 	Deuce (cool): You hungry? You look hungry. Do you get hungry?
 else:

@@ -271,7 +271,7 @@ const ROOMS := {
 				"depth": [[288, 4.6], [670, 5.4]]},
 			{"file": "door_locker", "label": "Locker Room", "kind": "door", "target": "locker_room",
 				"depth": [[2526, 9.4]]},
-			{"file": "logo", "knock": true, "decor": true, "kind": "ground",
+			{"file": "logo", "decor": true, "fixed": true, "kind": "ground",       # herb płasko na podłodze, nieruchomy (bez uderzania)
 				"depth": [[2131, 9.3]]},
 			{"file": "monitor", "label": "Monitor", "kind": "wall", "timeline": "casketball_court_monitor",
 				"depth": [[2123, 9.2]]},

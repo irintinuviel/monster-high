@@ -9,7 +9,7 @@
 label greet
 if {ch1.ft2} == true:
 	[voice path="res://audio/voice/GHO/GHO_HMM.wav" volume="0.0" bus="Voice"]
-	Ghoulia (neutral): You may sit. You may not breathe loudly.
+	Ghoulia (neutral): I'm not planning anything. {p 0.3}You may sit. Quietly.
 elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/GHO/GHO_HAPPY.wav" volume="0.0" bus="Voice"]
 	Ghoulia (neutral): I have nine free minutes.
@@ -85,7 +85,7 @@ Frankie: Why?
 Ghoulia (neutral): Because when I win, it's over, and then I have to think about where we are.
 Game over jingle plays. She presses "continue".
 Ghoulia (thinking): People think zombies are furniture. They say things in front of me. It's useful.
-Ghoulia (thinking):  But sometimes I'd like somebody to walk into the room and say "oh, you're here".
+Ghoulia (thinking): But sometimes I'd like somebody to walk into the room and say "oh, you're here".
 Frankie: I noticed you were here.
 Ghoulia (smile): You're nice to everyone.
 Ghoulia (gaming): You can watch. But don't say "look out". I know about the werewolf.
@@ -119,7 +119,7 @@ Ghoulia (neutral): This is Deadfast. He's the fastest zombie alive. That's the j
 [voice path="res://audio/voice/FRA/FRA_HMM.wav" volume="0.0" bus="Voice"]
 Frankie: What happens in number thirty-two?
 Ghoulia (explaining): In thirty-one he's falling off a bridge. In thirty-three he's got a broken arm and a boat. So there was a boat under the bridge.
-Ghoulia (explaining):  I also know what was said, because of how people look at him afterwards.
+Ghoulia (explaining): I also know what was said, because of how people look at him afterwards.
 Frankie: So you don't need it any more!
 [voice path="res://audio/voice/GHO/GHO_EXCITED.wav" volume="0.0" bus="Voice"]
 Ghoulia (thinking): I need it a lot.

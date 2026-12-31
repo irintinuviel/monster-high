@@ -6,6 +6,7 @@ set {ch1.scena} = "ch1_scene_11a_entrance"
 [background fade="1.0"]
 I take the long way back from the pool, through the entrance hall. I want to look at the front door one more time, in daylight. Just in case it looks different.
 It doesn't. But halfway across I hear it. Scratch. Scratch. Scratch.
+[signal arg="music res://audio/music/1-03.-Rise-of-the-Ultimates.mp3"]
 Cleo's at the barricaded window by the front gate, with a butter knife and a hairpin from her headdress. There's a row of tiny scratches along the edge of one board.
 She's been at it for a while. There's sawdust on her sandals.
 Frankie: Cleo? What are you doing?
@@ -28,6 +29,7 @@ Cleo (lecturing): I was promised a car at six. My father's man is never late. If
 Cleo (lecturing): So either everybody outside has forgotten me, or somebody outside is stopping them. I refuse to believe the first one.
 leave --All--
 Her hands are shaking. Only a little. She holds the hairpin tighter, so it doesn't show.
+[signal arg="music stop"]
 [signal arg="music res://audio/music/1-04.-EXISAL-TRIBE.mp3"]
 [signal arg="sfx monstromi_appear"]
 set {ch1.scena} = "ch1_scene_11a_entrance_m"

@@ -7,7 +7,10 @@
 # ##                     (talk, gdy brak etykiety na ten poziom), potem fragment przyjaźni
 [end_timeline]
 label greet
-if {ch1.ft1} == true:
+if {ch1.ft2} == true:
+	[voice path="res://audio/voice/TOR/TOR_WHATS_THE_MATTER.wav" volume="0.0" bus="Voice"]
+	Toralei (smirk): What. If this is about the ice, I didn't do anything.
+elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/TOR/TOR_WHATS_THE_MATTER.wav" volume="0.0" bus="Voice"]
 	Toralei (smirk): What.
 else:

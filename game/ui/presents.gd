@@ -22,6 +22,14 @@ const PAGE := 7
 
 var index := 0
 
+## Tryb wręczania prezentu (Free Time, game/ui/present_picker.gd): ten sam ekran,
+## Enter / klik w zaznaczony = daj, Esc / prawy przycisk = bez prezentu.
+signal picked(id: String)
+var pick_for := ""
+var _hint_label: Label
+var _head_label: Label
+var _corner_label: Label
+
 var _entries: Array = []             # [id, nazwa, opis, sztuki]; id "" = jeszcze nie wymyślony
 var _list: ScrollContainer
 var _rows: Array[Control] = []
@@ -135,6 +143,57 @@ func _build() -> void:
 	_desc.custom_minimum_size.x = _desc_scroll.size.x - 30
 	_desc_scroll.add_child(_desc)
 	_build_hint("W / S   Select      Q / E   Page      Esc   Return")
+	for l in find_children("*", "Label", true, false):
+		match (l as Label).text:
+			"W / S   Select      Q / E   Page      Esc   Return": _hint_label = l
+			"Presents": _head_label = l
+			"MONSTER HIGH GIFT LOCKER": _corner_label = l
+
+
+## Wybór prezentu dla ucznia: zwraca id albo cancel_id.
+func pick(who: String, cancel_id: String) -> String:
+	pick_for = who
+	_head_label.text = "Give a Present"
+	_corner_label.text = "FOR " + who.to_upper()
+	_hint_label.text = "W / S   Select      Enter   Give      Esc   No present"
+	open()
+	# od razu na pierwszym prezencie, który masz
+	for i in _entries.size():
+		if _entries[i][3] > 0:
+			_show(i)
+			break
+	var id: String = await picked
+	pick_for = ""
+	return id if id != "" else cancel_id
+
+
+func _give() -> void:
+	if _entries[index][3] <= 0:
+		Sfx.play("ui_back")                  # tego nie masz: nie da się dać
+		return
+	Sfx.play("ui_click")
+	picked.emit(_entries[index][0])
+
+
+func _input(event: InputEvent) -> void:
+	if pick_for == "" or not is_visible_in_tree():
+		return
+	if event.is_action_pressed("ui_cancel") \
+			or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT):
+		get_viewport().set_input_as_handled()
+		Sfx.play("ui_back")
+		picked.emit("")
+	elif event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		_give()
+	elif event.is_action_pressed("ui_up"):
+		get_viewport().set_input_as_handled()
+		select(index - 1)
+	elif event.is_action_pressed("ui_down"):
+		get_viewport().set_input_as_handled()
+		select(index + 1)
+	elif handle_input(event):
+		get_viewport().set_input_as_handled()
 
 
 func _fill_list() -> void:
@@ -151,7 +210,10 @@ func _fill_list() -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_PASS
 		row.gui_input.connect(func(e: InputEvent):
 			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-				select(i))
+				if pick_for != "" and i == index:
+					_give()                        # drugi klik w zaznaczony prezent = daj
+				else:
+					select(i))
 		var num := _panel(Vector2.ZERO, Vector2(NUM_W, ROW_H), GREY_DARK)
 		num.name = "num"
 		row.add_child(num)

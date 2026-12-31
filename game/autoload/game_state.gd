@@ -167,7 +167,7 @@ func is_true(path: String) -> bool:
 ## ustawieniami projektu (bez nowych zmiennych Dialogica) i wtedy "set" w dialogu nic nie robi.
 ## Tu brakujące dostają wartość domyślną (na starcie, przy każdym dialogu i po wczytaniu zapisu).
 const EXTRA_VARS := {
-	"ch1": {"d2_sniadanie": false, "zaby_zabrane": false},
+	"ch1": {"d2_sniadanie": false, "zaby_zabrane": false, "ft3": false},
 }
 
 

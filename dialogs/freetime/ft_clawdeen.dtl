@@ -8,7 +8,7 @@
 [end_timeline]
 label greet
 if {ch1.ft2} == true:
-	if {ch1.ft2_chipsy} == false:
+	if {ch1.ft2_chipsy} == false and {ch1.ft3} == false:
 		set {ch1.ft2_chipsy} = true
 		# [Main corridor. They're leaning on the lockers next to each other, sharing a bag of crisps, both looking at a boarded-up window.]
 		They're leaning on the lockers next to each other, sharing a bag of crisps. They're both looking at a boarded-up window.
@@ -24,7 +24,11 @@ if {ch1.ft2} == true:
 		Clawdeen (grin): I know, right?
 		leave --All--
 		It's a really nice window, for a wall.
-	Clawdeen (sassy): If you've got a rip, I've got a needle.
+	if {ch1.ft3} == true:
+		# slot 3: w sali projekcyjnej z Ghoulią
+		Clawdeen (sassy): Mastermind keeps his distance from me. I know his scent.
+	else:
+		Clawdeen (sassy): My hand's fine. Abbey put it on ice. Next time I'm not punching the door. I'm punching the bunny.
 elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/CLD/CLD_OH_HEY_HAPPY.wav" volume="0.0" bus="Voice"]
 	Clawdeen (sassy): If you've got a rip, I've got a needle.
@@ -95,14 +99,14 @@ Clawdeen (neutral): Give me your wrist. No, the other one. That seam's coming lo
 She works fast.
 # [SFX: needle and thread. ]
 Clawdeen (arms_crossed): I'm gonna have my own label. Not "help out in a shop". My name, on the door, in lights.
-Clawdeen (arms_crossed):  I've got a whole pack of brothers and sisters. You know how much stuff I own that nobody wore before me? None.
+Clawdeen (arms_crossed): I've got a whole pack of brothers and sisters. You know how much stuff I own that nobody wore before me? None.
 Frankie: I'm sort of the same. All of me belonged to someone else first.
 [voice path="res://audio/voice/CLD/CLD_LAUGH.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): Okay. You win hand-me-downs. You win forever.
 Frankie: Is it bad? That everything was somebody else's first?
 [voice path="res://audio/voice/CLD/CLD_HMM.wav" volume="0.0" bus="Voice"]
 Clawdeen (neutral): It's not the clothes. It's that nobody asks. It's always "here, this is yours now".
-Clawdeen (neutral):  Nobody ever went, "Hey, Clawdeen, what do you like?"
+Clawdeen (neutral): Nobody ever went, "Hey, Clawdeen, what do you like?"
 [voice path="res://audio/voice/FRA/FRA_HUH.wav" volume="0.0" bus="Voice"]
 Frankie: What do you like?
 [voice path="res://audio/voice/CLD/CLD_HUH.wav" volume="0.0" bus="Voice"]
@@ -114,7 +118,7 @@ leave --All--
 label talk2
 # Event 2. Four Inches
 # [SFX: heels, very fast, getting closer. CLAWDEEN runs past, turns on the spot and runs back.]
- Clawdeen runs past, turns on the spot and runs back.
+Clawdeen runs past, turns on the spot and runs back.
 [voice path="res://audio/voice/CLD/CLD_EXCELLENT_LAUGH.wav" volume="0.0" bus="Voice"]
 Clawdeen (grin): Time?
 Frankie: I didn't know I was timing you.

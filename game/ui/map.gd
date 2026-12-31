@@ -253,11 +253,17 @@ func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes
 			# monochromatyczne skulette zamiast napisu, proporcje bez zmian
 			var tex: Texture2D = _room_icons.get(r.icon)
 			var bx: Rect2 = boxes[int(r.index)]
+			# uczeń siedzi u siebie (czas wolny): jego kolorowa skuletta zamiast szarej
+			var inside: Array = _here.get(String(r.id), []).filter(func(n): return _icon(n) != null)
+			if not inside.is_empty():
+				tex = _icon(inside[0])
 			if tex:
 				var ts := tex.get_size()
 				var k := icon_s / maxf(ts.x, ts.y)
 				var dsz := ts * k
-				c.draw_texture_rect(tex, Rect2(bx.get_center() - dsz / 2.0, dsz), false)
+				# środek wnętrza pokoju (pos z danych planu); prostokąt z obrazka id obejmuje też ścianę
+				var mid: Vector2 = r.pos if r.pos != null else bx.get_center()
+				c.draw_texture_rect(tex, Rect2(mid - dsz / 2.0, dsz), false)
 			continue
 		if r.pos == null and String(r.id) != "" and _here.has(String(r.id)) and boxes.has("in%d" % int(r.index)):
 			# korytarz: ikony uczniów, którzy w nim stoją (bez napisu)
@@ -306,7 +312,7 @@ func _draw_labels(c: Control, f: Dictionary, img_size: Vector2, px: float, boxes
 				c.draw_string(LABEL_FONT, Vector2(pos.x - box.size.x / 2.0, y), ln, HORIZONTAL_ALIGNMENT_CENTER, box.size.x, size, INK)
 				y += size * 1.1
 		if not names.is_empty():
-			_draw_icons(c, names, Rect2(box.position.x + 4, top + side + 6, box.size.x - 8, icons_h - 4), grid)
+			_draw_icons(c, names, Rect2(pos.x - (box.size.x - 8) / 2.0, top + side + 6, box.size.x - 8, icons_h - 4), grid)
 	if not Hud.ICOFFIN.prologue():
 		for p in _pins[DATA.FLOORS.find(f)]:
 			_draw_pin(c, p.at, p.id == _pin_hover, p.id == Flow.story_scene_room())
@@ -457,6 +463,12 @@ static func _scan_cast() -> void:
 	for room in STORY_CAST.CAST:
 		var list: Array = _cast.get(room, [])
 		for e in STORY_CAST.CAST[room]:
+			var bd := str(e.get("behind_door", ""))
+			if bd != "":          # siedzi u siebie: ikonka na jej / jego pokoju w akademiku
+				var own: Array = _cast.get(bd, [])
+				own.append({"name": str(e.get("who", "")), "show_if": str(e.get("show_if", ""))})
+				_cast[bd] = own
+				continue
 			list.append({"name": str(e.get("who", "")), "show_if": str(e.get("show_if", ""))})
 		_cast[room] = list
 

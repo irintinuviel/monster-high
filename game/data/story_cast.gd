@@ -41,8 +41,8 @@ const CAST := {
 		{"who": "Rochelle", "scale": 1.12, "z": -6.0, "x": -1.3, "timeline": "ch1_n1_rochelle", "show_if": "ch1.n1_spacer"},
 		{"who": "Toralei", "scale": 1.12, "z": -10.8, "x": 1.4, "timeline": "ch1_d2_rochelle", "show_if": "ch1.d2_rano"},
 		# dzień 2, Free Time: Draculaura i Clawdeen przy szafkach, chipsy
-		{"who": "Draculaura", "z": -12.0, "x": 1.5, "show_if": "ch1.ft2"},
-		{"who": "Clawdeen", "z": -13.2, "x": 1.5, "show_if": "ch1.ft2"},
+		{"who": "Draculaura", "scale": 1.12, "z": -13.0, "x": 0.4, "show_if": "ch1.ft2&!ch1.ft3"},
+		{"who": "Clawdeen", "scale": 1.12, "z": -13.2, "x": 1.5, "show_if": "ch1.ft2&!ch1.ft3"},
 	],
 	"hall_west": [
 		# ROZDZIAŁ 1, noc 1: Toralei "nie czeka" na korytarzu
@@ -50,52 +50,67 @@ const CAST := {
 	],
 	"hall_north": [
 		{"who": "Jackson", "scale": 1.12, "z": -11.0, "x": -1.2, "timeline": "pro_jackson", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},   # 1.80 m * 1.12 = 2.0 m, wyższy od Frankie
-		{"who": "Jackson", "scale": 1.12, "z": -11.0, "x": -1.2, "show_if": "ch1.ft1"},
+		{"who": "Jackson", "scale": 1.12, "z": -11.0, "x": -1.2, "show_if": "ch1.ft1&!ch1.ft2"},
 		# dzień 2 rano: Lagoona przy drzwiach do szatni / basenu
 		{"who": "Lagoona", "scale": 1.12, "z": -19.5, "x": -1.3, "timeline": "ch1_d2_lagoona", "show_if": "ch1.d2_rano"},
 		# dzień 2, Free Time: Lagoona sama przy drzwiach do basenu
-		{"who": "Lagoona", "scale": 1.12, "z": -19.5, "x": -1.3, "show_if": "ch1.ft2"},
+		{"who": "Lagoona", "scale": 1.12, "z": -19.5, "x": -1.3, "show_if": "ch1.ft2&!ch1.ft3"},
+		{"who": "Abbey", "scale": 1.12, "z": -19.8, "x": -0.2, "show_if": "ch1.ft2&!ch1.ft3"},
 	],
 	"casketball_court": [
+		# dzień 2, Free Time slot 3 (drugi slot dnia): uczniowie przechodzą gdzie indziej
+		{"who": "Clawd", "at": Vector2(1700, 1460), "show_if": "ch1.ft3"},
+		{"who": "Draculaura", "at": Vector2(2060, 1520), "show_if": "ch1.ft3"},
 		{"who": "Draculaura", "at": Vector2(2060, 1520), "scale": 0.75, "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie
 		{"who": "Clawd", "scale": 0.75, "at": Vector2(1700, 1460), "timeline": "pro_clawd", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Clawdeen", "scale": 0.75, "at": Vector2(2420, 1440), "timeline": "pro_clawdeen", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Clawd", "scale": 0.75, "at": Vector2(1700, 1460), "show_if": "ch1.ft1&!ch1.ft2"},
 	],
 	"pool": [
+		# dzień 2, Free Time slot 3 (drugi slot dnia): uczniowie przechodzą gdzie indziej
+		{"who": "Lagoona", "at": Vector2(1420, 1520), "show_if": "ch1.ft3"},
+		{"who": "Abbey", "at": Vector2(1900, 1560), "show_if": "ch1.ft3"},
 		{"who": "Draculaura", "at": Vector2(1900, 1560), "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie
 		{"who": "Lagoona", "at": Vector2(1420, 1520), "timeline": "pro_lagoona", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 	],
 	"creepateria": [
+		# dzień 2, Free Time slot 3 (drugi slot dnia): uczniowie przechodzą gdzie indziej
+		{"who": "Toralei", "at": Vector2(2450, 1650), "show_if": "ch1.ft3"},
 		# ROZDZIAŁ 1, po kolacji (interludium 1): zostaje tylko Deuce, musi pozmywać
 		{"who": "Deuce", "at": Vector2(2250, 1550), "show_if": "@ch1_interlude_01_dishes"},
 		{"who": "Deuce", "at": Vector2(2250, 1550), "timeline": "ch1_n1_deuce", "again": "", "show_if": "ch1.n1_spacer"},
 		{"who": "Draculaura", "at": Vector2(2660, 1320), "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie, tuż obok Abbey
 		{"who": "Abbey", "at": Vector2(2380, 1290), "timeline": "pro_abbey", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Heath", "at": Vector2(1960, 1470), "timeline": "pro_heath", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
-		{"who": "Heath", "at": Vector2(1960, 1470), "show_if": "ch1.ft1"},
+		{"who": "Heath", "at": Vector2(1960, 1470), "show_if": "ch1.ft1&!ch1.ft3"},
+		{"who": "Clawd", "at": Vector2(2330, 1480), "show_if": "ch1.ft2&!ch1.ft3"},
 	],
 	"kitchen": [
 		{"who": "Draculaura", "at": Vector2(1450, 1640), "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie, obok Deuce'a
 		{"who": "Deuce", "at": Vector2(1230, 1700), "timeline": "pro_deuce", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Deuce", "at": Vector2(1230, 1700), "show_if": "ch1.ft1&!ch1.n1_spacer"},
-		# dzień 2, Free Time: Clawd nosi rzeczy jedną ręką, Rochelle pilnuje drzwi do kuchni
-		{"who": "Clawd", "at": Vector2(2300, 1700), "show_if": "ch1.ft2"},
-		{"who": "Rochelle", "at": Vector2(3300, 1750), "show_if": "ch1.ft2"},
+		# dzień 2, Free Time: Rochelle pilnuje kuchni
+		{"who": "Rochelle", "at": Vector2(3300, 1750), "show_if": "ch1.ft2&!ch1.ft3"},
 	],
 	"library": [
 		{"who": "Draculaura", "at": Vector2(2250, 1800), "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie
 		{"who": "Ghoulia", "at": Vector2(2720, 1760), "timeline": "pro_ghoulia", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Scarah", "at": Vector2(3220, 1700), "timeline": "pro_scarah", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
-		{"who": "Ghoulia", "at": Vector2(2720, 1760), "show_if": "ch1.ft1"},
-		{"who": "Scarah", "at": Vector2(3220, 1700), "show_if": "ch1.ft1"},
+		{"who": "Ghoulia", "at": Vector2(2720, 1760), "show_if": "ch1.ft1&!ch1.ft3"},
+		{"who": "Scarah", "at": Vector2(3220, 1700), "show_if": "ch1.ft1&!ch1.ft3"},
 	],
 	"projector_room": [
+		# dzień 2, Free Time slot 3 (drugi slot dnia): uczniowie przechodzą gdzie indziej
+		{"who": "Clawdeen", "at": Vector2(1300, 1200), "show_if": "ch1.ft3"},
+		{"who": "Ghoulia", "at": Vector2(2250, 1650), "show_if": "ch1.ft3"},
 		{"who": "Draculaura", "at": Vector2(2600, 1330), "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie
 		{"who": "Cleo", "at": Vector2(2060, 1240), "timeline": "pro_cleo", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
-		{"who": "Cleo", "at": Vector2(2060, 1240), "show_if": "ch1.ft1"},
+		{"who": "Cleo", "at": Vector2(2060, 1240), "show_if": "ch1.ft1&!ch1.ft2"},
 	],
 	"aula": [
+		# dzień 2, Free Time slot 3 (drugi slot dnia): uczniowie przechodzą gdzie indziej
+		{"who": "Heath", "at": Vector2(1160, 1440), "show_if": "ch1.ft3"},
+		{"who": "Jackson", "at": Vector2(1980, 1830), "show_if": "ch1.ft3"},
 		{"who": "Draculaura", "at": Vector2(1960, 1640), "scale": 0.6, "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie
 		{"who": "Operetta", "at": Vector2(2064, 1800), "scale": 0.6, "timeline": "pro_operetta", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		# PROLOG, zebranie (prolog_02/03): wszyscy w auli, Monstromi na mównicy
@@ -138,25 +153,33 @@ const CAST := {
 		{"who": "Rochelle", "at": Vector2(2660, 1545), "scale": 0.6, "timeline": "ch1_aula_rochelle", "show_if": "ch1.akademik"},
 	],
 	"entrance": [
+		# dzień 2, Free Time slot 3 (drugi slot dnia): uczniowie przechodzą gdzie indziej
+		{"who": "Cleo", "at": Vector2(2700, 1700), "show_if": "ch1.ft3"},
 		{"who": "Draculaura", "at": Vector2(2380, 1600), "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie
 		{"who": "Rochelle", "at": Vector2(2880, 1660), "timeline": "pro_rochelle", "again": "", "show_if": "ch0.w_prologu&ch0.wyjscie_z_klasy&!ch0.zebranie"},
 		{"who": "Rochelle", "at": Vector2(2880, 1660), "show_if": "ch1.ft1&!ch1.ft2"},
 	],
 	# ---------- ROZDZIAŁ 1, Free Time dnia 1 (scenariusz: domyślne miejsca) ----------
 	"dorms": [
-		{"who": "Draculaura", "z": -6.0, "x": -1.4, "show_if": "ch1.ft1&!ch1.ft2"},
-		{"who": "Clawdeen", "z": -8.5, "x": 1.4, "show_if": "ch1.ft1&!ch1.ft2"},
-		{"who": "Toralei", "scale": 1.12, "z": -11.0, "x": -1.0, "show_if": "ch1.ft1"},
+		{"who": "Draculaura", "scale": 1.12, "z": -6.0, "x": -1.4, "show_if": "ch1.ft1&!ch1.ft2"},
+		{"who": "Clawdeen", "scale": 1.12, "z": -8.5, "x": 1.4, "show_if": "ch1.ft1&!ch1.ft2"},
+		{"who": "Toralei", "scale": 1.12, "z": -11.0, "x": -1.0, "show_if": "ch1.ft1&!ch1.ft3"},
+		# dzień 2, Free Time: Cleo i Jackson siedzą u siebie. Na korytarzu ich nie ma: klik w ich drzwi
+		# -> "Should I spend time with...?" -> pukanie, drzwi się uchylają, postać staje obok drzwi
+		{"who": "Cleo", "scale": 1.12, "z": -6.2, "x": 1.25, "behind_door": "dorm_cleo", "show_if": "ch1.ft2&!ch1.ft3"},
+		{"who": "Jackson", "scale": 1.12, "z": -17.0, "x": 1.25, "behind_door": "dorm_jackson", "show_if": "ch1.ft2&!ch1.ft3"},
+		# slot 3: Scarah u siebie (też za drzwiami: puknięcie i wychodzi)
+		{"who": "Scarah", "scale": 1.12, "z": -24.2, "x": 1.25, "behind_door": "dorm_scarah", "show_if": "ch1.ft3"},
 		# ROZDZIAŁ 1, dzień 2 rano (scena 9): rozmowy opcjonalne
 		{"who": "Jackson", "scale": 1.12, "z": -7.0, "x": 1.3, "timeline": "ch1_d2_jackson", "show_if": "ch1.d2_rano"},
 		# ROZDZIAŁ 1, noc 1 (scena 8): Cleo w drzwiach swojego pokoju (5), czeka na wszystkich
 		# ... i stoi dalej w trakcie tej rozmowy (ch1.n1_spacer gaśnie na jej początku): ta sama postać,
 		# więc kamera i ostrość zostają na niej od pierwszej klatki
-		{"who": "Cleo", "z": -7.2, "x": 1.2, "timeline": "ch1_night_01", "again": "", "show_if": "ch1.n1_spacer|@ch1_night_01_dorms"},
+		{"who": "Cleo", "scale": 1.12, "z": -7.2, "x": 1.2, "timeline": "ch1_night_01", "again": "", "show_if": "ch1.n1_spacer|@ch1_night_01_dorms"},
 	],
 	"locker_room": [
 		{"who": "Lagoona", "at": Vector2(2700, 1900), "show_if": "ch1.ft1&!ch1.ft2"},
-		{"who": "Abbey", "at": Vector2(1500, 1950), "show_if": "ch1.ft1"},
+		{"who": "Abbey", "at": Vector2(1500, 1950), "show_if": "ch1.ft1&!ch1.ft2"},
 	],
 	"backstage": [
 		{"who": "Operetta", "at": Vector2(1900, 1700), "show_if": "ch1.ft1"},
@@ -165,7 +188,7 @@ const CAST := {
 
 ## Wzrost postaci w metrach (razem z włosami, uszami i obcasami).
 const HEIGHTS := {
-	"Abbey": 1.86, "Clawd": 1.92, "Clawdeen": 1.80, "Cleo": 1.74, "Deuce": 1.86,
+	"Abbey": 1.86, "Clawd": 1.92, "Clawdeen": 1.72, "Cleo": 1.74, "Deuce": 1.86,
 	"Draculaura": 1.45, "Frankie": 1.78, "Ghoulia": 1.66, "Heath": 1.82, "Holt": 1.84,
 	"Jackson": 1.80, "Lagoona": 1.70, "Operetta": 1.74, "Rochelle": 1.60, "Scarah": 1.72,
 	"Spectra": 1.72, "Toralei": 1.72, "Monstromi": 1.0,
@@ -205,6 +228,7 @@ static func stage_texture(who: String, pose := "") -> Texture2D:
 	if _stage_cache.has(path):
 		return _stage_cache[path]
 	if not _jobs.has(path):
+		_queue.erase(path)
 		_start_job(path)
 	if not _jobs.has(path):
 		return null
@@ -222,12 +246,36 @@ static func prewarm(pairs: Array, wait := true) -> void:
 		var path := pose_path(str(p[0]), str(p[1]) if p.size() > 1 else "")
 		if not _stage_cache.has(path) and not _jobs.has(path) and path not in paths:
 			paths.append(path)
+	if not wait:
+		# w tle: kolejka rozkładana po klatkach (pump), na niskim priorytecie - inaczej
+		# wczytanie kilkudziesięciu min naraz zacina grę i muzykę (dźwięk "robotyczny")
+		# nowsze prośby (miny bieżącej rozmowy) idą przed resztę obsady liczonej od startu gry
+		for k in range(paths.size() - 1, -1, -1):
+			_queue.erase(paths[k])
+			_queue.push_front(paths[k])
+		return
 	for path in paths:
-		_start_job(path)
-	if wait:
-		for path in paths:
-			if _jobs.has(path):
-				_finish_job(path)
+		_start_job(path, false)      # niski priorytet: połowa rdzeni zostaje dla dźwięku i gry
+	for path in paths:
+		if _jobs.has(path):
+			_finish_job(path)
+
+
+static var _queue: Array[String] = []      # miny do zbudowania w tle, po jednej na klatkę
+
+
+## Co klatkę (Flow._process): zaczyna jedną minę z kolejki i kończy jedną gotową.
+static func pump() -> void:
+	if not _queue.is_empty() and _jobs.size() < 2:
+		var path: String = _queue.pop_front()
+		if not _stage_cache.has(path) and not _jobs.has(path):
+			_start_job(path, false)
+	finish_ready_job()
+
+
+## Mina potrzebna od razu (stage_texture): jeśli czeka w kolejce, zdejmij ją z kolejki.
+static func _unqueue(path: String) -> void:
+	_queue.erase(path)
 
 
 ## Wszystkie postacie z obsady (z ich minami z wpisów): do zbudowania w tle zaraz po starcie gry,
@@ -259,7 +307,7 @@ static func timeline_poses(tl: DialogicTimeline) -> Array:
 static var _jobs := {}          # ścieżka -> [id zadania, wynik [obraz, prostokąt postaci]]
 
 
-static func _start_job(path: String) -> void:
+static func _start_job(path: String, urgent := true) -> void:
 	var src := load(path) as Texture2D
 	if src == null:
 		return
@@ -267,7 +315,7 @@ static func _start_job(path: String) -> void:
 	if img == null:
 		return
 	var out := []
-	var id := WorkerThreadPool.add_task(_build_stage.bind(img, out), true, "stage " + path.get_file())
+	var id := WorkerThreadPool.add_task(_build_stage.bind(img, out), urgent, "stage " + path.get_file())
 	_jobs[path] = [id, out]
 
 
@@ -397,8 +445,8 @@ const SCENES := {
 		{"who": "Toralei", "at": Vector2(3460, 1620), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
 		{"who": "Ghoulia", "at": Vector2(2655, 1180), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
 		{"who": "Scarah", "at": Vector2(3350, 1180), "timeline": "ch1_day2_02", "again": "", "show_if": "@ch1_day2_02_creepateria|ch1.d2_sniadanie"},
-		{"who": "Ghoulia", "at": Vector2(2300, 1400), "show_if": "@ch1_day2_05_creepateria"},
-		{"who": "Heath", "at": Vector2(2600, 1350), "show_if": "@ch1_day2_05_creepateria"},
+		{"who": "Ghoulia", "at": Vector2(1880, 2000), "show_if": "@ch1_day2_05_creepateria"},
+		{"who": "Heath", "at": Vector2(1950, 1300), "show_if": "@ch1_day2_05_creepateria"},
 		{"who": "Draculaura", "at": Vector2(2000, 1500), "show_if": "@ch1_day2_05_creepateria"},
 		{"who": "Cleo", "at": Vector2(2850, 1550), "show_if": "@ch1_day2_05_creepateria"},
 		{"who": "Clawd", "at": Vector2(1700, 1600), "show_if": "@ch1_day2_05_creepateria"},
@@ -406,19 +454,19 @@ const SCENES := {
 		{"who": "Clawdeen", "at": Vector2(2150, 1750), "show_if": "@ch1_day2_05_creepateria"},
 		{"who": "Operetta", "at": Vector2(2750, 1800), "show_if": "@ch1_day2_05_creepateria"},
 		{"who": "Lagoona", "at": Vector2(1500, 1800), "show_if": "@ch1_day2_05_creepateria"},
-		{"who": "Abbey", "at": Vector2(2200, 1200), "show_if": "@ch1_day2_05_creepateria"},
-		{"who": "Scarah", "at": Vector2(2300, 1400), "show_if": "@ch1_interlude_04_creepateria"},
+		{"who": "Abbey", "at": Vector2(2700, 1250), "show_if": "@ch1_day2_05_creepateria"},
 	],
 	"entrance": [
 		{"who": "Cleo", "at": Vector2(2700, 1700), "show_if": "@ch1_scene_11a_entrance|@ch1_scene_11a_entrance_m"},
 		{"who": "Monstromi", "at": Vector2(2150, 1960), "front": true, "show_if": "@ch1_scene_11a_entrance_m"},
-		{"who": "Clawd", "at": Vector2(2700, 1700), "show_if": "@ch1_interlude_02_entrance"},
-		{"who": "Rochelle", "at": Vector2(1400, 1700), "show_if": "@ch1_interlude_02_entrance"},
-		{"who": "Toralei", "at": Vector2(3050, 1800), "show_if": "@ch1_interlude_02_entrance"},
-		{"who": "Clawdeen", "at": Vector2(1100, 1800), "show_if": "@ch1_interlude_02_entrance"},
-		{"who": "Operetta", "at": Vector2(2850, 2000), "show_if": "@ch1_interlude_02_entrance"},
-		{"who": "Abbey", "at": Vector2(1250, 2000), "show_if": "@ch1_interlude_02_entrance"},
-		{"who": "Heath", "at": Vector2(3300, 1650), "show_if": "@ch1_interlude_02_entrance"},
+		{"who": "Monstromi", "at": Vector2(2150, 1960), "front": true, "show_if": "@ch1_interlude_02_entrance_m"},
+		{"who": "Clawd", "at": Vector2(2600, 1700), "show_if": "@ch1_interlude_02_entrance|@ch1_interlude_02_entrance_m|@ch1_interlude_02_entrance_b"},
+		{"who": "Rochelle", "at": Vector2(1600, 1700), "show_if": "@ch1_interlude_02_entrance|@ch1_interlude_02_entrance_m|@ch1_interlude_02_entrance_b"},
+		{"who": "Toralei", "at": Vector2(3000, 1760), "show_if": "@ch1_interlude_02_entrance|@ch1_interlude_02_entrance_m"},
+		{"who": "Clawdeen", "at": Vector2(1250, 1760), "show_if": "@ch1_interlude_02_entrance|@ch1_interlude_02_entrance_m|@ch1_interlude_02_entrance_b"},
+		{"who": "Operetta", "at": Vector2(3560, 1900), "show_if": "@ch1_interlude_02_entrance|@ch1_interlude_02_entrance_m|@ch1_interlude_02_entrance_b"},
+		{"who": "Abbey", "at": Vector2(850, 1900), "show_if": "@ch1_interlude_02_entrance|@ch1_interlude_02_entrance_m|@ch1_interlude_02_entrance_b"},
+		{"who": "Heath", "at": Vector2(3350, 1700), "show_if": "@ch1_interlude_02_entrance|@ch1_interlude_02_entrance_m|@ch1_interlude_02_entrance_b"},
 		{"who": "Cleo", "at": Vector2(2700, 1700), "show_if": "@ch1_interlude_06a_entrance"},
 		{"who": "Draculaura", "at": Vector2(2700, 1700), "show_if": "@ch1_movie_entrance"},
 		{"who": "Heath", "at": Vector2(1400, 1700), "show_if": "@ch1_movie_entrance"},
@@ -426,10 +474,10 @@ const SCENES := {
 		{"who": "Abbey", "at": Vector2(1100, 1800), "show_if": "@ch1_movie_entrance"},
 	],
 	"dorms": [
-		{"who": "Clawdeen", "z": -5.0, "x": 1.2, "show_if": "@ch1_day2_03_dorms"},
-		{"who": "Ghoulia", "z": -5.6, "x": -1.2, "show_if": "@ch1_day2_03_dorms"},
-		{"who": "Lagoona", "scale": 1.12, "z": -3.2, "x": 1.0, "show_if": "@ch1_day2_03_dorms_b"},
-		{"who": "Draculaura", "scale": 1.12, "z": -3.6, "x": -1.0, "show_if": "@ch1_day2_03_dorms_b"},
+		{"who": "Clawdeen", "scale": 1.12, "z": -5.0, "x": 1.2, "show_if": "@ch1_day2_03_dorms"},
+		{"who": "Ghoulia", "scale": 1.12, "z": -5.6, "x": -1.2, "show_if": "@ch1_day2_03_dorms"},
+		{"who": "Lagoona", "scale": 1.12, "z": -0.3, "x": 0.7, "show_if": "@ch1_day2_03_dorms_b"},
+		{"who": "Draculaura", "scale": 1.12, "z": -0.5, "x": -0.7, "show_if": "@ch1_day2_03_dorms_b"},
 		{"who": "Toralei", "scale": 1.12, "z": -5.0, "x": 1.2, "show_if": "@ch1_scene_21a_dorms"},
 	],
 	"biteology": [
@@ -439,14 +487,27 @@ const SCENES := {
 	"hall_north": [
 	],
 	"hall_south": [
-		{"who": "Operetta", "z": -6.0, "x": -1.3, "show_if": "@ch1_day2_04_hall_south"},
+		{"who": "Operetta", "scale": 1.12, "z": -6.0, "x": -1.3, "show_if": "@ch1_day2_04_hall_south"},
 		{"who": "Lagoona", "scale": 1.12, "z": -8.6, "x": 1.5, "show_if": "@ch1_day2_04_hall_walk|@ch1_day2_04_hall_south"},
 	],
 	"aula": [
 		{"who": "Operetta", "at": Vector2(2500, 2080), "scale": 0.6, "show_if": "@ch1_day2_05_aula"},
+		{"who": "Scarah", "at": Vector2(2320, 1960), "scale": 0.6, "pose": "mind_read", "show_if": "@ch1_interlude_04_aula"},
+		# Interlude 5 (próba): wszyscy w auli; mówiący (Operetta, Abbey, Cleo, Ghoulia) z przodu, reszta w głębi
 		{"who": "Operetta", "at": Vector2(2500, 2080), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
-		{"who": "Abbey", "at": Vector2(2660, 1545), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Abbey", "at": Vector2(1620, 2080), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
 		{"who": "Cleo", "at": Vector2(2140, 1950), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Ghoulia", "at": Vector2(1980, 1830), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Clawdeen", "at": Vector2(1820, 2190), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Scarah", "at": Vector2(2320, 2190), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Jackson", "at": Vector2(1960, 1600), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Rochelle", "at": Vector2(2660, 1545), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Draculaura", "at": Vector2(1180, 1560), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Toralei", "at": Vector2(2900, 1560), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Clawd", "at": Vector2(2870, 1690), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Deuce", "at": Vector2(2930, 1440), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Heath", "at": Vector2(1160, 1440), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
+		{"who": "Lagoona", "at": Vector2(1215, 1690), "scale": 0.6, "show_if": "@ch1_interlude_05_aula"},
 	],
 	"backstage": [
 		{"who": "Operetta", "at": Vector2(1900, 1650), "show_if": "@ch1_day2_05_backstage"},
@@ -456,8 +517,6 @@ const SCENES := {
 		{"who": "Abbey", "at": Vector2(2100, 2050), "show_if": "@ch1_day2_05_backstage"},
 	],
 	"hall_west": [
-		{"who": "Draculaura", "z": -5.0, "x": 1.2, "show_if": "@ch1_interlude_03_hall_west"},
-		{"who": "Clawd", "z": -5.6, "x": -1.2, "show_if": "@ch1_interlude_03_hall_west"},
 	],
 	"projector_room": [
 		{"who": "Toralei", "at": Vector2(2060, 1240), "show_if": "@ch1_movie_projector_room"},

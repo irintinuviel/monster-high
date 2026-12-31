@@ -9,7 +9,7 @@
 label greet
 if {ch1.ft2} == true:
 	[voice path="res://audio/voice/SCA/SCA_HELLO_SOFT.wav" volume="0.0" bus="Voice"]
-	Scarah (neutral): I knew you were coming. {p 0.4}...Sorry. I'll try to look surprised.
+	Scarah (neutral): Everybody's so loud today. {p 0.4}They look loud. Don't mind me.
 elif {ch1.ft1} == true:
 	[voice path="res://audio/voice/SCA/SCA_CHUCKLE.wav" volume="0.0" bus="Voice"]
 	Scarah (neutral): I saved you a seat. I don't know why I was so sure.
@@ -23,6 +23,13 @@ Should I spend time with Scarah?
 	Scarah (happy): I'd like that. Come on.
 - No
 	set {ft.answer} = "no"
+leave --All--
+[end_timeline]
+label door
+# po zapukaniu do jej pokoju (dzień 2, slot 3): drzwi się uchylają
+[voice path="res://audio/voice/SCA/SCA_HELLO_SOFT.wav" volume="0.0" bus="Voice"]
+Scarah (neutral): Oh. Frankie. Hello. {p 0.4}Sorry, I needed somewhere quiet. Everybody's so loud today.
+Scarah (neutral): ...Inside, I mean. They look loud. Come in the corridor with me, it's quieter out here than you'd think.
 leave --All--
 [end_timeline]
 label together

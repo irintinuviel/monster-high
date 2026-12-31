@@ -149,6 +149,7 @@ const SLOTS := {
 	# --- efekty dialogowe w stylu Danganronpy (w osi czasu: [signal=sfx <slot>] w tekście) ---
 	"dlg_advance": "dialog: clicking to the next line (or skipping the typing)",
 	"dlg_word": "dialog: yellow keyword appears in the text",
+	"door_bell": "free time: Frankie knocks / rings at a student's dorm door",
 	"dlg_shock": "dialog: big shock sting (!!)",
 	"dlg_surprise": "dialog: small surprise (!)",
 	"dlg_realize": "dialog: realization / idea (lightbulb)",
