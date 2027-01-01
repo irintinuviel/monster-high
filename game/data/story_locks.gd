@@ -29,7 +29,19 @@ const LOCKS := [
 			"aula", "backstage", "library", "projector_room", "creepateria", "kitchen", "toilets",
 			"casketball_court", "locker_room", "pool", "bathrooms"]},
 	# PROLOG po ceremonii (do nocy): sklep i katakumby dalej zamknięte
-	{"if": "ch0.zebranie&!ch0.noc", "rooms": ["school_shop", "catacombs", "old_crypt", "concert_hall", "storage"]},
+	{"if": "ch0.zebranie&!ch0.noc&ch0.w_prologu", "rooms": ["school_shop", "catacombs", "old_crypt", "concert_hall", "storage"]},
+]
+
+
+## Zawsze zamknięte (przed regułami LOCKS): piętro 2, strych i katakumby
+## przez cały prolog i rozdział 1. Nie działają żadne schody. Zdjąć, gdy powstanie rozdział 2.
+const HARD_LOCKS := [
+	{"if": "", "timeline": "floors_locked",
+		"rooms": ["hall_2f", "hall_2f_east", "hall_2f_north", "hall_2f_south", "art_class", "clawculus",
+			"dead_languages", "egyptology", "greenhouse", "headmistress_office", "infirmary",
+			"mad_science", "recreation_room", "teachers_lounge",
+			"attic", "camera_room", "monstromi_spares",
+			"catacombs", "old_crypt", "concert_hall", "storage", "trial_hall", "trial_foyer"]},
 ]
 
 

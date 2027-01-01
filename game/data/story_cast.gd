@@ -90,7 +90,7 @@ const CAST := {
 		{"who": "Deuce", "at": Vector2(1230, 1700), "timeline": "pro_deuce", "again": "", "show_if": "ch0.w_prologu&!ch0.zebranie"},
 		{"who": "Deuce", "at": Vector2(1230, 1700), "show_if": "ch1.ft1&!ch1.n1_spacer"},
 		# dzień 2, Free Time: Rochelle pilnuje kuchni
-		{"who": "Rochelle", "at": Vector2(3300, 1750), "show_if": "ch1.ft2&!ch1.ft3"},
+		{"who": "Rochelle", "at": Vector2(3300, 1750), "show_if": "ch1.ft2"},
 	],
 	"library": [
 		{"who": "Draculaura", "at": Vector2(2250, 1800), "timeline": "res://dialogs/prolog/meet/pro_dra_corridor.dtl", "again": "", "show_if": "ch0.wyjscie_z_klasy&!ch0.zebranie"},   # idzie z Frankie
@@ -396,10 +396,11 @@ static func figure_rect(tex: Texture2D) -> Rect2i:
 ## Gdy scena trwa, w pokoju stoją tylko te postacie (reszta wpisów z CAST jest schowana).
 const SCENES := {
 	"locker_room": [
-		{"who": "Abbey", "at": Vector2(2000, 1750), "show_if": "@ch1_daily_02_locker_room"},
-		{"who": "Heath", "at": Vector2(2900, 1650), "show_if": "@ch1_daily_02_locker_room"},
-		{"who": "Lagoona", "at": Vector2(2300, 1900), "show_if": "@ch1_daily_02_locker_room"},
-		{"who": "Scarah", "at": Vector2(1700, 1950), "show_if": "@ch1_daily_02_locker_room"},
+		# scena przy basenie (dzień 1): każdy stoi tylko wtedy, kiedy jest w scenie
+		{"who": "Abbey", "at": Vector2(2000, 1750), "show_if": "@ch1_daily_02_locker_room|@ch1_daily_02_heath|@ch1_daily_02_lagoona|@ch1_daily_02_end"},
+		{"who": "Heath", "at": Vector2(2900, 1650), "show_if": "@ch1_daily_02_heath|@ch1_daily_02_end"},
+		{"who": "Lagoona", "at": Vector2(3550, 1950), "show_if": "@ch1_daily_02_lagoona"},
+		{"who": "Scarah", "at": Vector2(3550, 1950), "show_if": "@ch1_daily_02_scarah"},
 		{"who": "Lagoona", "at": Vector2(2000, 1750), "show_if": "@ch1_day2_04_locker_room"},
 		{"who": "Draculaura", "at": Vector2(2900, 1650), "show_if": "@ch1_day2_04_locker_room"},
 	],
@@ -471,7 +472,7 @@ const SCENES := {
 		{"who": "Draculaura", "at": Vector2(2700, 1700), "show_if": "@ch1_movie_entrance"},
 		{"who": "Heath", "at": Vector2(1400, 1700), "show_if": "@ch1_movie_entrance"},
 		{"who": "Clawdeen", "at": Vector2(3050, 1800), "show_if": "@ch1_movie_entrance"},
-		{"who": "Abbey", "at": Vector2(1100, 1800), "show_if": "@ch1_movie_entrance"},
+		{"who": "Abbey", "at": Vector2(800, 1760), "show_if": "@ch1_movie_entrance"},
 	],
 	"dorms": [
 		{"who": "Clawdeen", "scale": 1.12, "z": -5.0, "x": 1.2, "show_if": "@ch1_day2_03_dorms"},
@@ -519,14 +520,14 @@ const SCENES := {
 	"hall_west": [
 	],
 	"projector_room": [
-		{"who": "Toralei", "at": Vector2(2060, 1240), "show_if": "@ch1_movie_projector_room"},
-		{"who": "Heath", "at": Vector2(2400, 1200), "show_if": "@ch1_movie_projector_room"},
-		{"who": "Deuce", "at": Vector2(1700, 1200), "show_if": "@ch1_movie_projector_room"},
-		{"who": "Clawd", "at": Vector2(1950, 1500), "show_if": "@ch1_movie_projector_room"},
-		{"who": "Ghoulia", "at": Vector2(2250, 1650), "show_if": "@ch1_movie_projector_room"},
-		{"who": "Abbey", "at": Vector2(1300, 1200), "show_if": "@ch1_movie_projector_room"},
-		{"who": "Operetta", "at": Vector2(2650, 1150), "show_if": "@ch1_movie_projector_room"},
-		{"who": "Jackson", "at": Vector2(1850, 1800), "show_if": "@ch1_movie_projector_room"},
+		{"who": "Toralei", "at": Vector2(1970, 1180), "show_if": "@ch1_movie_projector_room"},
+		{"who": "Heath", "at": Vector2(2355, 1180), "show_if": "@ch1_movie_projector_room"},
+		{"who": "Deuce", "at": Vector2(1590, 1180), "show_if": "@ch1_movie_projector_room"},
+		{"who": "Clawd", "at": Vector2(1390, 1380), "show_if": "@ch1_movie_projector_room"},
+		{"who": "Ghoulia", "at": Vector2(2200, 1380), "show_if": "@ch1_movie_projector_room"},
+		{"who": "Abbey", "at": Vector2(1060, 1180), "show_if": "@ch1_movie_projector_room"},
+		{"who": "Operetta", "at": Vector2(2690, 1180), "show_if": "@ch1_movie_projector_room"},
+		{"who": "Jackson", "at": Vector2(1790, 1380), "show_if": "@ch1_movie_projector_room"},
 	],
 	"bathrooms": [
 		{"who": "Clawdeen", "at": Vector2(1900, 1600), "show_if": "@ch1_02_bathrooms"},

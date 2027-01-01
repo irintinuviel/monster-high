@@ -14,6 +14,7 @@ Abbey (neutral): In my village, many boys try to pass me. We find them in spring
 I think that's a joke. I'm going to treat it as a joke.
 leave --All--
 # SFX: squeaky wheels
+set {ch1.scena} = "ch1_daily_02_heath"
 [voice path="res://audio/voice/HEA/HEA_YO_YO.wav" volume="0.0" bus="Voice"]
 Heath (neutral): {surprise}Laundry!
 leave --All--
@@ -22,13 +23,16 @@ leave --All--
 [voice path="res://audio/voice/HEA/HEA_PHEW.wav" volume="0.0" bus="Voice"]
 Heath (scared): ...Wrong laundry!
 leave --All--
+[signal arg="npc_walk_off Heath"]
 I bend down to tie my boot. When I look up, a laundry cart is parked right beside the pool door, piled high with towels.
 No Heath.
+set {ch1.scena} = "ch1_daily_02_lagoona"
 The door opens a crack, and Lagoona's wet arm comes out.
 [voice path="res://audio/voice/LAG/LAG_THANKS.wav" volume="0.0" bus="Voice"]
 Lagoona (kind): {surprise}Oh, ta for the towels, Frankie! You're a gem!
 leave --All--
 The arm pulls the cart in. The door shuts.
+set {ch1.scena} = "ch1_daily_02_locker_room"
 Frankie: ...That wasn't my cart.
 [voice path="res://audio/voice/ABB/ABB_NO.wav" volume="0.0" bus="Voice"]
 Abbey (neutral): No.
@@ -36,11 +40,14 @@ Frankie: Should we tell them?
 Abbey (neutral): They will find out.
 Abbey (neutral): I go and get ice for movie. There is too much talking here. Corridor is getting warm.
 leave --All--
+[signal arg="npc_walk_off Abbey"]
 Abbey leaves. I'm alone.
+set {ch1.scena} = "ch1_daily_02_empty"
 I put my hand near the door. A little blue spark jumps from my finger, all by itself, towards the smell of water.
 Right. That's why I'm out here.
 Laughter behind the door, muffled. A splash.
 It sounds so nice in there.
+set {ch1.scena} = "ch1_daily_02_scarah"
 The door opens a hand's width. Scarah looks out, wrapped in a big towel, her hair dripping.
 [voice path="res://audio/voice/SCA/SCA_HELLO_SOFT.wav" volume="0.0" bus="Voice"]
 Scarah (neutral): Hello, Frankie. I thought it might be you.
@@ -116,6 +123,7 @@ Heath: I never even got to the snacks... Tell my mom I died hungry...
 Clawdeen: THREE.
 [signal arg="sfx fight_hit"]
 [signal arg="sfx screen_shake"]
+set {ch1.scena} = "ch1_daily_02_end"
 [background fade="0.6"]
 Heath flies out of the door in the laundry cart and stops at my feet. One towel is on fire.
 Scarah waves to me and lets the door fall shut. Abbey comes back round the corner, chewing an ice cube.
@@ -145,7 +153,9 @@ leave --All--
 Frankie: Um. The movie starts in two minutes.
 Heath (excited): Is there dip?
 leave --All--
+[signal arg="npc_walk_off Heath"]
 Abbey gives the cart a push with one foot. Heath and the cart roll away down the corridor, and she walks after them.
+[signal arg="npc_walk_off Abbey"]
 I stay for one more second. Laughter behind the door. A splash.
 It's for the best. {p 0.4}I'd only have killed them all.
 [wait time="0.8"]

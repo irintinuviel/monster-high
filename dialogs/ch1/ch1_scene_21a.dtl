@@ -1,8 +1,24 @@
 # Scene 21a. Nine Lives  (dzień 3, noc morderstwa, przed Scene 22)
 # Dzień 3 nie jest jeszcze wczytany do gry: ta scena czeka, aż ją podłączymy w łańcuchu.
+[signal arg="music stop"]
+[signal arg="sfx announce_chime"]
+[wait time="0.6"]
+[signal arg="sfx monitor_on"]
+[signal arg="cutscene announcement"]
+[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="0.0" bus="Voice"]
+Monstromi: Ding dong! It's ten o'clock, and nighttime is now officially in effect!
+[signal arg="cutscene pose happy"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_9.wav" volume="0.0" bus="Voice"]
+Monstromi: Three whole days! Such patience. Such restraint. Such a waste of a perfectly good school.
+[signal arg="cutscene pose scary"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_5.wav" volume="0.0" bus="Voice"]
+Monstromi: Lock your doors, if you think it'll help. Nighty night!
+[signal arg="cutscene end"]
+[signal arg="sfx monitor_off"]
+[signal arg="time night"]
+The monitors go black.
 [signal arg="room dorms"]
 set {ch1.scena} = "ch1_scene_21a_dorms"
-[signal arg="time night"]
 [signal arg="music stop 1"]
 [background fade="1.0"]
 # [Dormitory corridor, half past ten at night. The lights are on their lowest. FRANKIE can't sleep. Two yellow eyes are shining on top of the lockers.]

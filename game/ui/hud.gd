@@ -33,9 +33,10 @@ const PICK_CANCEL := "#cancel"
 
 ## Pory dnia: identyfikator -> [ikona, napis na tabliczce].
 const TIMES := {
-	"morning": ["res://art/ui/time_day.png", "MORNING"],
+	# na tabliczce są tylko dwie pory: DAYTIME i NIGHTTIME (morning/evening zostają dla muzyki)
+	"morning": ["res://art/ui/time_day.png", "DAYTIME"],
 	"day": ["res://art/ui/time_day.png", "DAYTIME"],
-	"evening": ["res://art/ui/time_evening.png", "EVENING"],
+	"evening": ["res://art/ui/time_day.png", "DAYTIME"],
 	"night": ["res://art/ui/time_night.png", "NIGHTTIME"],
 }
 

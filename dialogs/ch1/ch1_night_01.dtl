@@ -28,7 +28,7 @@ Cleo (neutral): They haven't come. My father. Anybody's.
 leave --All--
 Frankie: It's still early.
 [voice path="res://audio/voice/CLE/CLE_HMPH.wav" volume="0.0" bus="Voice"]
-Cleo (side_glance): It's eleven at night.
+Cleo (side_glance): It's nearly ten at night.
 leave --All--
 [voice path="res://audio/voice/FRA/FRA_UM_QUESTION.wav" volume="0.0" bus="Voice"]
 Frankie: Maybe there's traffic?
@@ -40,13 +40,12 @@ leave --All--
 The door closes. The light under it stays on.
 set {ch1.scena} = ""
 [signal arg="music stop"]
-[signal arg="time night"]
 [signal arg="sfx announce_chime"]
 [wait time="0.6"]
 [signal arg="sfx monitor_on"]
 [signal arg="cutscene announcement"]
 [voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="0.0" bus="Voice"]
-Monstromi: Goooood evening, my lovely students! It's eleven o'clock, and what a first day! Swimming! Cinema! **Nobody dead!**
+Monstromi: Goooood evening, my lovely students! It's ten o'clock, and what a first day! Swimming! Cinema! **Nobody dead!**
 [signal arg="cutscene pose amused"]
 [voice path="res://audio/voice/MON/MON_BOY_TOUGH_CROWD.wav" volume="0.0" bus="Voice"]
 Monstromi: I'll be honest with you, the audience found it a tiny bit slow.
@@ -58,6 +57,7 @@ Monstromi: You don't have to stay in your rooms at night. I would never force an
 Monstromi: Sleep tight. {p 0.3}Your parents would want you to.
 [signal arg="cutscene end"]
 [signal arg="sfx monitor_off"]
+[signal arg="time night"]
 The monitors go black.
 [signal arg="room dorm_frankie"]
 [wait time="0.8"]

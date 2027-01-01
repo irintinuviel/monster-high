@@ -236,6 +236,7 @@ directories/dtl_directory={
 "entrance_gate_again": "res://dialogs/prolog/entrance_gate_again.dtl",
 "entrance_monitor": "res://dialogs/entrance/entrance_monitor.dtl",
 "entrance_statue": "res://dialogs/entrance/entrance_statue.dtl",
+"floors_locked": "res://dialogs/system/floors_locked.dtl",
 "frankie_room_armchair": "res://dialogs/frankie_room/frankie_room_armchair.dtl",
 "frankie_room_bed": "res://dialogs/frankie_room/frankie_room_bed.dtl",
 "frankie_room_bin": "res://dialogs/frankie_room/frankie_room_bin.dtl",

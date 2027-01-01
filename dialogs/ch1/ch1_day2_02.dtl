@@ -258,10 +258,6 @@ leave --All--
 [voice path="res://audio/voice/ABB/ABB_HMPH.wav" volume="0.0" bus="Voice"]
 Abbey (side_glance): There is skullette above that door. You do not hang up skullette for nobody.
 leave --All--
-[voice path="res://audio/voice/GHO/GHO_YES.wav" volume="0.0" bus="Voice"]
-Ghoulia (neutral): There were sixteen chairs at the ceremony. I assumed one was a spare. And there are sixteen slots on the report cards.
-leave --All--
-The grey silhouette. Three question marks. I'd thought it was for somebody new.
 [voice path="res://audio/voice/DEU/DEU_WELL....wav" volume="0.0" bus="Voice"]
 Deuce (serious): ...I'm gonna say a thing, and I want everybody to stay chill. Last night I made eighteen portions.
 leave --All--

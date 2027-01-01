@@ -58,15 +58,31 @@ leave --All--
 [signal arg="sfx story_fork"]
 [color=#9a8fb0][i]At the empty place at the end of the table, a fork moves by itself.[/i][/color]
 leave --All--
+[signal arg="music stop"]
+[signal arg="sfx announce_chime"]
+[wait time="0.6"]
+[signal arg="sfx monitor_on"]
+[signal arg="cutscene announcement"]
+[voice path="res://audio/voice/MON/MON_ATTENTION_ATTENTION.wav" volume="0.0" bus="Voice"]
+Monstromi: Ding dong! It's ten o'clock, my darlings, and nighttime is now officially in effect!
+[signal arg="cutscene pose amused"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_3.wav" volume="0.0" bus="Voice"]
+Monstromi: Two days, fifteen students, and still nobody dead. Puhuhu. I'm starting to think you don't like me.
+[signal arg="cutscene pose scary"]
+[voice path="res://audio/voice/MON/MON_PUHUHU_5.wav" volume="0.0" bus="Voice"]
+Monstromi: The corridors are going dark. Do try to be somewhere sensible when they do. Sweet dreams!
+[signal arg="cutscene end"]
+[signal arg="sfx monitor_off"]
+[signal arg="time night"]
+The monitors go black.
 [background arg="res://art/scenes/black.png" fade="1.0"]
 [wait time="0.8"]
 # Scene 15. A Better Mousetrap
 [signal arg="room kitchen"]
 set {ch1.scena} = "ch1_day2_05_kitchen"
-[signal arg="time night"]
 [background fade="1.0"]
 [signal arg="music res://audio/music/2-03.-Finding-Peace-Party.mp3"]
-# [Kitchen, nine in the evening. DEUCE, CLAWD and ROCHELLE are carrying crates out of the cold store. The cooling is switched off and the steel door is propped open. GHOULIA directs with a pencil.]
+# [Kitchen, ten at night. DEUCE, CLAWD and ROCHELLE are carrying crates out of the cold store. The cooling is switched off and the steel door is propped open. GHOULIA directs with a pencil.]
 [voice path="res://audio/voice/DEU/DEU_UH.wav" volume="0.0" bus="Voice"]
 Deuce (neutral): Milk goes there. Fish goes there, on the ice, Heath, not near you. Juice up on the shelf by the window.
 [voice path="res://audio/voice/DEU/DEU_WOOW.wav" volume="0.0" bus="Voice"]

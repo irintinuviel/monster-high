@@ -203,6 +203,9 @@ func all_true(paths: PackedStringArray) -> bool:
 func room_lock(room_id: String) -> String:
 	if demo or room_id == "":
 		return ""
+	for rule in STORY_LOCKS.HARD_LOCKS:
+		if check(str(rule.get("if", ""))) and room_id in rule.get("rooms", []):
+			return str(rule.get("timeline", "door_locked"))
 	for rule in STORY_LOCKS.LOCKS:
 		if not check(str(rule.get("if", ""))):
 			continue
